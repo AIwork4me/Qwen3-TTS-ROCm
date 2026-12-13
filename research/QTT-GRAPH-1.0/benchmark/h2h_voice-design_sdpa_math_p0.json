@@ -1,0 +1,1830 @@
+{
+ "schema": "qtt-graph-1.0/h2h",
+ "tag": "p0",
+ "model": "voice-design",
+ "attn": "sdpa_math",
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "gpu": "AMD Radeon RX 7900 XTX",
+ "run_ts": "2026-12-13T17:05:05",
+ "reps": 3,
+ "backends": [
+  "official",
+  "lean_eager",
+  "pred_graph",
+  "talker_graph",
+  "full_graph",
+  "hybrid"
+ ],
+ "scenarios": [
+  "vd_short",
+  "vd_tech"
+ ],
+ "max_new_tokens": null,
+ "hint_frames": null,
+ "load_s": 3.74,
+ "instrumentation": "observer on speech_tokenizer.decode only (1 call/generation)",
+ "conventions": {
+  "rtf": "generation_s / audio_s",
+  "realtime_speed": "audio_s / generation_s",
+  "frame_rate_hz": 12.5
+ },
+ "warmup": [
+  {
+   "backend": "official",
+   "seed": 777,
+   "wall_s": 13.902,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 3.6974,
+   "realtime_speed": 0.2705,
+   "ms_per_frame": 295.79,
+   "frames_per_s": 3.38,
+   "codes_sha256": "97741418a4355025208357d6a6a8a1a63751fadea615f425bac85b6007b57304",
+   "pcm_sha256": "45d3f2423d8ffd9beb9477995cefb33455b62eda634e186b6304b86cf93f372e",
+   "pcm_peak": 0.459,
+   "eos_in_codes": 0,
+   "last_cb0": 44,
+   "peak_vram": {
+    "allocated_mb": 4173.4,
+    "reserved_mb": 4216.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": null,
+   "scenario": "vd_short",
+   "role": "warmup"
+  },
+  {
+   "backend": "lean_eager",
+   "seed": 777,
+   "wall_s": 5.599,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.489,
+   "realtime_speed": 0.6716,
+   "ms_per_frame": 119.12,
+   "frames_per_s": 8.39,
+   "codes_sha256": "97741418a4355025208357d6a6a8a1a63751fadea615f425bac85b6007b57304",
+   "pcm_sha256": "45d3f2423d8ffd9beb9477995cefb33455b62eda634e186b6304b86cf93f372e",
+   "pcm_peak": 0.459,
+   "eos_in_codes": 0,
+   "last_cb0": 44,
+   "peak_vram": {
+    "allocated_mb": 4173.6,
+    "reserved_mb": 4268.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "lean_frames": 47,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "role": "warmup"
+  },
+  {
+   "backend": "pred_graph",
+   "seed": 777,
+   "wall_s": 2.901,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.7716,
+   "realtime_speed": 1.2961,
+   "ms_per_frame": 61.73,
+   "frames_per_s": 16.2,
+   "codes_sha256": "97741418a4355025208357d6a6a8a1a63751fadea615f425bac85b6007b57304",
+   "pcm_sha256": "45d3f2423d8ffd9beb9477995cefb33455b62eda634e186b6304b86cf93f372e",
+   "pcm_peak": 0.459,
+   "eos_in_codes": 0,
+   "last_cb0": 44,
+   "peak_vram": {
+    "allocated_mb": 4325.7,
+    "reserved_mb": 4420.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": {
+    "replays": 47,
+    "graph_frames": 47,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "predictor_graph_ms": 226.1
+    },
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "role": "warmup"
+  },
+  {
+   "backend": "talker_graph",
+   "seed": 777,
+   "wall_s": 4.975,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.3231,
+   "realtime_speed": 0.7558,
+   "ms_per_frame": 105.85,
+   "frames_per_s": 9.45,
+   "codes_sha256": "97741418a4355025208357d6a6a8a1a63751fadea615f425bac85b6007b57304",
+   "pcm_sha256": "45d3f2423d8ffd9beb9477995cefb33455b62eda634e186b6304b86cf93f372e",
+   "pcm_peak": 0.459,
+   "eos_in_codes": 0,
+   "last_cb0": 44,
+   "peak_vram": {
+    "allocated_mb": 4491.8,
+    "reserved_mb": 4596.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": {
+    "replays": 47,
+    "graph_frames": 47,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap512_official": 130.1
+    },
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "role": "warmup"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 777,
+   "wall_s": 2.251,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.5986,
+   "realtime_speed": 1.6706,
+   "ms_per_frame": 47.89,
+   "frames_per_s": 20.88,
+   "codes_sha256": "97741418a4355025208357d6a6a8a1a63751fadea615f425bac85b6007b57304",
+   "pcm_sha256": "45d3f2423d8ffd9beb9477995cefb33455b62eda634e186b6304b86cf93f372e",
+   "pcm_peak": 0.459,
+   "eos_in_codes": 0,
+   "last_cb0": 44,
+   "peak_vram": {
+    "allocated_mb": 4658.3,
+    "reserved_mb": 4784.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": {
+    "replays": 47,
+    "graph_frames": 47,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap512_official": 289.1
+    },
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "role": "warmup"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 777,
+   "wall_s": 2.86,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.7605,
+   "realtime_speed": 1.3149,
+   "ms_per_frame": 60.84,
+   "frames_per_s": 16.44,
+   "codes_sha256": "97741418a4355025208357d6a6a8a1a63751fadea615f425bac85b6007b57304",
+   "pcm_sha256": "45d3f2423d8ffd9beb9477995cefb33455b62eda634e186b6304b86cf93f372e",
+   "pcm_peak": 0.459,
+   "eos_in_codes": 0,
+   "last_cb0": 44,
+   "peak_vram": {
+    "allocated_mb": 4770.8,
+    "reserved_mb": 4874.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": {
+    "replays": 47,
+    "graph_frames": 47,
+    "lean_frames": 47,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "predictor_graph_ms": 210.9
+    },
+    "hybrid_decisions": [
+     {
+      "l0": 268,
+      "cap": 512,
+      "max_frames": 47,
+      "fused": false
+     }
+    ]
+   },
+   "scenario": "vd_short",
+   "role": "warmup"
+  }
+ ],
+ "records": [
+  {
+   "backend": "official",
+   "seed": 101,
+   "wall_s": 25.994,
+   "audio_s": 17.36,
+   "frames": 217,
+   "sr": 24000,
+   "codes_shape": [
+    217,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4973,
+   "realtime_speed": 0.6679,
+   "ms_per_frame": 119.79,
+   "frames_per_s": 8.35,
+   "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+   "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+   "pcm_peak": 0.6289,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5134.3,
+    "reserved_mb": 5318.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": null,
+   "scenario": "vd_short",
+   "rep": 0,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_official_rep0_seed101.wav",
+   "wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0"
+  },
+  {
+   "backend": "lean_eager",
+   "seed": 101,
+   "wall_s": 25.974,
+   "audio_s": 17.36,
+   "frames": 217,
+   "sr": 24000,
+   "codes_shape": [
+    217,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4962,
+   "realtime_speed": 0.6684,
+   "ms_per_frame": 119.7,
+   "frames_per_s": 8.35,
+   "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+   "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+   "pcm_peak": 0.6289,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5134.0,
+    "reserved_mb": 5488.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "lean_frames": 217,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 0,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_lean_eager_rep0_seed101.wav",
+   "wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0"
+  },
+  {
+   "backend": "pred_graph",
+   "seed": 101,
+   "wall_s": 11.871,
+   "audio_s": 17.36,
+   "frames": 217,
+   "sr": 24000,
+   "codes_shape": [
+    217,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.6838,
+   "realtime_speed": 1.4624,
+   "ms_per_frame": 54.7,
+   "frames_per_s": 18.28,
+   "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+   "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+   "pcm_peak": 0.6289,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5134.0,
+    "reserved_mb": 5488.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 217,
+    "graph_frames": 217,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 0,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_pred_graph_rep0_seed101.wav",
+   "wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0"
+  },
+  {
+   "backend": "talker_graph",
+   "seed": 101,
+   "wall_s": 21.976,
+   "audio_s": 17.36,
+   "frames": 217,
+   "sr": 24000,
+   "codes_shape": [
+    217,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.2659,
+   "realtime_speed": 0.79,
+   "ms_per_frame": 101.27,
+   "frames_per_s": 9.87,
+   "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+   "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+   "pcm_peak": 0.6289,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5134.0,
+    "reserved_mb": 5488.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 217,
+    "graph_frames": 217,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 0,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_talker_graph_rep0_seed101.wav",
+   "wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 101,
+   "wall_s": 8.689,
+   "audio_s": 17.36,
+   "frames": 217,
+   "sr": 24000,
+   "codes_shape": [
+    217,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.5005,
+   "realtime_speed": 1.9978,
+   "ms_per_frame": 40.04,
+   "frames_per_s": 24.97,
+   "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+   "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+   "pcm_peak": 0.6289,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5134.0,
+    "reserved_mb": 5488.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 217,
+    "graph_frames": 217,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 0,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_full_graph_rep0_seed101.wav",
+   "wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 101,
+   "wall_s": 9.03,
+   "audio_s": 17.36,
+   "frames": 217,
+   "sr": 24000,
+   "codes_shape": [
+    217,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.5202,
+   "realtime_speed": 1.9224,
+   "ms_per_frame": 41.61,
+   "frames_per_s": 24.03,
+   "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+   "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+   "pcm_peak": 0.6289,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5300.4,
+    "reserved_mb": 5738.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 217,
+    "graph_frames": 217,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap512_official": 285.0
+    },
+    "hybrid_decisions": [
+     {
+      "l0": 268,
+      "cap": 512,
+      "max_frames": 8191,
+      "fused": true
+     }
+    ]
+   },
+   "scenario": "vd_short",
+   "rep": 0,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_hybrid_rep0_seed101.wav",
+   "wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0"
+  },
+  {
+   "backend": "official",
+   "seed": 102,
+   "wall_s": 33.082,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.6879,
+   "realtime_speed": 0.5925,
+   "ms_per_frame": 135.03,
+   "frames_per_s": 7.41,
+   "codes_sha256": "a0a492e076205d6154e27d34cb32971be59aebbcd7907658b5b8a0b22997224d",
+   "pcm_sha256": "4fc4873e49ac7c0d60a7ad7d813933e6a9301909c6741742e8ced95a371385b7",
+   "pcm_peak": 0.5234,
+   "eos_in_codes": 0,
+   "last_cb0": 58,
+   "peak_vram": {
+    "allocated_mb": 5797.6,
+    "reserved_mb": 6172.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": null,
+   "scenario": "vd_tech",
+   "rep": 0,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_official_rep0_seed102.wav",
+   "wav_sha256": "5d2e298d650d3c00dd931b50bdb3e00d9c0c3118a4386d24f8bfa7b851e75f75"
+  },
+  {
+   "backend": "lean_eager",
+   "seed": 102,
+   "wall_s": 29.306,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4952,
+   "realtime_speed": 0.6688,
+   "ms_per_frame": 119.62,
+   "frames_per_s": 8.36,
+   "codes_sha256": "a0a492e076205d6154e27d34cb32971be59aebbcd7907658b5b8a0b22997224d",
+   "pcm_sha256": "4fc4873e49ac7c0d60a7ad7d813933e6a9301909c6741742e8ced95a371385b7",
+   "pcm_peak": 0.5234,
+   "eos_in_codes": 0,
+   "last_cb0": 58,
+   "peak_vram": {
+    "allocated_mb": 5367.1,
+    "reserved_mb": 5700.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "lean_frames": 245,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 0,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_lean_eager_rep0_seed102.wav",
+   "wav_sha256": "5d2e298d650d3c00dd931b50bdb3e00d9c0c3118a4386d24f8bfa7b851e75f75"
+  },
+  {
+   "backend": "pred_graph",
+   "seed": 102,
+   "wall_s": 13.459,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.6867,
+   "realtime_speed": 1.4563,
+   "ms_per_frame": 54.93,
+   "frames_per_s": 18.2,
+   "codes_sha256": "a0a492e076205d6154e27d34cb32971be59aebbcd7907658b5b8a0b22997224d",
+   "pcm_sha256": "4fc4873e49ac7c0d60a7ad7d813933e6a9301909c6741742e8ced95a371385b7",
+   "pcm_peak": 0.5234,
+   "eos_in_codes": 0,
+   "last_cb0": 58,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5874.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 245,
+    "graph_frames": 245,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 0,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_pred_graph_rep0_seed102.wav",
+   "wav_sha256": "5d2e298d650d3c00dd931b50bdb3e00d9c0c3118a4386d24f8bfa7b851e75f75"
+  },
+  {
+   "backend": "talker_graph",
+   "seed": 102,
+   "wall_s": 24.691,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.2598,
+   "realtime_speed": 0.7938,
+   "ms_per_frame": 100.78,
+   "frames_per_s": 9.92,
+   "codes_sha256": "a0a492e076205d6154e27d34cb32971be59aebbcd7907658b5b8a0b22997224d",
+   "pcm_sha256": "4fc4873e49ac7c0d60a7ad7d813933e6a9301909c6741742e8ced95a371385b7",
+   "pcm_peak": 0.5234,
+   "eos_in_codes": 0,
+   "last_cb0": 58,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5874.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 245,
+    "graph_frames": 245,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 0,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_talker_graph_rep0_seed102.wav",
+   "wav_sha256": "5d2e298d650d3c00dd931b50bdb3e00d9c0c3118a4386d24f8bfa7b851e75f75"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 102,
+   "wall_s": 9.757,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.4978,
+   "realtime_speed": 2.0088,
+   "ms_per_frame": 39.83,
+   "frames_per_s": 25.11,
+   "codes_sha256": "a0a492e076205d6154e27d34cb32971be59aebbcd7907658b5b8a0b22997224d",
+   "pcm_sha256": "4fc4873e49ac7c0d60a7ad7d813933e6a9301909c6741742e8ced95a371385b7",
+   "pcm_peak": 0.5234,
+   "eos_in_codes": 0,
+   "last_cb0": 58,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5874.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 245,
+    "graph_frames": 245,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 0,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_full_graph_rep0_seed102.wav",
+   "wav_sha256": "5d2e298d650d3c00dd931b50bdb3e00d9c0c3118a4386d24f8bfa7b851e75f75"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 102,
+   "wall_s": 9.76,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.498,
+   "realtime_speed": 2.0081,
+   "ms_per_frame": 39.84,
+   "frames_per_s": 25.1,
+   "codes_sha256": "a0a492e076205d6154e27d34cb32971be59aebbcd7907658b5b8a0b22997224d",
+   "pcm_sha256": "4fc4873e49ac7c0d60a7ad7d813933e6a9301909c6741742e8ced95a371385b7",
+   "pcm_peak": 0.5234,
+   "eos_in_codes": 0,
+   "last_cb0": 58,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5874.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 245,
+    "graph_frames": 245,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": [
+     {
+      "l0": 266,
+      "cap": 512,
+      "max_frames": 8191,
+      "fused": true
+     }
+    ]
+   },
+   "scenario": "vd_tech",
+   "rep": 0,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_hybrid_rep0_seed102.wav",
+   "wav_sha256": "5d2e298d650d3c00dd931b50bdb3e00d9c0c3118a4386d24f8bfa7b851e75f75"
+  },
+  {
+   "backend": "official",
+   "seed": 102,
+   "wall_s": 26.92,
+   "audio_s": 16.08,
+   "frames": 201,
+   "sr": 24000,
+   "codes_shape": [
+    201,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.6742,
+   "realtime_speed": 0.5973,
+   "ms_per_frame": 133.93,
+   "frames_per_s": 7.47,
+   "codes_sha256": "8c2b56af8cd7e08a97388373c844c40e8c1fb081ee24e95c7773a13235ee1496",
+   "pcm_sha256": "e4a8cdadeb2c236fab48d782af01d7b5f4851f6f3ab05a7c021e5dd6202455fe",
+   "pcm_peak": 0.4805,
+   "eos_in_codes": 0,
+   "last_cb0": 1226,
+   "peak_vram": {
+    "allocated_mb": 5617.4,
+    "reserved_mb": 5954.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": null,
+   "scenario": "vd_short",
+   "rep": 1,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_official_rep1_seed102.wav",
+   "wav_sha256": "5a27b74b89a513019d58866d109f612e6b66a17ac269d953fd9d02c2255e4724"
+  },
+  {
+   "backend": "lean_eager",
+   "seed": 102,
+   "wall_s": 23.812,
+   "audio_s": 16.08,
+   "frames": 201,
+   "sr": 24000,
+   "codes_shape": [
+    201,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4808,
+   "realtime_speed": 0.6753,
+   "ms_per_frame": 118.47,
+   "frames_per_s": 8.44,
+   "codes_sha256": "8c2b56af8cd7e08a97388373c844c40e8c1fb081ee24e95c7773a13235ee1496",
+   "pcm_sha256": "e4a8cdadeb2c236fab48d782af01d7b5f4851f6f3ab05a7c021e5dd6202455fe",
+   "pcm_peak": 0.4805,
+   "eos_in_codes": 0,
+   "last_cb0": 1226,
+   "peak_vram": {
+    "allocated_mb": 5263.2,
+    "reserved_mb": 5710.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "lean_frames": 201,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 1,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_lean_eager_rep1_seed102.wav",
+   "wav_sha256": "5a27b74b89a513019d58866d109f612e6b66a17ac269d953fd9d02c2255e4724"
+  },
+  {
+   "backend": "pred_graph",
+   "seed": 102,
+   "wall_s": 11.115,
+   "audio_s": 16.08,
+   "frames": 201,
+   "sr": 24000,
+   "codes_shape": [
+    201,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.6912,
+   "realtime_speed": 1.4467,
+   "ms_per_frame": 55.3,
+   "frames_per_s": 18.08,
+   "codes_sha256": "8c2b56af8cd7e08a97388373c844c40e8c1fb081ee24e95c7773a13235ee1496",
+   "pcm_sha256": "e4a8cdadeb2c236fab48d782af01d7b5f4851f6f3ab05a7c021e5dd6202455fe",
+   "pcm_peak": 0.4805,
+   "eos_in_codes": 0,
+   "last_cb0": 1226,
+   "peak_vram": {
+    "allocated_mb": 5263.9,
+    "reserved_mb": 5710.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 201,
+    "graph_frames": 201,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 1,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_pred_graph_rep1_seed102.wav",
+   "wav_sha256": "5a27b74b89a513019d58866d109f612e6b66a17ac269d953fd9d02c2255e4724"
+  },
+  {
+   "backend": "talker_graph",
+   "seed": 102,
+   "wall_s": 20.523,
+   "audio_s": 16.08,
+   "frames": 201,
+   "sr": 24000,
+   "codes_shape": [
+    201,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.2763,
+   "realtime_speed": 0.7835,
+   "ms_per_frame": 102.1,
+   "frames_per_s": 9.79,
+   "codes_sha256": "8c2b56af8cd7e08a97388373c844c40e8c1fb081ee24e95c7773a13235ee1496",
+   "pcm_sha256": "e4a8cdadeb2c236fab48d782af01d7b5f4851f6f3ab05a7c021e5dd6202455fe",
+   "pcm_peak": 0.4805,
+   "eos_in_codes": 0,
+   "last_cb0": 1226,
+   "peak_vram": {
+    "allocated_mb": 5263.9,
+    "reserved_mb": 5710.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 201,
+    "graph_frames": 201,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 1,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_talker_graph_rep1_seed102.wav",
+   "wav_sha256": "5a27b74b89a513019d58866d109f612e6b66a17ac269d953fd9d02c2255e4724"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 102,
+   "wall_s": 8.031,
+   "audio_s": 16.08,
+   "frames": 201,
+   "sr": 24000,
+   "codes_shape": [
+    201,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.4994,
+   "realtime_speed": 2.0024,
+   "ms_per_frame": 39.95,
+   "frames_per_s": 25.03,
+   "codes_sha256": "8c2b56af8cd7e08a97388373c844c40e8c1fb081ee24e95c7773a13235ee1496",
+   "pcm_sha256": "e4a8cdadeb2c236fab48d782af01d7b5f4851f6f3ab05a7c021e5dd6202455fe",
+   "pcm_peak": 0.4805,
+   "eos_in_codes": 0,
+   "last_cb0": 1226,
+   "peak_vram": {
+    "allocated_mb": 5263.9,
+    "reserved_mb": 5710.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 201,
+    "graph_frames": 201,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 1,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_full_graph_rep1_seed102.wav",
+   "wav_sha256": "5a27b74b89a513019d58866d109f612e6b66a17ac269d953fd9d02c2255e4724"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 102,
+   "wall_s": 8.045,
+   "audio_s": 16.08,
+   "frames": 201,
+   "sr": 24000,
+   "codes_shape": [
+    201,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.5003,
+   "realtime_speed": 1.9987,
+   "ms_per_frame": 40.03,
+   "frames_per_s": 24.98,
+   "codes_sha256": "8c2b56af8cd7e08a97388373c844c40e8c1fb081ee24e95c7773a13235ee1496",
+   "pcm_sha256": "e4a8cdadeb2c236fab48d782af01d7b5f4851f6f3ab05a7c021e5dd6202455fe",
+   "pcm_peak": 0.4805,
+   "eos_in_codes": 0,
+   "last_cb0": 1226,
+   "peak_vram": {
+    "allocated_mb": 5263.9,
+    "reserved_mb": 5710.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 201,
+    "graph_frames": 201,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": [
+     {
+      "l0": 268,
+      "cap": 512,
+      "max_frames": 8191,
+      "fused": true
+     }
+    ]
+   },
+   "scenario": "vd_short",
+   "rep": 1,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_hybrid_rep1_seed102.wav",
+   "wav_sha256": "5a27b74b89a513019d58866d109f612e6b66a17ac269d953fd9d02c2255e4724"
+  },
+  {
+   "backend": "official",
+   "seed": 103,
+   "wall_s": 32.677,
+   "audio_s": 19.12,
+   "frames": 239,
+   "sr": 24000,
+   "codes_shape": [
+    239,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.709,
+   "realtime_speed": 0.5851,
+   "ms_per_frame": 136.72,
+   "frames_per_s": 7.31,
+   "codes_sha256": "49e9b5224fdb136252cf67169477fa7e926d77ff84368a6911857d8ad22e9ed6",
+   "pcm_sha256": "64b92ecb56683a043378785fe42f683592c8f906c5c0c4a9204489d3f74670dc",
+   "pcm_peak": 0.4941,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5772.5,
+    "reserved_mb": 6202.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": null,
+   "scenario": "vd_tech",
+   "rep": 1,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_official_rep1_seed103.wav",
+   "wav_sha256": "9cb98f484837f7f834ab19506805252f2566126bd4be3bab26a8eecd86e880e0"
+  },
+  {
+   "backend": "lean_eager",
+   "seed": 103,
+   "wall_s": 28.322,
+   "audio_s": 19.12,
+   "frames": 239,
+   "sr": 24000,
+   "codes_shape": [
+    239,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4813,
+   "realtime_speed": 0.6751,
+   "ms_per_frame": 118.5,
+   "frames_per_s": 8.44,
+   "codes_sha256": "49e9b5224fdb136252cf67169477fa7e926d77ff84368a6911857d8ad22e9ed6",
+   "pcm_sha256": "64b92ecb56683a043378785fe42f683592c8f906c5c0c4a9204489d3f74670dc",
+   "pcm_peak": 0.4941,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5352.5,
+    "reserved_mb": 5854.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "lean_frames": 239,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 1,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_lean_eager_rep1_seed103.wav",
+   "wav_sha256": "9cb98f484837f7f834ab19506805252f2566126bd4be3bab26a8eecd86e880e0"
+  },
+  {
+   "backend": "pred_graph",
+   "seed": 103,
+   "wall_s": 13.174,
+   "audio_s": 19.12,
+   "frames": 239,
+   "sr": 24000,
+   "codes_shape": [
+    239,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.689,
+   "realtime_speed": 1.4513,
+   "ms_per_frame": 55.12,
+   "frames_per_s": 18.14,
+   "codes_sha256": "49e9b5224fdb136252cf67169477fa7e926d77ff84368a6911857d8ad22e9ed6",
+   "pcm_sha256": "64b92ecb56683a043378785fe42f683592c8f906c5c0c4a9204489d3f74670dc",
+   "pcm_peak": 0.4941,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5352.5,
+    "reserved_mb": 5854.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 239,
+    "graph_frames": 239,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 1,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_pred_graph_rep1_seed103.wav",
+   "wav_sha256": "9cb98f484837f7f834ab19506805252f2566126bd4be3bab26a8eecd86e880e0"
+  },
+  {
+   "backend": "talker_graph",
+   "seed": 103,
+   "wall_s": 24.221,
+   "audio_s": 19.12,
+   "frames": 239,
+   "sr": 24000,
+   "codes_shape": [
+    239,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.2668,
+   "realtime_speed": 0.7894,
+   "ms_per_frame": 101.34,
+   "frames_per_s": 9.87,
+   "codes_sha256": "49e9b5224fdb136252cf67169477fa7e926d77ff84368a6911857d8ad22e9ed6",
+   "pcm_sha256": "64b92ecb56683a043378785fe42f683592c8f906c5c0c4a9204489d3f74670dc",
+   "pcm_peak": 0.4941,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5352.5,
+    "reserved_mb": 5854.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 239,
+    "graph_frames": 239,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 1,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_talker_graph_rep1_seed103.wav",
+   "wav_sha256": "9cb98f484837f7f834ab19506805252f2566126bd4be3bab26a8eecd86e880e0"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 103,
+   "wall_s": 9.55,
+   "audio_s": 19.12,
+   "frames": 239,
+   "sr": 24000,
+   "codes_shape": [
+    239,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.4995,
+   "realtime_speed": 2.0021,
+   "ms_per_frame": 39.96,
+   "frames_per_s": 25.03,
+   "codes_sha256": "49e9b5224fdb136252cf67169477fa7e926d77ff84368a6911857d8ad22e9ed6",
+   "pcm_sha256": "64b92ecb56683a043378785fe42f683592c8f906c5c0c4a9204489d3f74670dc",
+   "pcm_peak": 0.4941,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5352.5,
+    "reserved_mb": 5854.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 239,
+    "graph_frames": 239,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 1,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_full_graph_rep1_seed103.wav",
+   "wav_sha256": "9cb98f484837f7f834ab19506805252f2566126bd4be3bab26a8eecd86e880e0"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 103,
+   "wall_s": 9.522,
+   "audio_s": 19.12,
+   "frames": 239,
+   "sr": 24000,
+   "codes_shape": [
+    239,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.498,
+   "realtime_speed": 2.0079,
+   "ms_per_frame": 39.84,
+   "frames_per_s": 25.1,
+   "codes_sha256": "49e9b5224fdb136252cf67169477fa7e926d77ff84368a6911857d8ad22e9ed6",
+   "pcm_sha256": "64b92ecb56683a043378785fe42f683592c8f906c5c0c4a9204489d3f74670dc",
+   "pcm_peak": 0.4941,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5352.5,
+    "reserved_mb": 5854.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 239,
+    "graph_frames": 239,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": [
+     {
+      "l0": 266,
+      "cap": 512,
+      "max_frames": 8191,
+      "fused": true
+     }
+    ]
+   },
+   "scenario": "vd_tech",
+   "rep": 1,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_hybrid_rep1_seed103.wav",
+   "wav_sha256": "9cb98f484837f7f834ab19506805252f2566126bd4be3bab26a8eecd86e880e0"
+  },
+  {
+   "backend": "official",
+   "seed": 103,
+   "wall_s": 26.568,
+   "audio_s": 15.84,
+   "frames": 198,
+   "sr": 24000,
+   "codes_shape": [
+    198,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.6773,
+   "realtime_speed": 0.5962,
+   "ms_per_frame": 134.18,
+   "frames_per_s": 7.45,
+   "codes_sha256": "938408534ca13043d102bebd5bc461d57bfb23ef2af83115722ee1f0715e2e88",
+   "pcm_sha256": "03c0133f5c38ec6a30656a08123e19d195ff20c0e498102a3503b4624e9f2589",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5605.4,
+    "reserved_mb": 5984.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": null,
+   "scenario": "vd_short",
+   "rep": 2,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_official_rep2_seed103.wav",
+   "wav_sha256": "d4f87b6d696608cf37e9205f619e30b7d226f8c14b6e3c615a7703c60da560c1"
+  },
+  {
+   "backend": "lean_eager",
+   "seed": 103,
+   "wall_s": 23.017,
+   "audio_s": 15.84,
+   "frames": 198,
+   "sr": 24000,
+   "codes_shape": [
+    198,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4531,
+   "realtime_speed": 0.6882,
+   "ms_per_frame": 116.25,
+   "frames_per_s": 8.6,
+   "codes_sha256": "938408534ca13043d102bebd5bc461d57bfb23ef2af83115722ee1f0715e2e88",
+   "pcm_sha256": "03c0133f5c38ec6a30656a08123e19d195ff20c0e498102a3503b4624e9f2589",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5256.7,
+    "reserved_mb": 5726.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "lean_frames": 198,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 2,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_lean_eager_rep2_seed103.wav",
+   "wav_sha256": "d4f87b6d696608cf37e9205f619e30b7d226f8c14b6e3c615a7703c60da560c1"
+  },
+  {
+   "backend": "pred_graph",
+   "seed": 103,
+   "wall_s": 10.731,
+   "audio_s": 15.84,
+   "frames": 198,
+   "sr": 24000,
+   "codes_shape": [
+    198,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.6775,
+   "realtime_speed": 1.4761,
+   "ms_per_frame": 54.2,
+   "frames_per_s": 18.45,
+   "codes_sha256": "938408534ca13043d102bebd5bc461d57bfb23ef2af83115722ee1f0715e2e88",
+   "pcm_sha256": "03c0133f5c38ec6a30656a08123e19d195ff20c0e498102a3503b4624e9f2589",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5256.7,
+    "reserved_mb": 5726.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 198,
+    "graph_frames": 198,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 2,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_pred_graph_rep2_seed103.wav",
+   "wav_sha256": "d4f87b6d696608cf37e9205f619e30b7d226f8c14b6e3c615a7703c60da560c1"
+  },
+  {
+   "backend": "talker_graph",
+   "seed": 103,
+   "wall_s": 20.032,
+   "audio_s": 15.84,
+   "frames": 198,
+   "sr": 24000,
+   "codes_shape": [
+    198,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.2646,
+   "realtime_speed": 0.7908,
+   "ms_per_frame": 101.17,
+   "frames_per_s": 9.88,
+   "codes_sha256": "938408534ca13043d102bebd5bc461d57bfb23ef2af83115722ee1f0715e2e88",
+   "pcm_sha256": "03c0133f5c38ec6a30656a08123e19d195ff20c0e498102a3503b4624e9f2589",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5256.7,
+    "reserved_mb": 5726.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 198,
+    "graph_frames": 198,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 2,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_talker_graph_rep2_seed103.wav",
+   "wav_sha256": "d4f87b6d696608cf37e9205f619e30b7d226f8c14b6e3c615a7703c60da560c1"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 103,
+   "wall_s": 7.9,
+   "audio_s": 15.84,
+   "frames": 198,
+   "sr": 24000,
+   "codes_shape": [
+    198,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.4987,
+   "realtime_speed": 2.005,
+   "ms_per_frame": 39.9,
+   "frames_per_s": 25.06,
+   "codes_sha256": "938408534ca13043d102bebd5bc461d57bfb23ef2af83115722ee1f0715e2e88",
+   "pcm_sha256": "03c0133f5c38ec6a30656a08123e19d195ff20c0e498102a3503b4624e9f2589",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5256.7,
+    "reserved_mb": 5726.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 198,
+    "graph_frames": 198,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 2,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_full_graph_rep2_seed103.wav",
+   "wav_sha256": "d4f87b6d696608cf37e9205f619e30b7d226f8c14b6e3c615a7703c60da560c1"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 103,
+   "wall_s": 7.901,
+   "audio_s": 15.84,
+   "frames": 198,
+   "sr": 24000,
+   "codes_shape": [
+    198,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.4988,
+   "realtime_speed": 2.0049,
+   "ms_per_frame": 39.9,
+   "frames_per_s": 25.06,
+   "codes_sha256": "938408534ca13043d102bebd5bc461d57bfb23ef2af83115722ee1f0715e2e88",
+   "pcm_sha256": "03c0133f5c38ec6a30656a08123e19d195ff20c0e498102a3503b4624e9f2589",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 5256.7,
+    "reserved_mb": 5726.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 198,
+    "graph_frames": 198,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": [
+     {
+      "l0": 268,
+      "cap": 512,
+      "max_frames": 8191,
+      "fused": true
+     }
+    ]
+   },
+   "scenario": "vd_short",
+   "rep": 2,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_hybrid_rep2_seed103.wav",
+   "wav_sha256": "d4f87b6d696608cf37e9205f619e30b7d226f8c14b6e3c615a7703c60da560c1"
+  },
+  {
+   "backend": "official",
+   "seed": 104,
+   "wall_s": 28.437,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4508,
+   "realtime_speed": 0.6893,
+   "ms_per_frame": 116.07,
+   "frames_per_s": 8.62,
+   "codes_sha256": "8e35bd62defaafa82b06e6ec451fcb14229b9d899db233e04fb5ac6200cf07ce",
+   "pcm_sha256": "e48fa982436b1737b3a15680897809df8d4131fc939c7d15b8dd8c37c3944a7e",
+   "pcm_peak": 0.5898,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5924.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": null,
+   "scenario": "vd_tech",
+   "rep": 2,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_official_rep2_seed104.wav",
+   "wav_sha256": "ffa56fe8cf4944f76d7e5ba72141158bc5cacb2778d96d72ce483d3d26eefe29"
+  },
+  {
+   "backend": "lean_eager",
+   "seed": 104,
+   "wall_s": 28.36,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4469,
+   "realtime_speed": 0.6911,
+   "ms_per_frame": 115.75,
+   "frames_per_s": 8.64,
+   "codes_sha256": "8e35bd62defaafa82b06e6ec451fcb14229b9d899db233e04fb5ac6200cf07ce",
+   "pcm_sha256": "e48fa982436b1737b3a15680897809df8d4131fc939c7d15b8dd8c37c3944a7e",
+   "pcm_peak": 0.5898,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5924.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "lean_frames": 245,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 2,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_lean_eager_rep2_seed104.wav",
+   "wav_sha256": "ffa56fe8cf4944f76d7e5ba72141158bc5cacb2778d96d72ce483d3d26eefe29"
+  },
+  {
+   "backend": "pred_graph",
+   "seed": 104,
+   "wall_s": 13.315,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.6793,
+   "realtime_speed": 1.472,
+   "ms_per_frame": 54.35,
+   "frames_per_s": 18.4,
+   "codes_sha256": "8e35bd62defaafa82b06e6ec451fcb14229b9d899db233e04fb5ac6200cf07ce",
+   "pcm_sha256": "e48fa982436b1737b3a15680897809df8d4131fc939c7d15b8dd8c37c3944a7e",
+   "pcm_peak": 0.5898,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5924.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 245,
+    "graph_frames": 245,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 2,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_pred_graph_rep2_seed104.wav",
+   "wav_sha256": "ffa56fe8cf4944f76d7e5ba72141158bc5cacb2778d96d72ce483d3d26eefe29"
+  },
+  {
+   "backend": "talker_graph",
+   "seed": 104,
+   "wall_s": 24.767,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.2636,
+   "realtime_speed": 0.7914,
+   "ms_per_frame": 101.09,
+   "frames_per_s": 9.89,
+   "codes_sha256": "8e35bd62defaafa82b06e6ec451fcb14229b9d899db233e04fb5ac6200cf07ce",
+   "pcm_sha256": "e48fa982436b1737b3a15680897809df8d4131fc939c7d15b8dd8c37c3944a7e",
+   "pcm_peak": 0.5898,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5924.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 245,
+    "graph_frames": 245,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 2,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_talker_graph_rep2_seed104.wav",
+   "wav_sha256": "ffa56fe8cf4944f76d7e5ba72141158bc5cacb2778d96d72ce483d3d26eefe29"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 104,
+   "wall_s": 9.768,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.4983,
+   "realtime_speed": 2.0066,
+   "ms_per_frame": 39.87,
+   "frames_per_s": 25.08,
+   "codes_sha256": "8e35bd62defaafa82b06e6ec451fcb14229b9d899db233e04fb5ac6200cf07ce",
+   "pcm_sha256": "e48fa982436b1737b3a15680897809df8d4131fc939c7d15b8dd8c37c3944a7e",
+   "pcm_peak": 0.5898,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5924.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 245,
+    "graph_frames": 245,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_tech",
+   "rep": 2,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_full_graph_rep2_seed104.wav",
+   "wav_sha256": "ffa56fe8cf4944f76d7e5ba72141158bc5cacb2778d96d72ce483d3d26eefe29"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 104,
+   "wall_s": 9.778,
+   "audio_s": 19.6,
+   "frames": 245,
+   "sr": 24000,
+   "codes_shape": [
+    245,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.4989,
+   "realtime_speed": 2.0044,
+   "ms_per_frame": 39.91,
+   "frames_per_s": 25.06,
+   "codes_sha256": "8e35bd62defaafa82b06e6ec451fcb14229b9d899db233e04fb5ac6200cf07ce",
+   "pcm_sha256": "e48fa982436b1737b3a15680897809df8d4131fc939c7d15b8dd8c37c3944a7e",
+   "pcm_peak": 0.5898,
+   "eos_in_codes": 0,
+   "last_cb0": 759,
+   "peak_vram": {
+    "allocated_mb": 5366.5,
+    "reserved_mb": 5924.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 245,
+    "graph_frames": 245,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": [
+     {
+      "l0": 266,
+      "cap": 512,
+      "max_frames": 8191,
+      "fused": true
+     }
+    ]
+   },
+   "scenario": "vd_tech",
+   "rep": 2,
+   "text_key": "new_text_a",
+   "text_chars": 105,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_hybrid_rep2_seed104.wav",
+   "wav_sha256": "ffa56fe8cf4944f76d7e5ba72141158bc5cacb2778d96d72ce483d3d26eefe29"
+  }
+ ],
+ "done": true,
+ "process_elapsed_min": 11.5
+}

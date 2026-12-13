@@ -1,0 +1,25 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 19783680, provided ptr: 00000003FAC4C600 size: 7730688
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 19783680, provided ptr: 00000003FAC52200 size: 7758336
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 39567360, provided ptr: 00000003FBC76200 size: 11827968
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 39567360, provided ptr: 00000003FBC79200 size: 11841792
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 59351040, provided ptr: 0000000412480000 size: 17090048
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 59351040, provided ptr: 00000003FB9C2000 size: 17096960
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+G12 {"first_build_ms": {"talker_step_cap512_official": 333.9}, "second_build_ms": {"talker_step_cap512_official": 276.0}, "allocated_after_release_mb": 76.0, "rebuild_output_bit_exact_vs_first_and_official": true, "peak_reserved_mb": 4530.0}
+{
+ "G01_basic_graph_replay": "PASS",
+ "G02_bf16_gemm_in_graph": "PASS",
+ "G03_sdpa_in_graph": "PLATFORM_FAILURE (fused backends); MATH PASS",
+ "G04_static_cache": "PASS",
+ "G05_rmsnorm_rope_embedding_in_graph": "PASS",
+ "G06_sampling_in_graph": "PASS",
+ "G07_full_predictor_graph": "PASS",
+ "G08_talker_decode_graph": "MODEL_API_COMPAT (solved) -> PASS",
+ "G09_replay_stress_reset": "PASS",
+ "G10_graph_rng_state": "PASS with one OPEN observation",
+ "G11_long_sequence_memory": "PASS (exact attention up to cap 4096); MEMORY FINDING",
+ "G12_graph_destroy_rebuild": "PASS"
+}
+exit=15

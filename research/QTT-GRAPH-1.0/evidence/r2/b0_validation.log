@@ -1,0 +1,79 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.0\scripts\bench_b0.py", line 298, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.0\scripts\bench_b0.py", line 238, in main
+    rec, wav, sr = run_generation(vd, "vd", text, SEEDS["vd_short"], instruct=ASSETS["voice_description_v4_0"])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.0\scripts\bench_b0.py", line 167, in run_generation
+    wavs, sr = tts.generate_voice_design(text=text, instruct=instruct, language="auto")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\qwen_tts\inference\qwen3_tts_model.py", line 719, in generate_voice_design
+    talker_codes_list, _ = self.model.generate(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 2272, in generate
+    talker_result = self.talker.generate(
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\transformers\generation\utils.py", line 2564, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\transformers\generation\utils.py", line 2784, in _sample
+    outputs = self(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.0\scripts\bench_b0.py", line 105, in timed
+    r = orig(*a, **k)
+        ^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\transformers\utils\generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1713, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.0\scripts\bench_b0.py", line 105, in timed
+    r = orig(*a, **k)
+        ^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\transformers\utils\generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1533, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\transformers\modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1409, in forward
+    hidden_states = residual + hidden_states
+                    ~~~~~~~~~^~~~~~~~~~~~~~~
+torch.AcceleratorError: CUDA error: invalid argument
+Search for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.

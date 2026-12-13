@@ -1,0 +1,23 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 9461760, provided ptr: 00000003FA28C000 size: 4781568
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 9461760, provided ptr: 00000003FA28C000 size: 4809216
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 18923520, provided ptr: 00000003FACDE200 size: 5929728
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 18923520, provided ptr: 00000003FACE1200 size: 5943552
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 28385280, provided ptr: 00000003FB34E600 size: 8242688
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 28385280, provided ptr: 00000003FB350A00 size: 8249600
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+lean_eager equal_official True rep1 True [(1464, 1464, 15), (279, 279, 15), (516, 516, 15), (323, 323, 15), (1640, 1640, 15), (89, 89, 15), (261, 261, 15), (1562, 1562, 15), (978, 978, 15), (723, 723, 15), (1301, 1301, 15)]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+pred_graph equal_official True rep1 True [(1464, 1464, 15), (279, 279, 15), (516, 516, 15), (323, 323, 15), (1640, 1640, 15), (89, 89, 15), (261, 261, 15), (1562, 1562, 15), (978, 978, 15), (723, 723, 15), (1301, 1301, 15)]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+talker_graph equal_official True rep1 True [(1464, 1464, 15), (279, 279, 15), (516, 516, 15), (323, 323, 15), (1640, 1640, 15), (89, 89, 15), (261, 261, 15), (1562, 1562, 15), (978, 978, 15), (723, 723, 15), (1301, 1301, 15)]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+full_graph equal_official True rep1 True [(1464, 1464, 15), (279, 279, 15), (516, 516, 15), (323, 323, 15), (1640, 1640, 15), (89, 89, 15), (261, 261, 15), (1562, 1562, 15), (978, 978, 15), (723, 723, 15), (1301, 1301, 15)]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+hybrid equal_official True rep1 True [(1464, 1464, 15), (279, 279, 15), (516, 516, 15), (323, 323, 15), (1640, 1640, 15), (89, 89, 15), (261, 261, 15), (1562, 1562, 15), (978, 978, 15), (723, 723, 15), (1301, 1301, 15)]
+exit=15

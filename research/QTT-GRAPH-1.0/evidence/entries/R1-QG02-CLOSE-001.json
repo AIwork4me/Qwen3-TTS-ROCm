@@ -1,0 +1,11 @@
+{
+ "id": "R1-QG02-CLOSE-001",
+ "phase": "R1",
+ "title": "QG02 capability matrix closed on the real model: G01-G12 re-classified from measured evidence; the four historical FAILs were test-harness bugs or solvable library-compat issues, not platform limits; G12 re-tested live",
+ "status": "COMPLETED",
+ "evidence": "research/QTT-GRAPH-1.0/evidence/qg02/qg02_matrix_r1.json; research/QTT-GRAPH-1.0/scripts/close_qg02.py; historical file kept untouched at evidence/qg02/qg02_matrix.json",
+ "notes": "Every item re-classified from real-model evidence with an explicit class (PASS / PLATFORM_FAILURE / MODEL_API_COMPAT solved / historical TEST_HARNESS_FAILURE / OPEN). Highlights: G03 fused SDPA backends = PLATFORM_FAILURE (0/45 eager), MATH = PASS; G05/G07 historical failures were dimension bugs in the probes (real model: predictor graph 465/465 steps bit-exact); G06/G06-RNG historical failures were metric-design errors (near-deterministic distribution, wrong dof, overlap metric computed on the reference itself) - torch.multinomial is correct on this platform and in-graph draws equal eager draws for every generator state tested; G08's historical failure was masking_utils.eager_mask doing an H2D scalar copy inside capture -> solved WITHOUT unrolling layers by passing a device-built 4D additive mask (transformers 4.57.3 passes a 4D mask through), verified bit-exact at exact and bucket lengths; G10 RNG closed with one OPEN observation (predictor graph captured before a step graph deviates; avoided by lazy capture order, op-level micro-tests show no order effect); G11 memory finding quantified (exact-attention graph pool ~3.2 MB per cached position); G12 re-tested live on the real model (destroy -> rebuild -> bit-exact output, memory released).",
+ "extra": {
+  "summary": {"G01": "PASS", "G02": "PASS", "G03": "PLATFORM_FAILURE (fused); MATH PASS", "G04": "PASS", "G05": "PASS", "G06": "PASS", "G07": "PASS", "G08": "MODEL_API_COMPAT (solved) -> PASS", "G09": "PASS", "G10": "PASS with one OPEN observation", "G11": "PASS (exact attention <= cap 4096); memory finding", "G12": "PASS (live re-test)"}
+ }
+}

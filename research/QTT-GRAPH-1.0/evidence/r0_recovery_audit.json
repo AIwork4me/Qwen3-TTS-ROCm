@@ -1,0 +1,255 @@
+{
+  "generated": "2026-12-13T14:29:36",
+  "repo": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm",
+  "git": {
+    "head": "4ae70ae6e0afc41aeb79ac3273fdbbe4328de83e",
+    "branch": "research/qtt-graph-1.0-windows-gfx1100",
+    "log": [
+      "4ae70ae 4ae70ae6e0afc41aeb79ac3273fdbbe4328de83e QTT-GRAPH-1.0: mission infra (state/ledger/F01 assets), QG01 upstream audit, QG02 graph matrix scripts",
+      "d7a88fb d7a88fbf714d72d5b3a9834a303bab74d4d2816b chore: snapshot of upstream main f8e084a76ddbd8b78cbd28b27ae6f68fb61ceec3 (github.com unreachable; codeload tarball)"
+    ],
+    "status": [
+      "M research/QTT-GRAPH-1.0/EXPERIMENT_LEDGER.jsonl",
+      " M research/QTT-GRAPH-1.0/MISSION_STATE.json",
+      " M research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G01.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G01.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G02.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G02.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G03.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G03.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G04.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G04.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G05.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G06.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G06.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G07.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G08.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G09.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G09.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G10.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G10.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G11.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G11.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G12.json",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/G12.stdout.log",
+      "?? research/QTT-GRAPH-1.0/evidence/qg02/qg02_matrix.json",
+      "?? research/QTT-GRAPH-1.0/evidence/r0_recovery_audit.json",
+      "?? research/QTT-GRAPH-1.0/scripts/bench_b0.py",
+      "?? research/QTT-GRAPH-1.0/scripts/r0_recovery_audit.py"
+    ],
+    "remotes": null
+  },
+  "source": {
+    "jsonl": {
+      "EXPERIMENT_LEDGER.jsonl": {
+        "objects": 7,
+        "valid": true
+      }
+    },
+    "python_files_checked": 4,
+    "python_failures": [],
+    "json_failures": [],
+    "odd_temp_or_patch_files": []
+  },
+  "corruption": {
+    "markers": [
+      "2 :=",
+      "None2 :=",
+      "_2 :="
+    ],
+    "files_with_marker": {}
+  },
+  "evidence_sha256": {
+    "evidence/environment_fingerprint.json": "62d9d9b9d7a9c9292b718ceeba1c014947f28e05b9bb9762af27acd8b214182d",
+    "evidence/qg02/G01.json": "0f28670e3d1e43d8e5c329e1be7ab516dbe296cca760dfb53744b63eb5688f90",
+    "evidence/qg02/G01.stdout.log": "a090217790c0e187cfdf6d7f06afac3f64118899110f884aa51707629cccfb96",
+    "evidence/qg02/G02.json": "07da607a8a24721872e778dccd62769ae9713e50fe188aa26f6e5b3b48e27c2c",
+    "evidence/qg02/G02.stdout.log": "9e90dd75a2038db4a3415d258778c9d3995b237bde0fb92834548188ca12217a",
+    "evidence/qg02/G03.json": "22bbbf9e23f58dd633764573f81e77944984100514232da1c87a3eda995322e1",
+    "evidence/qg02/G03.stdout.log": "e1c34d3e4d115346607308130714eb82869541e387ee44ee918ab5aadb2eecd4",
+    "evidence/qg02/G04.json": "e19cf3302d7ffcf2b2710dd2457a8d964791aff0a65162d8ea20e939c300fea8",
+    "evidence/qg02/G04.stdout.log": "0ff36fc76aeea86215c0232997884d2e13e0751256ee6280fced378da82c5ada",
+    "evidence/qg02/G05.stdout.log": "efb4531e4f21c4befbf0e5dc26c2c7fc449b864cadbab4c3842b45f91166ede9",
+    "evidence/qg02/G06.json": "7c44bed52d692b2377de5a0310e585aa1cbf9e99eebfb750243ee88342306954",
+    "evidence/qg02/G06.stdout.log": "a4b03d8dc0dc450ddd195a820e55ef8e32d6df4da79fddd2909e4716546a15b5",
+    "evidence/qg02/G07.stdout.log": "b7babbfa6eca80c2a6b6b3fc2f18a8585b822806fccdf9b0ab96eb3bb3e8acec",
+    "evidence/qg02/G08.stdout.log": "460d02f45d147730b827960ff26167ada3c3be7b02ca96ae85c639a1c758f878",
+    "evidence/qg02/G09.json": "cfff304f9857ec1ae3b3756366ef6d98e8aba157796da9a9994a52bb764f8370",
+    "evidence/qg02/G09.stdout.log": "9fe81016b707f8e696615571a9f5537bd98d64ad28e4b69e3509e26f611f2b62",
+    "evidence/qg02/G10.json": "0765a5187cf0a68de04c4832b70b3200f208dadfc4f6acab8c1c0fecada2e37b",
+    "evidence/qg02/G10.stdout.log": "68bbd96ae640772293ba892d4b573cd0db69f4ab28f4ec95c30ef1a77e3210fa",
+    "evidence/qg02/G11.json": "c59fb9f5d2afd1596dec75e33596c08f3c02be23305805ba495473b75e46be8b",
+    "evidence/qg02/G11.stdout.log": "b78f1ff84b1ec900d0cda33b93bad474e10d73c93a585f9aaae5a0770dea13ec",
+    "evidence/qg02/G12.json": "b33aeec71f6009b5a505209b9c6d1c4e45e57557dd1f41f18450fc881900e927",
+    "evidence/qg02/G12.stdout.log": "27f491aeab0efb004dfcefa1db328282f3a1d96d808bb701a706abb2ff35ce8e",
+    "evidence/qg02/qg02_matrix.json": "464846a2b869a6aa4281e235fef2b6d5fe32d0b5fcb7fa1251f8a7815b6c692b"
+  },
+  "models": {
+    "Qwen3-TTS-12Hz-1.7B-Base": {
+      "files": {
+        ".gitattributes": 2247,
+        ".ok": 0,
+        "README.md": 57817,
+        "config.json": 4494,
+        "configuration.json": 47,
+        "generation_config.json": 245,
+        "merges.txt": 1671839,
+        "model.safetensors": 3857413744,
+        "preprocessor_config.json": 127,
+        "tokenizer_config.json": 7344,
+        "vocab.json": 2776833,
+        "speech_tokenizer/config.json": 2336,
+        "speech_tokenizer/configuration.json": 76,
+        "speech_tokenizer/model.safetensors": 682293092,
+        "speech_tokenizer/preprocessor_config.json": 234
+      },
+      "safetensors": {
+        "model.safetensors": {
+          "ok": true,
+          "size_bytes": 3857413744,
+          "declared_span_bytes": 3857413744,
+          "n_tensors": 480,
+          "n_params": 1928677440,
+          "dtypes": [
+            "BF16"
+          ],
+          "header_metadata": null,
+          "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+        },
+        "speech_tokenizer/model.safetensors": {
+          "ok": true,
+          "size_bytes": 682293092,
+          "declared_span_bytes": 682293092,
+          "n_tensors": 496,
+          "n_params": 170557441,
+          "dtypes": [
+            "F32"
+          ],
+          "header_metadata": null,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        }
+      },
+      "small_sha256": {
+        ".gitattributes": "278018b83d294dddd19501978038ee222ecbab611872d8a251ff2d757519a276",
+        "README.md": "621b7e88f1867bc03d817176fc1f7f55f4b5a70654b2a07fdcda1e169efb024b",
+        "config.json": "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9",
+        "configuration.json": "c502b6328c67638b401df8dd05de89e9e8d1cff9cd0ada10dfbdbe13556c20de",
+        "generation_config.json": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "preprocessor_config.json": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+        "tokenizer_config.json": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "speech_tokenizer/config.json": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+        "speech_tokenizer/configuration.json": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+        "speech_tokenizer/preprocessor_config.json": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+      },
+      "ok_marker_present": true,
+      "structurally_complete": true
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign": {
+      "files": {
+        ".gitattributes": 2247,
+        ".ok": 0,
+        "README.md": 3214,
+        "config.json": 4421,
+        "configuration.json": 47,
+        "generation_config.json": 245,
+        "merges.txt": 1671839,
+        "model.safetensors": 3833402552,
+        "preprocessor_config.json": 127,
+        "tokenizer_config.json": 7344,
+        "vocab.json": 2776833,
+        "speech_tokenizer/config.json": 2336,
+        "speech_tokenizer/configuration.json": 76,
+        "speech_tokenizer/model.safetensors": 682293092,
+        "speech_tokenizer/preprocessor_config.json": 234
+      },
+      "safetensors": {
+        "model.safetensors": {
+          "ok": true,
+          "size_bytes": 3833402552,
+          "declared_span_bytes": 3833402552,
+          "n_tensors": 404,
+          "n_params": 1916676352,
+          "dtypes": [
+            "BF16"
+          ],
+          "header_metadata": {
+            "format": "pt"
+          },
+          "sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522"
+        },
+        "speech_tokenizer/model.safetensors": {
+          "ok": true,
+          "size_bytes": 682293092,
+          "declared_span_bytes": 682293092,
+          "n_tensors": 496,
+          "n_params": 170557441,
+          "dtypes": [
+            "F32"
+          ],
+          "header_metadata": null,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        }
+      },
+      "small_sha256": {
+        ".gitattributes": "a1f71412c9ebc1a48b976681165fd151393a91bf8ff9ac2cdae1fe8c3592358f",
+        "README.md": "acfaf6c0d433866cb5e2bb73e7915ea3767f5a2e3abca413b485635a2c72b5e6",
+        "config.json": "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0",
+        "configuration.json": "c502b6328c67638b401df8dd05de89e9e8d1cff9cd0ada10dfbdbe13556c20de",
+        "generation_config.json": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "preprocessor_config.json": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+        "tokenizer_config.json": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "speech_tokenizer/config.json": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+        "speech_tokenizer/configuration.json": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+        "speech_tokenizer/preprocessor_config.json": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+      },
+      "ok_marker_present": true,
+      "structurally_complete": true
+    },
+    "Qwen3-TTS-Tokenizer-12Hz": {
+      "files": {
+        ".gitattributes": 2082,
+        ".ok": 0,
+        "README.md": 3482,
+        "config.json": 2336,
+        "configuration.json": 76,
+        "model.safetensors": 682293092,
+        "preprocessor_config.json": 234
+      },
+      "safetensors": {
+        "model.safetensors": {
+          "ok": true,
+          "size_bytes": 682293092,
+          "declared_span_bytes": 682293092,
+          "n_tensors": 496,
+          "n_params": 170557441,
+          "dtypes": [
+            "F32"
+          ],
+          "header_metadata": null,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        }
+      },
+      "small_sha256": {
+        ".gitattributes": "443fb2103bfe0e71ff8121f1ab97b139a48be4122ea048c0ca36030f95fcf82d",
+        "README.md": "1d9016fbb07873cd720d008423c3da275eac7a20c3997a525594025608d3e1cf",
+        "config.json": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+        "configuration.json": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+        "preprocessor_config.json": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+      },
+      "ok_marker_present": true,
+      "structurally_complete": true
+    }
+  },
+  "verdict": {
+    "python_ok": true,
+    "json_ok": true,
+    "no_corruption_marker": true,
+    "no_odd_temp_files": true,
+    "checkpoints_structurally_complete": true
+  }
+}

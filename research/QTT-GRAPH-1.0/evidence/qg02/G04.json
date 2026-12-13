@@ -1,0 +1,16 @@
+{
+  "test": "G04",
+  "status": "PASS",
+  "ts": "2026-12-13T10:24:15",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "device": "AMD Radeon RX 7900 XTX",
+  "num_layers": 5,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "mem": {
+    "alloc_mb": 0.1,
+    "reserved_mb": 4.0,
+    "max_alloc_mb": 0.1
+  }
+}

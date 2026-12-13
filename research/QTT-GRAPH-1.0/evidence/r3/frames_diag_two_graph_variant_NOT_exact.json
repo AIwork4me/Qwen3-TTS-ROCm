@@ -1,0 +1,1043 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "official_frames": [
+  [
+   1464,
+   1234,
+   176,
+   992,
+   1248,
+   1704,
+   1820,
+   300,
+   764,
+   1055,
+   1999,
+   1694,
+   154,
+   332,
+   275,
+   1641
+  ],
+  [
+   279,
+   1568,
+   2019,
+   1883,
+   1712,
+   1546,
+   780,
+   276,
+   1832,
+   592,
+   1015,
+   1989,
+   1622,
+   565,
+   1201,
+   833
+  ],
+  [
+   516,
+   39,
+   238,
+   166,
+   230,
+   492,
+   841,
+   500,
+   1278,
+   1596,
+   157,
+   154,
+   1379,
+   151,
+   182,
+   40
+  ],
+  [
+   323,
+   1458,
+   441,
+   1251,
+   727,
+   546,
+   1632,
+   1010,
+   79,
+   876,
+   278,
+   794,
+   2026,
+   466,
+   688,
+   796
+  ],
+  [
+   1640,
+   475,
+   1032,
+   1883,
+   548,
+   757,
+   795,
+   122,
+   82,
+   768,
+   97,
+   496,
+   474,
+   893,
+   853,
+   1532
+  ],
+  [
+   89,
+   695,
+   1211,
+   1849,
+   911,
+   1516,
+   327,
+   1133,
+   1720,
+   1419,
+   305,
+   99,
+   439,
+   693,
+   449,
+   146
+  ],
+  [
+   261,
+   1351,
+   1192,
+   452,
+   1385,
+   1729,
+   837,
+   1941,
+   92,
+   1963,
+   997,
+   704,
+   80,
+   1125,
+   66,
+   238
+  ],
+  [
+   1562,
+   313,
+   1542,
+   1173,
+   153,
+   1209,
+   1695,
+   63,
+   844,
+   1061,
+   429,
+   96,
+   399,
+   444,
+   318,
+   1838
+  ],
+  [
+   978,
+   1111,
+   1791,
+   1759,
+   1604,
+   1853,
+   373,
+   1501,
+   1796,
+   1052,
+   935,
+   1639,
+   777,
+   1091,
+   590,
+   121
+  ],
+  [
+   723,
+   1102,
+   393,
+   916,
+   635,
+   189,
+   337,
+   1844,
+   835,
+   570,
+   1108,
+   790,
+   1685,
+   2015,
+   1234,
+   1038
+  ],
+  [
+   1301,
+   343,
+   43,
+   1640,
+   1449,
+   1036,
+   912,
+   1681,
+   544,
+   1497,
+   1180,
+   1619,
+   113,
+   391,
+   1464,
+   653
+  ]
+ ],
+ "lean_eager": {
+  "deterministic": true,
+  "codes_equal_official": true,
+  "rep1_equal_official": true,
+  "runs": [
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 0,
+     "graph_frames": 0,
+     "lean_frames": 11,
+     "grows": 0
+    }
+   },
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 0,
+     "graph_frames": 0,
+     "lean_frames": 11,
+     "grows": 0
+    }
+   }
+  ]
+ },
+ "pred_graph": {
+  "deterministic": true,
+  "codes_equal_official": true,
+  "rep1_equal_official": true,
+  "runs": [
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 11,
+     "graph_frames": 11,
+     "lean_frames": 0,
+     "grows": 0
+    }
+   },
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 11,
+     "graph_frames": 11,
+     "lean_frames": 0,
+     "grows": 0
+    }
+   }
+  ]
+ },
+ "talker_graph": {
+  "deterministic": true,
+  "codes_equal_official": true,
+  "rep1_equal_official": true,
+  "runs": [
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 11,
+     "graph_frames": 11,
+     "lean_frames": 0,
+     "grows": 0
+    }
+   },
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 11,
+     "graph_frames": 11,
+     "lean_frames": 0,
+     "grows": 0
+    }
+   }
+  ]
+ },
+ "full_graph": {
+  "deterministic": true,
+  "codes_equal_official": false,
+  "rep1_equal_official": false,
+  "runs": [
+   {
+    "codes_equal_official": false,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 3
+     },
+     {
+      "cb0": 1630,
+      "cb0_official": 279,
+      "pred_equal": 1
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 323,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 1
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 89,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 261,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 989,
+      "cb0_official": 1562,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 978,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 723,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1147,
+      "cb0_official": 1301,
+      "pred_equal": 0
+     }
+    ],
+    "stats": {
+     "replays": 22,
+     "graph_frames": 11,
+     "lean_frames": 0,
+     "grows": 0
+    }
+   },
+   {
+    "codes_equal_official": false,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 3
+     },
+     {
+      "cb0": 1630,
+      "cb0_official": 279,
+      "pred_equal": 1
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 323,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 1
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 89,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 261,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 989,
+      "cb0_official": 1562,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 978,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 723,
+      "pred_equal": 0
+     },
+     {
+      "cb0": 1147,
+      "cb0_official": 1301,
+      "pred_equal": 0
+     }
+    ],
+    "stats": {
+     "replays": 22,
+     "graph_frames": 11,
+     "lean_frames": 0,
+     "grows": 0
+    }
+   }
+  ]
+ },
+ "hybrid": {
+  "deterministic": true,
+  "codes_equal_official": true,
+  "rep1_equal_official": true,
+  "runs": [
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 11,
+     "graph_frames": 11,
+     "lean_frames": 11,
+     "grows": 0
+    }
+   },
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 11,
+     "graph_frames": 11,
+     "lean_frames": 11,
+     "grows": 0
+    }
+   }
+  ]
+ },
+ "fused_single": {
+  "deterministic": true,
+  "codes_equal_official": true,
+  "rep1_equal_official": true,
+  "runs": [
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 11,
+     "graph_frames": 11,
+     "lean_frames": 0,
+     "grows": 0
+    }
+   },
+   {
+    "codes_equal_official": true,
+    "per_frame": [
+     {
+      "cb0": 1464,
+      "cb0_official": 1464,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 279,
+      "cb0_official": 279,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 516,
+      "cb0_official": 516,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 323,
+      "cb0_official": 323,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1640,
+      "cb0_official": 1640,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 89,
+      "cb0_official": 89,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 261,
+      "cb0_official": 261,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1562,
+      "cb0_official": 1562,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 978,
+      "cb0_official": 978,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 723,
+      "cb0_official": 723,
+      "pred_equal": 15
+     },
+     {
+      "cb0": 1301,
+      "cb0_official": 1301,
+      "pred_equal": 15
+     }
+    ],
+    "stats": {
+     "replays": 11,
+     "graph_frames": 11,
+     "lean_frames": 0,
+     "grows": 0
+    }
+   }
+  ]
+ }
+}

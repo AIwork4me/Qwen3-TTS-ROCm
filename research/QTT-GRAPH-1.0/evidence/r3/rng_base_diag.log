@@ -1,0 +1,8 @@
+offset0 {"h1_eq_eager": true, "h3_eq_eager": true, "h1_eq_h3": true, "equal_positions": 1}
+talker_multinomial_1 {"h1_eq_eager": true, "h3_eq_eager": true, "h1_eq_h3": true, "equal_positions": 1}
+talker_multinomial_2 {"h1_eq_eager": true, "h3_eq_eager": true, "h1_eq_h3": true, "equal_positions": 1}
+rand1 {"h1_eq_eager": true, "h3_eq_eager": true, "h1_eq_h3": true, "equal_positions": 1}
+rand5 {"h1_eq_eager": true, "h3_eq_eager": true, "h1_eq_h3": true, "equal_positions": 1}
+rand100000 {"h1_eq_eager": true, "h3_eq_eager": true, "h1_eq_h3": true, "equal_positions": 1}
+pred_multinomial_2048 {"h1_eq_eager": true, "h3_eq_eager": true, "h1_eq_h3": true, "equal_positions": 1}
+exit=15

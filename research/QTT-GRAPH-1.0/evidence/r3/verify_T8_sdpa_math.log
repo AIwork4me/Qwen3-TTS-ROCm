@@ -1,0 +1,17 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 26664960, provided ptr: 00000030FAD72600 size: 9696768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 26664960, provided ptr: 00000030FAD72600 size: 9724416
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 53329920, provided ptr: 00000030FB4B4C00 size: 15760128
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 53329920, provided ptr: 00000030FB4B4C00 size: 15773952
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 79994880, provided ptr: 0000003126D40000 size: 22988288
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 79994880, provided ptr: 0000003126D40000 size: 22995200
+==== T8_e2e_sampled ====
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"status": "OK", "pred_graph": {"stats": {"requests": 62, "fallbacks": [], "replays": 62, "grows": 0, "lean_frames": 0, "graph_frames": 62, "capture_ms": {"predictor_graph_ms": 227.3}, "hybrid_decisions": [], "step_attention": {}, "frames_by_attention": {"official": 0, "gqa": 0}}, "frames": [31, 31], "official_frames": 31, "step_attention": {}, "frames_by_attention": {"official": 0, "gqa": 0}, "deterministic_same_seed": true, "cb0_agreement": 1.0, "agreeing_positions": 31, "compared": 31, "first_divergence": null, "codes_bit_exact_vs_official": true, "pcm_bit_exact_vs_official": true, "wall_s": [1.968, 1.733], "ms_per_frame": [63.47, 55.91], "audio_s": [2.48, 2.48], "pcm_sha256_12": ["ccf5b7ae6d58", "ccf5b7ae6d58"]}, "talker_graph": {"stats": {"requests": 2, "fallbacks": [], "replays": 62, "grows": 0, "lean_frames": 0, "graph_frames": 62, "capture_ms": {"talker_step_cap512_gqa": 159.3}, "hybrid_decisions": [], "step_attention": {"cap512": "gqa"}, "frames_by_attention": {"official": 0, "gqa": 62}}, "frames": [31, 31], "official_frames": 31, "step_attention": {"cap512": "gqa"}, "frames_by_attention": {"official": 0, "gqa": 62}, "deterministic_same_seed": false, "cb0_agreement": 0.7419, "agreeing_positions": 23, "compared": 31, "first_divergence": 6, "codes_bit_exact_vs_official": false, "pcm_bit_exact_vs_official": false, "wall_s": [3.369, 3.194], "ms_per_frame": [108.67, 103.02], "audio_s": [2.48, 2.48], "pcm_sha256_12": ["bac05dca9989", "44818b715d76"]}, "full_graph": {"stats
+VERDICTS: {"T3_pred_ingraph_rng": "OK", "T9_microbench": "OK", "T5_talker_step_exact_len": "OK", "T6_talker_step_bucket_effect": "OK", "T4_lean_eager_vs_official": "OK", "T7_talker_rollout_tf": "OK", "T8_e2e_sampled": "OK"}
+exit=15

@@ -1,0 +1,296 @@
+{
+ "schema": "qtt-graph-1.0/h2h",
+ "tag": "long",
+ "model": "voice-design",
+ "attn": "sdpa_math",
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "gpu": "AMD Radeon RX 7900 XTX",
+ "run_ts": "2026-12-13T17:28:28",
+ "reps": 1,
+ "backends": [
+  "official",
+  "full_graph",
+  "hybrid"
+ ],
+ "scenarios": [
+  "vd_long"
+ ],
+ "max_new_tokens": 4096,
+ "hint_frames": null,
+ "load_s": 3.75,
+ "instrumentation": "observer on speech_tokenizer.decode only (1 call/generation)",
+ "conventions": {
+  "rtf": "generation_s / audio_s",
+  "realtime_speed": "audio_s / generation_s",
+  "frame_rate_hz": 12.5
+ },
+ "warmup": [
+  {
+   "backend": "official",
+   "seed": 777,
+   "wall_s": 13.863,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 3.6869,
+   "realtime_speed": 0.2712,
+   "ms_per_frame": 294.95,
+   "frames_per_s": 3.39,
+   "codes_sha256": "8a67b2001812542a72a2273e0d3adfb1675bae6dc6cbb9c4398186ef8290c7ca",
+   "pcm_sha256": "ab03eb4d6425eb1eac4da23f2172097ca4acc02f087c8d05c502dbef404bbeb8",
+   "pcm_peak": 0.4609,
+   "eos_in_codes": 0,
+   "last_cb0": 672,
+   "peak_vram": {
+    "allocated_mb": 4410.8,
+    "reserved_mb": 4430.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": null,
+   "scenario": "vd_long",
+   "role": "warmup"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 777,
+   "wall_s": 2.367,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.6294,
+   "realtime_speed": 1.5887,
+   "ms_per_frame": 50.36,
+   "frames_per_s": 19.86,
+   "codes_sha256": "8a67b2001812542a72a2273e0d3adfb1675bae6dc6cbb9c4398186ef8290c7ca",
+   "pcm_sha256": "ab03eb4d6425eb1eac4da23f2172097ca4acc02f087c8d05c502dbef404bbeb8",
+   "pcm_peak": 0.4609,
+   "eos_in_codes": 0,
+   "last_cb0": 672,
+   "peak_vram": {
+    "allocated_mb": 4608.4,
+    "reserved_mb": 4726.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": {
+    "replays": 47,
+    "graph_frames": 47,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap1024_official": 336.7
+    },
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_long",
+   "role": "warmup"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 777,
+   "wall_s": 2.883,
+   "audio_s": 3.76,
+   "frames": 47,
+   "sr": 24000,
+   "codes_shape": [
+    47,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.7668,
+   "realtime_speed": 1.3042,
+   "ms_per_frame": 61.34,
+   "frames_per_s": 16.3,
+   "codes_sha256": "8a67b2001812542a72a2273e0d3adfb1675bae6dc6cbb9c4398186ef8290c7ca",
+   "pcm_sha256": "ab03eb4d6425eb1eac4da23f2172097ca4acc02f087c8d05c502dbef404bbeb8",
+   "pcm_peak": 0.4609,
+   "eos_in_codes": 0,
+   "last_cb0": 672,
+   "peak_vram": {
+    "allocated_mb": 4713.3,
+    "reserved_mb": 4896.0
+   },
+   "max_new_tokens_effective": 48,
+   "complete": false,
+   "runtime": {
+    "replays": 47,
+    "graph_frames": 47,
+    "lean_frames": 47,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "predictor_graph_ms": 204.2
+    },
+    "hybrid_decisions": [
+     {
+      "l0": 853,
+      "cap": 1024,
+      "max_frames": 47,
+      "fused": false
+     }
+    ]
+   },
+   "scenario": "vd_long",
+   "role": "warmup"
+  }
+ ],
+ "records": [
+  {
+   "backend": "official",
+   "seed": 104,
+   "wall_s": 306.96,
+   "audio_s": 197.6,
+   "frames": 2470,
+   "sr": 24000,
+   "codes_shape": [
+    2470,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.5534,
+   "realtime_speed": 0.6437,
+   "ms_per_frame": 124.28,
+   "frames_per_s": 8.05,
+   "codes_sha256": "74cc483e1274e9c6bee851fda70bf816c58a97a6fe80024578dcd8a51e6d0880",
+   "pcm_sha256": "83aa1d1e5aeaa52e36f22442934da34773f9214f420c14e3cd56e66bdea5f388",
+   "pcm_peak": 0.6523,
+   "eos_in_codes": 0,
+   "last_cb0": 2,
+   "peak_vram": {
+    "allocated_mb": 5787.3,
+    "reserved_mb": 6224.0
+   },
+   "max_new_tokens_effective": 4096,
+   "complete": true,
+   "runtime": null,
+   "scenario": "vd_long",
+   "rep": 0,
+   "text_key": "new_text_c_full_regression",
+   "text_chars": 1233,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/long/vd_long_official_rep0_seed104.wav",
+   "wav_sha256": "ca98c87a519bffa5369dc1293dab9221c4b1169d698be36a0d5125a60a35e182"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 104,
+   "wall_s": 114.724,
+   "audio_s": 198.08,
+   "frames": 2476,
+   "sr": 24000,
+   "codes_shape": [
+    2476,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.5792,
+   "realtime_speed": 1.7266,
+   "ms_per_frame": 46.33,
+   "frames_per_s": 21.58,
+   "codes_sha256": "669ef71d735a0b6eee558443d0bb15849f6fbc634b6b9de0dd63288ededa240a",
+   "pcm_sha256": "6453c04da3b77b25ec02f489c5ccd7f055862f51246dd0f0b148052a80297255",
+   "pcm_peak": 0.6523,
+   "eos_in_codes": 0,
+   "last_cb0": 898,
+   "peak_vram": {
+    "allocated_mb": 6138.8,
+    "reserved_mb": 7262.0
+   },
+   "max_new_tokens_effective": 4096,
+   "complete": true,
+   "runtime": {
+    "replays": 2476,
+    "graph_frames": 2476,
+    "lean_frames": 0,
+    "grows": 2,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap2048_official": 281.1,
+     "talker_step_cap4096_official": 286.8
+    },
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_long",
+   "rep": 0,
+   "text_key": "new_text_c_full_regression",
+   "text_chars": 1233,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/long/vd_long_full_graph_rep0_seed104.wav",
+   "wav_sha256": "d5b6ae8fc425560ab03625a8864b1afad8ab894861edac7f91730cb820577ce2"
+  },
+  {
+   "backend": "hybrid",
+   "seed": 104,
+   "wall_s": 112.212,
+   "audio_s": 198.08,
+   "frames": 2476,
+   "sr": 24000,
+   "codes_shape": [
+    2476,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.5665,
+   "realtime_speed": 1.7652,
+   "ms_per_frame": 45.32,
+   "frames_per_s": 22.07,
+   "codes_sha256": "669ef71d735a0b6eee558443d0bb15849f6fbc634b6b9de0dd63288ededa240a",
+   "pcm_sha256": "6453c04da3b77b25ec02f489c5ccd7f055862f51246dd0f0b148052a80297255",
+   "pcm_peak": 0.6523,
+   "eos_in_codes": 0,
+   "last_cb0": 898,
+   "peak_vram": {
+    "allocated_mb": 7280.2,
+    "reserved_mb": 8594.0
+   },
+   "max_new_tokens_effective": 4096,
+   "complete": true,
+   "runtime": {
+    "replays": 2476,
+    "graph_frames": 2476,
+    "lean_frames": 0,
+    "grows": 2,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap1024_official": 342.7,
+     "talker_step_cap2048_official": 281.1,
+     "talker_step_cap4096_official": 286.7
+    },
+    "hybrid_decisions": [
+     {
+      "l0": 853,
+      "cap": 1024,
+      "max_frames": 4095,
+      "fused": true
+     }
+    ]
+   },
+   "scenario": "vd_long",
+   "rep": 0,
+   "text_key": "new_text_c_full_regression",
+   "text_chars": 1233,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/long/vd_long_hybrid_rep0_seed104.wav",
+   "wav_sha256": "d5b6ae8fc425560ab03625a8864b1afad8ab894861edac7f91730cb820577ce2"
+  }
+ ],
+ "done": true,
+ "process_elapsed_min": 9.3
+}

@@ -1,0 +1,12 @@
+{
+ "id": "R7-QUALITY-001",
+ "phase": "R7",
+ "title": "Quality gates L1-L4 for the graph backends: L1 fixed-trajectory and L2 token/PCM hashes closed; L3 objective acoustic proxies with frozen tolerances; ASR/speaker evaluators UNAVAILABLE; L4 human listening PENDING",
+ "status": "COMPLETED_WITH_PENDING_HUMAN_REVIEW",
+ "evidence": "research/QTT-GRAPH-1.0/quality/quality_report.json; research/QTT-GRAPH-1.0/quality/quality_report.md; research/QTT-GRAPH-1.0/evidence/r3/verify_sdpa_math.json (L1); artifacts/QTT-GRAPH-1.0/listening/ab.html + ab_key.json (local, not committed); research/QTT-GRAPH-1.0/scripts/quality_metrics.py; make_ab_page.py",
+ "notes": "L1 (fixed-trajectory attribution): teacher-forced predictor logits 465/465 steps bit-exact eager and captured; talker step bit-exact at exact length AND at bucket widths (masked rows contribute exactly 0 with finite content); 31-frame forced rollout 31/31 bit-exact for step-only and fused graphs. Attribution of differences: exact attention = none; graph replay = none; sampling RNG = none (same seed reproduces); GQA attention = backend-switch ULP differences that accumulate -> not qualified; long-form large-kv buckets = attention reduction-order differences -> Tier B. L2: per-record codec-token + PCM + WAV SHA256 vs the official B1 run of the same seed (see benchmark/h2h_*.json); all short/medium records of the graph backends are bit-exact (Tier S candidate); vd_long graph records are NOT (Tier B). L3: CER/WER and speaker similarity = EVALUATOR_UNAVAILABLE (no ASR / speaker-embedding model installed; nothing was installed for this mission); objective proxies (duration ratio, clipping, voiced ratio, F0 median) compared against tolerances frozen BEFORE any formal result was viewed (quality_metrics.py TOL). L4: a local blind A/B page (neutral X/Y, order shuffled with a recorded seed, answer key behind a button, answers exportable) was generated for every benchmark pair; NOBODY has listened yet, so every non-bit-exact backend remains Tier B / PENDING_HUMAN_REVIEW and is NOT marked quality-passed. The ENGINEERING_TEST_ONLY ICL reference is NOT an approved F01 asset.",
+ "extra": {
+  "tier_summary": "pred_graph/talker_graph/full_graph/hybrid (buckets <= 2048): Tier S candidate (bit-exact); vd_long regime and B2: Tier B / PENDING_HUMAN_REVIEW",
+  "evaluators": {"ASR_CER_WER": "EVALUATOR_UNAVAILABLE", "speaker_similarity": "EVALUATOR_UNAVAILABLE", "human_listening": "PENDING_HUMAN_REVIEW"}
+ }
+}

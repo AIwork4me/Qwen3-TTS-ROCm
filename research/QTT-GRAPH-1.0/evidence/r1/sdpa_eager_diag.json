@@ -1,0 +1,1076 @@
+{
+ "ts": "2026-12-13T14:39:58",
+ "results": {
+  "math": {
+   "backend": "math",
+   "torch": "2.12.0+rocm7.14.1",
+   "hip": "7.14.60850",
+   "device": "AMD Radeon RX 7900 XTX",
+   "rows": {
+    "talker_prefill L=64 causal_nomask": {
+     "ok": true,
+     "sum": 33564.5
+    },
+    "talker_prefill L=64 additive_mask": {
+     "ok": true,
+     "sum": 33564.5
+    },
+    "talker_prefill L=64 bool_mask": {
+     "ok": true,
+     "sum": 33564.5
+    },
+    "talker_prefill L=64 leftpad_mask": {
+     "ok": true,
+     "sum": 32246.4
+    },
+    "talker_prefill L=512 causal_nomask": {
+     "ok": true,
+     "sum": 110233.2
+    },
+    "talker_prefill L=512 additive_mask": {
+     "ok": true,
+     "sum": 110233.2
+    },
+    "talker_prefill L=512 bool_mask": {
+     "ok": true,
+     "sum": 110233.2
+    },
+    "talker_prefill L=512 leftpad_mask": {
+     "ok": true,
+     "sum": 109903.2
+    },
+    "talker_decode N=17 nomask": {
+     "ok": true,
+     "sum": 585.8
+    },
+    "talker_decode N=17 float_mask_zero": {
+     "ok": true,
+     "sum": 585.8
+    },
+    "talker_decode N=17 float_mask_tailmin": {
+     "ok": true,
+     "sum": 605.1
+    },
+    "talker_decode N=17 bool_mask": {
+     "ok": true,
+     "sum": 585.8
+    },
+    "talker_decode N=100 nomask": {
+     "ok": true,
+     "sum": 257.9
+    },
+    "talker_decode N=100 float_mask_zero": {
+     "ok": true,
+     "sum": 257.9
+    },
+    "talker_decode N=100 float_mask_tailmin": {
+     "ok": true,
+     "sum": 259.9
+    },
+    "talker_decode N=100 bool_mask": {
+     "ok": true,
+     "sum": 257.9
+    },
+    "talker_decode N=512 nomask": {
+     "ok": true,
+     "sum": 116.2
+    },
+    "talker_decode N=512 float_mask_zero": {
+     "ok": true,
+     "sum": 116.2
+    },
+    "talker_decode N=512 float_mask_tailmin": {
+     "ok": true,
+     "sum": 116.4
+    },
+    "talker_decode N=512 bool_mask": {
+     "ok": true,
+     "sum": 116.2
+    },
+    "talker_decode N=2048 nomask": {
+     "ok": true,
+     "sum": 55.9
+    },
+    "talker_decode N=2048 float_mask_zero": {
+     "ok": true,
+     "sum": 55.9
+    },
+    "talker_decode N=2048 float_mask_tailmin": {
+     "ok": true,
+     "sum": 56.0
+    },
+    "talker_decode N=2048 bool_mask": {
+     "ok": true,
+     "sum": 55.9
+    },
+    "predictor_prefill L=2 causal_nomask": {
+     "ok": true,
+     "sum": 2968.1
+    },
+    "predictor_prefill L=2 additive_mask": {
+     "ok": true,
+     "sum": 2968.1
+    },
+    "predictor_prefill L=16 causal_nomask": {
+     "ok": true,
+     "sum": 13910.5
+    },
+    "talker_prefill L=8 causal_nomask": {
+     "ok": true,
+     "sum": 8527.6
+    },
+    "talker_prefill L=16 causal_nomask": {
+     "ok": true,
+     "sum": 13910.5
+    },
+    "talker_prefill L=32 causal_nomask": {
+     "ok": true,
+     "sum": 21896.8
+    },
+    "talker_prefill L=48 causal_nomask": {
+     "ok": true,
+     "sum": 28025.9
+    },
+    "talker_prefill L=63 causal_nomask": {
+     "ok": true,
+     "sum": 33149.5
+    },
+    "talker_prefill L=65 causal_nomask": {
+     "ok": true,
+     "sum": 33777.3
+    },
+    "talker_prefill L=128 causal_nomask": {
+     "ok": true,
+     "sum": 49788.2
+    },
+    "prefill L=64 H=1 causal_nomask": {
+     "ok": true,
+     "sum": 2117.5
+    },
+    "prefill L=64 H=2 causal_nomask": {
+     "ok": true,
+     "sum": 4141.8
+    },
+    "prefill L=64 H=4 causal_nomask": {
+     "ok": true,
+     "sum": 8244.3
+    },
+    "prefill L=64 H=8 causal_nomask": {
+     "ok": true,
+     "sum": 16691.1
+    },
+    "talker_prefill L=64 causal_nomask fp16": {
+     "ok": true,
+     "sum": 33566.4
+    },
+    "talker_decode N=100 nomask fp16": {
+     "ok": true,
+     "sum": 257.9
+    },
+    "prefill L=64 H=8 causal_nomask fp16": {
+     "ok": true,
+     "sum": 16692.3
+    },
+    "talker_prefill L=64 causal_nomask fp32": {
+     "ok": true,
+     "sum": 33566.3
+    },
+    "talker_decode N=100 nomask fp32": {
+     "ok": true,
+     "sum": 257.9
+    },
+    "prefill L=64 H=8 causal_nomask fp32": {
+     "ok": true,
+     "sum": 16692.2
+    },
+    "talker_prefill L=64 noncausal_nomask": {
+     "ok": true,
+     "sum": 20633.3
+    }
+   }
+  },
+  "flash": {
+   "backend": "flash",
+   "torch": "2.12.0+rocm7.14.1",
+   "hip": "7.14.60850",
+   "device": "AMD Radeon RX 7900 XTX",
+   "rows": {
+    "talker_prefill L=64 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 leftpad_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=512 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 leftpad_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=17 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=512 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=2048 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=2 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "predictor_prefill L=2 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=8 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=32 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=48 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=63 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=65 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=128 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=1 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=2 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=4 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=8 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 causal_nomask fp16": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 nomask fp16": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=8 causal_nomask fp16": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 causal_nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 noncausal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    }
+   }
+  },
+  "mem_eff": {
+   "backend": "mem_eff",
+   "torch": "2.12.0+rocm7.14.1",
+   "hip": "7.14.60850",
+   "device": "AMD Radeon RX 7900 XTX",
+   "rows": {
+    "talker_prefill L=64 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 additive_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 leftpad_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=512 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 additive_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=512 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=512 leftpad_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=17 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 float_mask_zero": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=17 float_mask_tailmin": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=17 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 float_mask_zero": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 float_mask_tailmin": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=512 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 float_mask_zero": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=512 float_mask_tailmin": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=512 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=2048 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 float_mask_zero": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=2048 float_mask_tailmin": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=2048 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "predictor_prefill L=2 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=2 additive_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "predictor_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=8 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=32 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=48 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=63 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=65 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=128 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=1 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=2 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=4 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=8 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 causal_nomask fp16": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask fp16": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask fp16": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 causal_nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask fp32": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 noncausal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    }
+   }
+  },
+  "auto": {
+   "backend": "auto",
+   "torch": "2.12.0+rocm7.14.1",
+   "hip": "7.14.60850",
+   "device": "AMD Radeon RX 7900 XTX",
+   "rows": {
+    "talker_prefill L=64 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 additive_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 leftpad_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=512 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=512 additive_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=512 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=512 leftpad_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=17 nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=17 float_mask_zero": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=17 float_mask_tailmin": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=17 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 float_mask_zero": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 float_mask_tailmin": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=512 nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=512 float_mask_zero": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=512 float_mask_tailmin": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=512 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=2048 nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=2048 float_mask_zero": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=2048 float_mask_tailmin": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=2048 bool_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "predictor_prefill L=2 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "predictor_prefill L=2 additive_mask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "predictor_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=8 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=32 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=48 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=63 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=65 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=128 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=1 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=2 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=4 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=8 causal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 causal_nomask fp16": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_decode N=100 nomask fp16": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "prefill L=64 H=8 causal_nomask fp16": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 causal_nomask fp32": {
+     "ok": true,
+     "sum": 33566.3
+    },
+    "talker_decode N=100 nomask fp32": {
+     "ok": true,
+     "sum": 257.9
+    },
+    "prefill L=64 H=8 causal_nomask fp32": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    },
+    "talker_prefill L=64 noncausal_nomask": {
+     "ok": false,
+     "err": "AcceleratorError: CUDA error: invalid argument"
+    }
+   }
+  }
+ },
+ "table": [
+  {
+   "case": "talker_prefill L=64 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=64 additive_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=64 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=64 leftpad_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=512 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=512 additive_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=512 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=512 leftpad_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=17 nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=17 float_mask_zero",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=17 float_mask_tailmin",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=17 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=100 nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=100 float_mask_zero",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=100 float_mask_tailmin",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=100 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=512 nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=512 float_mask_zero",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=512 float_mask_tailmin",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=512 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=2048 nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=2048 float_mask_zero",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=2048 float_mask_tailmin",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=2048 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "predictor_prefill L=2 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "predictor_prefill L=2 additive_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "predictor_prefill L=16 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=8 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=16 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=32 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=48 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=63 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=65 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=128 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "prefill L=64 H=1 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "prefill L=64 H=2 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "prefill L=64 H=4 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "prefill L=64 H=8 causal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=64 causal_nomask fp16",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_decode N=100 nomask fp16",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "prefill L=64 H=8 causal_nomask fp16",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=64 causal_nomask fp32",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=100 nomask fp32",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "prefill L=64 H=8 causal_nomask fp32",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "AcceleratorError: CUDA error: invalid argument",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  },
+  {
+   "case": "talker_prefill L=64 noncausal_nomask",
+   "math": "ok",
+   "flash": "AcceleratorError: CUDA error: invalid argument",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "AcceleratorError: CUDA error: invalid argument"
+  }
+ ]
+}

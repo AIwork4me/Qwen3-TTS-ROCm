@@ -1,0 +1,21 @@
+{
+ "attn": "sdpa_math",
+ "seed": 101,
+ "max_new_tokens": 32,
+ "load_s": 6.75,
+ "talker_forward_calls": 32,
+ "frames_from_audio": 31,
+ "audio_s": 2.48,
+ "wall_s": 11.967,
+ "prefill_ms": 316.72,
+ "decode_ms_median": 110.65,
+ "decode_ms_p95": 115.907,
+ "pred_generate_ms_median": 84.586,
+ "ms_per_frame_wall": 386.031,
+ "realtime_speed": 0.2072,
+ "rtf": 4.8254,
+ "vram_peak_mb": 4134.4,
+ "wav_peak": 0.5898,
+ "wav_rms": 0.12365,
+ "wav_sha256_samples": "ae51366b06e5ade7"
+}

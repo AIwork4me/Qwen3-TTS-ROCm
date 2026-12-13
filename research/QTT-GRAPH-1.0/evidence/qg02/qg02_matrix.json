@@ -1,0 +1,144 @@
+{
+  "G03": {
+    "test": "G03",
+    "status": "PASS",
+    "ts": "2026-12-13T10:24:10",
+    "torch": "2.12.0+rocm7.14.1",
+    "hip": "7.14.60850",
+    "device": "AMD Radeon RX 7900 XTX",
+    "fast_backend_capturable": false,
+    "fast_backend_error": "AcceleratorError: CUDA error: invalid argument",
+    "note": "fast SDPA backends are NOT graph-capturable on this stack (hipErrorInvalidValue in capture; platform finding shapes the port: eager/math attention inside graphs); math backend captures fine and replays bit-exact vs eager",
+    "cases": [
+      {
+        "N": 17,
+        "cur": 17,
+        "graph_vs_eager_math_maxdiff": 0.0,
+        "masked_full_cache_vs_trimmed_maxdiff": 0.0,
+        "bit_exact_vs_eager_math": true
+      },
+      {
+        "N": 17,
+        "cur": 3,
+        "graph_vs_eager_math_maxdiff": 0.0,
+        "masked_full_cache_vs_trimmed_maxdiff": 0.0,
+        "bit_exact_vs_eager_math": true
+      },
+      {
+        "N": 512,
+        "cur": 100,
+        "graph_vs_eager_math_maxdiff": 0.0,
+        "masked_full_cache_vs_trimmed_maxdiff": 0.0,
+        "bit_exact_vs_eager_math": true
+      },
+      {
+        "N": 2048,
+        "cur": 100,
+        "graph_vs_eager_math_maxdiff": 0.0,
+        "masked_full_cache_vs_trimmed_maxdiff": 0.0,
+        "bit_exact_vs_eager_math": true
+      }
+    ],
+    "mem": {
+      "alloc_mb": 396.0,
+      "reserved_mb": 676.0,
+      "max_alloc_mb": 520.2
+    },
+    "elapsed_s": 2.1,
+    "timed_out": false
+  },
+  "G04": {
+    "test": "G04",
+    "status": "PASS",
+    "ts": "2026-12-13T10:24:15",
+    "torch": "2.12.0+rocm7.14.1",
+    "hip": "7.14.60850",
+    "device": "AMD Radeon RX 7900 XTX",
+    "num_layers": 5,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "mem": {
+      "alloc_mb": 0.1,
+      "reserved_mb": 4.0,
+      "max_alloc_mb": 0.1
+    },
+    "elapsed_s": 5.3,
+    "timed_out": false
+  },
+  "G05": {
+    "test": "G05",
+    "status": "FAIL_NOJSON",
+    "rc": 1,
+    "log": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.0\\evidence\\qg02\\G05.stdout.log",
+    "elapsed_s": 5.6,
+    "timed_out": false
+  },
+  "G06": {
+    "test": "G06",
+    "status": "FAIL",
+    "ts": "2026-12-13T10:24:26",
+    "torch": "2.12.0+rocm7.14.1",
+    "hip": "7.14.60850",
+    "device": "AMD Radeon RX 7900 XTX",
+    "replay_distinct_of_30": 1,
+    "same_seed_reproducible": true,
+    "chi2_graph": 3703.7,
+    "chi2_eager": 3745.63,
+    "chi2_crit_3dof_p001": 16.27,
+    "us_per_replay": 193.59,
+    "graph_counts": [
+      3924,
+      76,
+      0,
+      0
+    ],
+    "eager_counts": [
+      3935,
+      65,
+      0,
+      0
+    ],
+    "mem": {
+      "alloc_mb": 0.0,
+      "reserved_mb": 8.0,
+      "max_alloc_mb": 0.0
+    },
+    "elapsed_s": 4.2,
+    "timed_out": false
+  },
+  "G07": {
+    "test": "G07",
+    "status": "FAIL_NOJSON",
+    "rc": 1,
+    "log": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.0\\evidence\\qg02\\G07.stdout.log",
+    "elapsed_s": 7.1,
+    "timed_out": false
+  },
+  "G08": {
+    "test": "G08",
+    "status": "FAIL_NOJSON",
+    "rc": 1,
+    "log": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.0\\evidence\\qg02\\G08.stdout.log",
+    "elapsed_s": 9.2,
+    "timed_out": false
+  },
+  "G10": {
+    "test": "G10",
+    "status": "FAIL",
+    "ts": "2026-12-13T10:24:44",
+    "torch": "2.12.0+rocm7.14.1",
+    "hip": "7.14.60850",
+    "device": "AMD Radeon RX 7900 XTX",
+    "window_overlap_size": 17,
+    "eager_distinct_of_50": 33,
+    "same_seed_same_stream": true,
+    "diff_seed_diff_stream": true,
+    "mem": {
+      "alloc_mb": 0.0,
+      "reserved_mb": 6.0,
+      "max_alloc_mb": 0.0
+    },
+    "elapsed_s": 2.5,
+    "timed_out": false
+  }
+}

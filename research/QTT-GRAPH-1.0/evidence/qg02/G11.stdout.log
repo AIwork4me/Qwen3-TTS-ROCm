@@ -1,0 +1,34 @@
+'sox' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+{
+  "test": "G11",
+  "status": "PASS",
+  "ts": "2026-12-13T10:16:38",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "device": "AMD Radeon RX 7900 XTX",
+  "cache_lens_tested": [
+    2048,
+    4096,
+    8192
+  ],
+  "replays_per_len": 100,
+  "mem": {
+    "alloc_mb": 0.0,
+    "reserved_mb": 2.0,
+    "max_alloc_mb": 32.0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "test": "G12",
+  "status": "PASS",
+  "ts": "2026-12-13T10:16:40",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "device": "AMD Radeon RX 7900 XTX",
+  "free_mb_after_del": 76.0,
+  "free_mb_after_recapture": -316.7,
+  "mem": {
+    "alloc_mb": 328.0,
+    "reserved_mb": 346.0,
+    "max_alloc_mb": 332.0
+  }
+}

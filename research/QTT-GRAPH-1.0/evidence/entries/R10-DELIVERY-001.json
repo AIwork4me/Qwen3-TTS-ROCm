@@ -1,0 +1,12 @@
+{
+ "id": "R10-DELIVERY-001",
+ "phase": "R10",
+ "title": "Technology transfer: backend selector (official / rocm_graph / hybrid_graph / auto), Windows gfx1100 compatibility matrix, install/rollback, minimal product integration, gfx1151 re-verification guide, failure root causes; branch published + Draft PR (not merged)",
+ "status": "COMPLETED",
+ "evidence": "research/QTT-GRAPH-1.0/qtt/select.py; research/QTT-GRAPH-1.0/DELIVERABLES_R1.md; research/QTT-GRAPH-1.0/REPORT_R1.md; research/QTT-GRAPH-1.0/PR_BODY.md; research/QTT-GRAPH-1.0/scripts/push_via_api.py; published branch research/qtt-graph-1.0-windows-gfx1100 + Draft PR on AIwork4me/Qwen3-TTS-ROCm",
+ "notes": "Backends: official (untouched path; also what 'auto' picks on any unverified platform fingerprint), rocm_graph (GraphRuntime full_graph), hybrid_graph, auto (fingerprint-gated: gfx arch + torch + HIP + transformers + qwen-tts must equal the verified set; not-qualified configs listed in DISABLED and never auto-enabled; requests the graphs cannot serve raise UnsupportedGraph -> official fallback with the reason in stats). No installation: pure Python under research/QTT-GRAPH-1.0/qtt, no site-packages modification, no new dependency, no model re-download; rollback = stop importing (instance-level interception only; the one process-global change is disabling the unusable fused SDPA backends through official PyTorch switches, documented with the restore commands). gfx1100 results are NOT marked valid for gfx1151: DELIVERABLES_R1.md section 5 gives the ordered re-verification procedure (fingerprint -> SDPA probe -> verify_graph T1-T9 -> diag_frames -> verify_sampling -> formal chain -> only then extend VERIFIED_PLATFORM). Published via the GitHub Git Data API because git transport to github.com is reset on this network (api.github.com works); the local history is unrelated (tarball snapshot), so the branch content is re-created on top of the remote base commit; PR opened as DRAFT, main NOT merged, nothing auto-approved.",
+ "extra": {
+  "verified_platform": {"gfx": "gfx1100", "torch": "2.12.0+rocm7.14.1", "hip": "7.14.60850", "transformers": "4.57.3", "qwen_tts": "0.1.1"},
+  "pr": "DRAFT, base main, head research/qtt-graph-1.0-windows-gfx1100"
+ }
+}

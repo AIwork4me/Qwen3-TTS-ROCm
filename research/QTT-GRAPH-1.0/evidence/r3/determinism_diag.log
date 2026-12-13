@@ -1,0 +1,39 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 25804800, provided ptr: 00000003FAC10600 size: 9451008
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 25804800, provided ptr: 00000003FAC10600 size: 9478656
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 51609600, provided ptr: 00000003FB316C00 size: 15268608
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 51609600, provided ptr: 00000003FB316C00 size: 15282432
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 77414400, provided ptr: 000000041A140000 size: 22251008
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 77414400, provided ptr: 00000003FB698000 size: 22257920
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+official deterministic [True, True]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+talker_graph official {"A_fresh_capture_in_request_vs_official": true, "A_first_div": null, "A_vs_B_reused": true, "B_vs_C_after_zero": true, "A_vs_C": true, "E_fresh2_vs_official": true, "E_vs_A": true, "E_vs_F_reused": true, "D_no_graph_equals_official": true, "shapes": [[30, 16], [30, 16], [30, 16], [30, 16], [30, 16]], "graph_replays_A_B_C": 90, "graph_replays_E_F": 60, "fallbacks": []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+full_graph official {"A_fresh_capture_in_request_vs_official": true, "A_first_div": null, "A_vs_B_reused": true, "B_vs_C_after_zero": true, "A_vs_C": true, "E_fresh2_vs_official": true, "E_vs_A": true, "E_vs_F_reused": true, "D_no_graph_equals_official": true, "shapes": [[30, 16], [30, 16], [30, 16], [30, 16], [30, 16]], "graph_replays_A_B_C": 90, "graph_replays_E_F": 60, "fallbacks": []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+talker_graph gqa {"A_fresh_capture_in_request_vs_official": false, "A_first_div": 10, "A_vs_B_reused": true, "B_vs_C_after_zero": true, "A_vs_C": true, "E_fresh2_vs_official": false, "E_vs_A": true, "E_vs_F_reused": true, "D_no_graph_equals_official": true, "shapes": [[30, 16], [30, 16], [30, 16], [30, 16], [30, 16]], "graph_replays_A_B_C": 90, "graph_replays_E_F": 60, "fallbacks": []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+full_graph gqa {"A_fresh_capture_in_request_vs_official": false, "A_first_div": 3, "A_vs_B_reused": false, "B_vs_C_after_zero": false, "A_vs_C": true, "E_fresh2_vs_official": false, "E_vs_A": true, "E_vs_F_reused": false, "D_no_graph_equals_official": true, "shapes": [[30, 16], [30, 16], [30, 16], [30, 16], [30, 16]], "graph_replays_A_B_C": 90, "graph_replays_E_F": 60, "fallbacks": []}
+exit=15

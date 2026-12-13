@@ -1,0 +1,18 @@
+=== vd_p0 start 17:04:52
+=== vd_p0 exit exit=15 17:16:24
+=== vd_p1 start 17:16:24
+=== vd_p1 exit exit=15 17:27:53
+=== vd_long start 17:27:53
+=== vd_long exit exit=15 17:37:14
+=== vd_solo start 17:37:14
+=== vd_solo exit exit=15 17:39:23
+=== vd_eager start 17:39:23
+=== vd_eager exit exit=15 17:43:29
+=== base_p0 start 17:43:29
+=== base_p0 exit exit=15 17:50:58
+=== base_p1 start 17:50:58
+=== base_p1 exit exit=15 17:57:59
+=== base_eager start 17:57:59
+=== base_eager exit exit=15 18:02:27
+=== close_qg02 18:02:27
+=== chain done 18:02:38

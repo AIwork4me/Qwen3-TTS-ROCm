@@ -1,0 +1,46 @@
+{
+  "test": "G03",
+  "status": "PASS",
+  "ts": "2026-12-13T10:24:10",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "device": "AMD Radeon RX 7900 XTX",
+  "fast_backend_capturable": false,
+  "fast_backend_error": "AcceleratorError: CUDA error: invalid argument",
+  "note": "fast SDPA backends are NOT graph-capturable on this stack (hipErrorInvalidValue in capture; platform finding shapes the port: eager/math attention inside graphs); math backend captures fine and replays bit-exact vs eager",
+  "cases": [
+    {
+      "N": 17,
+      "cur": 17,
+      "graph_vs_eager_math_maxdiff": 0.0,
+      "masked_full_cache_vs_trimmed_maxdiff": 0.0,
+      "bit_exact_vs_eager_math": true
+    },
+    {
+      "N": 17,
+      "cur": 3,
+      "graph_vs_eager_math_maxdiff": 0.0,
+      "masked_full_cache_vs_trimmed_maxdiff": 0.0,
+      "bit_exact_vs_eager_math": true
+    },
+    {
+      "N": 512,
+      "cur": 100,
+      "graph_vs_eager_math_maxdiff": 0.0,
+      "masked_full_cache_vs_trimmed_maxdiff": 0.0,
+      "bit_exact_vs_eager_math": true
+    },
+    {
+      "N": 2048,
+      "cur": 100,
+      "graph_vs_eager_math_maxdiff": 0.0,
+      "masked_full_cache_vs_trimmed_maxdiff": 0.0,
+      "bit_exact_vs_eager_math": true
+    }
+  ],
+  "mem": {
+    "alloc_mb": 396.0,
+    "reserved_mb": 676.0,
+    "max_alloc_mb": 520.2
+  }
+}

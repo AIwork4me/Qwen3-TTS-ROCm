@@ -1,0 +1,36 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "qtt_gqa": {
+  "run_to_run_equal": true,
+  "garbage_after_pos_equal": true,
+  "garbage_max_abs": 0.0,
+  "inf_nan_after_pos_equal": false,
+  "graph_replay_equal_after_garbage_write": true,
+  "graph_vs_eager": 0.0
+ },
+ "eager": {
+  "run_to_run_equal": true,
+  "garbage_after_pos_equal": true,
+  "garbage_max_abs": 0.0,
+  "inf_nan_after_pos_equal": false,
+  "graph_replay_equal_after_garbage_write": true,
+  "graph_vs_eager": 0.0
+ },
+ "sdpa_math": {
+  "run_to_run_equal": true,
+  "garbage_after_pos_equal": true,
+  "garbage_max_abs": 0.0,
+  "inf_nan_after_pos_equal": false,
+  "graph_replay_equal_after_garbage_write": true,
+  "graph_vs_eager": 0.0
+ },
+ "masked_prob_max": 0.0,
+ "masked_prob_min_allowed_max": 5.5195094319060445e-05,
+ "masked_score_max": -3.3895313892515355e+38
+}

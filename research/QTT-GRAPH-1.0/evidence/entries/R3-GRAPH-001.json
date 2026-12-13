@@ -1,0 +1,15 @@
+{
+ "id": "R3-GRAPH-001",
+ "phase": "R3",
+ "title": "Predictor graph on the real 1.7B model: official ops captured in one HIP graph, bit-exact vs the official path (teacher-forced logits, in-graph sampling RNG, end-to-end)",
+ "status": "COMPLETED",
+ "evidence": "research/QTT-GRAPH-1.0/evidence/r3/verify_sdpa_math.json (T1,T2,T3,T8,T9); research/QTT-GRAPH-1.0/evidence/r3/rng_base_diag.json; research/QTT-GRAPH-1.0/evidence/r3/rng_order_diag.json; research/QTT-GRAPH-1.0/evidence/r3/frames_diag.json; research/QTT-GRAPH-1.0/qtt/core.py (PredictorRunner); research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+ "notes": "PredictorRunner.frame = the official HF _sample sequence (official forward -> official logits processors -> softmax -> multinomial) unrolled for 15 steps and executed on the official modules with the official DynamicCache; eager replica or ONE captured HIP graph. Platform: Windows 11, RX 7900 XTX gfx1100, torch 2.12.0+rocm7.14.1, transformers 4.57.3, qwen-tts 0.1.1, bf16, sdpa impl with MATH backend (fused backends unusable, R1-PLATFORM-001). Model: Qwen3-TTS-12Hz-1.7B-VoiceDesign real weights, F01 V4.0 description (l0=264), seed 101. RESULTS (verdict file, sdpa_math): T1 eager replica vs official teacher-forced logits 465/465 steps bit-exact, max_abs 0.0. T2 captured graph vs official 465/465 bit-exact, max_abs 0.0. T3 in-graph RNG: eager RNG stream untouched by capture, same seed -> same replay sequence, different seed -> different sequence, chi2 within the p=0.01 critical value, empirical support matches the Temperature(0.9)+TopK(50) processor set. T8 end-to-end sampled (max_new_tokens=32): pred_graph codes AND PCM bit-exact vs the untouched official generation for the same seed, deterministic over repeats. rng_base_diag: in-graph draws == eager draws for every generator state tested (offset 0, after a talker multinomial, after rand of 1/5/1e5 draws); rng_order_diag: capture order of RNG / non-RNG graphs does not change replay. T9 cost: predictor graph replay 28.5 ms per 15-step frame vs official HF code_predictor.generate 91.6 ms (eager replica 95.7 ms); capture 256 ms; graph pool ~201 MB. About 5500 tiny kernels per frame; GPU-bound at ~5 us/kernel inside the graph. Not re-verified: Transformers 'eager' attention as the base implementation (graph runtime is qualified for sdpa/MATH only); upstream faster-qwen3-tts code was not installed (dependency stack conflict, see QG01-AUDIT-001).",
+ "extra": {
+  "quality_tier": "bit_exact (Tier S candidate: codes + PCM identical to official for the same seed)",
+  "bit_exact_steps": "465/465 (T1), 465/465 (T2)",
+  "replay_ms_per_frame": 28.537,
+  "official_predictor_ms": 91.6,
+  "capture_ms": 256.1
+ }
+}

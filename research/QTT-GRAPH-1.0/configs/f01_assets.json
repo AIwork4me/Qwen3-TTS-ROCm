@@ -1,0 +1,76 @@
+{
+  "schema": "QTT-GRAPH-1.0/f01-assets/1.0",
+  "frozen_from": "ROCm-Visual-Lab @667c2d112b6ac7c64ff431d12d451d4c97fa47cf/VoiceDesignPRD.md (2026-12-13)",
+  "voice_description_v4_0": "A sophisticated female science documentary narrator in her early thirties, with a warm, silky, resonant mid-to-low register voice.\n\nShe is a native Mandarin Chinese speaker with fluent, natural American English pronunciation. Her voice conveys intelligence, warmth, curiosity, and the quiet confidence of an experienced technology educator.\n\nShe speaks as if personally guiding the audience through a fascinating scientific discovery. Her narration is immersive, conversational, and intellectually engaging, with subtle emotional variation, meaningful pauses, natural emphasis on important concepts.\n\nShe switches effortlessly between Mandarin Chinese and English technical terminology, maintaining clear articulation and natural pronunciation. Preserve distinct rhythmic boundaries between company names, architecture names, and technical concepts.\n\nUse a comfortable, moderate speaking pace, with gentle breathing, natural sentence transitions, consistent vocal identity.\n\nThe listening experience should resemble a premium science documentary: elegant, intelligent, intimate, trustworthy, and captivating.\n\nAvoid robotic reading, news-anchor delivery, commercial advertising, customer-service tones, excessive sweetness, exaggerated emotion, and unnatural pauses.",
+  "pronunciation_dictionary_v1_8_0": {
+    "version": "1.8.0",
+    "strategy": "minimal_correction",
+    "preserve_subtitle_original": true,
+    "replacements": {
+      "ROCm": "Rock 'em",
+      "NVIDIA": "Nvidia",
+      "Warp": "warp",
+      "SIMD": "sim dee",
+      "HIP": "hip",
+      "Kernel": "kernel",
+      "Triton": "triton",
+      "GEMM": "gemm",
+      "Radeon": "Ray-dee-on"
+    },
+    "verified_passthrough": [
+      "GPU", "AMD", "RDNA 3", "BF16", "FP32", "Wavefront",
+      "WMMA", "MFMA", "FP16", "CDNA", "VGPR", "SGPR", "LDS",
+      "SDPA", "FlashAttention", "Token", "Transformer", "Softmax",
+      "Query", "Key", "Value", "Ryzen"
+    ],
+    "verified_prosody_rules": {
+      "AMD RDNA 3": "AMD，RDNA 3"
+    },
+    "rejected_alternatives": {
+      "GEMM": ["jem"]
+    },
+    "untested_alternatives": {
+      "Radeon": ["radeon", "Raydeeon"]
+    }
+  },
+  "texts": {
+    "casting_short_vd": {
+      "display_text": "你有没有想过，我们的个人电脑，也可以成为一个人工智能实验室？借助 AMD Ryzen 处理器、AMD Radeon 显卡，以及开源 GPU 计算平台 ROCm，我们可以一起探索人工智能背后的计算原理。",
+      "use": "VoiceDesign 选角短稿（也作为 ENGINEERING_TEST_ONLY 参考音频生成文本）",
+      "target_audio_seconds": 15
+    },
+    "new_text_a": {
+      "display_text": "当我们向人工智能提出一个问题时，电脑内部究竟发生了什么？今天，我们一起走进 GPU 的内部。借助 AMD 的开源 GPU 计算平台 ROCm，让我们看看，数字如何通过并行计算，逐渐转化为人工智能的能力。",
+      "use": "Base ICL 短文本（与参考不同的新稿 A）",
+      "target_audio_seconds": 30
+    },
+    "new_text_b": {
+      "display_text": "假设我们面前有两个矩阵，A 和 B。取出 A 的一行，再取出 B 的一列，将对应数字相乘，然后把结果加起来。看起来很简单，对吧？在 AMD RDNA 3 架构中，GPU 可以通过 WMMA 指令，让一个 Wavefront 中的多个线程协同完成矩阵乘加运算。我们可以使用 BF16 或 FP16 格式作为输入，并采用 FP32 格式进行累加。在 AMD CDNA 架构中，MFMA 指令也为矩阵计算提供了硬件支持。借助 ROCm，我们可以使用 HIP 编写自己的 GPU Kernel，探索 GEMM 的性能极限。",
+      "use": "Base ICL 中等技术稿（术语密度高）",
+      "target_audio_seconds": 60
+    },
+    "new_text_c_full_regression": {
+      "display_text": "你有没有想过，当我们向大语言模型提出一个问题时，那些看似富有智慧的回答，究竟是如何产生的？\n\n今天，让我们一起走进 GPU 的内部，从最基本的计算原理开始，探索人工智能背后的技术奥秘。\n\n首先，我们需要理解 GPU 为什么擅长并行计算。在 AMD GPU 中，一组协同执行的线程被称为 Wavefront。在 NVIDIA GPU 中，类似的线程组织方式被称为 Warp。通过 SIMD，也就是单指令多数据的执行机制，GPU 可以高效地对大量数据执行相同类型的运算。\n\n如果我们将目光进一步聚焦到矩阵计算，就会发现一个非常有趣的现象。在 AMD RDNA 3 架构中，WMMA 指令能够让多个线程协同完成矩阵乘加运算。而在 AMD CDNA 架构中，MFMA 指令也为高性能计算提供了硬件支持。为了在计算效率与数值精度之间取得平衡，我们可以使用 FP16、BF16 格式作为输入，并采用 FP32 格式进行累加。\n\n不过，拥有强大的计算能力，只是故事的开始。数据能否及时到达计算单元，同样决定着 GPU 的实际性能。GPU 内部，VGPR 用于存储向量数据，SGPR 用于存储标量数据。同一个工作组中的线程，还可以通过 LDS 共享数据。当开发者合理利用这些硬件资源时，就有机会减少对外部显存的访问，让计算单元更加高效地工作。\n\n那么，我们该如何将这些硬件能力转化为实际的人工智能应用呢？借助 AMD 的开源 GPU 计算平台 ROCm，我们可以使用 HIP 编程模型，编写自己的 GPU Kernel。我们也可以借助 Triton，更加专注于计算逻辑、数据分块与访存优化。\n\n接下来，让我们把这些知识应用到大语言模型中。当 Transformer 模型生成一个新的 Token 时，GPU 内部需要完成大量的矩阵运算。其中，GEMM 就是一种非常重要的核心计算操作。除此之外，注意力机制也是大语言模型的关键组成部分。\n\n在 SDPA 中，我们首先计算 Query 和 Key 之间的点积，再进行缩放，并通过 Softmax 得到注意力权重，最终对 Value 进行加权求和。通过这个过程，模型能够根据上下文，确定哪些信息值得重点关注。FlashAttention 则进一步优化了注意力计算的数据访问方式，通过数据分块减少 GPU 外部显存的数据读写。\n\n从最基础的线程协作，到矩阵运算，再到复杂的大语言模型推理，我们看到的是一条紧密相连的技术链路。\n\n今天，无论是搭载 AMD Ryzen 处理器的人工智能电脑，还是配备 AMD Radeon 显卡的高性能工作站，都可以成为我们探索人工智能的实验室。借助 ROCm，每一位开发者都有机会深入理解这些计算原理，并尝试优化自己的人工智能应用。\n\n当你真正理解了数字如何在 GPU 内部流动，也就逐渐打开了通往高性能人工智能计算的大门。而这，正是我们一起探索 GPU 技术最令人着迷的地方。",
+      "use": "全量术语长文回归（31 术语 + AMD/RDNA 3 停顿规则）",
+      "target_audio_seconds": 180
+    }
+  },
+  "official_sampling_baseline": {
+    "do_sample": true,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "subtalker_dosample": true,
+    "subtalker_temperature": 0.9,
+    "subtalker_top_p": 1.0,
+    "subtalker_top_k": 50,
+    "max_new_tokens_default_per_call": 512,
+    "note": "checkpoint generation_config.json 实际值为 max_new_tokens=8192；B0 基线按官方默认调用（不传参 → merged 用 checkpoint 值 8192），性能长文本用自然 EOS 终止；防失控上限在协议中固定为 8192+1（见 benchmark 协议）"
+  },
+  "seeds": {
+    "policy": "正式随机验收固定可追溯 seed 列表：VD_CAND={101,102,103}, BASE_ICL={201,202,203}；固定轨迹/Bitwise 测试不使用采样 RNG（greedy + 已冻结轨迹）",
+    "vd_candidates": [101, 102, 103],
+    "base_icl": [201, 202, 203]
+  }
+}
