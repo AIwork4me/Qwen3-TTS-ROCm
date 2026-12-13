@@ -1,7 +1,7 @@
 {
   "mission": "QTT-GRAPH-1.1-S",
   "title": "Bit-Exact 3x Acceleration of Native PyTorch Inference (Qwen3-TTS, Windows ROCm gfx1100)",
-  "updated": "2026-12-14T01:20+08:00",
+  "updated": "2026-12-14T08:05+08:00",
   "branch": "research/qtt-graph-1.1-bit-exact-native-pytorch",
   "repo": "AIwork4me/Qwen3-TTS-ROCm",
   "baseline": {
@@ -76,8 +76,27 @@
       "note": "summarize_h2h.py+fill_report.py repaired & verified end-to-end; node counts not exportable on this ROCm stack (recorded)"
     },
     "QTS07": {
-      "status": "IN_PROGRESS",
-      "note": "reports+SHA256SUMS done; commit+publish pending"
+      "status": "COMPLETED",
+      "remote_commit": "09159ab8b51f4ab33cd96ae2176f84bd85a30744 (parent 7d26f05 = remote main)",
+      "draft_pr": "https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/6",
+      "note": "published via REST API (git transport blocked); Draft only; main never auto-merged; PR body includes co-development lineage note (concurrent QGC13-16 session)"
     }
+  },
+  "publication": {
+    "branch": "research/qtt-graph-1.1-bit-exact-native-pytorch",
+    "remote_head_verified": "2026-12-14 via gh api",
+    "files_published": 264,
+    "size_mb": 4.32,
+    "final_report_on_remote_bytes": 10929
+  },
+  "final_review": {
+    "mission": "QTT-GRAPH-1.1-S-FINAL",
+    "completed": "2026-12-14",
+    "final00_provenance": "PASS (bounded uncertainties documented; final-HEAD repro verdict=true)",
+    "final01_reconstruction": "PASS (all numbers reproduce exactly)",
+    "final02_claim_precision": "APPLIED (12 rules)",
+    "final03_pr_reconciliation": "PR6 primary ready; PR4 unique=tooling+runtime snapshot (no absorption); PR5 production track; no auto-merge",
+    "final04_readiness": "tests 9/9; ledger 14 entries; SHA256SUMS regenerated; QTS05 target stays PARTIAL (accepted by product owner)",
+    "decision": "约3x (2.95x) 严格无损成果成立并被接受；性能研发停止；科研阶段性收官"
   }
 }

@@ -1,9 +1,45 @@
-# QTT-GRAPH-1.1-S — Bit-Exact ~3× Acceleration of Official PyTorch Inference (Draft)
+# QTT-GRAPH-1.1-S — Bit-Exact ~3× Acceleration of Official PyTorch Inference
 
 **Mission**: on Windows Native ROCm + RX 7900 XTX (gfx1100), with Qwen3-TTS 1.7B official
 weights, BF16, official PyTorch ops and official sampling semantics unchanged, prove a
-**strictly bit-exact ~3× end-to-end speedup** of official PyTorch-native inference using
-HIP Graph capture/replay — with a reproducible, auditable scientific record.
+**strictly bit-exact ≈3× (measured 2.95×) end-to-end speedup** of official PyTorch-native
+inference using HIP Graph capture/replay — with a reproducible, auditable scientific record.
+
+## Headline numbers (preregistered formal matrix, FINAL01 independently reconstructed)
+
+| Workload | B1 median | F4 median | Paired-median speedup (primary) | Ratio-of-medians (secondary, never conflated) |
+|---|---:|---:|---:|---:|
+| VoiceDesign Short | 24.850 s | 8.260 s | **2.958×** [cluster-CI 2.906, 3.014] | 3.009× |
+| VoiceDesign Technical | 29.671 s | 9.894 s | **2.949×** [2.913, 2.999] | 2.999× |
+| Base ICL Short | 25.638 s | 8.701 s | **2.922×** [2.919, 2.936] | 2.947× |
+| Base ICL Technical | 61.839 s | 21.422 s | **2.895×** [2.799, 2.910] (10 warm + 5 cold, listed separately) | 2.887× |
+
+**Correctness: 60/60 formal records bit-exact** (codec tokens + native PCM + frames + sample
+rate + natural EOS + zero fallbacks; official baseline hash-identical across all 5 processes
+per seed). F2 long-form: bit-exact 2470/2470 frames at 2.047×. Ablation: StaticCache+device
+mask ≈1.2×, pure graph replay ≈2.55× more.
+
+## Claim precision (FINAL02)
+
+2.95× may be called "about 3×" with this table attached; it is **not** "statistically proven
+≥3×" (all CI95 lower bounds < 3.00). 60/60 is bit-exactness of the tested samples, not a
+mathematical proof for all inputs. Verified natural-EOS coverage reaches effective KV≈900;
+KV=1952 is a passed fixed-length probe; the designated long-form workload at KV≈3300 is
+non-exact and rejected; the two observations do **not** establish a proven divergence
+boundary between them. `exact_max_cap=2048` is a runtime safety limit, not proof of exactness
+for every input within it. HIP graphs remove host launch overhead; they do not reduce the GPU
+kernel count. Historical 3.13–3.40× figures are a secondary, mixed-process statistic only.
+
+## FINAL review (2026-12-14)
+
+* **FINAL00 provenance** (`PROVENANCE.md`): experiments ↔ source correspondence established;
+  final HEAD reproduces the formal evidence byte-for-byte on a fresh run
+  (`final00_provenance_repro.json`, verdict=true). `run_ts` metadata in h2h files is unreliable
+  (anomaly documented); the authoritative timeline is mtime+log based.
+* **FINAL01 reconstruction** (`benchmark/final01_reconstruction.json`): every headline number
+  re-derived from raw records with independent code — exact match.
+* The preregistered ≥3.00× target stays PARTIAL (not retroactively altered); the product owner
+  accepted the ≈3× (2.95×) strict bit-exact result and stopped further performance research.
 
 **Baseline**: PR #3 (QTT-GRAPH-1.0-R1, merge `7d26f05b`). This draft builds on it; main is
 never auto-merged.
