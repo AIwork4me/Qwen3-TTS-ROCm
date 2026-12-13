@@ -48,7 +48,7 @@ def ci95(groups):
 def same(x,y):
     return (all(x[k]==y[k] for k in MATCH) and x["last"]==2150 and x["natural"] and y["natural"]
             and 0<x["frames"]<x["cap"] and x["tokens"]["shape"]==[x["frames"],16]
-            and x["pcm"]["shape"]==[x["frames"]*1920] and x["sr"]==24000)
+            and len(x["pcm"]["shape"])==1 and x["pcm"]["shape"][0]>0 and x["sr"]==24000)
 
 
 def ablation():

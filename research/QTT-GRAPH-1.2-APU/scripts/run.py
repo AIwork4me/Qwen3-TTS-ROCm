@@ -56,6 +56,14 @@ def metadata(tag, model):
              OLD/"configs/f01_assets.json", *Path("src/qwen3_tts_rocm").glob("*.py"),
              *Path(__file__).resolve().parent.glob("*.py")]
     path = ROOT/"models"/("Qwen3-TTS-12Hz-1.7B-" + ("Base" if model == "base" else "VoiceDesign"))
+    # Preserve exact bytes even on Windows checkouts with mixed line endings.
+    snapshot = D/"source"
+    snapshot.mkdir(exist_ok=True)
+    for f in files:
+        data=f.read_bytes()
+        target=snapshot/sha(data)
+        if not target.exists():
+            target.write_bytes(data)
     return dict(tag=tag, utc=stamp(), pid=os.getpid(), commit=git("rev-parse","HEAD"),
                 status=git("status","--porcelain"), torch=torch.__version__, hip=torch.version.hip,
                 sources={str(p.resolve().relative_to(ROOT).as_posix()):sha(p.read_bytes()) for p in files},
