@@ -1,0 +1,262 @@
+{
+ "schema": "QTT-GRAPH-1.1/artifact-manifest/1.1",
+ "generated": "2026-12-14",
+ "note": "final; repo-committable deliverables hashed by path; S06 media under rvl-work/ (paths relative to Qwen-TTS/)",
+ "items": [
+  {
+   "path": "Qwen-TTS/rvl-work/isolate_prompt_probe.json",
+   "sha256": "afa910eaa0db01638928ecdcc7ce572521ff9c835f2d85c3f8672701dd573377",
+   "bytes": 802
+  },
+  {
+   "path": "Qwen-TTS/rvl-work/matrix2x2_probe.json",
+   "sha256": "3e6f2c36481791e16a65730f490e24039850b8ed1c4176d7bbbc834ed631d67d",
+   "bytes": 708
+  },
+  {
+   "path": "Qwen-TTS/rvl-work/param_bisect_probe.json",
+   "sha256": "96a8864c62b6d2524514866e734e307ae5209530379e9a26eaf13e781f43691b",
+   "bytes": 1201
+  },
+  {
+   "path": "Qwen-TTS/rvl-work/r1flow_probe.json",
+   "sha256": "abc71c2ec0426e104d88f916c58695c482028cbfcc64275ee5418e0623e3a525",
+   "bytes": 622
+  },
+  {
+   "path": "Qwen-TTS/rvl-work/run-graph3/audio/master.wav",
+   "sha256": "97fd597e18372f41c9a542d64833ffb3692165c9461d0429479e9a5803989fbf",
+   "bytes": 2640044
+  },
+  {
+   "path": "Qwen-TTS/rvl-work/run-graph3/output/S06.mp4",
+   "sha256": "878c0856ac1f33a4bb35ba27c7fc212f22960767153ba455bfcd5328902a1fcb",
+   "bytes": 2080908
+  },
+  {
+   "path": "Qwen-TTS/rvl-work/run-official3/audio/master.wav",
+   "sha256": "97fd597e18372f41c9a542d64833ffb3692165c9461d0429479e9a5803989fbf",
+   "bytes": 2640044
+  },
+  {
+   "path": "Qwen-TTS/rvl-work/run-official3/output/S06.mp4",
+   "sha256": "878c0856ac1f33a4bb35ba27c7fc212f22960767153ba455bfcd5328902a1fcb",
+   "bytes": 2080908
+  },
+  {
+   "path": "Qwen-TTS/rvl-work/workbench_s06_official.png",
+   "sha256": "8ce1e533d106e344c3c52df3bca5d6662ce1831d587818567b33e1c6649ff1e4",
+   "bytes": 566324
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/ACCEPTANCE_MATRIX.md",
+   "sha256": "58475bd36af6aa60b2be710c01317436099b0908a3c64763b20e3740821180b3",
+   "bytes": 5952
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/ARTIFACT_MANIFEST.json",
+   "sha256": "d5a3afb0dac980d61ec61f9d97f4db59daecc2c19c16bc7d5ad9f097383ad784",
+   "bytes": 7623
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/BASELINE_AUDIT.md",
+   "sha256": "adcf946d56b4df4348e5fab59364372717cb067afd207ae37372b6feb6459ddb",
+   "bytes": 8361
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/EVALUATOR_MANIFEST.json",
+   "sha256": "c785f28d57cf28f8c9249be5d9cfdf3f93a3e664620ed6e1d3dffb44256e620d",
+   "bytes": 3316
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/EVALUATOR_SPEC.md",
+   "sha256": "ae1d7e6bdcb53c6738ddfe68afa8e0889bc6b93dd3bfb80d888dd554f637e638",
+   "bytes": 2326
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/EVIDENCE_INTEGRITY_REPORT.md",
+   "sha256": "195f4088011832379b04b3f25f6ebd0efdbf9cf92a12360cb8e8445674058aac",
+   "bytes": 4978
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/FINAL_REPORT_CN.md",
+   "sha256": "408746e3bd1a34d3fb543c78418b176c95a6e80d3f28856a3b71107cfc33e3a6",
+   "bytes": 9432
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/FORMAL_DATASET_MANIFEST.json",
+   "sha256": "684d4f6262254e8ce4d4b9922376e48703fe18a51b3ded682670d5d36a8dfefc",
+   "bytes": 213445
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/GFX1100_QUALIFICATION_REPORT.md",
+   "sha256": "fae1215adaa0b13c441c0d2c910c96a37d2c15f25e6cf631f494e29628821844",
+   "bytes": 2777
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/GFX1151_QUALIFICATION_REPORT.md",
+   "sha256": "119fb4bd1983f9607bba228df0fb5b325c8c7815397d589ac3d7b067b27cdbb4",
+   "bytes": 2068
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/LISTENING_MANIFEST.json",
+   "sha256": "51bc08f121e5addf231655a854726de6fff1aa57338e1f91e85895ce9e8c41f3",
+   "bytes": 2899
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/OBJECTIVE_QUALITY_REPORT.md",
+   "sha256": "f00ab3fd1452c680611fff82b3cbd6cb20206a096b63f0743660be190d75cbef",
+   "bytes": 5202
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/OBJECTIVE_QUALITY_RESULTS.json",
+   "sha256": "35bf284247e1d0ba54626ad33201964fbf18c01a24ed8017dfba0bac2cf9243c",
+   "bytes": 24254
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/OPEN_ISSUES_CLOSURE.md",
+   "sha256": "11eda7875b4052f27e1c8ee6af0e7c1c48d46aa00660a70ddffda00a7add24f0",
+   "bytes": 3732
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/PRODUCTION_BACKEND_CONTRACT.md",
+   "sha256": "729ae27f07c4d0c0eb19190baa158eabe43903c5afcd24faca3f6269bc9b0a30",
+   "bytes": 7104
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/QUALITY_GATE_REPORT.md",
+   "sha256": "0a26e621884ea6ab8c277b1868c48ebcdaec84fa6073ed2713c961515dc8c086",
+   "bytes": 4758
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/RUNTIME_STABILITY_REPORT.md",
+   "sha256": "2b43ea2b38865aed102ff2e455c62f5c948949cfec52f438c64ee26d7e1affc5",
+   "bytes": 3991
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/RVL_INTEGRATION_REPORT.md",
+   "sha256": "cbee35cf82e337f1a7c6e3a4962bb839bc7a9e93dc2b8faa096eff36b9b3e331",
+   "bytes": 5695
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/SCIENTIFIC_CORRECTION_REPORT.md",
+   "sha256": "b897dbb12c7ff451a2a12e59dd1b7b3a2e0a5824e5a698f40a6e074920721b2b",
+   "bytes": 7423
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/SOURCE_REVIEW_REPORT.md",
+   "sha256": "02618ec26445ac51d3b14a6730ec8c1d8a099d55031602fe9f56e643c0396d3f",
+   "bytes": 8580
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/USER_ACCEPTANCE_GUIDE.md",
+   "sha256": "daf02d6e37e15651defc155c58070e3255ad3e3f620e8e352c476093d665042c",
+   "bytes": 3036
+  },
+  {
+   "path": "reports/QTT-GRAPH-1.1/USER_LISTENING_GUIDE.md",
+   "sha256": "c0a01e2fb8a32e2c00a8b6d4a458bfcc5db178e8bed46cdecd39d8f8e24a0054",
+   "bytes": 2342
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/PR_BODY_11.md",
+   "sha256": "96aa5d8e908aef687358e9527508d49dfd967d5a5786acfb01ef6ec4705ce8a8",
+   "bytes": 3188
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/RVL_PR_BODY.md",
+   "sha256": "cf18c387580940ab2d7b45c3085f07fc43bef22789eea77f18fb31550539a5db",
+   "bytes": 4406
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/evidence/qgc07_qgc08.json",
+   "sha256": "855074ebd2586c1db7dc11c4d570944be06c0425525d5d41119d8efe904558f2",
+   "bytes": 2470
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/evidence/qgc09_stability.json",
+   "sha256": "08fdf0bf4edd8ead344aaee74ccb9388026f229538b988529c4a9dc549ea83db",
+   "bytes": 31634
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/evidence/qgc10_diag_frames.json",
+   "sha256": "4bd77187df80e131b5e164641dac7945b53c3ff57b9fb799f72d432471df561e",
+   "bytes": 14199
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/evidence_gov.py",
+   "sha256": "f9abb5809210e4e08f880f71423b8e98779a9eb4fad83cb9bb08e7de813d70aa",
+   "bytes": 25995
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/recompute_stats.py",
+   "sha256": "78bbd27eb10d707cb5693d9ed9a3d9b08f9c7e3c9ad22e248fadff43fff49420",
+   "bytes": 9842
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/scripts/gfx1151_qualify.sh",
+   "sha256": "90165621e8491be71e2ec36f753205b398e8e3d8db69e6cf669387bb453d5f51",
+   "bytes": 2938
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/scripts/publish_1_1.py",
+   "sha256": "ba778b4bf950eae230e1747a821754881ee494376317a998cc710b6589719168",
+   "bytes": 8147
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+   "sha256": "91509ac65c4a2497199087248eb973b9072b0941eb90affca7556dfed8c21caa",
+   "bytes": 11426
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py",
+   "sha256": "4861d29e53303a058f5c8722d5edbdd02c3c52ed06d88ea7b0c6e1609192fb1e",
+   "bytes": 9081
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/scripts_eval/objective_eval.py",
+   "sha256": "255489c9cde289c2a153862c33d19f0b248dbb3c28648965ff9f1b62912bf8f9",
+   "bytes": 8744
+  },
+  {
+   "path": "research/QTT-GRAPH-1.1/tests/test_select_gate.py",
+   "sha256": "6eb54ca01444ac74fee084e90d0e12fd5ff4a1b377bccd940c7c13fc8f169fb2",
+   "bytes": 4507
+  },
+  {
+   "path": "runtime/PR_BODY.md",
+   "sha256": "6bf723eede26a5d14a3e866bae05ff538d1528ab13902cdbed121d5e49cd4103",
+   "bytes": 2130
+  },
+  {
+   "path": "runtime/README.md",
+   "sha256": "69cfa04328f42a1f5cf0f330e94c13542b2328066f6e39c411eea2ce97c2f776",
+   "bytes": 3631
+  },
+  {
+   "path": "runtime/qtt_runtime/__init__.py",
+   "sha256": "fcd0c3b5b17bc12fdb0e4764536a7bb3a846e9645ad027bff5554a58a5663900",
+   "bytes": 2567
+  },
+  {
+   "path": "runtime/qtt_runtime/attention.py",
+   "sha256": "e66ca7de1e6e8c19fecc677e483f8407e057f82d69874aefa2d1c21a0ae353e0",
+   "bytes": 3446
+  },
+  {
+   "path": "runtime/qtt_runtime/core.py",
+   "sha256": "64e94355f5df2c21c8a7ec1c465a17edcdc9ba853db4cde8b93a804926aed9ea",
+   "bytes": 45272
+  },
+  {
+   "path": "runtime/qtt_runtime/select.py",
+   "sha256": "57043a64078598964a86b4f81218210fee38c5c1eebf479c748413bc06c43ead",
+   "bytes": 6887
+  },
+  {
+   "path": "runtime/qtt_runtime/selftest.py",
+   "sha256": "fc90188c6224644c61707f7773d801f047487f7d7aafdb2d6b1fd9c47471a04e",
+   "bytes": 4597
+  }
+ ]
+}

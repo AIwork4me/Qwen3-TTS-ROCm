@@ -1,0 +1,108 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "ts": "2026-12-13",
+ "A1_stacking_guard": "OK: refused (another GraphRuntime is installed on this instance — OPEN-1 ...)",
+ "A2_seq1_predgraph_then_fullgraph_exact": {
+  "pred": true,
+  "full": true
+ },
+ "A2_seq2_hybrid_mode_switch": {
+  "short1": true,
+  "mid_fused": true,
+  "short2": true,
+  "hybrid_decisions": [
+   {
+    "l0": 268,
+    "cap": 512,
+    "max_frames": 8191,
+    "fused": true
+   },
+   {
+    "l0": 367,
+    "cap": 1024,
+    "max_frames": 8191,
+    "fused": true
+   },
+   {
+    "l0": 268,
+    "cap": 512,
+    "max_frames": 8191,
+    "fused": true
+   }
+  ]
+ },
+ "A3_gqa_refused": "OK: refused (step_attention='gqa' is REJECTED by the quality gate (OPEN-2: residual...)",
+ "B1_midloop_fallback": {
+  "equal_official_same_seed": true,
+  "fallbacks": [
+   "cache capacity 1024 exceeds the exact-attention graph limit 512"
+  ],
+  "rng_restored": 1,
+  "grows": 0,
+  "frames": [
+   549,
+   16
+  ],
+  "audio_s": 43.92
+ },
+ "B2_upfront_overcap": {
+  "equal_official_same_seed": true,
+  "fallbacks": [
+   "cache capacity 1024 exceeds the exact-attention graph limit 256"
+  ],
+  "rng_restored": 1
+ },
+ "B3_bucket_exactness": {
+  "cap512": {
+   "equal": true,
+   "captured": [
+    "talker_step_cap1024_official",
+    "talker_step_cap512_official"
+   ]
+  },
+  "cap1024": {
+   "equal": true,
+   "captured": [
+    "talker_step_cap1024_official"
+   ]
+  }
+ },
+ "B4_long_voice_description": {
+  "instruct_999ch": {
+   "instruct_chars": 1267,
+   "instruct_tokens": null,
+   "served_by_graph": true,
+   "fallbacks": [],
+   "frames": [
+    219,
+    16
+   ],
+   "audio_s": 17.52,
+   "equal_official_same_seed": true
+  },
+  "instruct_4000ch": {
+   "instruct_chars": 4000,
+   "instruct_tokens": null,
+   "served_by_graph": true,
+   "fallbacks": [],
+   "frames": [
+    213,
+    16
+   ],
+   "audio_s": 17.04,
+   "equal_official_same_seed": true
+  }
+ },
+ "C_auto_path": {
+  "selected": "rocm_graph",
+  "reason": "verified platform: gfx1100/ 2.12.0+rocm7.14.1",
+  "equal_official_same_seed": true
+ },
+ "B1_note": "re-run with the mid-length text: l0=367, initial cap 512 (hint 20); generation grows past 512 mid-request -> 1024 bucket exceeds exact_max_cap=512 -> whole-request official re-run with the RNG restored"
+}

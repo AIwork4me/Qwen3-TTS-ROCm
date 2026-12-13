@@ -1,0 +1,28 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 67780608, provided ptr: 000000042DC70000 size: 27651072
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 67780608, provided ptr: 00000003FAABC000 size: 27706368
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 169451520, provided ptr: 000000043CF20000 size: 50492928
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 169451520, provided ptr: 000000043CF20000 size: 50520576
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 338903040, provided ptr: 0000000445F20000 size: 97352448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 338903040, provided ptr: 0000000445F20000 size: 97366272
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 508354560, provided ptr: 0000000458F20000 size: 145376768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 508354560, provided ptr: 000000044BD20000 size: 145383680
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{
+ "fallback_occurred": true,
+ "fallback_reason_accurate": true,
+ "fallback_reasons": [
+  "cache capacity 512 exceeds the exact-attention graph limit 384"
+ ],
+ "rng_restored": 1,
+ "graph_frames_before_fallback": 116,
+ "codes_bit_exact": true,
+ "pcm_bit_exact": true,
+ "sr_equal": true,
+ "frames_equal": true,
+ "eos_in_codes_equal": true,
+ "both_complete_natural": true
+}
+L2 STRICT VERDICT: True
+written C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.1-S\evidence\qts03_l2_gate.json

@@ -1,0 +1,48 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 69500928, provided ptr: 000000041E140000 size: 28142592
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 69500928, provided ptr: 000000041FD40000 size: 28197888
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 173752320, provided ptr: 0000000424940000 size: 51721728
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 173752320, provided ptr: 0000000424940000 size: 51749376
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 347504640, provided ptr: 000000042DB40000 size: 99810048
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 347504640, provided ptr: 000000042DB40000 size: 99823872
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 521256960, provided ptr: 000000043CB40000 size: 149063168
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 521256960, provided ptr: 0000000433B40000 size: 149070080
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 73285632, provided ptr: 0000000421940000 size: 29223936
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 73285632, provided ptr: 0000000421940000 size: 29279232
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 183214080, provided ptr: 0000000427B40000 size: 54425088
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 183214080, provided ptr: 0000000427B40000 size: 54452736
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 366428160, provided ptr: 0000000433B40000 size: 105216768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 366428160, provided ptr: 0000000433B40000 size: 105230592
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 549642240, provided ptr: 000000044F140000 size: 157173248
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 549642240, provided ptr: 000000044F140000 size: 157180160
+[T1] {'a1_h': '3f4a1306ec6a6351', 'a2_h': '04ad82a80a12d0de', 'a1_frames': (202, 16), 'a2_frames': (213, 16)}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[T2] {'g1_equals_a1_bitexact': True, 'g2_equals_a2_stream_intact': True, 'g2_h': '04ad82a80a12d0de'}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 76038144, provided ptr: 000000045BBFEC00 size: 30010368
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 76038144, provided ptr: 000000045BBFEC00 size: 30065664
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 190095360, provided ptr: 0000000449940000 size: 56391168
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 190095360, provided ptr: 0000000449940000 size: 56418816
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 380190720, provided ptr: 0000000463740000 size: 109148928
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 380190720, provided ptr: 0000000463740000 size: 109162752
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 570286080, provided ptr: 0000000483940000 size: 163071488
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 570286080, provided ptr: 0000000483940000 size: 163078400
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 66748416, provided ptr: 000000044A258000 size: 27356160
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 66748416, provided ptr: 000000044A258000 size: 27411456
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 166871040, provided ptr: 0000000424940000 size: 49755648
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 166871040, provided ptr: 0000000424940000 size: 49783296
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 333742080, provided ptr: 0000000463740000 size: 95877888
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 333742080, provided ptr: 0000000463740000 size: 95891712
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 500613120, provided ptr: 0000000463740000 size: 143164928
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 500613120, provided ptr: 0000000463740000 size: 143171840
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[T3] {'f1_equals_c1_bitexact': True, 'f2_equals_c2_stream_intact': True, 'f2_h': '14b339ee4ec17bee', 'c2_h': '14b339ee4ec17bee'}
+{
+ "capture_does_not_perturb_stream": true,
+ "fallback_does_not_perturb_stream": true
+}
+written C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.1-S\evidence\qts02_rng_stream.json

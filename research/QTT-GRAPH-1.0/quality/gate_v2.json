@@ -1,0 +1,81 @@
+{
+ "schema": "QTT-GRAPH-1.1/quality-gate/2.0",
+ "generated": "2026-12-13",
+ "dataset": "reports/QTT-GRAPH-1.1/FORMAL_DATASET_MANIFEST.json",
+ "tier_S": {
+  "definition": "codec tokens AND PCM bitwise identical to official B1 under identical weights/revision/platform/text/instruct/dict/sampling/seed; natural EOS; WAV sha256 recorded",
+  "conditions": {
+   "model_revisions": {
+    "voice-design": "local-snapshot:1fb7c3d2a45e5da3",
+    "base": "local-snapshot:45feed57dfb63675"
+   },
+   "dtype": "bfloat16",
+   "platform": "Windows-11 gfx1100 RX 7900 XTX torch 2.12.0+rocm7.14.1 HIP 7.14.60850 transformers 4.57.3 qwen-tts 0.1.1",
+   "sampling": "qwen-tts 0.1.1 checkpoint defaults, max_new_tokens 2048, batch 1 (hash 96bfa050ceaadad8...)",
+   "prompt_hash_source": "configs/f01_assets.json sha256 (hash 4828bddd66290754...)"
+  },
+  "verified_workloads": [
+   {
+    "backend": "F4",
+    "bit_exact_pairs": "20/20",
+    "scenarios": [
+     "vd_short",
+     "vd_tech",
+     "base_short",
+     "base_tech"
+    ],
+    "kv_note": "buckets 512/1024; growth path bit-exact to kv~878 (L1)"
+   },
+   {
+    "backend": "F5",
+    "bit_exact_pairs": "20/20",
+    "scenarios": [
+     "vd_short",
+     "vd_tech",
+     "base_short",
+     "base_tech"
+    ]
+   },
+   {
+    "backend": "F2",
+    "bit_exact_pairs": "20/20",
+    "scenarios": [
+     "vd_short",
+     "vd_tech",
+     "base_short",
+     "base_tech"
+    ]
+   },
+   {
+    "backend": "F3",
+    "bit_exact_pairs": "12/12",
+    "scenarios": [
+     "vd_short",
+     "vd_tech"
+    ]
+   }
+  ],
+  "limits": [
+   "Tier S proves identity with the official path, not naturalness/correctness of the voice itself",
+   "exact_max_cap 2048 is a KV-cache capacity bound, NOT a voice-description char limit, NOT proof for all inputs <= 2048",
+   "sampled generation, batch=1, default sampling only; greedy/beam/batch>1 fall back to official",
+   "mid-request fallback requests are same-seed exact only after the QGC03 P1-1 RNG-restore fix (verified in QGC08)"
+  ]
+ },
+ "tier_B": {
+  "members": [
+   "vd_long graph paths (F4 0/1, F5 0/1: 2470->2476 frames)",
+   "B2 eager attention (0/10)",
+   "any numerics-changing path"
+  ],
+  "objective": "quality_report.json frozen tolerances, no red flags; CER/WER + speaker sim per QGC05",
+  "human": "PENDING_HUMAN_REVIEW",
+  "production": "disabled by default; never inherits Tier S approvals"
+ },
+ "rejected": {
+  "gqa_attention": {
+   "evidence": "evidence/r3/state_diag.json X1; verify_sdpa_math T5/T6",
+   "mechanism": "select.DISABLED; step_attention=auto->official; auto never enables"
+  }
+ }
+}

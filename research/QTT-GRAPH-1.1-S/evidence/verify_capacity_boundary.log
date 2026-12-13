@@ -1,0 +1,49 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 65028096, provided ptr: 000000080FFD0000 size: 26864640
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 65028096, provided ptr: 0000000826DF0000 size: 26919936
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 162570240, provided ptr: 00000008287F0000 size: 48526848
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 162570240, provided ptr: 00000008287F0000 size: 48554496
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 325140480, provided ptr: 0000000833FF0000 size: 93420288
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 325140480, provided ptr: 0000000833FF0000 size: 93434112
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 487710720, provided ptr: 00000008463F0000 size: 139478528
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 487710720, provided ptr: 00000008463F0000 size: 139485440
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 103219200, provided ptr: 000000082B7F0000 size: 37776384
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 103219200, provided ptr: 000000082B7F0000 size: 37831680
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 258048000, provided ptr: 0000000833FF0000 size: 75806208
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 258048000, provided ptr: 0000000833FF0000 size: 75833856
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 516096000, provided ptr: 0000000870FF0000 size: 147979008
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 516096000, provided ptr: 0000000870FF0000 size: 147992832
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 774144000, provided ptr: 00000008871F0000 size: 221316608
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 774144000, provided ptr: 0000000879DF0000 size: 221323520
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 111820800, provided ptr: 000000082B7F0000 size: 40233984
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 111820800, provided ptr: 000000082B7F0000 size: 40289280
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 279552000, provided ptr: 00000008463F0000 size: 81950208
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 279552000, provided ptr: 00000008463F0000 size: 81977856
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 559104000, provided ptr: 00000008871F0000 size: 160267008
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 559104000, provided ptr: 00000008871F0000 size: 160280832
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 838656000, provided ptr: 00000008A2BF0000 size: 239748608
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 838656000, provided ptr: 00000008A2BF0000 size: 239755520
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 77070336, provided ptr: 000000082B7F0000 size: 30305280
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 77070336, provided ptr: 000000082B7F0000 size: 30360576
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 192675840, provided ptr: 0000000841FF0000 size: 57128448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 192675840, provided ptr: 0000000841FF0000 size: 57156096
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 385351680, provided ptr: 0000000870FF0000 size: 110623488
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 385351680, provided ptr: 0000000870FF0000 size: 110637312
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 578027520, provided ptr: 00000008B11F0000 size: 165283328
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 578027520, provided ptr: 00000008B11F0000 size: 165290240
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{
+ "C1_upfront_fallback_exact": true,
+ "C2_cap2048_bit_exact": true,
+ "C3_overlimit_fallback_exact": true
+}
+C1_cap256_prompt_no_fit {"prompt_kv_l0": null, "fallbacks": ["cache capacity 512 exceeds the exact-attention graph limit 256"], "rng_restored": 1, "codes_bit_exact": true, "pcm_bit_exact": true, "frames": 189, "wall_s": {"graph_attempt": 31.022, "official": 22.165}}
+C2_cap2048_fixed1100 {"bucket_capacity": 2048, "prompt_kv_l0": 853, "generated_frames": 1099, "max_observed_kv": 1952, "step_attention": {"cap2048": "official"}, "replays": 1099, "fallbacks": [], "grows": 0, "codes_bit_exact": true, "pcm_bit_exact": true, "earliest_divergence_frame": null, "frames_equal": true, "wall_s": {"graph": 55.084, "official": 131.3}}
+C3_overlimit_fallback {"fallbacks": ["cache capacity 2048 exceeds the exact-attention graph limit 1024"], "rng_restored": 1, "codes_bit_exact": true, "pcm_bit_exact": true, "wall_s": {"graph_attempt": 132.007, "official": 131.969}}
+written C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.1-S\evidence\qts04_capacity_boundary.json

@@ -1,0 +1,39 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "ts": "2026-12-13",
+ "scenario": "vd_long (new_text_c_full_regression), natural EOS, seed 104, max_new_tokens default 2048... NOTE official default caps at 2048; the R1 long runs used 4096 explicitly, mirrored here.",
+ "max_new_tokens": 4096,
+ "result": {
+  "f2_frames": 2470,
+  "official_frames": 2470,
+  "codes_bit_exact": true,
+  "pcm_bit_exact": true,
+  "earliest_divergence_frame": null,
+  "replays": 2470,
+  "fallbacks": [],
+  "wall_s": {
+   "f2": 148.913,
+   "official": 304.796
+  },
+  "speedup": 2.047,
+  "audio_s": {
+   "f2": 197.6,
+   "official": 197.6
+  },
+  "codes_sha256": {
+   "f2": "74cc483e1274e9c6bee851fda70bf816c58a97a6fe80024578dcd8a51e6d0880",
+   "official": "74cc483e1274e9c6bee851fda70bf816c58a97a6fe80024578dcd8a51e6d0880"
+  },
+  "pcm_sha256": {
+   "f2": "83aa1d1e5aeaa52e36f22442934da34773f9214f420c14e3cd56e66bdea5f388",
+   "official": "83aa1d1e5aeaa52e36f22442934da34773f9214f420c14e3cd56e66bdea5f388"
+  }
+ },
+ "verdict": "F2_LONG_BIT_EXACT"
+}
