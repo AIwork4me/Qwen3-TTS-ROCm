@@ -37,6 +37,7 @@ if __name__=="__main__":
                               ("baseB2","base","B2"),("vdlong","vd","long")):
             worker(tag,"run",tag,kind,mode)
     if "profile" in stages:
+        worker("width","width")
         for b in ("B1","F1","F2","F4"):
             worker("prof"+b,"measure",b)
         for b in ("B0","B1","B2","B3","B4"):
