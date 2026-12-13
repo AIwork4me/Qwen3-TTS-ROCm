@@ -1,0 +1,52 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "ts": "2026-12-13",
+ "mission": "QTS02-L3-rng-stream",
+ "T1_clean": {
+  "a1_h": "3f4a1306ec6a6351",
+  "a2_h": "04ad82a80a12d0de",
+  "a1_frames": [
+   202,
+   16
+  ],
+  "a2_frames": [
+   213,
+   16
+  ]
+ },
+ "T2_post_capture": {
+  "g1_equals_a1_bitexact": true,
+  "g2_equals_a2_stream_intact": true,
+  "g2_h": "04ad82a80a12d0de",
+  "stats": {
+   "replays": 202,
+   "graph_frames": 202,
+   "capture_ms": {
+    "talker_step_cap1024_official": 335.1
+   },
+   "fallbacks": []
+  }
+ },
+ "T3_post_fallback": {
+  "f1_equals_c1_bitexact": true,
+  "f2_equals_c2_stream_intact": true,
+  "f2_h": "14b339ee4ec17bee",
+  "c2_h": "14b339ee4ec17bee",
+  "stats": {
+   "fallbacks": [],
+   "rng_restored": 0,
+   "graph_frames": 221,
+   "replays": 221
+  }
+ },
+ "verdict": {
+  "capture_does_not_perturb_stream": true,
+  "fallback_does_not_perturb_stream": true
+ }
+}

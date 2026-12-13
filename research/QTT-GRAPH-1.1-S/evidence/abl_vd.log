@@ -1,0 +1,201 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 00000003FA81E400 size: 12905472
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 00000003FA830400 size: 12960768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 00000003FBC08A00 size: 13628928
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 00000003FBC0E600 size: 13656576
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 000000041B940000 size: 23624448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 000000041B940000 size: 23638272
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 000000041D140000 size: 34784768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 000000041D140000 size: 34791680
+[abl] warmup official: wall=14.322s captured=None
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] warmup lean_eager: wall=5.742s captured={}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] warmup static_eager: wall=4.968s captured={}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] warmup pred_graph: wall=2.915s captured={'predictor_graph_ms': 226.7}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] warmup talker_graph: wall=5.151s captured={'talker_step_cap512_official': 88.8}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] warmup full_graph: wall=2.245s captured={'talker_step_cap512_official': 306.8}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] warmup hybrid: wall=2.931s captured={'predictor_graph_ms': 225.7}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 74661888, provided ptr: 000000041D140000 size: 29617152
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 74661888, provided ptr: 000000041D140000 size: 29672448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 186654720, provided ptr: 000000045E140000 size: 55408128
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 186654720, provided ptr: 000000045E140000 size: 55435776
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 373309440, provided ptr: 0000000467D40000 size: 107182848
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 373309440, provided ptr: 0000000467D40000 size: 107196672
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 559964160, provided ptr: 000000047CD40000 size: 160122368
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 559964160, provided ptr: 000000047CD40000 size: 160129280
+[abl] vd_short official seed101: wall=26.759s audio=17.36s ms/frame=123.31 replays=None eager_frames=None grows=None fb=None
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short lean_eager seed101: wall=26.526s audio=17.36s ms/frame=122.24 replays=0 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short static_eager seed101: wall=22.21s audio=17.36s ms/frame=102.35 replays=0 eager_frames=217 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short pred_graph seed101: wall=11.955s audio=17.36s ms/frame=55.09 replays=217 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short talker_graph seed101: wall=22.444s audio=17.36s ms/frame=103.43 replays=217 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short full_graph seed101: wall=8.67s audio=17.36s ms/frame=39.95 replays=217 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short hybrid seed101: wall=9.018s audio=17.36s ms/frame=41.56 replays=217 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 84295680, provided ptr: 000000045E140000 size: 32369664
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 84295680, provided ptr: 000000045E140000 size: 32424960
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 210739200, provided ptr: 0000000467D40000 size: 62289408
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 210739200, provided ptr: 0000000467D40000 size: 62317056
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 421478400, provided ptr: 000000046E540000 size: 120945408
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 421478400, provided ptr: 00000004A4340000 size: 120959232
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 632217600, provided ptr: 00000004B8B40000 size: 180766208
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 632217600, provided ptr: 00000004B8B40000 size: 180773120
+[abl] vd_tech official seed102: wall=29.525s audio=19.6s ms/frame=120.51 replays=None eager_frames=None grows=None fb=None
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech lean_eager seed102: wall=29.382s audio=19.6s ms/frame=119.93 replays=0 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech static_eager seed102: wall=24.569s audio=19.6s ms/frame=100.28 replays=0 eager_frames=245 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech pred_graph seed102: wall=13.468s audio=19.6s ms/frame=54.97 replays=245 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech talker_graph seed102: wall=25.0s audio=19.6s ms/frame=102.04 replays=245 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech full_graph seed102: wall=9.763s audio=19.6s ms/frame=39.85 replays=245 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech hybrid seed102: wall=9.741s audio=19.6s ms/frame=39.76 replays=245 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 69156864, provided ptr: 000000047F6AC000 size: 28044288
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 69156864, provided ptr: 000000047F6AC000 size: 28099584
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 172892160, provided ptr: 000000049F540000 size: 51475968
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 172892160, provided ptr: 000000049F540000 size: 51503616
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 345784320, provided ptr: 00000004C7940000 size: 99318528
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 345784320, provided ptr: 00000004C7940000 size: 99332352
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 518676480, provided ptr: 00000004C7940000 size: 148325888
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 518676480, provided ptr: 00000004C7940000 size: 148332800
+[abl] vd_short official seed102: wall=24.044s audio=16.08s ms/frame=119.62 replays=None eager_frames=None grows=None fb=None
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short lean_eager seed102: wall=24.709s audio=16.08s ms/frame=122.93 replays=0 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short static_eager seed102: wall=20.739s audio=16.08s ms/frame=103.18 replays=0 eager_frames=201 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short pred_graph seed102: wall=11.212s audio=16.08s ms/frame=55.78 replays=201 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short talker_graph seed102: wall=21.085s audio=16.08s ms/frame=104.9 replays=201 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short full_graph seed102: wall=8.022s audio=16.08s ms/frame=39.91 replays=201 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_short hybrid seed102: wall=8.0s audio=16.08s ms/frame=39.8 replays=201 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 82231296, provided ptr: 000000047ED40000 size: 31779840
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 82231296, provided ptr: 000000047ED40000 size: 31835136
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 205578240, provided ptr: 0000000477F40000 size: 60814848
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 205578240, provided ptr: 000000049F540000 size: 60842496
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 411156480, provided ptr: 00000004ADD40000 size: 117996288
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 411156480, provided ptr: 00000004ADD40000 size: 118010112
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 616734720, provided ptr: 00000004C7940000 size: 176342528
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 616734720, provided ptr: 00000004C7940000 size: 176349440
+[abl] vd_tech official seed103: wall=29.325s audio=19.12s ms/frame=122.7 replays=None eager_frames=None grows=None fb=None
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech lean_eager seed103: wall=28.691s audio=19.12s ms/frame=120.05 replays=0 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech static_eager seed103: wall=24.028s audio=19.12s ms/frame=100.54 replays=0 eager_frames=239 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech pred_graph seed103: wall=13.15s audio=19.12s ms/frame=55.02 replays=239 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech talker_graph seed103: wall=24.381s audio=19.12s ms/frame=102.01 replays=239 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech full_graph seed103: wall=9.513s audio=19.12s ms/frame=39.8 replays=239 eager_frames=0 grows=0 fb=[]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[abl] vd_tech hybrid seed103: wall=9.507s audio=19.12s ms/frame=39.78 replays=239 eager_frames=0 grows=0 fb=[]
+{
+ "all_exact": true,
+ "non_exact": []
+}
+{
+ "vd_short/official": {
+  "n": 2,
+  "wall_s_median": 25.401,
+  "ms_per_frame_median": 121.47,
+  "speedup_vs_B1_same_seed_median": 1.0
+ },
+ "vd_short/lean_eager": {
+  "n": 2,
+  "wall_s_median": 25.617,
+  "ms_per_frame_median": 122.59,
+  "speedup_vs_B1_same_seed_median": 0.991
+ },
+ "vd_short/static_eager": {
+  "n": 2,
+  "wall_s_median": 21.474,
+  "ms_per_frame_median": 102.77,
+  "speedup_vs_B1_same_seed_median": 1.182
+ },
+ "vd_short/pred_graph": {
+  "n": 2,
+  "wall_s_median": 11.584,
+  "ms_per_frame_median": 55.44,
+  "speedup_vs_B1_same_seed_median": 2.191
+ },
+ "vd_short/talker_graph": {
+  "n": 2,
+  "wall_s_median": 21.764,
+  "ms_per_frame_median": 104.17,
+  "speedup_vs_B1_same_seed_median": 1.166
+ },
+ "vd_short/full_graph": {
+  "n": 2,
+  "wall_s_median": 8.346,
+  "ms_per_frame_median": 39.93,
+  "speedup_vs_B1_same_seed_median": 3.042
+ },
+ "vd_short/hybrid": {
+  "n": 2,
+  "wall_s_median": 8.509,
+  "ms_per_frame_median": 40.68,
+  "speedup_vs_B1_same_seed_median": 2.986
+ },
+ "vd_tech/official": {
+  "n": 2,
+  "wall_s_median": 29.425,
+  "ms_per_frame_median": 121.61,
+  "speedup_vs_B1_same_seed_median": 1.0
+ },
+ "vd_tech/lean_eager": {
+  "n": 2,
+  "wall_s_median": 29.037,
+  "ms_per_frame_median": 119.99,
+  "speedup_vs_B1_same_seed_median": 1.013
+ },
+ "vd_tech/static_eager": {
+  "n": 2,
+  "wall_s_median": 24.298,
+  "ms_per_frame_median": 100.41,
+  "speedup_vs_B1_same_seed_median": 1.211
+ },
+ "vd_tech/pred_graph": {
+  "n": 2,
+  "wall_s_median": 13.309,
+  "ms_per_frame_median": 55.0,
+  "speedup_vs_B1_same_seed_median": 2.211
+ },
+ "vd_tech/talker_graph": {
+  "n": 2,
+  "wall_s_median": 24.691,
+  "ms_per_frame_median": 102.03,
+  "speedup_vs_B1_same_seed_median": 1.192
+ },
+ "vd_tech/full_graph": {
+  "n": 2,
+  "wall_s_median": 9.638,
+  "ms_per_frame_median": 39.83,
+  "speedup_vs_B1_same_seed_median": 3.053
+ },
+ "vd_tech/hybrid": {
+  "n": 2,
+  "wall_s_median": 9.624,
+  "ms_per_frame_median": 39.77,
+  "speedup_vs_B1_same_seed_median": 3.058
+ }
+}
+written C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.1-S\evidence\qts01_ablation_voice-design.json

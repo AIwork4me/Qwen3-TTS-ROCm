@@ -66,12 +66,18 @@ def main() -> int:
     L = ["| 模型 | 场景 | 后端 | n | 生成时间 s（中位 [95% CI]）| 音频 s | 实时倍率 | 相对 B1 加速 [95% CI] | ms/帧 | 峰值显存 GB（分配/保留）| 质量 Tier |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(table, key=lambda r: (r["model"], r["scenario"], ORDER.index(r["backend"]) if r["backend"] in ORDER else 9, r["attn"])):
-        name = ZN.get(r["backend"]) or ("B2 官方 (transformers eager)" if r["backend"] == "official" else r["backend"])
-        sp = f"{r['speedup_vs_B1']}× [{r['speedup_ci95'][0]}, {r['speedup_ci95'][1]}]" if r["speedup_vs_B1"] else ("—" if r["backend"] == "official" else "n/a")
+        # B1/B2 share backend=="official": the attention implementation decides the label
+        # (QGC02 §2 fix — the ZN lookup used to shadow the B2 branch)
+        name = ("B2 官方 (transformers eager)" if (r["backend"], r["attn"]) == ("official", "eager")
+                else ZN.get(r["backend"], r["backend"]))
+        spu = r.get("speedup_paired_median")
+        sp = (f"{spu}× " + (f"[{r['speedup_paired_ci95'][0]}, {r['speedup_paired_ci95'][1]}]" if r.get("speedup_paired_ci95") else "[N/A 单样本]")
+              if spu else ("—" if r["backend"] == "official" else "n/a"))
         tier = ("Tier S（同 seed tokens+PCM 逐位一致）" if r["bit_exact"] else
                 ("参考（B1 自身）" if (r["backend"], r["attn"]) == ("official", "sdpa_math") else
                  ("非精确（不同注意力算子序列），PENDING_HUMAN_REVIEW" if r["backend"] == "official" else "非精确，PENDING_HUMAN_REVIEW")))
-        L.append(f"| {r['model']} | {r['scenario']} | {name} | {r['n']} | {r['gen_s_median']} [{r['gen_s_ci95'][0]}, {r['gen_s_ci95'][1]}] | "
+        L.append(f"| {r['model']} | {r['scenario']} | {name} | {r['n']} | {r['gen_s_median']} "
+                 + (f"[{r['gen_s_ci95'][0]}, {r['gen_s_ci95'][1]}]" if r.get("gen_s_ci95") else "[N/A 单样本]") + " | "
                  f"{r['audio_s_median']} | {r['realtime_speed']}× | {sp} | {r['ms_per_frame_median']} | "
                  f"{r['vram_allocated_mb_max'] / 1024:.1f} / {r['vram_reserved_mb_max'] / 1024:.1f} | {tier} |")
     t131 = "\n".join(L)
@@ -96,12 +102,12 @@ def main() -> int:
                          f"L1（511 帧增长路径：官方 62.6 s → 图 21.3 s）。")
         elif not long_r.get("bit_exact") and long_r.get("compared_records"):
             speed.append(f"- **超长文本（{long_b['audio_s_median']} s 音频，kv≈3300–3800）**：官方 {long_b['gen_s_median']} s → 融合图 {long_r['gen_s_median']} s"
-                         f"（{long_r['speedup_vs_B1']}×，{long_r['realtime_speed']}× 实时），但**非逐位一致**（官方 2470 帧 vs 图 {long_r['frames_median']} 帧："
+                         f"（{long_r.get('speedup_paired_median') or long_r.get('speedup_ratio_of_medians')}×，{long_r['realtime_speed']}× 实时），但**非逐位一致**（官方 2470 帧 vs 图 {long_r['frames_median']} 帧："
                          "大 kv 下桶宽与精确长度的 MATH SDPA 归约顺序不同，ULP 差异累积）→ Tier B / 待人工听审。"
                          "严格无损模式默认 exact_max_cap=2048（超过即显式回退官方路径）；逐位一致的长文本证据见 L1（511 帧，官方 62.6 s → 图 21.3 s）。")
         else:
             speed.append(f"- **长文本（{long_b['audio_s_median']} s 音频）**：官方 {long_b['gen_s_median']} s → 融合图 {long_r['gen_s_median']} s"
-                         f"（{long_r['speedup_vs_B1']}×，{long_r['realtime_speed']}× 实时），逐位一致。")
+                         f"（{long_r.get('speedup_paired_median') or long_r.get('speedup_ratio_of_medians')}×，{long_r['realtime_speed']}× 实时），逐位一致。")
     if pg:
         speed.append(f"- **F2 仅 predictor 图：约 {pg[1]}× 加速**（{pg[0]:.1f} ms/帧），显存占用与官方几乎相同——显存受限时的安全选项。")
     if hy:

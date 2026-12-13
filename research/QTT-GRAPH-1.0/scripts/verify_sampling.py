@@ -205,15 +205,24 @@ def main() -> int:
     # ------------------------------------------------------------------ L2 explicit capacity limit
     rt_l = GraphRuntime(tts, "full_graph", buckets=(384, 512, 1024, 2048, 4096, 8192), initial_frames=16,
                         exact_max_cap=384)                        # bucket 384 holds ~116 frames < the ~197 this text
-    L2c, _, _, rL2 = gen("full_graph", rt_l, short, 301, frames=300)   # generates -> growth must raise UnsupportedGraph
-    A300_o, _, _, rA300 = gen("official", None, short, 301, frames=300)
+    L2c, L2w, _, rL2 = gen("full_graph", rt_l, short, 301, frames=300)   # generates -> growth must raise UnsupportedGraph
+    A300_o, A300w, _, rA300 = gen("official", None, short, 301, frames=300)
     res["tests"]["L2_capacity_limit_fallback"] = {
         "fallback_reasons": rt_l.stats["fallbacks"], "output_equals_official": same(L2c, A300_o),
         "grows_before_fallback": rt_l.stats["grows"], "graph_frames_before_fallback": rt_l.stats["graph_frames"],
         "frames": int(L2c.shape[0]), "complete": rL2["complete"], "wall_s": rL2["wall_s"], "official_wall_s": rA300["wall_s"],
+        "rng_restored": rt_l.stats.get("fallback_rng_restored", 0),
+        "pcm_equals_official": bool(np.asarray(L2w).shape == np.asarray(A300w).shape
+                                    and np.array_equal(np.asarray(L2w), np.asarray(A300w))),
+        "frames_equal_official": int(L2c.shape[0]) == int(A300_o.shape[0]),
+        "eos_in_codes_equal": rL2.get("eos_in_codes") == rA300.get("eos_in_codes"),
         "note": "the memory limit (exact_max_cap=384) forces a bucket the exact-attention graph may not use; the "
                 "runtime raises UnsupportedGraph at the growth point, records it and re-runs the WHOLE request on the "
-                "official path (cost: one official generation, the audio is complete and equal to the official one)"}
+                "official path (cost: one official generation, the audio is complete and equal to the official one). "
+                "L2 verdict (QTS03-6.1 fix): a PASS now REQUIRES fallback + accurate reason + codes AND PCM equality "
+                "+ complete output + identical completion semantics (frames/EOS). The r5 historical record with "
+                "output_equals_official=false was a FALSE PASS under the old gate — see "
+                "research/QTT-GRAPH-1.1-S/CORRECTIONS.md."}
     print("L2", json.dumps(res["tests"]["L2_capacity_limit_fallback"]), flush=True)
     res["tests"]["L3_completeness"] = {"generations": len(recs), "all_complete": all(r["complete"] for r in recs),
                                        "incomplete": [r for r in recs if not r["complete"]],
@@ -227,7 +236,13 @@ def main() -> int:
         "S6": all(v for k, v in res["tests"]["S6_hybrid_mode_switch"].items() if isinstance(v, bool)),
         "L1": res["tests"]["L1_growth_equals_single_bucket"]["growth_equals_official"]
               and res["tests"]["L1_growth_equals_single_bucket"]["single_bucket_equals_official"],
-        "L2": len(rt_l.stats["fallbacks"]) > 0 and rL2["complete"]}
+        "L2": (len(rt_l.stats["fallbacks"]) > 0
+               and all("exceeds the exact-attention graph limit" in f for f in rt_l.stats["fallbacks"])
+               and res["tests"]["L2_capacity_limit_fallback"]["output_equals_official"]
+               and res["tests"]["L2_capacity_limit_fallback"]["pcm_equals_official"]
+               and res["tests"]["L2_capacity_limit_fallback"]["frames_equal_official"]
+               and res["tests"]["L2_capacity_limit_fallback"]["eos_in_codes_equal"]
+               and rL2["complete"] and rA300["complete"])}
     res["verdicts"] = verdict
     save()
     print("VERDICTS:", json.dumps(verdict), flush=True)

@@ -1,0 +1,22 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "ts": "2026-12-13",
+ "predictor_graph_15steps": {
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\Desktop\\\\Qwen-TTS\\\\Qwen3-TTS-ROCm\\\\research\\\\QTT-GRAPH-1.1-S\\\\evidence\\\\qts06_pred_graph.dot'"
+ },
+ "fused_step_cap512": {
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\Desktop\\\\Qwen-TTS\\\\Qwen3-TTS-ROCm\\\\research\\\\QTT-GRAPH-1.1-S\\\\evidence\\\\qts06_fused_cap512.dot'"
+ },
+ "capture_ms": {
+  "predictor": {
+   "sample": 1136.9
+  },
+  "fused_cap512": 475.8
+ }
+}

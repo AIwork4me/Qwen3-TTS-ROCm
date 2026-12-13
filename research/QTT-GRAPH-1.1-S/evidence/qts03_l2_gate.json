@@ -1,0 +1,43 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "ts": "2026-12-13",
+ "scenario": "identical to evidence/r5 verify_sampling L2: full_graph, buckets=(384,512,...), initial_frames=16, exact_max_cap=384, text=casting_short_vd, seed 301, frames=300",
+ "strict_checks": {
+  "fallback_occurred": true,
+  "fallback_reason_accurate": true,
+  "fallback_reasons": [
+   "cache capacity 512 exceeds the exact-attention graph limit 384"
+  ],
+  "rng_restored": 1,
+  "graph_frames_before_fallback": 116,
+  "codes_bit_exact": true,
+  "pcm_bit_exact": true,
+  "sr_equal": true,
+  "frames_equal": true,
+  "eos_in_codes_equal": true,
+  "both_complete_natural": true,
+  "wall_s": {
+   "graph_with_fallback": 36.84,
+   "official": 23.01
+  },
+  "audio_s": {
+   "graph_with_fallback": 15.76,
+   "official": 15.76
+  },
+  "codes_sha256": {
+   "graph": "6cae252d3eda86fe086429ff5064418588119325271e80d190775b0e0455d469",
+   "official": "6cae252d3eda86fe086429ff5064418588119325271e80d190775b0e0455d469"
+  },
+  "pcm_sha256": {
+   "graph": "9fff2fc073427d9ac57a33d9b68d26dea97e950a494f59f439fa49315c2a76b1",
+   "official": "9fff2fc073427d9ac57a33d9b68d26dea97e950a494f59f439fa49315c2a76b1"
+  }
+ },
+ "verdict_L2_strict": true
+}

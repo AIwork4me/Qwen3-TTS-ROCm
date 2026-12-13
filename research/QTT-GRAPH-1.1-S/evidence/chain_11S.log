@@ -1,0 +1,27 @@
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py --model voice-design -> research/QTT-GRAPH-1.1-S/evidence/abl_vd.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/abl_vd.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py --model base -> research/QTT-GRAPH-1.1-S/evidence/abl_base.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/abl_base.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model voice-design --attn sdpa_math --backends official,full_graph --scenarios vd_short,vd_tech --reps 3 --tag q0 -> research/QTT-GRAPH-1.1-S/evidence/formal_vd_q0.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_vd_q0.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model voice-design --attn sdpa_math --backends official,full_graph --scenarios vd_short,vd_tech --reps 3 --tag q1 -> research/QTT-GRAPH-1.1-S/evidence/formal_vd_q1.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_vd_q1.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model voice-design --attn sdpa_math --backends official,full_graph --scenarios vd_short,vd_tech --reps 3 --tag q2 -> research/QTT-GRAPH-1.1-S/evidence/formal_vd_q2.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_vd_q2.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model voice-design --attn sdpa_math --backends official,full_graph --scenarios vd_short,vd_tech --reps 3 --tag q3 -> research/QTT-GRAPH-1.1-S/evidence/formal_vd_q3.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_vd_q3.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model voice-design --attn sdpa_math --backends official,full_graph --scenarios vd_short,vd_tech --reps 3 --tag q4 -> research/QTT-GRAPH-1.1-S/evidence/formal_vd_q4.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_vd_q4.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model base --attn sdpa_math --backends official,full_graph --scenarios base_short,base_tech --reps 3 --tag q0 -> research/QTT-GRAPH-1.1-S/evidence/formal_base_q0.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_base_q0.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model base --attn sdpa_math --backends official,full_graph --scenarios base_short,base_tech --reps 3 --tag q1 -> research/QTT-GRAPH-1.1-S/evidence/formal_base_q1.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_base_q1.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model base --attn sdpa_math --backends official,full_graph --scenarios base_short,base_tech --reps 3 --tag q2 -> research/QTT-GRAPH-1.1-S/evidence/formal_base_q2.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_base_q2.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model base --attn sdpa_math --backends official,full_graph --scenarios base_short,base_tech --reps 3 --tag q3 -> research/QTT-GRAPH-1.1-S/evidence/formal_base_q3.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_base_q3.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.0/scripts/bench_h2h.py --model base --attn sdpa_math --backends official,full_graph --scenarios base_short,base_tech --reps 3 --tag q4 -> research/QTT-GRAPH-1.1-S/evidence/formal_base_q4.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/formal_base_q4.log
+[chain] RUN: .venv/Scripts/python.exe -I research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py -> research/QTT-GRAPH-1.1-S/evidence/qts03_l2_gate.log
+[chain] OK (15): research/QTT-GRAPH-1.1-S/evidence/qts03_l2_gate.log
+[chain] ALL STEPS ATTEMPTED

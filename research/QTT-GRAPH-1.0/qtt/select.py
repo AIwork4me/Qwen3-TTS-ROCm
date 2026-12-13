@@ -47,18 +47,22 @@ DISABLED = {                               # present in the code base, NOT quali
 
 def platform_info() -> dict[str, Any]:
     import transformers
-    import qwen_tts
+    from importlib.metadata import version as _dist_version
     p = torch.cuda.get_device_properties(0) if torch.cuda.is_available() else None
-    return {"gfx": getattr(p, "gcnArchName", "") or "", "gpu": p.name if p else "",
+    try:
+        qwen_tts_version = _dist_version("qwen-tts")
+    except Exception:  # noqa: BLE001 - distribution metadata missing -> explicit empty, never a guess
+        qwen_tts_version = ""
+    return {"gfx": (getattr(p, "gcnArchName", "") or "").split(":")[0], "gpu": p.name if p else "",
             "torch": torch.__version__, "hip": torch.version.hip or "",
-            "transformers": transformers.__version__, "qwen_tts": getattr(qwen_tts, "__version__", "")}
+            "transformers": transformers.__version__, "qwen_tts": qwen_tts_version}
 
 
 def verification(info: Optional[dict] = None) -> dict[str, Any]:
     """Which parts of the verified platform fingerprint does this machine match?"""
     info = info or platform_info()
     diff = {k: {"verified": v, "here": info.get(k)} for k, v in VERIFIED_PLATFORM.items() if info.get(k) != v}
-    return {"verified_platform": all(not diff.values()), "mismatch": diff, "info": info}
+    return {"verified_platform": not diff, "mismatch": diff, "info": info}
 
 
 class Selection:
@@ -71,8 +75,13 @@ class Selection:
 
 
 @contextlib.contextmanager
-def graph_backend(tts, backend: str = "auto", **runtime_kw):
-    """Install the selected backend on ONE loaded `tts` instance for the duration of the block."""
+def graph_backend(tts, backend: str = "auto", *, research: bool = False, **runtime_kw):
+    """Install the selected backend on ONE loaded `tts` instance for the duration of the block.
+
+    Platform gating (QGC12): graph backends — explicit OR auto — are only installed on the
+    VERIFIED platform. On any other platform an explicit graph request is refused with
+    UnsupportedPlatform (fall back by catching it, or pass research=True in a research
+    context to run unverified graphs on purpose; the reason string records that it did)."""
     if backend not in ("auto", "official", *QUALIFIED):
         raise ValueError(f"backend must be one of ('auto', 'official', {', '.join(QUALIFIED)}), got {backend!r}")
     info = platform_info()
@@ -85,11 +94,24 @@ def graph_backend(tts, backend: str = "auto", **runtime_kw):
             + " -> official path (re-verify on this platform first, see gfx1151 guide)"
     else:
         reason = "explicitly requested" if backend in QUALIFIED else "explicitly requested official path"
+    if backend in QUALIFIED and not ver["verified_platform"]:
+        if not research:
+            raise UnsupportedPlatform(
+                f"{backend} refused on unverified platform: "
+                + ", ".join(f"{k}={v['here']} (verified: {v['verified']})" for k, v in ver["mismatch"].items())
+                + ". Qualify this platform first (gfx1151 guide, DELIVERABLES_R1 §5); "
+                  "research=True overrides in a research context.")
+        reason = "RESEARCH OVERRIDE on UNVERIFIED platform " + ", ".join(
+            f"{k}={v['here']} (verified: {v['verified']})" for k, v in ver["mismatch"].items())
     ensure_runnable_attention()
     rt = None
     if backend in QUALIFIED:
         rt = GraphRuntime(tts, QUALIFIED[backend]["runtime"], **runtime_kw)
-        rt.install()
+        try:
+            rt.install()
+        except BaseException:                     # never leave half-installed patches behind
+            rt.remove()
+            raise
     try:
         yield Selection(backend, rt, reason, info)
     finally:
@@ -97,5 +119,10 @@ def graph_backend(tts, backend: str = "auto", **runtime_kw):
             rt.remove()
 
 
+class UnsupportedPlatform(Exception):
+    """Raised when a graph backend was requested (explicitly or via research override) on a
+    platform whose fingerprint does not match the verified one (QGC12 admission rule)."""
+
+
 __all__ = ["graph_backend", "platform_info", "verification", "VERIFIED_PLATFORM", "QUALIFIED", "DISABLED",
-           "Selection", "UnsupportedGraph"]
+           "Selection", "UnsupportedGraph", "UnsupportedPlatform"]

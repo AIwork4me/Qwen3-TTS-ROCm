@@ -1,0 +1,911 @@
+{
+ "schema": "qtt-graph-1.1-S/formal-summary/1.0",
+ "prereg": "research/QTT-GRAPH-1.1-S/configs/prereg_formal_11S.json",
+ "admitted_records": 115,
+ "excluded": [
+  {
+   "run": "q0/base/base_tech/seed202",
+   "reason": "capture inside the formal record (cold); excluded from warm stats"
+  },
+  {
+   "run": "q1/base/base_tech/seed202",
+   "reason": "capture inside the formal record (cold); excluded from warm stats"
+  },
+  {
+   "run": "q2/base/base_tech/seed202",
+   "reason": "capture inside the formal record (cold); excluded from warm stats"
+  },
+  {
+   "run": "q3/base/base_tech/seed202",
+   "reason": "capture inside the formal record (cold); excluded from warm stats"
+  },
+  {
+   "run": "q4/base/base_tech/seed202",
+   "reason": "capture inside the formal record (cold); excluded from warm stats"
+  }
+ ],
+ "cold_capture_costs": {
+  "voice-design/full_graph": [
+   {
+    "tag": "q0",
+    "capture_ms": {
+     "talker_step_cap512_official": 343.2
+    },
+    "total_ms": 343.2
+   },
+   {
+    "tag": "q1",
+    "capture_ms": {
+     "talker_step_cap512_official": 336.4
+    },
+    "total_ms": 336.4
+   },
+   {
+    "tag": "q2",
+    "capture_ms": {
+     "talker_step_cap512_official": 357.3
+    },
+    "total_ms": 357.3
+   },
+   {
+    "tag": "q3",
+    "capture_ms": {
+     "talker_step_cap512_official": 421.1
+    },
+    "total_ms": 421.1
+   },
+   {
+    "tag": "q4",
+    "capture_ms": {
+     "talker_step_cap512_official": 335.8
+    },
+    "total_ms": 335.8
+   }
+  ],
+  "base/full_graph": [
+   {
+    "tag": "q0",
+    "capture_ms": {
+     "talker_step_cap512_official": 335.3
+    },
+    "total_ms": 335.3
+   },
+   {
+    "tag": "q1",
+    "capture_ms": {
+     "talker_step_cap512_official": 337.4
+    },
+    "total_ms": 337.4
+   },
+   {
+    "tag": "q2",
+    "capture_ms": {
+     "talker_step_cap512_official": 343.9
+    },
+    "total_ms": 343.9
+   },
+   {
+    "tag": "q3",
+    "capture_ms": {
+     "talker_step_cap512_official": 336.0
+    },
+    "total_ms": 336.0
+   },
+   {
+    "tag": "q4",
+    "capture_ms": {
+     "talker_step_cap512_official": 336.0
+    },
+    "total_ms": 336.0
+   }
+  ]
+ },
+ "scenarios": {
+  "vd_short": {
+   "model": "voice-design",
+   "pairs": 15,
+   "b1_gen_s_median": 24.85,
+   "f4_gen_s_median": 8.26,
+   "audio_s_median": 16.08,
+   "realtime_speed_median": 1.9747,
+   "rtf_median": 0.5064,
+   "generated_frames_median": 201,
+   "speedup_paired_median": 2.958,
+   "speedup_paired_ci95": [
+    2.9048,
+    3.0443
+   ],
+   "speedup_cluster_ci95": [
+    2.9062,
+    3.0144
+   ],
+   "speedup_p95_of_pairs": 3.1023,
+   "speedup_min_of_pairs": 1.4717,
+   "pair_ratios": [
+    2.9048,
+    3.0465,
+    2.958,
+    2.9062,
+    2.8689,
+    1.4717,
+    2.999,
+    3.0827,
+    2.9526,
+    3.0443,
+    2.4423,
+    3.148,
+    3.0144,
+    2.9221,
+    2.9637
+   ],
+   "per_process_median": {
+    "q0": 2.958,
+    "q1": 2.8689,
+    "q2": 2.999,
+    "q3": 3.0443,
+    "q4": 2.9637
+   },
+   "bit_exact_all": true,
+   "bit_exact_detail": [
+    {
+     "seed": 101,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 101,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 101,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 101,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 101,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    }
+   ],
+   "peak_vram_f4": {
+    "allocated_mb": 4815.6,
+    "reserved_mb": 5064.0
+   }
+  },
+  "vd_tech": {
+   "model": "voice-design",
+   "pairs": 15,
+   "b1_gen_s_median": 29.671,
+   "f4_gen_s_median": 9.894,
+   "audio_s_median": 19.6,
+   "realtime_speed_median": 1.9797,
+   "rtf_median": 0.5051,
+   "generated_frames_median": 245,
+   "speedup_paired_median": 2.9493,
+   "speedup_paired_ci95": [
+    2.9043,
+    2.9989
+   ],
+   "speedup_cluster_ci95": [
+    2.9129,
+    2.9989
+   ],
+   "speedup_p95_of_pairs": 3.2999,
+   "speedup_min_of_pairs": 2.2407,
+   "pair_ratios": [
+    3.034,
+    2.9813,
+    2.9152,
+    2.9493,
+    2.802,
+    3.6993,
+    2.5638,
+    3.1287,
+    2.2407,
+    2.9043,
+    2.9989,
+    3.0159,
+    2.9451,
+    2.9803,
+    2.9129
+   ],
+   "per_process_median": {
+    "q0": 2.9813,
+    "q1": 2.9493,
+    "q2": 2.5638,
+    "q3": 2.9989,
+    "q4": 2.9451
+   },
+   "bit_exact_all": true,
+   "bit_exact_detail": [
+    {
+     "seed": 102,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 104,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 104,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 104,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 104,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 102,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 103,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 104,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    }
+   ],
+   "peak_vram_f4": {
+    "allocated_mb": 4882.4,
+    "reserved_mb": 5336.0
+   }
+  },
+  "base_short": {
+   "model": "base",
+   "pairs": 15,
+   "b1_gen_s_median": 25.638,
+   "f4_gen_s_median": 8.701,
+   "audio_s_median": 17.12,
+   "realtime_speed_median": 1.9717,
+   "rtf_median": 0.5072,
+   "generated_frames_median": 431,
+   "speedup_paired_median": 2.922,
+   "speedup_paired_ci95": [
+    2.9008,
+    2.9357
+   ],
+   "speedup_cluster_ci95": [
+    2.9187,
+    2.9355
+   ],
+   "speedup_p95_of_pairs": 3.0773,
+   "speedup_min_of_pairs": 2.653,
+   "pair_ratios": [
+    2.922,
+    2.8939,
+    3.2828,
+    2.9187,
+    2.9085,
+    2.9424,
+    2.9355,
+    2.9008,
+    2.9506,
+    2.9263,
+    2.8764,
+    2.92,
+    2.9292,
+    2.9892,
+    2.653
+   ],
+   "per_process_median": {
+    "q0": 2.922,
+    "q1": 2.9187,
+    "q2": 2.9355,
+    "q3": 2.92,
+    "q4": 2.9292
+   },
+   "bit_exact_all": true,
+   "bit_exact_detail": [
+    {
+     "seed": 201,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 202,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 201,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 202,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 201,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 202,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 201,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 202,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 201,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 202,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    }
+   ],
+   "peak_vram_f4": {
+    "allocated_mb": 5290.5,
+    "reserved_mb": 5800.0
+   }
+  },
+  "base_tech": {
+   "model": "base",
+   "pairs": 10,
+   "b1_gen_s_median": 62.423,
+   "f4_gen_s_median": 21.422,
+   "audio_s_median": 41.64,
+   "realtime_speed_median": 1.9566,
+   "rtf_median": 0.5111,
+   "generated_frames_median": 737,
+   "speedup_paired_median": 2.8945,
+   "speedup_paired_ci95": [
+    2.8435,
+    2.9204
+   ],
+   "speedup_cluster_ci95": [
+    2.7991,
+    2.9101
+   ],
+   "speedup_p95_of_pairs": 3.0097,
+   "speedup_min_of_pairs": 2.5081,
+   "pair_ratios": [
+    2.8999,
+    3.0779,
+    2.9062,
+    2.8891,
+    2.9262,
+    2.888,
+    2.9204,
+    2.8762,
+    2.5081,
+    2.7991
+   ],
+   "per_process_median": {
+    "q0": 2.9889,
+    "q1": 2.8977,
+    "q2": 2.9071,
+    "q3": 2.8983,
+    "q4": 2.6536
+   },
+   "bit_exact_all": true,
+   "bit_exact_detail": [
+    {
+     "seed": 203,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 204,
+     "tag": "q0",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 204,
+     "tag": "q1",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 204,
+     "tag": "q2",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 204,
+     "tag": "q3",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 203,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    },
+    {
+     "seed": 204,
+     "tag": "q4",
+     "codes": true,
+     "pcm": true,
+     "frames": true,
+     "sr": true,
+     "complete": true,
+     "eos": true
+    }
+   ],
+   "peak_vram_f4": {
+    "allocated_mb": 5350.8,
+    "reserved_mb": 6158.0
+   }
+  }
+ },
+ "cross_process_b1_identity": {
+  "vd_short": {
+   "101": {
+    "identical_across_processes": true
+   },
+   "102": {
+    "identical_across_processes": true
+   },
+   "103": {
+    "identical_across_processes": true
+   }
+  },
+  "vd_tech": {
+   "102": {
+    "identical_across_processes": true
+   },
+   "103": {
+    "identical_across_processes": true
+   },
+   "104": {
+    "identical_across_processes": true
+   }
+  },
+  "base_short": {
+   "201": {
+    "identical_across_processes": true
+   },
+   "202": {
+    "identical_across_processes": true
+   },
+   "203": {
+    "identical_across_processes": true
+   }
+  },
+  "base_tech": {
+   "202": {
+    "identical_across_processes": true
+   },
+   "203": {
+    "identical_across_processes": true
+   },
+   "204": {
+    "identical_across_processes": true
+   }
+  }
+ },
+ "primary": {
+  "geomean_vd_short_vd_tech_paired": 2.9536,
+  "target_ge_3.00x": false,
+  "claim": "target_not_reached",
+  "ci_rule": "CI95 lower bounds: [[2.9048, 3.0443], [2.9043, 2.9989]]",
+  "correctness_all_bit_exact": true
+ }
+}
