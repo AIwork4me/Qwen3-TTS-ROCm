@@ -1,0 +1,88 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "X_h2loop_plus_pred_graph_wrapper": {
+  "equal_official": [
+   true,
+   7
+  ],
+  "pred_cfg": {
+   "('sdpa', (('do_sample', True), ('max_new_tokens', 15), ('output_hidden_states', True), ('return_dict_in_generate', True), ('temperature', 0.9), ('top_k', 50), ('top_p', 1.0)))": {
+    "do_sample": true,
+    "temperature": 0.9,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "h2_stats": {
+   "replays": 7,
+   "lean_frames": 0
+  }
+ },
+ "Y_lean_full_graph": {
+  "equal_official": [
+   false,
+   3
+  ],
+  "pred_cfg": {
+   "('sdpa', (('do_sample', True), ('max_new_tokens', 15), ('output_hidden_states', True), ('return_dict_in_generate', True), ('temperature', 0.9), ('top_k', 50), ('top_p', 1.0)))": {
+    "do_sample": true,
+    "temperature": 0.9,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "stats": {
+   "replays": 14,
+   "graph_frames": 7,
+   "grows": 0
+  },
+  "pred_keys": [
+   [
+    "sample"
+   ]
+  ]
+ },
+ "Z_pred_replay_vs_eager_traced_input": {
+  "equal": true,
+  "eager": [
+   1234,
+   135,
+   1172,
+   1884,
+   1852,
+   1820,
+   589,
+   157,
+   661,
+   357,
+   16,
+   1177,
+   1942,
+   932,
+   237
+  ],
+  "graph": [
+   1234,
+   135,
+   1172,
+   1884,
+   1852,
+   1820,
+   589,
+   157,
+   661,
+   357,
+   16,
+   1177,
+   1942,
+   932,
+   237
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "captured_A_then_S": {
+  "A_then_S": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "S_then_A": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "A_only": {
+   "equal_eager": true,
+   "match": 16
+  }
+ },
+ "captured_S_then_A": {
+  "A_then_S": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "S_then_A": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "A_only": {
+   "equal_eager": true,
+   "match": 16
+  }
+ },
+ "control_A_single_graph_vs_S1_never_replayed": {
+  "A_then_S": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "S_then_A": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "A_only": {
+   "equal_eager": true,
+   "match": 16
+  }
+ },
+ "with_token0_draw_before_A_then_S": {
+  "A_then_S": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "S_then_A": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "A_only": {
+   "equal_eager": true,
+   "match": 16
+  }
+ },
+ "with_token0_draw_before_A_single": {
+  "A_then_S": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "S_then_A": {
+   "equal_eager": true,
+   "match": 16
+  },
+  "A_only": {
+   "equal_eager": true,
+   "match": 16
+  }
+ }
+}

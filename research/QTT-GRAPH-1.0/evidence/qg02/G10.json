@@ -1,0 +1,17 @@
+{
+  "test": "G10",
+  "status": "FAIL",
+  "ts": "2026-12-13T10:24:44",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "device": "AMD Radeon RX 7900 XTX",
+  "window_overlap_size": 17,
+  "eager_distinct_of_50": 33,
+  "same_seed_same_stream": true,
+  "diff_seed_diff_stream": true,
+  "mem": {
+    "alloc_mb": 0.0,
+    "reserved_mb": 6.0,
+    "max_alloc_mb": 0.0
+  }
+}

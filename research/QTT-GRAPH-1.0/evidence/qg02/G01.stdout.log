@@ -1,0 +1,17 @@
+{
+  "test": "G01",
+  "status": "PASS",
+  "ts": "2026-12-13T10:15:54",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "device": "AMD Radeon RX 7900 XTX",
+  "replays": 1000,
+  "bit_exact_replays": 5,
+  "alt_input_mismatches": 0,
+  "ms_per_replay": 0.3101,
+  "mem": {
+    "alloc_mb": 128.0,
+    "reserved_mb": 258.0,
+    "max_alloc_mb": 192.0
+  }
+}

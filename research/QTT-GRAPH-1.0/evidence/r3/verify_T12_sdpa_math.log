@@ -1,0 +1,16 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 26664960, provided ptr: 00000003FAD72600 size: 9696768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 26664960, provided ptr: 00000003FAD72600 size: 9724416
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 53329920, provided ptr: 00000003FB4B4C00 size: 15760128
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 53329920, provided ptr: 00000003FB4B4C00 size: 15773952
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 79994880, provided ptr: 0000000426D40000 size: 22988288
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 79994880, provided ptr: 0000000426D40000 size: 22995200
+==== T1_pred_eager_replica_vs_official ====
+C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.0\scripts\verify_graph.py:67: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at B:\src\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  return {"bit_exact": bool(torch.equal(c, r)), "max_abs": round(float(d.max()), 5),
+{"status": "OK", "frames": 31, "bit_exact_frames": 31, "bit_exact_steps": 465, "total_steps": 465, "max_abs_over_all": 0.0, "capture_ms": 0.0, "mem_before": {"alloc_mb": 4187.8, "peak_reserved_mb": 4338.0, "device_free_mb": 19809.9}, "mem_after": {"alloc_mb": 4204.4, "peak_reserved_mb": 4338.0, "device_free_mb": 19809.9}, "detail": [{"frame": 0, "tokens_forced_ok": true, "bit_exact_steps": 15, "max_abs": 0.0}, {"frame": 1, "tokens_forced_ok": true, "bit_exact_steps": 15, "max_abs": 0.0}, {"frame": 2, "tokens_forced_ok": true, "bit_exact_steps": 15, "max_abs": 0.0}, {"frame": 3, "tokens_forced_ok": true, "bit_exact_steps": 15, "max_abs": 0.0}], "elapsed_s": 2.99, "mem": {"alloc_mb": 4187.7, "peak_reserved_mb": 4338.0, "device_free_mb": 19809.9}}
+==== T2_pred_graph_vs_official ====
+{"status": "OK", "frames": 31, "bit_exact_frames": 31, "bit_exact_steps": 465, "total_steps": 465, "max_abs_over_all": 0.0, "capture_ms": 271.4, "mem_before": {"alloc_mb": 4187.8, "peak_reserved_mb": 4338.0, "device_free_mb": 19809.9}, "mem_after": {"alloc_mb": 4389.1, "peak_reserved_mb": 4514.0, "device_free_mb": 19545.6}, "detail": [{"frame": 0, "tokens_forced_ok": true, "bit_exact_steps": 15, "max_abs": 0.0}, {"frame": 1, "tokens_forced_ok": true, "bit_exact_steps": 15, "max_abs": 0.0}, {"frame": 2, "tokens_forced_ok": true, "bit_exact_steps": 15, "max_abs": 0.0}, {"frame": 3, "tokens_forced_ok": true, "bit_exact_steps": 15, "max_abs": 0.0}], "elapsed_s": 1.36, "mem": {"alloc_mb": 4263.7, "peak_reserved_mb": 4514.0, "device_free_mb": 19545.6}}
+VERDICTS: {"T3_pred_ingraph_rng": "OK", "T9_microbench": "OK", "T5_talker_step_exact_len": "OK", "T6_talker_step_bucket_effect": "OK", "T4_lean_eager_vs_official": "OK", "T7_talker_rollout_tf": "OK", "T1_pred_eager_replica_vs_official": "OK", "T2_pred_graph_vs_official": "OK"}
+exit=15

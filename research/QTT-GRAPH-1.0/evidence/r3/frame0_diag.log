@@ -1,0 +1,15 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 5160960, provided ptr: 00000028F3080000 size: 1997568
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 5160960, provided ptr: 00000028F3080000 size: 2011392
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 7741440, provided ptr: 00000028FA28C000 size: 2344448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 7741440, provided ptr: 00000028FA28C000 size: 2351360
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Traceback (most recent call last):
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.0\scripts\diag_frame0.py", line 67, in <module>
+    hard_exit(main())
+              ^^^^^^
+  File "C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.0\scripts\diag_frame0.py", line 48, in main
+    last = rn.pred.out_buf.cpu()                       # predictor tokens of the LAST frame
+           ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'out_buf'
+exit=1

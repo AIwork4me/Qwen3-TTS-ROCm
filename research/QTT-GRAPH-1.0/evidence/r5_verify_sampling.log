@@ -1,0 +1,676 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 32686080, provided ptr: 00000003FB35C000 size: 17624064
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 32686080, provided ptr: 00000003FB364400 size: 17679360
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 81715200, provided ptr: 0000000418140000 size: 25425408
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 81715200, provided ptr: 0000000418140000 size: 25453056
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 163430400, provided ptr: 000000041F3F0000 size: 47217408
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 163430400, provided ptr: 000000041C5F0000 size: 47231232
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 245145600, provided ptr: 00000004265F0000 size: 70174208
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 245145600, provided ptr: 00000004265F0000 size: 70181120
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+S1 pred_graph {"A_equals_official": true, "A_reproducible_after_other_request": true, "B_equals_official": true, "C_equals_official": true, "diff_seed_diff_output": true, "A_vs_C_cb0_agreement": 0.0737, "graph_frames_A1": 95, "graph_frames_A2": 95, "fallbacks": []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+S1 talker_graph {"A_equals_official": true, "A_reproducible_after_other_request": true, "B_equals_official": true, "C_equals_official": true, "diff_seed_diff_output": true, "A_vs_C_cb0_agreement": 0.0737, "graph_frames_A1": 95, "graph_frames_A2": 95, "fallbacks": []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+S1 full_graph {"A_equals_official": true, "A_reproducible_after_other_request": true, "B_equals_official": true, "C_equals_official": true, "diff_seed_diff_output": true, "A_vs_C_cb0_agreement": 0.0737, "graph_frames_A1": 95, "graph_frames_A2": 95, "fallbacks": []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+S1 hybrid {"A_equals_official": true, "A_reproducible_after_other_request": true, "B_equals_official": true, "C_equals_official": true, "diff_seed_diff_output": true, "A_vs_C_cb0_agreement": 0.0737, "graph_frames_A1": 95, "graph_frames_A2": 95, "fallbacks": []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+S3 {"diff_description_diff_output": true, "graph_equals_official": true, "cb0_agreement_V1_vs_V2": 0.0105, "f0_median_V1_official": 175.4, "f0_median_V2_official": 336.4, "audio_seconds": [7.6, 7.6]}
+S4 {"talker_temperature_0.7_diff_output": true, "talker_temperature_0.7_graph_equals_official": true, "graph_runtime_cache_holds_both_configs": true, "changed_params_graph_equals_official": true, "tiny_subtalker_diff_output": true, "tiny_talker_temperature_seeds_diverge_at_frame": 2, "default_temperature_seeds_diverge_at_frame": 1, "tiny_subtalker_cb0_seeds_diverge_at_frame": 3, "tiny_subtalker_predictor_tokens_equal_fraction": 0.0218, "predictor_graph_cache_entries": 2, "predictor_configs": [[0.01, 50, true], [0.9, 50, true]]}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 00000003FA81E400 size: 12905472
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 00000003FA830400 size: 12960768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 00000003FBC08A00 size: 13628928
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 00000003FBC0E600 size: 13656576
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 00000004573F0000 size: 23624448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 00000004573F0000 size: 23638272
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 000000047F8F0000 size: 34784768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 000000047F8F0000 size: 34791680
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+S6 {"decisions": [{"l0": 268, "cap": 512, "max_frames": 47, "fused": false}, {"l0": 268, "cap": 512, "max_frames": 95, "fused": true}, {"l0": 268, "cap": 512, "max_frames": 47, "fused": true}], "pred_only_equals_official": true, "fused_equals_official": true, "pred_only_after_fused_equals_official": true, "fallbacks": [], "replays": 189}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 103219200, provided ptr: 000000042E9F0000 size: 37776384
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 103219200, provided ptr: 000000042E9F0000 size: 37831680
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 258048000, provided ptr: 0000000492FF0000 size: 75806208
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 258048000, provided ptr: 0000000492FF0000 size: 75833856
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 516096000, provided ptr: 00000004A07F0000 size: 147979008
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 516096000, provided ptr: 00000004A07F0000 size: 147992832
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 774144000, provided ptr: 00000004BD3F0000 size: 221316608
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 774144000, provided ptr: 00000004A95F0000 size: 221323520
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 81199104, provided ptr: 0000000471BF0000 size: 31484928
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 81199104, provided ptr: 0000000471BF0000 size: 31540224
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 202997760, provided ptr: 0000000492FF0000 size: 60077568
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 202997760, provided ptr: 0000000492FF0000 size: 60105216
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 405995520, provided ptr: 00000004A95F0000 size: 116521728
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 405995520, provided ptr: 00000004979F0000 size: 116535552
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 608993280, provided ptr: 00000004CA7F0000 size: 174130688
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 608993280, provided ptr: 00000004CA7F0000 size: 174137600
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+L1 {"growth_equals_official": true, "single_bucket_equals_official": true, "frames": 511, "audio_s": 40.88, "natural_end": false, "grows_growth_policy": 3, "grows_single_bucket": 0, "l0": 367, "buckets_captured_growth": ["cap1024", "cap512", "cap640", "cap768"], "buckets_captured_single": ["cap1024"], "capture_ms_growth": {"talker_step_cap512_official": 279.0, "talker_step_cap640_official": 330.0, "talker_step_cap768_official": 274.1, "talker_step_cap1024_official": 280.9}, "capture_ms_single": {"talker_step_cap1024_official": 283.6}, "wall_s": {"official": 62.198, "growth": 21.345, "single_bucket": 20.702}}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{192, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{192, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{384, 1024}
+b_grid_desc_n_bk_container_{1024, 1024}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{384, 1024}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+a_grid_desc_m_ak_container_{768, 3072}
+b_grid_desc_n_bk_container_{768, 3072}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{768, 768}
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 63307776, provided ptr: 00000004F99F0000 size: 26373120
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 63307776, provided ptr: 00000004F99F0000 size: 26428416
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+a_grid_desc_m_ak_container_{5952, 1536}
+b_grid_desc_n_bk_container_{384, 1536}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{5952, 384}
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 158269440, provided ptr: 000000042E9F0000 size: 47298048
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 158269440, provided ptr: 000000042E9F0000 size: 47325696
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+a_grid_desc_m_ak_container_{29504, 768}
+b_grid_desc_n_bk_container_{192, 768}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{29504, 192}
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 316538880, provided ptr: 00000005097F0000 size: 90962688
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 316538880, provided ptr: 00000004CA7F0000 size: 90976512
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+a_grid_desc_m_ak_container_{117824, 384}
+b_grid_desc_n_bk_container_{128, 384}
+e_grid_desc_mblock_mperblock_nblock_nperblock_container_{117824, 128}
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 474808320, provided ptr: 00000004BD3F0000 size: 135792128
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 474808320, provided ptr: 00000004BD3F0000 size: 135799040
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 67780608, provided ptr: 00000004F99F0000 size: 27651072
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 67780608, provided ptr: 00000004F99F0000 size: 27706368
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 169451520, provided ptr: 000000042E9F0000 size: 50492928
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 169451520, provided ptr: 000000042E9F0000 size: 50520576
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 338903040, provided ptr: 00000004CA7F0000 size: 97352448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 338903040, provided ptr: 00000004CA7F0000 size: 97366272
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 508354560, provided ptr: 00000004BD3F0000 size: 145376768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 508354560, provided ptr: 00000004A95F0000 size: 145383680
+L2 {"fallback_reasons": ["cache capacity 512 exceeds the exact-attention graph limit 384"], "output_equals_official": false, "grows_before_fallback": 0, "graph_frames_before_fallback": 116, "frames": 184, "complete": true, "wall_s": 30.583, "official_wall_s": 24.074, "note": "the memory limit (exact_max_cap=384) forces a bucket the exact-attention graph may not use; the runtime raises UnsupportedGraph at the growth point, records it and re-runs the WHOLE request on the official path (cost: one official generation, the audio is complete and equal to the official one)"}
+VERDICTS: {"S1_S2": true, "S3": true, "S4": true, "S6": true, "L1": true, "L2": true}
+exit=15

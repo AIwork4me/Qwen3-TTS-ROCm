@@ -1,0 +1,12 @@
+{
+ "id": "R5-R6-SAMPLING-001",
+ "phase": "R5",
+ "title": "Sampling/RNG closure and long-form bucket behaviour of the graph runtime on the real model (seed reproducibility, parameter changes, no repeated window, hybrid mode switching, growth == single bucket, explicit capacity fallback)",
+ "status": "COMPLETED",
+ "evidence": "research/QTT-GRAPH-1.0/evidence/r5/verify_sampling.json; research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+ "notes": "VoiceDesign 1.7B real weights, F01 V4.0 description + dictionary-converted texts, sdpa impl with MATH backend, exact (official) attention inside the step graphs. VERDICTS all true after two test-design corrections: S1/S2 every graph backend reproduces the official output for the same seed, stays reproducible after serving a different request in between (graph reset verified), different seed -> different output (cb0 agreement ~0.07); S3 a different voice description changes the output and the graph still equals the official run for that description (F0 median 175.4 Hz -> 336.4 Hz between the two voices); S4 changed sampling parameters are honoured (talker temperature 0.7 -> different output, graph == official; predictor temperature 0.01 -> different output, graph == official; runtime holds two predictor graph configs keyed by parameters - no stale-config reuse); S5 no repeated random window (longest common cb0 runs are short, context-dependent); S6 hybrid switches pred-only -> fused -> pred-only within one runtime and every mode equals the official output. R6: L1 growth path (buckets 512->640->768->1024, 3 grows, 511 frames, 40.9 s audio) is BIT-IDENTICAL to the single-bucket path and to the official path (official 62.6 s -> graph 21.3 s); L2 with exact_max_cap=384 the runtime raises UnsupportedGraph at the growth point, records the reason and re-runs the WHOLE request on the official path - the audio is complete and equal to the official one. Earlier false verdicts were test-design errors (near-tie deterministic criterion; scenarios whose audio ended before the bucket was exhausted), documented in the ledger, not runtime behaviour. GREEDY decoding was NOT used anywhere; it is explicitly routed to the official path (unverified with graphs).",
+ "extra": {
+  "verdicts": "S1_S2, S3, S4, S6, L1, L2 all true (final run)",
+  "long_form": "511 frames: official 62.6 s -> growth 21.3 s / single-bucket 20.7 s, bit-identical codes"
+ }
+}

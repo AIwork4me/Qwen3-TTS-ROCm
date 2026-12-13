@@ -1,0 +1,432 @@
+{
+ "generated": "2026-12-13T18:13:46",
+ "supersedes": "evidence/qg02/qg02_matrix.json (historical, synthetic)",
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign (real weights)",
+ "items": {
+  "G01_basic_graph_replay": {
+   "title": "basic ops inside a HIP graph: replay exactness, alternating inputs",
+   "classification": "PASS",
+   "historical": null,
+   "evidence": {
+    "predictor_graph_vs_eager_bit_exact_steps": [
+     465,
+     465
+    ],
+    "talker_step_graph_equals_eager_all_buckets": true,
+    "micro_mask_leak_graph_replay_equal": {
+     "qtt_gqa": true,
+     "eager": true,
+     "sdpa_math": true
+    },
+    "files": [
+     "r3/verify_sdpa_math.json",
+     "r3/mask_leak.json"
+    ]
+   }
+  },
+  "G02_bf16_gemm_in_graph": {
+   "title": "BF16 GEMM shapes of the decoder inside a graph",
+   "classification": "PASS",
+   "historical": null,
+   "evidence": {
+    "teacher_forced_logits_bit_exact_steps": [
+     465,
+     465
+    ],
+    "whole_generation_bit_exact": {
+     "pred_graph": true,
+     "talker_graph": true,
+     "full_graph": true,
+     "hybrid": true
+    },
+    "files": [
+     "r3/verify_sdpa_math.json T2",
+     "r3/frames_diag.json"
+    ]
+   }
+  },
+  "G03_sdpa_in_graph": {
+   "title": "SDPA captureability: fused backends vs MATH",
+   "classification": "PLATFORM_FAILURE (fused backends); MATH PASS",
+   "historical": "PASS",
+   "evidence": {
+    "eager_mode_usable_cases": {
+     "math": "45/45",
+     "flash": "0/45",
+     "mem_eff": "0/45",
+     "auto": "2/45"
+    },
+    "note": "flash and mem-efficient fail already in plain eager mode on Windows gfx1100 + torch 2.12.0+rocm7.14.1 (evidence/r1/sdpa_eager_diag.json); the loader default attn_implementation='sdpa' therefore cannot run the official model. MATH inside a graph is bit-exact vs the official path.",
+    "math_in_graph_bit_exact_talker_rollout_frames": [
+     31,
+     31
+    ],
+    "files": [
+     "r1/sdpa_eager_diag.json",
+     "r3/verify_sdpa_math.json T7"
+    ]
+   }
+  },
+  "G04_static_cache": {
+   "title": "transformers StaticCache index_copy_ path (real config)",
+   "classification": "PASS",
+   "historical": "PASS",
+   "evidence": {
+    "exact_length_eager_bit_exact": true,
+    "exact_length_graph_bit_exact": true,
+    "finding": "StaticCache layers are lazily allocated on the first update(); call cache.early_initialization(...) so nothing is allocated inside the capture",
+    "files": [
+     "r3/verify_sdpa_math.json T5"
+    ]
+   }
+  },
+  "G05_rmsnorm_rope_embedding_in_graph": {
+   "title": "RMSNorm / RoPE / Embedding inside a graph (real layers, real dims)",
+   "classification": "PASS",
+   "historical": "FAIL_NOJSON",
+   "historical_cause": "TEST_HARNESS_FAILURE: the probe reshaped a 1024-wide tensor to [1,16,1,128]",
+   "evidence": {
+    "predictor_hidden": 1024,
+    "predictor_heads": 16,
+    "predictor_kv_heads": 8,
+    "head_dim": 128,
+    "talker_hidden": 2048,
+    "talker_layers": 28,
+    "predictor_layers": 5,
+    "whole_frame_bit_exact_steps": [
+     465,
+     465
+    ],
+    "rope_precomputed_table_bit_exact": {
+     "predictor_bit_exact": true,
+     "talker_bit_exact": true,
+     "rotary_call_us_pred": 20.3,
+     "rotary_call_us_talker": 15.5,
+     "table_row_gather_us": 0.0
+    },
+    "torch_rms_norm_fused_bit_exact": {
+     "pred_hidden_1024": false,
+     "talker_hidden_2048": false,
+     "head_dim_128": false
+    },
+    "files": [
+     "r3/verify_sdpa_math.json T1/T2",
+     "r3/fusion_probe.json"
+    ]
+   }
+  },
+  "G06_sampling_in_graph": {
+   "title": "top-k / softmax / multinomial inside a graph",
+   "classification": "PASS",
+   "historical": "FAIL",
+   "historical_cause": "TEST_HARNESS_FAILURE: near-deterministic test distribution (2 outcomes) and a wrong dof made the chi-square meaningless",
+   "evidence": {
+    "multinomial_correct_on_platform": true,
+    "multinomial_cases": [
+     {
+      "case": "skew [.5,.3,.15,.05] f32 (G06 input)",
+      "H0_chi2": 3.4,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "asc [.1,.2,.3,.4] f32",
+      "H0_chi2": 2.5,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "desc [.4,.3,.2,.1] f32",
+      "H0_chi2": 0.2,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "2cat [.9,.1] f32",
+      "H0_chi2": 0.7,
+      "chi2_crit_p001": 13.8
+     },
+     {
+      "case": "flat8 f32",
+      "H0_chi2": 6.6,
+      "chi2_crit_p001": 20.0
+     },
+     {
+      "case": "skew8 f32",
+      "H0_chi2": 6.8,
+      "chi2_crit_p001": 20.0
+     },
+     {
+      "case": "skew zero-padded to 8 f32",
+      "H0_chi2": 2.8,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "skew zero-padded to 16 f32",
+      "H0_chi2": 6.1,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "skew zero-padded to 64 f32",
+      "H0_chi2": 3.6,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "skew zero-padded to 128 f32",
+      "H0_chi2": 7.6,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "skew zero-padded to 2048 f32",
+      "H0_chi2": 0.6,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "skew zero-padded to 3072 f32",
+      "H0_chi2": 1.6,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "skew [.5,.3,.15,.05] bf16",
+      "H0_chi2": 4.4,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "asc [.1,.2,.3,.4] bf16",
+      "H0_chi2": 3.8,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "skew [.5,.3,.15,.05] fp16",
+      "H0_chi2": 3.5,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "asc [.1,.2,.3,.4] fp16",
+      "H0_chi2": 2.8,
+      "chi2_crit_p001": 18.5
+     },
+     {
+      "case": "tts_shape randn*1.0 temp.9 top-k50 bf16 V=3072",
+      "H0_chi2": 54.6,
+      "chi2_crit_p001": 80.0
+     },
+     {
+      "case": "tts_shape randn*1.0 temp.9 top-k50 f32 V=3072",
+      "H0_chi2": 48.2,
+      "chi2_crit_p001": 78.7
+     },
+     {
+      "case": "tts_shape randn*3.0 temp.9 top-k50 bf16 V=3072",
+      "H0_chi2": 75.1,
+      "chi2_crit_p001": 78.7
+     },
+     {
+      "case": "tts_shape randn*3.0 temp.9 top-k50 f32 V=3072",
+      "H0_chi2": 58.9,
+      "chi2_crit_p001": 78.7
+     }
+    ],
+    "in_graph_rng_checks": {
+     "eager_rng_stream_untouched_by_capture": true,
+     "same_seed_same_replay_sequence": true,
+     "diff_seed_diff_sequence": true,
+     "distinct_of_40": 40,
+     "step0_dist_chi2_graph": 48.4,
+     "step0_dist_chi2_eager": 42.1,
+     "dof": 49,
+     "chi2_crit_p001": 78.7,
+     "graph_matches_official_processor_support": true
+    },
+    "in_graph_draws_equal_eager_for_every_generator_state": {
+     "offset0": true,
+     "talker_multinomial_1": true,
+     "talker_multinomial_2": true,
+     "rand1": true,
+     "rand5": true,
+     "rand100000": true,
+     "pred_multinomial_2048": true
+    },
+    "files": [
+     "r1/multinomial_diag.json",
+     "r3/verify_sdpa_math.json T3",
+     "r3/rng_base_diag.json"
+    ]
+   }
+  },
+  "G07_full_predictor_graph": {
+   "title": "full 15-step predictor loop captured in one graph (real weights)",
+   "classification": "PASS",
+   "historical": "FAIL_NOJSON",
+   "historical_cause": "TEST_HARNESS_FAILURE: wrong projection dims in the probe",
+   "evidence": {
+    "teacher_forced_bit_exact_steps": [
+     465,
+     465
+    ],
+    "e2e_sampled_codes_and_pcm_bit_exact": [
+     true,
+     true
+    ],
+    "replay_ms_per_frame": 28.537,
+    "official_hf_predictor_ms": 91.6,
+    "files": [
+     "r3/verify_sdpa_math.json T2/T8/T9"
+    ]
+   }
+  },
+  "G08_talker_decode_graph": {
+   "title": "talker single-token decode step in a graph (real model, 28 layers)",
+   "classification": "MODEL_API_COMPAT (solved) -> PASS",
+   "historical": "FAIL_NOJSON",
+   "historical_cause": "transformers masking_utils.eager_mask builds a device scalar from a Python constant (H2D copy) inside the capture: 'Cannot copy between CPU and CUDA tensors during CUDA graph capture'",
+   "evidence": {
+    "workaround": "pass an already-4D additive mask computed on the device: transformers 4.57.3 returns a 4D attention_mask as-is, which bypasses eager_mask without touching the installed library; no layer loop is unrolled",
+    "exact_length_eager_vs_official_bit_exact": true,
+    "bucket_sized_cache_bit_exact": {
+     "cap512_official": [
+      4,
+      4
+     ],
+     "cap1024_official": [
+      4,
+      4
+     ],
+     "cap2048_official": [
+      4,
+      4
+     ]
+    },
+    "rollout_bit_exact_frames_step_only": [
+     31,
+     31
+    ],
+    "rollout_bit_exact_frames_fused": [
+     31,
+     31
+    ],
+    "e2e_bit_exact_talker_graph": [
+     true,
+     true
+    ],
+    "e2e_bit_exact_full_graph": [
+     true,
+     true
+    ],
+    "files": [
+     "r3/verify_sdpa_math.json T5/T6/T7/T8"
+    ]
+   }
+  },
+  "G09_replay_stress_reset": {
+   "title": "many replays, cache reset, fresh inputs, reused runtime",
+   "classification": "PASS",
+   "historical": null,
+   "evidence": {
+    "in_graph_sampling_replays_checked": 3000,
+    "same_seed_reproducible_reused_runtime": {
+     "platform": null,
+     "talker_graph_official": true,
+     "full_graph_official": true,
+     "talker_graph_gqa": true,
+     "full_graph_gqa": false
+    },
+    "fresh_vs_reused_runtime_equal": {
+     "platform": null,
+     "talker_graph_official": true,
+     "full_graph_official": true,
+     "talker_graph_gqa": true,
+     "full_graph_gqa": true
+    },
+    "sampling_reset_after_other_request": true,
+    "files": [
+     "r3/verify_sdpa_math.json T3",
+     "r3/determinism_diag.json",
+     "r5/verify_sampling.json S1"
+    ]
+   }
+  },
+  "G10_graph_rng_state": {
+   "title": "RNG: eager stream untouched by capture, replay advance, no pollution between tasks",
+   "classification": "PASS with one OPEN observation",
+   "historical": "FAIL",
+   "historical_cause": "TEST_HARNESS_FAILURE: the overlap metric was computed on the eager reference itself",
+   "evidence": {
+    "eager_rng_stream_untouched_by_capture": true,
+    "same_seed_same_replay_sequence": true,
+    "capture_order_micro_tests_all_equal_eager": null,
+    "whole_generation_bit_exact_same_seed": {
+     "pred_graph": true,
+     "talker_graph": true,
+     "full_graph": true,
+     "hybrid": true
+    },
+    "OPEN": {
+     "what": "replaying a predictor graph that was captured BEFORE a talker step graph gave predictor tokens different from the eager draws (twograph_diag X exact vs Y not exact)",
+     "mitigation": "the runtime never captures a standalone predictor graph before a step graph: pred_graph / hybrid capture it lazily, after any step graph (verified bit-exact)",
+     "files": [
+      "r3/twograph_diag.json",
+      "r3/frames_diag.json"
+     ]
+    },
+    "files": [
+     "r3/verify_sdpa_math.json T3",
+     "r3/rng_order_diag.json",
+     "r3/frames_diag.json"
+    ]
+   }
+  },
+  "G11_long_sequence_memory": {
+   "title": "long-sequence graph + memory (bucket-sized StaticCache)",
+   "classification": "PASS (exact attention up to cap 4096); MEMORY FINDING",
+   "historical": null,
+   "evidence": {
+    "runner_mb_including_graph_pool_official_attention": {
+     "cap512_official": 850.4,
+     "cap1024_official": 1659.1,
+     "cap4096_official": 6055.2
+    },
+    "finding": "the exact (MATH SDPA) attention materialises 16-head K/V and allocates one MIOpen GEMM workspace per call inside the graph pool: ~3.2 MB per cached position (cap 4096 ~ 6 GB step graph). Beyond exact_max_cap the runtime raises UnsupportedGraph instead of running out of memory.",
+    "growth_equals_single_bucket": true,
+    "files": [
+     "r3/verify_sdpa_math.json T6/T9",
+     "r5/verify_sampling.json L1"
+    ]
+   }
+  },
+  "G12_graph_destroy_rebuild": {
+   "title": "graph destroy, rebuild, resource release (live re-test on the real model)",
+   "classification": "PASS",
+   "historical": null,
+   "evidence": {
+    "first_build_ms": {
+     "talker_step_cap512_official": 333.9
+    },
+    "second_build_ms": {
+     "talker_step_cap512_official": 276.0
+    },
+    "allocated_after_release_mb": 76.0,
+    "rebuild_output_bit_exact_vs_first_and_official": true,
+    "peak_reserved_mb": 4530.0
+   }
+  }
+ },
+ "summary": {
+  "G01_basic_graph_replay": "PASS",
+  "G02_bf16_gemm_in_graph": "PASS",
+  "G03_sdpa_in_graph": "PLATFORM_FAILURE (fused backends); MATH PASS",
+  "G04_static_cache": "PASS",
+  "G05_rmsnorm_rope_embedding_in_graph": "PASS",
+  "G06_sampling_in_graph": "PASS",
+  "G07_full_predictor_graph": "PASS",
+  "G08_talker_decode_graph": "MODEL_API_COMPAT (solved) -> PASS",
+  "G09_replay_stress_reset": "PASS",
+  "G10_graph_rng_state": "PASS with one OPEN observation",
+  "G11_long_sequence_memory": "PASS (exact attention up to cap 4096); MEMORY FINDING",
+  "G12_graph_destroy_rebuild": "PASS"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "frames": 31,
+ "seed": 101,
+ "official_deterministic": [
+  true,
+  true
+ ],
+ "talker_graph_official": {
+  "A_fresh_capture_in_request_vs_official": true,
+  "A_first_div": null,
+  "A_vs_B_reused": true,
+  "B_vs_C_after_zero": true,
+  "A_vs_C": true,
+  "E_fresh2_vs_official": true,
+  "E_vs_A": true,
+  "E_vs_F_reused": true,
+  "D_no_graph_equals_official": true,
+  "shapes": [
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ]
+  ],
+  "graph_replays_A_B_C": 90,
+  "graph_replays_E_F": 60,
+  "fallbacks": []
+ },
+ "full_graph_official": {
+  "A_fresh_capture_in_request_vs_official": true,
+  "A_first_div": null,
+  "A_vs_B_reused": true,
+  "B_vs_C_after_zero": true,
+  "A_vs_C": true,
+  "E_fresh2_vs_official": true,
+  "E_vs_A": true,
+  "E_vs_F_reused": true,
+  "D_no_graph_equals_official": true,
+  "shapes": [
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ]
+  ],
+  "graph_replays_A_B_C": 90,
+  "graph_replays_E_F": 60,
+  "fallbacks": []
+ },
+ "talker_graph_gqa": {
+  "A_fresh_capture_in_request_vs_official": false,
+  "A_first_div": 10,
+  "A_vs_B_reused": true,
+  "B_vs_C_after_zero": true,
+  "A_vs_C": true,
+  "E_fresh2_vs_official": false,
+  "E_vs_A": true,
+  "E_vs_F_reused": true,
+  "D_no_graph_equals_official": true,
+  "shapes": [
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ]
+  ],
+  "graph_replays_A_B_C": 90,
+  "graph_replays_E_F": 60,
+  "fallbacks": []
+ },
+ "full_graph_gqa": {
+  "A_fresh_capture_in_request_vs_official": false,
+  "A_first_div": 3,
+  "A_vs_B_reused": false,
+  "B_vs_C_after_zero": false,
+  "A_vs_C": true,
+  "E_fresh2_vs_official": false,
+  "E_vs_A": true,
+  "E_vs_F_reused": false,
+  "D_no_graph_equals_official": true,
+  "shapes": [
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    16
+   ]
+  ],
+  "graph_replays_A_B_C": 90,
+  "graph_replays_E_F": 60,
+  "fallbacks": []
+ }
+}

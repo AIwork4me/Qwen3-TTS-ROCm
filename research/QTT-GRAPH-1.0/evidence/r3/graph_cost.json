@@ -1,0 +1,125 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "torch": "2.12.0+rocm7.14.1",
+ "graphs": {
+  "predictor_frame_15_steps": {
+   "capture_ms": 1098.4,
+   "cpu_launch_ms": 3.26,
+   "wall_ms": 30.56,
+   "gpu_bound": true,
+   "pool_mb": 201.4,
+   "nodes_total": null,
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147270106523700.dot'"
+  },
+  "cap512": {
+   "step": {
+    "capture_ms": 197.4,
+    "graph_pool_mb": 850.4,
+    "cpu_launch_ms": 0.95,
+    "wall_ms": 11.865,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147270678747600.dot'"
+   },
+   "fused": {
+    "capture_ms": 376.7,
+    "graph_pool_mb": 976.0,
+    "cpu_launch_ms": 4.116,
+    "wall_ms": 36.242,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147272194578500.dot'"
+   }
+  },
+  "cap1024": {
+   "step": {
+    "capture_ms": 143.6,
+    "graph_pool_mb": 1659.0,
+    "cpu_launch_ms": 1.019,
+    "wall_ms": 13.139,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147272755290200.dot'"
+   },
+   "fused": {
+    "capture_ms": 401.7,
+    "graph_pool_mb": 1708.7,
+    "cpu_launch_ms": 4.041,
+    "wall_ms": 36.857,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147274316417700.dot'"
+   }
+  },
+  "cap2048": {
+   "step": {
+    "capture_ms": 173.0,
+    "graph_pool_mb": 3124.4,
+    "cpu_launch_ms": 1.032,
+    "wall_ms": 15.85,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147274990731100.dot'"
+   },
+   "fused": {
+    "capture_ms": 437.7,
+    "graph_pool_mb": 3174.0,
+    "cpu_launch_ms": 4.083,
+    "wall_ms": 40.692,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147276706909000.dot'"
+   }
+  },
+  "cap4096": {
+   "step": {
+    "capture_ms": 301.8,
+    "graph_pool_mb": 6055.2,
+    "cpu_launch_ms": 1.127,
+    "wall_ms": 20.852,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147277664196900.dot'"
+   },
+   "fused": {
+    "capture_ms": 572.5,
+    "graph_pool_mb": 6104.8,
+    "cpu_launch_ms": 4.267,
+    "wall_ms": 44.409,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147279628328700.dot'"
+   }
+  },
+  "cap8192": {
+   "step": {
+    "capture_ms": 2810.4,
+    "graph_pool_mb": 11916.7,
+    "cpu_launch_ms": 1.332,
+    "wall_ms": 362.53,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147293686492800.dot'"
+   },
+   "fused": {
+    "capture_ms": 5068.8,
+    "graph_pool_mb": 11966.3,
+    "cpu_launch_ms": 4.401,
+    "wall_ms": 344.387,
+    "gpu_bound": true,
+    "nodes_total": null,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\AppData\\\\Local\\\\Temp\\\\qtt_graph_1797147309616665500.dot'"
+   }
+  }
+ },
+ "memory": {
+  "allocated_mb": 19092.0,
+  "peak_reserved_mb": 32548.0
+ }
+}

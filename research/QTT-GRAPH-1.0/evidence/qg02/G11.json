@@ -1,0 +1,19 @@
+{
+  "test": "G11",
+  "status": "PASS",
+  "ts": "2026-12-13T10:16:38",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "device": "AMD Radeon RX 7900 XTX",
+  "cache_lens_tested": [
+    2048,
+    4096,
+    8192
+  ],
+  "replays_per_len": 100,
+  "mem": {
+    "alloc_mb": 0.0,
+    "reserved_mb": 2.0,
+    "max_alloc_mb": 32.0
+  }
+}

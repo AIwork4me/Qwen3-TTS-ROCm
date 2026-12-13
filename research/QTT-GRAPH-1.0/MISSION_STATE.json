@@ -1,0 +1,124 @@
+{
+  "mission": "QTT-GRAPH-1.0",
+  "title": "Quality-Preserving Graph Acceleration for Windows Native ROCm (Qwen3-TTS)",
+  "updated": "2026-12-13T18:20:00+08:00",
+  "branch": "research/qtt-graph-1.0-windows-gfx1100",
+  "repo": "AIwork4me/Qwen3-TTS-ROCm",
+  "base_snapshot": "upstream main f8e084a76ddbd8b78cbd28b27ae6f68fb61ceec3 (git init from codeload tarball; github.com git transport blocked on this network)",
+  "target": {
+    "os": "Windows 11 Pro build 26300",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "gfx": "gfx1100",
+    "vram_gb_dedicated": 23.98,
+    "compute_units": 48,
+    "driver": "32.0.32029.2010",
+    "stack_fingerprint": "research/QTT-GRAPH-1.0/evidence/environment_fingerprint.json",
+    "stack": {
+      "python": "3.12.16",
+      "torch": "2.12.0+rocm7.14.1",
+      "hip": "7.14.60850",
+      "torchaudio": "2.11.0+rocm7.14.1",
+      "transformers": "4.57.3",
+      "accelerate": "1.12.0",
+      "qwen_tts": "0.1.1",
+      "modelscope": "1.40.3",
+      "huggingface_hub": "0.36.2",
+      "attention_backend": "sdpa (default; flash/mem_efficient/math all reported available)",
+      "sdpa_flags_flash": true,
+      "sdpa_flags_mem_efficient": true,
+      "sdpa_flags_math": true
+    }
+  },
+  "models": {
+    "root": "models/ (gitignored)",
+    "tokenizer": {
+      "repo": "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+      "local": "models/Qwen3-TTS-Tokenizer-12Hz",
+      "size": "651M",
+      "ok": true,
+      "source": "modelscope"
+    },
+    "voice-design": {
+      "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "local": "models/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "size": "4.3G",
+      "ok": true,
+      "source": "modelscope"
+    },
+    "base": {
+      "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "local": "models/Qwen3-TTS-12Hz-1.7B-Base",
+      "size": "4.3G",
+      "ok": true,
+      "source": "hf-mirror (modelscope failed once on full disk, succeeded after cleanup)"
+    }
+  },
+  "phases": {
+    "QG00": {
+      "status": "IN_PROGRESS",
+      "remaining": "B0 baseline benchmark (6 scenarios) + cold/warm separation"
+    },
+    "QG01": {
+      "status": "COMPLETED",
+      "deliverable": "research/QTT-GRAPH-1.0/UPSTREAM_TECHNOLOGY_AUDIT.md"
+    },
+    "QG02": {
+      "status": "IN_PROGRESS",
+      "note": "pass1 core PASS (G01/G02/G09/G11/G12); SDPA platform finding recorded; fixed tests G03-G08,G10 rerunning"
+    },
+    "QG03": "NOT_STARTED",
+    "QG04": "NOT_STARTED",
+    "QG05": "NOT_STARTED",
+    "QG06": "NOT_STARTED",
+    "QG07": "NOT_STARTED",
+    "QG08": "NOT_STARTED",
+    "QG09": "NOT_STARTED",
+    "QG10": "NOT_STARTED"
+  },
+  "blockers": {
+    "github-push": "github.com:443 TCP connect fails on this network (git clone/push). codeload.github.com + raw.githubusercontent.com + api.github.com work. gh CLI authenticated as AIwork4me. Delivery plan: at GitHub-delivery time add an SSH key via gh ssh-key add and push through ssh://git@ssh.github.com:443 (port-443 SSH reachable, currently publickey-denied = expected before key exists); alternatively retry https if network conditions change.",
+    "meng-locked-dirs": "User-authorized cleanup of ended qwen-image-rocm project (2026-12-13): Desktop/Meng and Desktop/image deleted; ~343GB freed (919G->576G used). Two dirs still locked by OS ('Device or resource busy'): Meng/repo/deliverables/QIR-BF16-1.2/research/radiance_native and Meng/work/bf16_final — retry when the holding window/handle closes. HF cache Comfy-Org model entry and bulk of Meng content were deleted by the user in parallel."
+  },
+  "conventions": {
+    "rtf": "RTF = generation_time / audio_duration (lower = faster)",
+    "realtime_speed": "realtime_speed = audio_duration / generation_time (>1 = faster than real time)",
+    "note": "faster-qwen3-tts README uses the OPPOSITE RTF convention (audio/wall); all cross-references must be converted (see UPSTREAM_TECHNOLOGY_AUDIT.md §4)",
+    "venv": "repo/.venv (gitignored) — official baseline env, never modify pre-existing environments",
+    "models_dir_env": "QWEN3_TTS_ROCM_MODELS_DIR defaults to repo models/ (gitignored)"
+  },
+  "f01_assets": {
+    "config": "research/QTT-GRAPH-1.0/configs/f01_assets.json",
+    "note": "F01 V4.0 description + Pronunciation Dictionary V1.8.0 + casting/A/B/C texts frozen from ROCm-Visual-Lab PRD @667c2d1 (VoiceDesignPRD.md). No approved F01 reference voice exists yet (PRD tool not built) — Base ICL tests use an ENGINEERING_TEST_ONLY reference generated on this machine (to be created via official VoiceDesign path, recorded in ledger)."
+  },
+  "platform_findings": {
+    "sdpa_fast_backends_not_graph_capturable": {
+      "observed": "2026-12-13",
+      "detail": "torch 2.12.0+rocm7.14.1 on Windows/gfx1100: every non-math SDPA variant (no mask, is_causal, bool mask, float mask) raises hipErrorInvalidValue during HIP graph capture; MATH backend captures and replays bit-exact vs eager",
+      "consequence": "graph port uses eager/math attention inside captured regions; official B0 unchanged (sdpa); divergence quantified in QG08 fixed-trajectory"
+    }
+  },
+  "r1_progress": {
+    "R0_recovery": "COMPLETED (checkpoint 23a8cd3)",
+    "R1_platform_QG02": "COMPLETED (qg02_matrix_r1.json: 10 PASS / fused SDPA PLATFORM_FAILURE / 1 OPEN observation)",
+    "R2_baselines": "COMPLETED (B0 PLATFORM_FAILURE; B1 121 ms/frame, B2 170 ms/frame formal)",
+    "R3_predictor_graph": "COMPLETED bit-exact (465/465 steps; e2e codes+PCM identical)",
+    "R4_talker_hybrid": "COMPLETED bit-exact (exact attention; buckets <=2048); GQA attention NOT qualified",
+    "R5_sampling_rng": "COMPLETED (S1-S6 all true)",
+    "R6_longform": "COMPLETED (growth==single==official; capacity limit -> explicit whole-request official fallback)",
+    "R7_quality": "L1/L2 CLOSED (Tier S candidates bit-exact); L3 objective proxies OK (only B2 eager red-flagged on F0); ASR/speaker EVALUATOR_UNAVAILABLE; L4 human listening PENDING (ab.html, 86 pairs)",
+    "R8_headtohead": "COMPLETED: F4 3.26x/3.10x VD (2.03x realtime), 3.48x/3.20x Base (2.0x realtime), bit-exact 6/6+4/4; vd_long 2.68x but NON-exact (Tier B); B2 slower than B1",
+    "R9": "not triggered (MATH SDPA <11% of the fused frame at common buckets)",
+    "R10_delivery": "COMPLETED (selector, matrix, guides, report, PR body); branch + Draft PR pending push",
+    "long_form_regime": "kv>2048 bucket-width attention diverges from official (Tier B); default exact_max_cap=2048 with explicit fallback",
+    "commits": [
+      "23a8cd3",
+      "05c22bc",
+      "2d4da2b",
+      "4966c5f",
+      "1915b87",
+      "e620d13",
+      "18f3c57",
+      "16742eb"
+    ]
+  }
+}
