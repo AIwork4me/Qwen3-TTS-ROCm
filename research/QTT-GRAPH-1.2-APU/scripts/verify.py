@@ -53,6 +53,22 @@ def verify():
         rt=GraphRuntime(a.tts,"full_graph")
         compare("fresh",clean,gen("F4",rt))
         compare("no-reseed",cont,gen("F4",rt,seed=None))
+        rt=GraphRuntime(a.tts,"pred_graph")
+        compare("F2-capture",clean,gen("F2",rt))
+        compare("F2-continuation",cont,gen("F2",rt,seed=None))
+        # Inject one unsupported predictor call after ten real replays. The
+        # guard fires before sampling. The next prediction resumes the graph.
+        from qtt import UnsupportedGraph
+        rt=GraphRuntime(a.tts,"pred_graph")
+        original=rt._pred_runner
+        def guarded(kw):
+            if rt.stats["requests"]==11:
+                raise UnsupportedGraph("diagnostic refusal before predictor draw")
+            return original(kw)
+        rt._pred_runner=guarded
+        compare("F2-refusal",clean,gen("F2",rt),True)
+        tests["F2-refusal"]["ok"] &= rt.stats["replays"]==clean["frames"]-1
+        compare("F2-after-refusal",cont,gen("F2",rt,seed=None))
     if mode=="sampling":
         from verify_sampling import VOICE2
         cases=[dict(),dict(sc=t,seed=302),dict(),dict(desc=VOICE2),dict(params={"temperature":0.7}),
