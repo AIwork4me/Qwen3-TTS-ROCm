@@ -7,12 +7,20 @@ inference using HIP Graph capture/replay — with a reproducible, auditable scie
 
 ## Headline numbers (preregistered formal matrix, FINAL01 independently reconstructed)
 
-| Workload | B1 median | F4 median | Paired-median speedup (primary) | Ratio-of-medians (secondary, never conflated) |
-|---|---:|---:|---:|---:|
-| VoiceDesign Short | 24.850 s | 8.260 s | **2.958×** [cluster-CI 2.906, 3.014] | 3.009× |
-| VoiceDesign Technical | 29.671 s | 9.894 s | **2.949×** [2.913, 2.999] | 2.999× |
-| Base ICL Short | 25.638 s | 8.701 s | **2.922×** [2.919, 2.936] | 2.947× |
-| Base ICL Technical | 61.839 s | 21.422 s | **2.895×** [2.799, 2.910] (10 warm + 5 cold, listed separately) | 2.887× |
+| Workload | B1 median (warm-pair) | F4 median | Paired-median speedup (primary) | CI95 pair-bootstrap | CI95 process-cluster bootstrap | Ratio-of-medians (secondary, never conflated) |
+|---|---:|---:|---:|---|---|---:|
+| VoiceDesign Short | 24.850 s | 8.260 s | **2.958×** | [2.9048, 3.0443] | [2.9062, 3.0144] | 3.009× |
+| VoiceDesign Technical | 29.671 s | 9.894 s | **2.949×** | [2.9043, 2.9989] | [2.9129, 2.9989] | 2.999× |
+| Base ICL Short | 25.638 s | 8.701 s | **2.922×** | [2.9008, 2.9357] | [2.9187, 2.9355] | 2.947× |
+| Base ICL Technical | 61.839 s | 21.422 s | **2.895×** | [2.8435, 2.9204] | [2.7991, 2.9101] | 2.887× |
+
+Both CIs are interval estimates of the same paired-median speedup and are reported
+side-by-side, clearly labelled: the **pair bootstrap** resamples the 15 (base_tech: 10) paired
+ratios; the **process-cluster bootstrap** resamples the 5 independent process tags (within-process
+seeds are repeated measures; the more conservative unit of independence). base_tech = 10 warm
+pairs + 5 cold records listed separately; B1 medians are on the warm-pair denominator (the
+15-admitted-record B1 median 62.423 s in `formal_11S_summary.json` is a different denominator,
+documented in FORMAL_HEAD_TO_HEAD_REPORT.md §1).
 
 **Correctness: 60/60 formal records bit-exact** (codec tokens + native PCM + frames + sample
 rate + natural EOS + zero fallbacks; official baseline hash-identical across all 5 processes
