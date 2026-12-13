@@ -424,7 +424,8 @@ def main() -> int:
         res = {}
         for backend in ("pred_graph", "talker_graph", "full_graph"):
             runs = []
-            with GraphRuntime(tts, backend, hint_frames=T, step_attention=a.step_attention) as rt:
+            with GraphRuntime(tts, backend, hint_frames=T, step_attention=a.step_attention,
+                             allow_gqa=(a.step_attention == "gqa")) as rt:  # bounded research diagnostics (QGC07)
                 for rep in range(2):
                     codes, wav, sr, wall = generate(tts, text=text, instruct=instruct,
                                                     max_new_tokens=a.frames, seed=a.seed)

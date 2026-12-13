@@ -1,0 +1,229 @@
+{
+ "schema": "QTT-GRAPH-1.1/objective-quality/1.0",
+ "thresholds_frozen": {
+  "delta_CER_max": 0.02,
+  "speaker_sim_min": 0.95,
+  "duration_ratio": [
+   0.9,
+   1.1
+  ],
+  "clipping_increase_max": 0.001,
+  "silence_ratio_diff_max": 0.05
+ },
+ "references": {
+  "vd_short": "你有没有想过，我们的个人电脑，也可以成为一个人工智能实验室？借助 AMD Ryzen 处理器、AMD Ray-dee-on 显卡，以及开源 GPU 计算平台 Rock 'em，我们可以一起探索人工智能背后的计算原理。",
+  "vd_tech": "当我们向人工智能提出一个问题时，电脑内部究竟发生了什么？今天，我们一起走进 GPU 的内部。借助 AMD 的开源 GPU 计算平台 Rock 'em，让我们看看，数字如何通过并行计算，逐渐转化为人工智能的能力。",
+  "vd_long": "你有没有想过，当我们向大语言模型提出一个问题时，那些看似富有智慧的回答，究竟是如何产生的？\n\n今天，让我们一起走进 GPU 的内部，从最基本的计算原理开始，探索人工智能背后的技术奥秘。\n\n首先，我们需要理解 GPU 为什么擅长并行计算。在 AMD GPU 中，一组协同执行的线程被称为 Wavefront。在 Nvidia GPU 中，类似的线程组织方式被称为 warp。通过 sim dee，也就是单指令多数据的执行机制，GPU 可以高效地对大量数据执行相同类型的运算。\n\n如果我们将目光进一步聚焦到矩阵计算，就会发现一个非常有趣的现象。在 AMD，RDNA 3 架构中，WMMA 指令能够让多个线程协同完成矩阵乘加运算。而在 AMD CDNA 架构中，MFMA 指令也为高性能计算提供了硬件支持。为了在计算效率与数值精度之间取得平衡，我们可以使用 FP16、BF16 格式作为输入，并采用 FP32 格式进行累加。\n\n不过，拥有强大的计算能力，只是故事的开始。数据能否及时到达计算单元，同样决定着 GPU 的实际性能。GPU 内部，VGPR 用于存储向量数据，SGPR 用于存储标量数据。同一个工作组中的线程，还可以通过 LDS 共享数据。当开发者合理利用这些硬件资源时，就有机会减少对外部显存的访问，让计算单元更加高效地工作。\n\n那么，我们该如何将这些硬件能力转化为实际的人工智能应用呢？借助 AMD 的开源 GPU 计算平台 Rock 'em，我们可以使用 hip 编程模型，编写自己的 GPU kernel。我们也可以借助 triton，更加专注于计算逻辑、数据分块与访存优化。\n\n接下来，让我们把这些知识应用到大语言模型中。当 Transformer 模型生成一个新的 Token 时，GPU 内部需要完成大量的矩阵运算。其中，gemm 就是一种非常重要的核心计算操作。除此之外，注意力机制也是大语言模型的关键组成部分。\n\n在 SDPA 中，我们首先计算 Query 和 Key 之间的点积，再进行缩放，并通过 Softmax 得到注意力权重，最终对 Value 进行加权求和。通过这个过程，模型能够根据上下文，确定哪些信息值得重点关注。FlashAttention 则进一步优化了注意力计算的数据访问方式，通过数据分块减少 GPU 外部显存的数据读写。\n\n从最基础的线程协作，到矩阵运算，再到复杂的大语言模型推理，我们看到的是一条紧密相连的技术链路。\n\n今天，无论是搭载 AMD Ryzen 处理器的人工智能电脑，还是配备 AMD Ray-dee-on 显卡的高性能工作站，都可以成为我们探索人工智能的实验室。借助 Rock 'em，每一位开发者都有机会深入理解这些计算原理，并尝试优化自己的人工智能应用。\n\n当你真正理解了数字如何在 GPU 内部流动，也就逐渐打开了通往高性能人工智能计算的大门。而这，正是我们一起探索 GPU 技术最令人着迷的地方。",
+  "base_short": "当我们向人工智能提出一个问题时，电脑内部究竟发生了什么？今天，我们一起走进 GPU 的内部。借助 AMD 的开源 GPU 计算平台 Rock 'em，让我们看看，数字如何通过并行计算，逐渐转化为人工智能的能力。",
+  "base_tech": "假设我们面前有两个矩阵，A 和 B。取出 A 的一行，再取出 B 的一列，将对应数字相乘，然后把结果加起来。看起来很简单，对吧？在 AMD，RDNA 3 架构中，GPU 可以通过 WMMA 指令，让一个 Wavefront 中的多个线程协同完成矩阵乘加运算。我们可以使用 BF16 或 FP16 格式作为输入，并采用 FP32 格式进行累加。在 AMD CDNA 架构中，MFMA 指令也为矩阵计算提供了硬件支持。借助 Rock 'em，我们可以使用 hip 编写自己的 GPU kernel，探索 gemm 的性能极限。"
+ },
+ "normalization": "fullwidth->half, lowercase, keep [0-9a-z\\u4e00-\\u9fff] only; CER vs SPOKEN text (dict applied)",
+ "results": [
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/long/vd_long_official_rep0_seed104.wav",
+   "scenario": "vd_long",
+   "backend": "B1",
+   "seed": 104,
+   "asr_raw": "你 有 没 有 想 过 当 我 们 向 大 语 言 模 型 提 出 一 个 问 题 时 那 些 看 似 富 有 智 慧 的 回 答 究 竟 是 如 何 产 生 的 今 天 让 我 们 一 起 走 进 GPU 的 内 部 从 最 基 本 的 计 算 原 理 开 始 探 索 人 工 智 能 背 后 的 技 术 奥 秘 首 先 我 们 需 要 理 解 GPU 为 什 么 擅 长 并 行 计 算 在 AMDGPU 中 一 组 协 同 执 行 的 线 程 被 称 为 we front 在 nvidia GPU 中 类 似 的 线 程 组 织 方 式 被 称 为 wap 通 过 symdy 也 就 是 单 指 令 多 数 据 的 执 行 机 制 GPU 可 以 高 效 的 对 大 量 数 据 执 行 相 同 类 型 的 运 算 如 果 我 们 将 目 光 进 一 步 聚 焦 到 矩 阵 计 算 就 会 发 现 一 个 非 常 有 趣 的 现 象 在 AMDRDNA 三 架 构 中 MMMA 指 令 能 够 让 多 个 线 程 协 同 完 成 矩 阵 乘 加 运 算 而 在 AMDCDNA 架 构 中 MFMA 指 令 也 为 高 性 能 计 算 提 供 了 硬 件 支 持 为 了 在 计 算 效 率 与 数 值 精 度 之 间 取 得 平 衡 我 们 可 以 使 用 FP 十 六 BFC 六 格 式 作 为 输 入 并 采 用 FP 三 二 格 式 进 行 累 加 不 过 拥 有 强 大 的 计 算 能 力 只 是 故 事 的 开 始 数 据 能 否 及 时 到 达 计 算 单 元 同 样 决 定 着 GPU 的 实 际 性 能 GPU 内 部 VGP 二 用 于 存 储 向 量 数 据 SGP 二 用 于 存 储 标 量 数 据 并 一 个 工 作 组 中 的 线 程 还 可 以 通 过 LDS 共 享 数 据 当 开 发 者 合 理 利 用 这 些 硬 件 资 源 时 就 有 机 会 减 少 对 外 部 显 存 的 访 问 让 计 算 单 元 更 加 高 效 的 工 作 那 么 我 们 该 如 何 将 这 些 硬 件 能 力 转 化 为 实 际 的 人 工 智 能 应 用 呢 借 助 AMD 的 开 源 GPU 计 算 平 台 rock me 我 们 可 以 使 用 AP 编 程 模 型 编 写 自 己 的 GPU kernel 我 们 也 可 以 借 助 triitten 更 加 专 注 于 计 算 逻 辑 数 据 分 块 与 访 存 优 化 接 下 来 让 我 们 把 这 些 知 识 应 用 到 大 语 言 模 型 中 当 transformer 模 型 生 成 一 个 新 的 token 时 GPU 内 部 需 要 完 成 大 量 的 矩 阵 运 算 其 中 GM 就 是 一 种 非 常 重 要 的 核 心 计 算 操 作 除 此 之 外 注 意 力 机 制 也 是 大 语 言 模 型 的 关 键 组 成 部 分 在 SDPA 中 我 们 首 先 计 算 query 和 key 之 间 的 点 击 再 进 行 缩 放 并 通 过 soft max 得 到 注 意 力 权 重 最 终 对 value 进 行 加 权 求 和 通 过 这 个 过 程 模 型 能 够 根 据 上 下 文 确 定 哪 些 信 息 值 得 重 点 关 注 flash attention 则 进 一 步 优 化 了 注 意 力 计 算 的 数 据 访 问 方 式 通 过 数 据 分 块 减 少 GPU 外 部 显 存 的 数 据 读 写 从 最 基 础 的 线 程 协 作 到 矩 阵 运 算 再 到 复 杂 的 大 语 言 模 型 推 理 我 们 看 到 的 是 一 条 紧 密 相 连 的 技 术 链 路 今 天 无 论 是 搭 载 AMB risen 处 理 器 的 人 工 智 能 电 脑 还 是 配 备 MD radio 显 卡 的 高 性 能 工 作 站 都 可 以 成 为 我 们 探 索 人 工 智 能 的 实 验 室 借 助 rock in 每 一 位 开 发 者 都 有 机 会 深 入 理 解 这 些 计 算 原 理 并 尝 试 优 化 自 己 的 人 工 智 能 应 用 而 就 逐 渐 理 解 了 数 字 如 何 在 GPUU 内 部 大 门 这 逐 渐 打 开 了 通 往 高 性 能 人 工 智 能 计 算 的 大 门 而 这 正 是 我 们 一 起 探 索 GPU 技 术 最 令 人 着 迷 的 地 方",
+   "cer_vs_spoken": 0.0457,
+   "duration_s": 197.6,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.3103,
+   "embedding_norm": 0.9999999403953552
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/long/vd_long_full_graph_rep0_seed104.wav",
+   "scenario": "vd_long",
+   "backend": "F4",
+   "seed": 104,
+   "asr_raw": "你 有 没 有 想 过 当 我 们 向 大 语 言 模 型 提 出 一 个 问 题 时 那 些 看 似 富 有 智 慧 的 回 答 究 竟 是 如 何 产 生 的 今 天 让 我 们 一 起 走 进 GPU 的 内 部 从 最 基 本 的 计 算 原 理 开 始 探 索 人 工 智 能 背 后 的 技 术 奥 秘 首 先 我 们 需 要 理 解 GPU 为 什 么 擅 长 并 行 计 算 在 AMDGPU 中 一 组 协 同 执 行 的 线 程 被 称 为 we front 在 nvidia GPU 中 类 似 的 线 程 组 织 方 式 被 称 为 wap 通 过 symdy 也 就 是 单 指 令 多 数 据 的 执 行 机 制 GPU 可 以 高 效 的 对 大 量 数 据 执 行 相 同 类 型 的 运 算 如 果 我 们 将 目 光 进 一 步 聚 焦 到 矩 阵 计 算 就 会 发 现 一 个 非 常 有 趣 的 现 象 在 AMDRDNA 三 架 构 中 MMMA 指 令 能 够 让 多 个 线 程 协 同 完 成 矩 阵 乘 加 运 算 而 在 AMDCDNA 架 构 中 MFMA 指 令 也 为 高 性 能 计 算 提 供 了 硬 件 支 持 为 了 在 计 算 效 率 与 数 值 精 度 之 间 取 得 平 衡 我 们 可 以 使 用 FP 十 六 BFC 六 格 式 作 为 输 入 并 采 用 FP 三 二 格 式 进 行 累 加 不 过 拥 有 强 大 的 计 算 能 力 只 是 故 事 的 开 始 数 据 能 否 及 时 到 达 计 算 单 元 同 样 决 定 着 GPU 的 实 际 性 能 GPU 内 部 VGP 二 用 于 存 储 向 量 数 据 SGP 二 用 于 存 储 标 量 数 据 并 一 个 工 作 组 中 的 线 程 还 可 以 通 过 LDS 共 享 数 据 当 开 发 者 合 理 利 用 这 些 硬 件 资 源 时 就 有 机 会 减 少 对 外 部 显 存 的 访 问 让 计 算 单 元 更 加 高 效 的 工 作 那 么 我 们 该 如 何 将 这 些 硬 件 能 力 转 化 为 实 际 的 人 工 智 能 应 用 呢 借 助 AMD 的 开 源 GPU 计 算 平 台 rock m 我 们 可 以 使 用 hep 编 程 模 型 编 写 自 己 的 GPU kernel 我 们 也 可 以 借 借 助 ititn 更 专 专 注 于 计 算 逻 辑 数 据 分 块 与 访 存 优 化 接 下 来 让 我 们 把 这 些 知 识 应 用 到 大 语 言 模 型 中 当 transformer 模 型 生 成 一 个 新 的 token 时 GPU 内 部 需 要 完 成 大 量 的 矩 阵 运 算 其 中 jm 就 是 一 种 非 常 重 要 的 核 心 计 算 操 作 除 此 之 外 注 意 力 机 制 也 是 大 语 言 模 型 的 关 键 组 成 部 分 在 SDPA 中 我 们 首 先 计 算 query 和 key 之 间 的 点 击 再 进 行 缩 放 并 通 过 soft max 得 到 注 意 力 权 重 最 终 对 value 进 行 加 权 求 和 通 过 这 个 过 程 模 型 能 够 根 据 上 下 文 确 定 哪 些 信 息 值 得 重 点 关 注 flash attention 则 进 一 步 优 化 了 注 意 力 计 算 的 数 据 访 问 方 式 通 过 数 据 分 块 减 少 GPU 外 部 显 存 的 数 据 读 写 从 最 基 础 的 线 程 协 作 到 矩 阵 运 算 再 到 复 杂 的 大 语 言 模 型 推 理 我 们 看 到 的 是 一 条 紧 密 相 连 的 技 术 链 路 今 天 无 论 是 搭 载 AMD rising 处 理 器 的 人 工 智 能 电 脑 站 还 是 备 AMDDD on 显 卡 的 高 性 能 工 作 站 都 可 以 成 为 我 们 探 索 人 工 智 能 的 实 验 室 借 助 rockin 每 一 位 开 发 者 都 有 机 会 深 入 理 解 这 些 计 算 原 理 并 尝 试 优 化 自 己 的 人 工 智 能 应 用 当 你 真 正 理 解 了 数 字 如 何 在 GPU 内 部 流 动 也 就 逐 渐 打 开 了 通 往 高 性 能 人 工 智 能 计 算 的 大 门 而 这 正 是 我 们 一 起 探 索 GPU 技 术 最 令 人 着 迷 的 地 方",
+   "cer_vs_spoken": 0.0409,
+   "duration_s": 198.08,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.313,
+   "embedding_norm": 1.0
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/long/vd_long_hybrid_rep0_seed104.wav",
+   "scenario": "vd_long",
+   "backend": "F5",
+   "seed": 104,
+   "asr_raw": "你 有 没 有 想 过 当 我 们 向 大 语 言 模 型 提 出 一 个 问 题 时 那 些 看 似 富 有 智 慧 的 回 答 究 竟 是 如 何 产 生 的 今 天 让 我 们 一 起 走 进 GPU 的 内 部 从 最 基 本 的 计 算 原 理 开 始 探 索 人 工 智 能 背 后 的 技 术 奥 秘 首 先 我 们 需 要 理 解 GPU 为 什 么 擅 长 并 行 计 算 在 AMDGPU 中 一 组 协 同 执 行 的 线 程 被 称 为 we front 在 nvidia GPU 中 类 似 的 线 程 组 织 方 式 被 称 为 wap 通 过 symdy 也 就 是 单 指 令 多 数 据 的 执 行 机 制 GPU 可 以 高 效 的 对 大 量 数 据 执 行 相 同 类 型 的 运 算 如 果 我 们 将 目 光 进 一 步 聚 焦 到 矩 阵 计 算 就 会 发 现 一 个 非 常 有 趣 的 现 象 在 AMDRDNA 三 架 构 中 MMMA 指 令 能 够 让 多 个 线 程 协 同 完 成 矩 阵 乘 加 运 算 而 在 AMDCDNA 架 构 中 MFMA 指 令 也 为 高 性 能 计 算 提 供 了 硬 件 支 持 为 了 在 计 算 效 率 与 数 值 精 度 之 间 取 得 平 衡 我 们 可 以 使 用 FP 十 六 BFC 六 格 式 作 为 输 入 并 采 用 FP 三 二 格 式 进 行 累 加 不 过 拥 有 强 大 的 计 算 能 力 只 是 故 事 的 开 始 数 据 能 否 及 时 到 达 计 算 单 元 同 样 决 定 着 GPU 的 实 际 性 能 GPU 内 部 VGP 二 用 于 存 储 向 量 数 据 SGP 二 用 于 存 储 标 量 数 据 并 一 个 工 作 组 中 的 线 程 还 可 以 通 过 LDS 共 享 数 据 当 开 发 者 合 理 利 用 这 些 硬 件 资 源 时 就 有 机 会 减 少 对 外 部 显 存 的 访 问 让 计 算 单 元 更 加 高 效 的 工 作 那 么 我 们 该 如 何 将 这 些 硬 件 能 力 转 化 为 实 际 的 人 工 智 能 应 用 呢 借 助 AMD 的 开 源 GPU 计 算 平 台 rock m 我 们 可 以 使 用 hep 编 程 模 型 编 写 自 己 的 GPU kernel 我 们 也 可 以 借 借 助 ititn 更 专 专 注 于 计 算 逻 辑 数 据 分 块 与 访 存 优 化 接 下 来 让 我 们 把 这 些 知 识 应 用 到 大 语 言 模 型 中 当 transformer 模 型 生 成 一 个 新 的 token 时 GPU 内 部 需 要 完 成 大 量 的 矩 阵 运 算 其 中 jm 就 是 一 种 非 常 重 要 的 核 心 计 算 操 作 除 此 之 外 注 意 力 机 制 也 是 大 语 言 模 型 的 关 键 组 成 部 分 在 SDPA 中 我 们 首 先 计 算 query 和 key 之 间 的 点 击 再 进 行 缩 放 并 通 过 soft max 得 到 注 意 力 权 重 最 终 对 value 进 行 加 权 求 和 通 过 这 个 过 程 模 型 能 够 根 据 上 下 文 确 定 哪 些 信 息 值 得 重 点 关 注 flash attention 则 进 一 步 优 化 了 注 意 力 计 算 的 数 据 访 问 方 式 通 过 数 据 分 块 减 少 GPU 外 部 显 存 的 数 据 读 写 从 最 基 础 的 线 程 协 作 到 矩 阵 运 算 再 到 复 杂 的 大 语 言 模 型 推 理 我 们 看 到 的 是 一 条 紧 密 相 连 的 技 术 链 路 今 天 无 论 是 搭 载 AMD rising 处 理 器 的 人 工 智 能 电 脑 站 还 是 备 AMDDD on 显 卡 的 高 性 能 工 作 站 都 可 以 成 为 我 们 探 索 人 工 智 能 的 实 验 室 借 助 rockin 每 一 位 开 发 者 都 有 机 会 深 入 理 解 这 些 计 算 原 理 并 尝 试 优 化 自 己 的 人 工 智 能 应 用 当 你 真 正 理 解 了 数 字 如 何 在 GPU 内 部 流 动 也 就 逐 渐 打 开 了 通 往 高 性 能 人 工 智 能 计 算 的 大 门 而 这 正 是 我 们 一 起 探 索 GPU 技 术 最 令 人 着 迷 的 地 方",
+   "cer_vs_spoken": 0.0409,
+   "duration_s": 198.08,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.313,
+   "embedding_norm": 1.0
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_official_rep0_seed101.wav",
+   "scenario": "vd_short",
+   "backend": "B1",
+   "seed": 101,
+   "asr_raw": "你 有 没 有 想 过 我 们 的 个 人 电 脑 也 可 以 成 为 一 个 人 工 智 能 实 验 室 借 助 AMD risen 处 理 器 AMD radio 显 卡 以 及 开 源 GPU 计 算 平 台 rock 我 们 可 以 一 起 探 索 人 工 智 能 背 后 的 计 算 原 理",
+   "cer_vs_spoken": 0.0899,
+   "duration_s": 17.36,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.2428,
+   "embedding_norm": 1.0
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_short_full_graph_rep0_seed101.wav",
+   "scenario": "vd_short",
+   "backend": "F4",
+   "seed": 101,
+   "asr_raw": "你 有 没 有 想 过 我 们 的 个 人 电 脑 也 可 以 成 为 一 个 人 工 智 能 实 验 室 借 助 AMD risen 处 理 器 AMD radio 显 卡 以 及 开 源 GPU 计 算 平 台 rock 我 们 可 以 一 起 探 索 人 工 智 能 背 后 的 计 算 原 理",
+   "cer_vs_spoken": 0.0899,
+   "duration_s": 17.36,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.2428,
+   "embedding_norm": 1.0
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_official_rep0_seed102.wav",
+   "scenario": "vd_tech",
+   "backend": "B1",
+   "seed": 102,
+   "asr_raw": "当 我 们 向 人 工 智 能 提 出 一 个 问 题 时 电 脑 内 部 究 竟 发 生 了 什 么 今 天 我 们 一 起 走 进 GPU 的 内 部 借 助 AMD 的 开 源 GPU 计 算 平 台 rocome 让 我 们 看 看 数 字 如 何 通 过 并 行 计 算 逐 渐 转 化 为 人 工 智 能 的 能 力",
+   "cer_vs_spoken": 0.0341,
+   "duration_s": 19.6,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.2919,
+   "embedding_norm": 0.9999999403953552
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/p0/vd_tech_full_graph_rep0_seed102.wav",
+   "scenario": "vd_tech",
+   "backend": "F4",
+   "seed": 102,
+   "asr_raw": "当 我 们 向 人 工 智 能 提 出 一 个 问 题 时 电 脑 内 部 究 竟 发 生 了 什 么 今 天 我 们 一 起 走 进 GPU 的 内 部 借 助 AMD 的 开 源 GPU 计 算 平 台 rocome 让 我 们 看 看 数 字 如 何 通 过 并 行 计 算 逐 渐 转 化 为 人 工 智 能 的 能 力",
+   "cer_vs_spoken": 0.0341,
+   "duration_s": 19.6,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.2919,
+   "embedding_norm": 0.9999999403953552
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/base/sdpa_math/p0/base_short_official_rep0_seed201.wav",
+   "scenario": "base_short",
+   "backend": "B1",
+   "seed": 201,
+   "asr_raw": "当 我 们 向 人 工 智 能 提 出 一 个 问 题 时 电 脑 内 部 究 竟 发 生 了 什 么 今 天 我 们 一 起 走 进 GPU 的 内 部 借 助 AMD 的 开 源 GPU 计 算 平 台 welcome 让 我 们 看 看 数 字 如 何 通 过 并 行 计 算 逐 渐 转 化 为 人 工 智 能 的 能 力",
+   "cer_vs_spoken": 0.0682,
+   "duration_s": 16.8,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.2488,
+   "embedding_norm": 1.0
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/base/sdpa_math/p0/base_short_full_graph_rep0_seed201.wav",
+   "scenario": "base_short",
+   "backend": "F4",
+   "seed": 201,
+   "asr_raw": "当 我 们 向 人 工 智 能 提 出 一 个 问 题 时 电 脑 内 部 究 竟 发 生 了 什 么 今 天 我 们 一 起 走 进 GPU 的 内 部 借 助 AMD 的 开 源 GPU 计 算 平 台 welcome 让 我 们 看 看 数 字 如 何 通 过 并 行 计 算 逐 渐 转 化 为 人 工 智 能 的 能 力",
+   "cer_vs_spoken": 0.0682,
+   "duration_s": 16.8,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.2488,
+   "embedding_norm": 1.0
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/base/sdpa_math/p0/base_tech_official_rep0_seed202.wav",
+   "scenario": "base_tech",
+   "backend": "B1",
+   "seed": 202,
+   "asr_raw": "假 设 我 们 面 前 有 两 个 矩 阵 a 和 b 取 出 a 的 一 行 再 取 出 b 的 一 列 将 对 应 数 字 相 乘 然 后 把 结 果 加 起 来 看 起 来 很 简 单 对 吧 在 AMDRDNA 三 架 构 中 GPU 可 以 通 过 WMMA 指 令 让 一 个 v front 中 的 多 个 线 程 协 同 完 成 矩 阵 乘 加 运 算 我 们 可 以 使 用 BF 十 六 或 FP 十 六 格 式 作 为 输 入 并 采 用 FP 三 十 二 格 式 进 行 累 加 在 AMDCDNA 架 构 中 MFMA 指 令 也 为 矩 阵 计 算 提 供 了 硬 件 支 持 借 助 rocking 我 们 可 以 使 用 hip 编 写 自 己 的 GPU kernel 探 索 GM 的 性 能 极 限",
+   "cer_vs_spoken": 0.0766,
+   "duration_s": 42.64,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.2748,
+   "embedding_norm": 0.9999999403953552
+  },
+  {
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/base/sdpa_math/p0/base_tech_full_graph_rep0_seed202.wav",
+   "scenario": "base_tech",
+   "backend": "F4",
+   "seed": 202,
+   "asr_raw": "假 设 我 们 面 前 有 两 个 矩 阵 a 和 b 取 出 a 的 一 行 再 取 出 b 的 一 列 将 对 应 数 字 相 乘 然 后 把 结 果 加 起 来 看 起 来 很 简 单 对 吧 在 AMDRDNA 三 架 构 中 GPU 可 以 通 过 WMMA 指 令 让 一 个 v front 中 的 多 个 线 程 协 同 完 成 矩 阵 乘 加 运 算 我 们 可 以 使 用 BF 十 六 或 FP 十 六 格 式 作 为 输 入 并 采 用 FP 三 十 二 格 式 进 行 累 加 在 AMDCDNA 架 构 中 MFMA 指 令 也 为 矩 阵 计 算 提 供 了 硬 件 支 持 借 助 rocking 我 们 可 以 使 用 hip 编 写 自 己 的 GPU kernel 探 索 GM 的 性 能 极 限",
+   "cer_vs_spoken": 0.0766,
+   "duration_s": 42.64,
+   "clipping_ratio": 0.0,
+   "silence_ratio": 0.2748,
+   "embedding_norm": 0.9999999403953552
+  }
+ ],
+ "pairs": [
+  {
+   "scenario": "vd_long",
+   "seed": 104,
+   "official": "B1",
+   "candidate": "F4",
+   "delta_CER": -0.0048,
+   "speaker_similarity": 0.9994,
+   "duration_ratio": 1.0024,
+   "clipping_increase": 0.0,
+   "silence_ratio_diff": 0.0027,
+   "asr_identical": false
+  },
+  {
+   "scenario": "vd_long",
+   "seed": 104,
+   "official": "B1",
+   "candidate": "F5",
+   "delta_CER": -0.0048,
+   "speaker_similarity": 0.9994,
+   "duration_ratio": 1.0024,
+   "clipping_increase": 0.0,
+   "silence_ratio_diff": 0.0027,
+   "asr_identical": false
+  },
+  {
+   "scenario": "vd_short",
+   "seed": 101,
+   "official": "B1",
+   "candidate": "F4",
+   "delta_CER": 0.0,
+   "speaker_similarity": 1.0,
+   "duration_ratio": 1.0,
+   "clipping_increase": 0.0,
+   "silence_ratio_diff": 0.0,
+   "asr_identical": true
+  },
+  {
+   "scenario": "vd_tech",
+   "seed": 102,
+   "official": "B1",
+   "candidate": "F4",
+   "delta_CER": 0.0,
+   "speaker_similarity": 1.0,
+   "duration_ratio": 1.0,
+   "clipping_increase": 0.0,
+   "silence_ratio_diff": 0.0,
+   "asr_identical": true
+  },
+  {
+   "scenario": "base_short",
+   "seed": 201,
+   "official": "B1",
+   "candidate": "F4",
+   "delta_CER": 0.0,
+   "speaker_similarity": 1.0,
+   "duration_ratio": 1.0,
+   "clipping_increase": 0.0,
+   "silence_ratio_diff": 0.0,
+   "asr_identical": true
+  },
+  {
+   "scenario": "base_tech",
+   "seed": 202,
+   "official": "B1",
+   "candidate": "F4",
+   "delta_CER": 0.0,
+   "speaker_similarity": 1.0,
+   "duration_ratio": 1.0,
+   "clipping_increase": 0.0,
+   "silence_ratio_diff": 0.0,
+   "asr_identical": true
+  }
+ ]
+}

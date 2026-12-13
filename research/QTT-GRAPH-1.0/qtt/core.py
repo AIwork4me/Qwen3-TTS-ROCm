@@ -64,10 +64,17 @@ class UnsupportedGraph(Exception):
 def fused_sdpa_usable(device=None) -> bool:
     """True if the dispatcher can run a fused (flash / mem-efficient) SDPA kernel on a
     bf16 GQA tensor on this device. On Windows + gfx1100 + torch 2.12.0+rocm7.14.1 both
-    fused backends raise hipErrorInvalidValue in plain eager mode (evidence/r1)."""
+    fused backends raise hipErrorInvalidValue in plain eager mode (evidence/r1).
+
+    RNG-safe (QGC15 root cause): the probe tensors come from a PRIVATE generator, so
+    probing never perturbs the default CUDA generator — callers that seed before
+    installing a backend keep their stream (torch.randn on the default generator here
+    used to shift every subsequent same-seed draw)."""
     device = device or torch.device("cuda", torch.cuda.current_device())
-    q = torch.randn(1, 16, 4, 128, device=device, dtype=torch.bfloat16)
-    k = torch.randn(1, 8, 4, 128, device=device, dtype=torch.bfloat16)
+    g = torch.Generator(device=device)
+    g.manual_seed(20261213)
+    q = torch.randn(1, 16, 4, 128, device=device, dtype=torch.bfloat16, generator=g)
+    k = torch.randn(1, 8, 4, 128, device=device, dtype=torch.bfloat16, generator=g)
     try:
         o = F.scaled_dot_product_attention(q, k, k, is_causal=True, enable_gqa=True)
         torch.cuda.synchronize(device)
@@ -353,6 +360,38 @@ class TalkerStepRunner:
         self.codes.index_copy_(0, step, codec_ids)
         self.hid.index_copy_(0, step, h.unsqueeze(0))
 
+    def step_eager(self):
+        """F1 control (QTS01): the `step` body executed eagerly — same StaticCache, same
+        device-built 4D mask, same modules and the same op call order — with NO graph
+        capture or replay. The predictor runs through `run_eager` (a fresh DynamicCache
+        per frame, i.e. exactly the official nested-generate semantics) instead of the
+        in-graph static buffers."""
+        tk, ctrl = self.tk, self.ctrl
+        input_ids = ctrl[0:1].view(1, 1)
+        pos = ctrl[1:2]                                   # cache_position
+        step = pos - self.l0                              # generation_step
+        last_id_hidden = tk.get_input_embeddings()(input_ids)
+        if self.pred is not None:
+            seq = self.pred.run_eager(torch.cat((self.hidden, last_id_hidden), dim=1))
+        else:
+            seq = self.seq_in
+        codec_ids = torch.cat((input_ids, seq), dim=-1)
+        emb = tk.code_predictor.get_input_embeddings()
+        codec_hiddens = torch.cat(
+            [last_id_hidden] + [emb[i](seq[..., i:i + 1]) for i in range(self.n_cb)], dim=1)
+        inputs_embeds = codec_hiddens.sum(1, keepdim=True)
+        inputs_embeds = inputs_embeds + self.trail[torch.minimum(step, self.t_max)]
+        position_ids = (pos + self.rope_delta).view(1, 1).expand(3, 1, 1)
+        mask = torch.where(self.kp <= pos, self.zero, self.neg).view(1, 1, 1, self.cap)
+        out = tk.model(inputs_embeds=inputs_embeds, attention_mask=mask, position_ids=position_ids,
+                       past_key_values=self.cache, use_cache=True, output_hidden_states=False,
+                       cache_position=pos)
+        h = out.last_hidden_state
+        self.hidden.copy_(h)                              # past_hidden for the next step
+        self.logits = tk.codec_head(h)
+        self.codes.index_copy_(0, step, codec_ids)
+        self.hid.index_copy_(0, step, h.unsqueeze(0))
+
     def build(self, forced: bool = False):
         """Capture the step. `forced=True` is a verification-only variant in which the
         fused predictor reads `pred.forced_buf` instead of sampling, so a candidate can
@@ -456,16 +495,24 @@ class GraphRuntime:
     Anything the graphs cannot serve raises UnsupportedGraph and is served by the
     untouched official path (reason recorded in stats['fallbacks']).
     """
-    BACKENDS = ("lean_eager", "pred_graph", "talker_graph", "full_graph", "hybrid")
+    BACKENDS = ("lean_eager", "pred_graph", "talker_graph", "full_graph", "hybrid", "static_eager")
 
     def __init__(self, tts, backend: str = "full_graph", buckets=BUCKETS, initial_frames: int = 160,
                  hint_frames: Optional[int] = None, step_attention: str = "auto",
                  break_even_frames: int = 150, hybrid_max_bucket: Optional[int] = None,
-                 exact_max_cap: int = 2048):
+                 exact_max_cap: int = 2048, allow_gqa: bool = False):
         if backend not in self.BACKENDS:
             raise ValueError(f"backend must be one of {self.BACKENDS}, got {backend!r}")
         if tts.model.tts_model_type not in ("voice_design", "base"):
             raise UnsupportedGraph(f"model type {tts.model.tts_model_type}")
+        if step_attention == "gqa" and not allow_gqa:
+            # OPEN-2 (QGC07): REJECTED by the quality gate — non bit-exact AND the fused
+            # graph's output depends on K/V left in the bucket by the previous request
+            # (evidence/r3/state_diag.json X1). Only bounded research diagnostics may opt in.
+            raise UnsupportedGraph(
+                "step_attention='gqa' is REJECTED by the quality gate (OPEN-2: residual-K/V "
+                "state pollution, non bit-exact). Pass allow_gqa=True explicitly in research "
+                "diagnostics only; production always uses the exact official attention.")
         self.tts = tts
         self.talker = tts.model.talker
         self.backend = backend
@@ -499,7 +546,7 @@ class GraphRuntime:
         self._runners: dict[tuple, TalkerStepRunner] = {}
         self._installed: list[tuple[object, str, object]] = []
         self.stats = {"requests": 0, "fallbacks": [], "replays": 0, "grows": 0, "lean_frames": 0,
-                      "graph_frames": 0, "capture_ms": {}, "hybrid_decisions": [],
+                      "graph_frames": 0, "eager_frames": 0, "capture_ms": {}, "hybrid_decisions": [],
                       "step_attention": {}, "frames_by_attention": {"official": 0, "gqa": 0}}
 
     # ---- lifecycle ---------------------------------------------------------- #
@@ -513,6 +560,14 @@ class GraphRuntime:
     def install(self):
         if self._installed:
             return self
+        installed = getattr(self.talker, "_qtt_graph_runtime", None)
+        if installed is not None and installed is not self:
+            # OPEN-1 (QGC07): stacked runtimes (predictor-graph wrapper + a second runtime
+            # capturing further step graphs) reproduced non-exact draws in
+            # evidence/r3/twograph_diag.json variant Y. One runtime at a time, enforced.
+            raise UnsupportedGraph(
+                "another GraphRuntime is installed on this instance — OPEN-1 unsafe stacking; "
+                "remove() it before installing another (one backend per process in production)")
         pred, tk = self.talker.code_predictor, self.talker
         if self.backend in ("pred_graph", "hybrid"):
             orig = pred.generate
@@ -532,6 +587,7 @@ class GraphRuntime:
 
             tk.generate = generate
             self._installed.append((tk, "generate", None))
+        self.talker._qtt_graph_runtime = self
         return self
 
     def remove(self):
@@ -541,6 +597,8 @@ class GraphRuntime:
             else:
                 setattr(obj, name, orig)
         self._installed.clear()
+        if getattr(self.talker, "_qtt_graph_runtime", None) is self:
+            delattr(self.talker, "_qtt_graph_runtime")
 
     # ---- predictor graphs --------------------------------------------------- #
     def _pred_runner(self, gen_kwargs: dict) -> PredictorRunner:
@@ -603,10 +661,14 @@ class GraphRuntime:
         official, box = self._handover(**kwargs)
         if box is None:                          # not a sample-mode call: official ran fully
             return official
-        try:
+        dev = next(self.talker.parameters()).device
+        rng_state = torch.cuda.get_rng_state(dev)   # QGC08: a mid-loop fallback must be able to
+        try:                                        # reproduce the clean official run of this seed
             return self._loop(_Prepared(**box))
         except UnsupportedGraph as e:
             self.stats["fallbacks"].append(str(e))
+            torch.cuda.set_rng_state(rng_state, dev)   # graph replays already consumed philox
+            self.stats["fallback_rng_restored"] = self.stats.get("fallback_rng_restored", 0) + 1
             return GenerationMixin.generate(self.talker, **kwargs)
 
     # ---- the loop (HF _sample, with pluggable step) -------------------------- #
@@ -623,7 +685,7 @@ class GraphRuntime:
             # normal VoiceDesign / Base sampling is what was verified bit-exact; greedy decoding
             # was not, so it takes the official path instead of an unverified one
             raise UnsupportedGraph(f"do_sample={gc.do_sample!r}: only sampled generation is verified with the graphs")
-        fused = self.backend in ("talker_graph", "full_graph")
+        fused = self.backend in ("talker_graph", "full_graph", "static_eager")
         input_ids = pre.input_ids
         unfinished = torch.ones(input_ids.shape[0], dtype=torch.long, device=dev)
         has_eos = any(hasattr(c, "eos_token_id") for c in pre.stopping_criteria)
@@ -633,7 +695,7 @@ class GraphRuntime:
         mk = tk._update_model_kwargs_for_generation(out, mk, is_encoder_decoder=False)
         frames = [(out.hidden_states[0], out.hidden_states[1])]
         runner, l0, k, cap, pred = None, 0, 0, 0, None
-        if self.backend in ("full_graph", "hybrid"):
+        if self.backend in ("full_graph", "hybrid", "static_eager"):
             # exactly the official nested call: code_predictor.generate(max_new_tokens=15,
             # do_sample=subtalker_dosample, top_p=.., top_k=.., temperature=.., ...)
             pred = self._pred_runner({"max_new_tokens": self.talker.config.num_code_groups - 1,
@@ -682,9 +744,14 @@ class GraphRuntime:
                 runner.seq_in.copy_(seq)
             runner.ctrl[0] = int(next_tokens[0])                      # host-visible token (synced by stopping above)
             runner.ctrl[1] = l0 + k
-            runner.graph.replay()
-            self.stats["replays"] += 1
-            self.stats["graph_frames"] += 1
+            if self.backend == "static_eager":                        # F1 control: same step, NO graph
+                with runner.attention():
+                    runner.step_eager()
+                self.stats["eager_frames"] += 1
+            else:
+                runner.graph.replay()
+                self.stats["replays"] += 1
+                self.stats["graph_frames"] += 1
             self.stats["frames_by_attention"][runner.attn] += 1
             frames.append((((runner.hid[k],), runner.codes[k:k + 1])))   # hid[k] [B,1,H], codes [B,16] as the official output
             out = _StepOut(runner.logits, None)
@@ -737,8 +804,10 @@ class GraphRuntime:
             # eager draws (evidence/r3/twograph_diag.json X vs Y); the predictor graph of the
             # pred_graph / hybrid-pred-only path is therefore captured lazily, after any
             # step graph (the order that was verified bit-exact).
-            r = TalkerStepRunner(self.talker, cap, pred, attn=attn).build()
+            r = TalkerStepRunner(self.talker, cap, pred, attn=attn)
+            if self.backend != "static_eager":                        # F1: StaticCache+mask control, no capture
+                r.build()
+                self.stats["capture_ms"][f"talker_step_cap{cap}_{attn}"] = r.capture_ms
             self._runners[key] = r
-            self.stats["capture_ms"][f"talker_step_cap{cap}_{attn}"] = r.capture_ms
             self.stats["step_attention"][f"cap{cap}"] = attn
         return self._runners[key]

@@ -70,6 +70,7 @@ def sha256_bytes(b: bytes) -> str:
 def _rt_delta(rt, before: dict) -> dict:
     d = {"replays": rt.stats["replays"] - before["replays"],
          "graph_frames": rt.stats["graph_frames"] - before["graph_frames"],
+         "eager_frames": rt.stats.get("eager_frames", 0) - before.get("eager_frames", 0),
          "lean_frames": rt.stats["lean_frames"] - before["lean_frames"],
          "grows": rt.stats["grows"] - before["grows"],
          "fallbacks": rt.stats["fallbacks"][len(before["fallbacks"]):],

@@ -1,0 +1,1024 @@
+{
+ "schema": "QTT-GRAPH-1.1/h2h-summary-v2/1.0",
+ "conventions": {
+  "speedup_primary": "paired median: per (model,scenario,seed,process-tag) pair, B1 wall / candidate wall; median over pairs",
+  "speedup_ci95": "percentile bootstrap over pairs, 4000 resamples, seed 0; n=1 -> null (single sample)",
+  "ms_per_frame": "wall / GENERATED frames (base ICL: audio-derived; vd: recorded frames)",
+  "realtime_speed": "audio_s / wall_s",
+  "rtf": "wall_s / audio_s",
+  "dataset": "reports/QTT-GRAPH-1.1/FORMAL_DATASET_MANIFEST.json (QGC01 gate, 121 records)"
+ },
+ "table": [
+  {
+   "model": "base",
+   "scenario": "base_short",
+   "backend": "B1",
+   "name": "B1 官方（sdpa+MATH）",
+   "n": 4,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 29.994,
+   "gen_s_ci95": [
+    26.614,
+    32.174
+   ],
+   "audio_s_median": 17.6,
+   "generated_frames_median": 220,
+   "frames_recorded_median": 437,
+   "ms_per_generated_frame_median": 133.68,
+   "ms_per_generated_frame_ci95": [
+    126.7333,
+    146.0476
+   ],
+   "realtime_speed_median": 0.5997,
+   "rtf_median": 1.671,
+   "bit_exact_vs_B1": "reference"
+  },
+  {
+   "model": "base",
+   "scenario": "base_short",
+   "backend": "B2",
+   "name": "B2 官方（transformers eager）",
+   "n": 2,
+   "processes": [
+    "p0"
+   ],
+   "gen_s_median": 39.463,
+   "gen_s_ci95": [
+    39.219,
+    39.707
+   ],
+   "audio_s_median": 18.68,
+   "generated_frames_median": 233,
+   "frames_recorded_median": 450,
+   "ms_per_generated_frame_median": 169.01,
+   "ms_per_generated_frame_ci95": [
+    168.25,
+    169.7792
+   ],
+   "realtime_speed_median": 0.4733,
+   "rtf_median": 2.1127,
+   "pairs": 2,
+   "speedup_paired_median": 0.796,
+   "speedup_paired_ci95": [
+    0.782,
+    0.8103
+   ],
+   "speedup_ratio_of_medians": 0.76,
+   "single_sample": false,
+   "bit_exact_vs_B1": "0/2"
+  },
+  {
+   "model": "base",
+   "scenario": "base_short",
+   "backend": "F2",
+   "name": "F2 predictor 图",
+   "n": 4,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 12.249,
+   "gen_s_ci95": [
+    11.582,
+    12.922
+   ],
+   "audio_s_median": 17.6,
+   "generated_frames_median": 220,
+   "frames_recorded_median": 437,
+   "ms_per_generated_frame_median": 55.7,
+   "ms_per_generated_frame_ci95": [
+    55.1524,
+    56.1826
+   ],
+   "realtime_speed_median": 1.4364,
+   "rtf_median": 0.6962,
+   "pairs": 4,
+   "speedup_paired_median": 2.399,
+   "speedup_paired_ci95": [
+    2.2562,
+    2.6481
+   ],
+   "speedup_ratio_of_medians": 2.449,
+   "single_sample": false,
+   "bit_exact_vs_B1": "4/4"
+  },
+  {
+   "model": "base",
+   "scenario": "base_short",
+   "backend": "F4",
+   "name": "F4 融合单图",
+   "n": 4,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 8.63,
+   "gen_s_ci95": [
+    8.216,
+    9.043
+   ],
+   "audio_s_median": 17.6,
+   "generated_frames_median": 220,
+   "frames_recorded_median": 437,
+   "ms_per_generated_frame_median": 39.23,
+   "ms_per_generated_frame_ci95": [
+    39.1238,
+    39.3174
+   ],
+   "realtime_speed_median": 2.0395,
+   "rtf_median": 0.4903,
+   "pairs": 4,
+   "speedup_paired_median": 3.402,
+   "speedup_paired_ci95": [
+    3.2393,
+    3.728
+   ],
+   "speedup_ratio_of_medians": 3.476,
+   "single_sample": false,
+   "bit_exact_vs_B1": "4/4"
+  },
+  {
+   "model": "base",
+   "scenario": "base_short",
+   "backend": "F5",
+   "name": "F5 混合",
+   "n": 4,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 8.825,
+   "gen_s_ci95": [
+    8.559,
+    9.051
+   ],
+   "audio_s_median": 17.6,
+   "generated_frames_median": 220,
+   "frames_recorded_median": 437,
+   "ms_per_generated_frame_median": 40.05,
+   "ms_per_generated_frame_ci95": [
+    39.3478,
+    40.9524
+   ],
+   "realtime_speed_median": 1.9979,
+   "rtf_median": 0.5007,
+   "pairs": 4,
+   "speedup_paired_median": 3.397,
+   "speedup_paired_ci95": [
+    3.1095,
+    3.5663
+   ],
+   "speedup_ratio_of_medians": 3.399,
+   "single_sample": false,
+   "bit_exact_vs_B1": "4/4"
+  },
+  {
+   "model": "base",
+   "scenario": "base_tech",
+   "backend": "B1",
+   "name": "B1 官方（sdpa+MATH）",
+   "n": 4,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 68.28,
+   "gen_s_ci95": [
+    65.642,
+    71.126
+   ],
+   "audio_s_median": 41.96,
+   "generated_frames_median": 524,
+   "frames_recorded_median": 741,
+   "ms_per_generated_frame_median": 130.21,
+   "ms_per_generated_frame_ci95": [
+    127.2132,
+    133.4447
+   ],
+   "realtime_speed_median": 0.6145,
+   "rtf_median": 1.6277,
+   "bit_exact_vs_B1": "reference"
+  },
+  {
+   "model": "base",
+   "scenario": "base_tech",
+   "backend": "B2",
+   "name": "B2 官方（transformers eager）",
+   "n": 2,
+   "processes": [
+    "p0"
+   ],
+   "gen_s_median": 82.399,
+   "gen_s_ci95": [
+    80.601,
+    84.197
+   ],
+   "audio_s_median": 41.56,
+   "generated_frames_median": 519,
+   "frames_recorded_median": 736,
+   "ms_per_generated_frame_median": 158.6,
+   "ms_per_generated_frame_ci95": [
+    156.2035,
+    160.9885
+   ],
+   "realtime_speed_median": 0.5045,
+   "rtf_median": 1.9825,
+   "pairs": 2,
+   "speedup_paired_median": 0.846,
+   "speedup_paired_ci95": [
+    0.8448,
+    0.8463
+   ],
+   "speedup_ratio_of_medians": 0.829,
+   "single_sample": false,
+   "bit_exact_vs_B1": "0/2"
+  },
+  {
+   "model": "base",
+   "scenario": "base_tech",
+   "backend": "F2",
+   "name": "F2 predictor 图",
+   "n": 4,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 29.25,
+   "gen_s_ci95": [
+    28.407,
+    30.414
+   ],
+   "audio_s_median": 41.96,
+   "generated_frames_median": 524,
+   "frames_recorded_median": 741,
+   "ms_per_generated_frame_median": 55.77,
+   "ms_per_generated_frame_ci95": [
+    55.0523,
+    57.0619
+   ],
+   "realtime_speed_median": 1.4345,
+   "rtf_median": 0.6971,
+   "pairs": 4,
+   "speedup_paired_median": 2.325,
+   "speedup_paired_ci95": [
+    2.3102,
+    2.359
+   ],
+   "speedup_ratio_of_medians": 2.334,
+   "single_sample": false,
+   "bit_exact_vs_B1": "4/4"
+  },
+  {
+   "model": "base",
+   "scenario": "base_tech",
+   "backend": "F4",
+   "name": "F4 融合单图",
+   "n": 4,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 20.947,
+   "gen_s_ci95": [
+    20.361,
+    21.465
+   ],
+   "audio_s_median": 41.96,
+   "generated_frames_median": 524,
+   "frames_recorded_median": 741,
+   "ms_per_generated_frame_median": 39.93,
+   "ms_per_generated_frame_ci95": [
+    39.4593,
+    40.272
+   ],
+   "realtime_speed_median": 2.0035,
+   "rtf_median": 0.4992,
+   "pairs": 4,
+   "speedup_paired_median": 3.271,
+   "speedup_paired_ci95": [
+    3.1843,
+    3.3349
+   ],
+   "speedup_ratio_of_medians": 3.26,
+   "single_sample": false,
+   "bit_exact_vs_B1": "4/4"
+  },
+  {
+   "model": "base",
+   "scenario": "base_tech",
+   "backend": "F5",
+   "name": "F5 混合",
+   "n": 4,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 20.943,
+   "gen_s_ci95": [
+    20.346,
+    21.451
+   ],
+   "audio_s_median": 41.96,
+   "generated_frames_median": 524,
+   "frames_recorded_median": 741,
+   "ms_per_generated_frame_median": 39.92,
+   "ms_per_generated_frame_ci95": [
+    39.4302,
+    40.2458
+   ],
+   "realtime_speed_median": 2.0039,
+   "rtf_median": 0.499,
+   "pairs": 4,
+   "speedup_paired_median": 3.271,
+   "speedup_paired_ci95": [
+    3.188,
+    3.3362
+   ],
+   "speedup_ratio_of_medians": 3.26,
+   "single_sample": false,
+   "bit_exact_vs_B1": "4/4"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_long",
+   "backend": "B1",
+   "name": "B1 官方（sdpa+MATH）",
+   "n": 1,
+   "processes": [
+    "long"
+   ],
+   "gen_s_median": 306.96,
+   "gen_s_ci95": null,
+   "audio_s_median": 197.6,
+   "generated_frames_median": 2470,
+   "frames_recorded_median": 2470,
+   "ms_per_generated_frame_median": 124.28,
+   "ms_per_generated_frame_ci95": null,
+   "realtime_speed_median": 0.6437,
+   "rtf_median": 1.5534,
+   "bit_exact_vs_B1": "reference"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_long",
+   "backend": "F4",
+   "name": "F4 融合单图",
+   "n": 1,
+   "processes": [
+    "long"
+   ],
+   "gen_s_median": 114.724,
+   "gen_s_ci95": null,
+   "audio_s_median": 198.08,
+   "generated_frames_median": 2476,
+   "frames_recorded_median": 2476,
+   "ms_per_generated_frame_median": 46.33,
+   "ms_per_generated_frame_ci95": null,
+   "realtime_speed_median": 1.7266,
+   "rtf_median": 0.5792,
+   "pairs": 1,
+   "speedup_paired_median": 2.676,
+   "speedup_paired_ci95": null,
+   "speedup_ratio_of_medians": 2.676,
+   "single_sample": true,
+   "bit_exact_vs_B1": "0/1"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_long",
+   "backend": "F5",
+   "name": "F5 混合",
+   "n": 1,
+   "processes": [
+    "long"
+   ],
+   "gen_s_median": 112.212,
+   "gen_s_ci95": null,
+   "audio_s_median": 198.08,
+   "generated_frames_median": 2476,
+   "frames_recorded_median": 2476,
+   "ms_per_generated_frame_median": 45.32,
+   "ms_per_generated_frame_ci95": null,
+   "realtime_speed_median": 1.7652,
+   "rtf_median": 0.5665,
+   "pairs": 1,
+   "speedup_paired_median": 2.736,
+   "speedup_paired_ci95": null,
+   "speedup_ratio_of_medians": 2.736,
+   "single_sample": true,
+   "bit_exact_vs_B1": "0/1"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "B1",
+   "name": "B1 官方（sdpa+MATH）",
+   "n": 8,
+   "processes": [
+    "p0",
+    "p1",
+    "solo"
+   ],
+   "gen_s_median": 25.971,
+   "gen_s_ci95": [
+    24.007,
+    26.568
+   ],
+   "audio_s_median": 16.08,
+   "generated_frames_median": 201,
+   "frames_recorded_median": 201,
+   "ms_per_generated_frame_median": 121.27,
+   "ms_per_generated_frame_ci95": [
+    119.5806,
+    127.9317
+   ],
+   "realtime_speed_median": 0.6597,
+   "rtf_median": 1.5159,
+   "bit_exact_vs_B1": "reference"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "B2",
+   "name": "B2 官方（transformers eager）",
+   "n": 3,
+   "processes": [
+    "p0"
+   ],
+   "gen_s_median": 35.228,
+   "gen_s_ci95": [
+    31.374,
+    37.663
+   ],
+   "audio_s_median": 16.48,
+   "generated_frames_median": 206,
+   "frames_recorded_median": 206,
+   "ms_per_generated_frame_median": 170.42,
+   "ms_per_generated_frame_ci95": [
+    152.301,
+    171.0097
+   ],
+   "realtime_speed_median": 0.4694,
+   "rtf_median": 2.1303,
+   "pairs": 3,
+   "speedup_paired_median": 0.738,
+   "speedup_paired_ci95": [
+    0.6494,
+    0.8468
+   ],
+   "speedup_ratio_of_medians": 0.737,
+   "single_sample": false,
+   "bit_exact_vs_B1": "0/3"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "CTRL-lean",
+   "name": "对照：精简循环(无图)",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 24.075,
+   "gen_s_ci95": [
+    23.4145,
+    25.9975
+   ],
+   "audio_s_median": 16.08,
+   "generated_frames_median": 201,
+   "frames_recorded_median": 201,
+   "ms_per_generated_frame_median": 119.8,
+   "ms_per_generated_frame_ci95": [
+    117.3576,
+    120.6781
+   ],
+   "realtime_speed_median": 0.6678,
+   "rtf_median": 1.4976,
+   "pairs": 6,
+   "speedup_paired_median": 1.011,
+   "speedup_paired_ci95": [
+    1.002,
+    1.1424
+   ],
+   "speedup_ratio_of_medians": 1.079,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "F2",
+   "name": "F2 predictor 图",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 10.96,
+   "gen_s_ci95": [
+    10.745,
+    11.973
+   ],
+   "audio_s_median": 16.08,
+   "generated_frames_median": 201,
+   "frames_recorded_median": 201,
+   "ms_per_generated_frame_median": 54.52,
+   "ms_per_generated_frame_ci95": [
+    53.9741,
+    55.4718
+   ],
+   "realtime_speed_median": 1.4673,
+   "rtf_median": 0.6815,
+   "pairs": 6,
+   "speedup_paired_median": 2.248,
+   "speedup_paired_ci95": [
+    2.1847,
+    2.4489
+   ],
+   "speedup_ratio_of_medians": 2.37,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "F3",
+   "name": "F3 talker 步图",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 21.197,
+   "gen_s_ci95": [
+    20.2775,
+    22.6125
+   ],
+   "audio_s_median": 16.08,
+   "generated_frames_median": 201,
+   "frames_recorded_median": 201,
+   "ms_per_generated_frame_median": 103.75,
+   "ms_per_generated_frame_ci95": [
+    101.2218,
+    107.1164
+   ],
+   "realtime_speed_median": 0.7713,
+   "rtf_median": 1.2969,
+   "pairs": 6,
+   "speedup_paired_median": 1.167,
+   "speedup_paired_ci95": [
+    1.1341,
+    1.319
+   ],
+   "speedup_ratio_of_medians": 1.225,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "F4",
+   "name": "F4 融合单图",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 7.966,
+   "gen_s_ci95": [
+    7.748,
+    8.569
+   ],
+   "audio_s_median": 16.08,
+   "generated_frames_median": 201,
+   "frames_recorded_median": 201,
+   "ms_per_generated_frame_median": 39.42,
+   "ms_per_generated_frame_ci95": [
+    38.8371,
+    39.9983
+   ],
+   "realtime_speed_median": 2.0299,
+   "rtf_median": 0.4927,
+   "pairs": 6,
+   "speedup_paired_median": 3.128,
+   "speedup_paired_ci95": [
+    3.0534,
+    3.3575
+   ],
+   "speedup_ratio_of_medians": 3.26,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "F5",
+   "name": "F5 混合",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 7.973,
+   "gen_s_ci95": [
+    7.7485,
+    8.8765
+   ],
+   "audio_s_median": 16.08,
+   "generated_frames_median": 201,
+   "frames_recorded_median": 201,
+   "ms_per_generated_frame_median": 39.96,
+   "ms_per_generated_frame_ci95": [
+    38.8395,
+    40.9055
+   ],
+   "realtime_speed_median": 2.0018,
+   "rtf_median": 0.4996,
+   "pairs": 6,
+   "speedup_paired_median": 3.127,
+   "speedup_paired_ci95": [
+    2.948,
+    3.3544
+   ],
+   "speedup_ratio_of_medians": 3.257,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "B1",
+   "name": "B1 官方（sdpa+MATH）",
+   "n": 8,
+   "processes": [
+    "p0",
+    "p1",
+    "solo"
+   ],
+   "gen_s_median": 29.568,
+   "gen_s_ci95": [
+    28.437,
+    32.677
+   ],
+   "audio_s_median": 19.6,
+   "generated_frames_median": 245,
+   "frames_recorded_median": 245,
+   "ms_per_generated_frame_median": 121.87,
+   "ms_per_generated_frame_ci95": [
+    117.7741,
+    135.0286
+   ],
+   "realtime_speed_median": 0.6565,
+   "rtf_median": 1.5233,
+   "bit_exact_vs_B1": "reference"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "B2",
+   "name": "B2 官方（transformers eager）",
+   "n": 3,
+   "processes": [
+    "p0"
+   ],
+   "gen_s_median": 38.163,
+   "gen_s_ci95": [
+    37.256,
+    42.182
+   ],
+   "audio_s_median": 17.92,
+   "generated_frames_median": 224,
+   "frames_recorded_median": 224,
+   "ms_per_generated_frame_median": 170.12,
+   "ms_per_generated_frame_ci95": [
+    170.0887,
+    170.3705
+   ],
+   "realtime_speed_median": 0.4703,
+   "rtf_median": 2.1265,
+   "pairs": 3,
+   "speedup_paired_median": 0.782,
+   "speedup_paired_ci95": [
+    0.6742,
+    0.7862
+   ],
+   "speedup_ratio_of_medians": 0.775,
+   "single_sample": false,
+   "bit_exact_vs_B1": "0/3"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "CTRL-lean",
+   "name": "对照：精简循环(无图)",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 29.392,
+   "gen_s_ci95": [
+    28.341,
+    29.6405
+   ],
+   "audio_s_median": 19.6,
+   "generated_frames_median": 245,
+   "frames_recorded_median": 245,
+   "ms_per_generated_frame_median": 120.22,
+   "ms_per_generated_frame_ci95": [
+    117.1286,
+    122.2369
+   ],
+   "realtime_speed_median": 0.6654,
+   "rtf_median": 1.5028,
+   "pairs": 6,
+   "speedup_paired_median": 1.007,
+   "speedup_paired_ci95": [
+    0.9982,
+    1.1413
+   ],
+   "speedup_ratio_of_medians": 1.006,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "F2",
+   "name": "F2 predictor 图",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 13.284,
+   "gen_s_ci95": [
+    13.017,
+    13.387
+   ],
+   "audio_s_median": 19.6,
+   "generated_frames_median": 245,
+   "frames_recorded_median": 245,
+   "ms_per_generated_frame_median": 54.31,
+   "ms_per_generated_frame_ci95": [
+    53.9813,
+    55.028
+   ],
+   "realtime_speed_median": 1.4729,
+   "rtf_median": 0.6789,
+   "pairs": 6,
+   "speedup_paired_median": 2.264,
+   "speedup_paired_ci95": [
+    2.1909,
+    2.4692
+   ],
+   "speedup_ratio_of_medians": 2.226,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "F3",
+   "name": "F3 talker 步图",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 25.039,
+   "gen_s_ci95": [
+    24.456,
+    26.035
+   ],
+   "audio_s_median": 19.6,
+   "generated_frames_median": 245,
+   "frames_recorded_median": 245,
+   "ms_per_generated_frame_median": 103.62,
+   "ms_per_generated_frame_ci95": [
+    100.9347,
+    106.2653
+   ],
+   "realtime_speed_median": 0.7724,
+   "rtf_median": 1.2953,
+   "pairs": 6,
+   "speedup_paired_median": 1.154,
+   "speedup_paired_ci95": [
+    1.1456,
+    1.3445
+   ],
+   "speedup_ratio_of_medians": 1.181,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "F4",
+   "name": "F4 融合单图",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 9.536,
+   "gen_s_ci95": [
+    9.385,
+    9.7625
+   ],
+   "audio_s_median": 19.6,
+   "generated_frames_median": 245,
+   "frames_recorded_median": 245,
+   "ms_per_generated_frame_median": 39.34,
+   "ms_per_generated_frame_ci95": [
+    38.781,
+    39.9138
+   ],
+   "realtime_speed_median": 2.0337,
+   "rtf_median": 0.4918,
+   "pairs": 6,
+   "speedup_paired_median": 3.152,
+   "speedup_paired_ci95": [
+    3.0229,
+    3.4061
+   ],
+   "speedup_ratio_of_medians": 3.101,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "F5",
+   "name": "F5 混合",
+   "n": 6,
+   "processes": [
+    "p0",
+    "p1"
+   ],
+   "gen_s_median": 9.515,
+   "gen_s_ci95": [
+    9.3775,
+    9.769
+   ],
+   "audio_s_median": 19.6,
+   "generated_frames_median": 245,
+   "frames_recorded_median": 245,
+   "ms_per_generated_frame_median": 39.32,
+   "ms_per_generated_frame_ci95": [
+    38.7507,
+    39.8756
+   ],
+   "realtime_speed_median": 2.0347,
+   "rtf_median": 0.4916,
+   "pairs": 6,
+   "speedup_paired_median": 3.154,
+   "speedup_paired_ci95": [
+    3.0234,
+    3.4106
+   ],
+   "speedup_ratio_of_medians": 3.107,
+   "single_sample": false,
+   "bit_exact_vs_B1": "6/6"
+  }
+ ],
+ "capture_costs": {
+  "base/sdpa_math/p0/warmup/pred_graph": [
+   {
+    "predictor_graph_ms": 221.1
+   }
+  ],
+  "base/sdpa_math/p0/warmup/full_graph": [
+   {
+    "talker_step_cap512_official": 381.6
+   }
+  ],
+  "base/sdpa_math/p0/warmup/hybrid": [
+   {
+    "predictor_graph_ms": 232.8
+   }
+  ],
+  "base/sdpa_math/p0/base_short/hybrid": [
+   {
+    "talker_step_cap512_official": 313.0
+   }
+  ],
+  "base/sdpa_math/p0/base_tech/full_graph": [
+   {
+    "talker_step_cap1024_official": 322.8
+   }
+  ],
+  "base/sdpa_math/p0/base_tech/hybrid": [
+   {
+    "talker_step_cap1024_official": 325.7
+   }
+  ],
+  "base/sdpa_math/p1/warmup/pred_graph": [
+   {
+    "predictor_graph_ms": 212.9
+   }
+  ],
+  "base/sdpa_math/p1/warmup/full_graph": [
+   {
+    "talker_step_cap512_official": 314.7
+   }
+  ],
+  "base/sdpa_math/p1/warmup/hybrid": [
+   {
+    "predictor_graph_ms": 201.2
+   }
+  ],
+  "base/sdpa_math/p1/base_short/hybrid": [
+   {
+    "talker_step_cap512_official": 278.7
+   }
+  ],
+  "base/sdpa_math/p1/base_tech/full_graph": [
+   {
+    "talker_step_cap1024_official": 353.6
+   }
+  ],
+  "base/sdpa_math/p1/base_tech/hybrid": [
+   {
+    "talker_step_cap1024_official": 332.7
+   }
+  ],
+  "voice-design/sdpa_math/long/warmup/full_graph": [
+   {
+    "talker_step_cap1024_official": 336.7
+   }
+  ],
+  "voice-design/sdpa_math/long/warmup/hybrid": [
+   {
+    "predictor_graph_ms": 204.2
+   }
+  ],
+  "voice-design/sdpa_math/long/vd_long/full_graph": [
+   {
+    "talker_step_cap2048_official": 281.1,
+    "talker_step_cap4096_official": 286.8
+   }
+  ],
+  "voice-design/sdpa_math/long/vd_long/hybrid": [
+   {
+    "talker_step_cap1024_official": 342.7,
+    "talker_step_cap2048_official": 281.1,
+    "talker_step_cap4096_official": 286.7
+   }
+  ],
+  "voice-design/sdpa_math/p0/warmup/pred_graph": [
+   {
+    "predictor_graph_ms": 226.1
+   }
+  ],
+  "voice-design/sdpa_math/p0/warmup/talker_graph": [
+   {
+    "talker_step_cap512_official": 130.1
+   }
+  ],
+  "voice-design/sdpa_math/p0/warmup/full_graph": [
+   {
+    "talker_step_cap512_official": 289.1
+   }
+  ],
+  "voice-design/sdpa_math/p0/warmup/hybrid": [
+   {
+    "predictor_graph_ms": 210.9
+   }
+  ],
+  "voice-design/sdpa_math/p0/vd_short/hybrid": [
+   {
+    "talker_step_cap512_official": 285.0
+   }
+  ],
+  "voice-design/sdpa_math/p1/warmup/pred_graph": [
+   {
+    "predictor_graph_ms": 221.2
+   }
+  ],
+  "voice-design/sdpa_math/p1/warmup/talker_graph": [
+   {
+    "talker_step_cap512_official": 126.7
+   }
+  ],
+  "voice-design/sdpa_math/p1/warmup/full_graph": [
+   {
+    "talker_step_cap512_official": 295.2
+   }
+  ],
+  "voice-design/sdpa_math/p1/warmup/hybrid": [
+   {
+    "predictor_graph_ms": 208.9
+   }
+  ],
+  "voice-design/sdpa_math/p1/vd_short/hybrid": [
+   {
+    "talker_step_cap512_official": 286.0
+   }
+  ]
+ }
+}
