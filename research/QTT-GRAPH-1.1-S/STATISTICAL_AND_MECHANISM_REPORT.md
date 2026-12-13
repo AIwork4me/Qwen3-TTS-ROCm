@@ -24,9 +24,12 @@ CI is itself uncertain; both CIs are reported and no inference beyond them is cl
 
 ### A.2 Formal results (see FORMAL_HEAD_TO_HEAD_REPORT.md for the full table)
 
-Paired medians: vd_short **2.958×** [2.9048, 3.0443], vd_tech **2.949×** [2.9043, 2.9989],
-base_short **2.922×** [2.9008, 2.9357], base_tech **2.895×** [2.8435, 2.9204] (10 warm pairs;
-5 cold-excluded per prereg). Primary preregistered target geomean(vd_short, vd_tech) =
+Paired medians (brackets = **pair-bootstrap CI95**; process-cluster CI95 reported alongside in
+the FINAL_REPORT table — two distinct, clearly-labelled estimators of the same paired median):
+vd_short **2.958×** [2.9048, 3.0443], vd_tech **2.949×** [2.9043, 2.9989],
+base_short **2.922×** [2.9008, 2.9357], base_tech **2.895×** [2.8435, 2.9204] (10 warm pairs,
+warm-pair B1 median 61.839 s; 5 cold-excluded per prereg). Primary preregistered target
+geomean(vd_short, vd_tech) =
 **2.9536× — NOT MET** at point estimate (≥3.00×). Claim discipline: "约 2.95×/approximately
 3×" with the table attached; **never** "statistically proven ≥3×". Historical mixed-process
 dataset: 3.128/3.152/3.402/3.271 — reported as secondary with the composition caveat.

@@ -21,6 +21,14 @@ rep→scenario→backend. Statistics: `scripts/summarize_formal_11S.py` →
   preregistered admission rule those 5 records are **cold** and excluded from the warm
   statistics → 10 warm pairs (mission's ≥15 collected pairs satisfied: 15 collected;
   warm subset 10 — reported as a stated limitation, not hidden).
+* B1-median denominator note (FINAL sealing): the Official B1 median here (62.423 s) is over
+  all **15 admitted B1 records** (B1 records are never cold, so the cold F4 records' B1 twins
+  stay in this denominator); `final01_reconstruction.json` / FINAL_REPORT.md report the
+  **warm-pair median 61.839 s** (same 10-pair denominator as the F4 median). Both are
+  traceable to the same raw records; tables must state which denominator they use.
+* CI note (FINAL sealing): "CI95 (pairs)" = pair bootstrap over the paired ratios;
+  "CI95 (process-cluster)" = bootstrap resampling the 5 process tags. Two distinct,
+  clearly-labelled estimators of the same paired-median speedup — never interchangeable.
 * **Primary performance target (preregistered): geomean(vd_short, vd_tech) = 2.9536× —
   NOT MET at the point estimate (target ≥ 3.00×).** Per-scenario CI95 upper bounds reach
   3.044 (vd_short) / 2.999 (vd_tech); process-cluster CIs similar. Under the prereg claim

@@ -1,7 +1,7 @@
 {
   "mission": "QTT-GRAPH-1.1-S",
   "title": "Bit-Exact 3x Acceleration of Native PyTorch Inference (Qwen3-TTS, Windows ROCm gfx1100)",
-  "updated": "2026-12-14T08:05+08:00",
+  "updated": "2026-12-14T09:05+08:00",
   "branch": "research/qtt-graph-1.1-bit-exact-native-pytorch",
   "repo": "AIwork4me/Qwen3-TTS-ROCm",
   "baseline": {
@@ -97,6 +97,7 @@
     "final02_claim_precision": "APPLIED (12 rules)",
     "final03_pr_reconciliation": "PR6 primary ready; PR4 unique=tooling+runtime snapshot (no absorption); PR5 production track; no auto-merge",
     "final04_readiness": "tests 9/9; ledger 14 entries; SHA256SUMS regenerated; QTS05 target stays PARTIAL (accepted by product owner)",
-    "decision": "约3x (2.95x) 严格无损成果成立并被接受；性能研发停止；科研阶段性收官"
+    "decision": "约3x (2.95x) 严格无损成果成立并被接受；性能研发停止；科研阶段性收官",
+    "sealed": "2026-12-14: base_tech warm B1 median 61.839s (warm-pair basis) in FINAL_REPORT; pair vs process-cluster bootstrap CIs labelled side-by-side everywhere; 2.9536x/60-60/QTS05-PARTIAL/limitations unchanged"
   }
 }
