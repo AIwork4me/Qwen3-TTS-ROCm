@@ -1,0 +1,31 @@
+{
+ "schema": "qtt-pub/codec-frame-execution/1.0",
+ "one_codec_frame": {
+  "model_forwards": 16,
+  "talker_decode_steps": 1,
+  "predictor_steps": 15,
+  "evidence": "research/QTT-GRAPH-1.0/evidence/r3/verify_sdpa_math.json (T1/T9) + evidence/r1/trace/trace_sdpa_math.json (pred_steps_n vs talker_forwards_n)",
+  "pred_steps_in_trace": 75,
+  "talker_forwards_in_trace": 6,
+  "talker_decode_forwards": 5
+ },
+ "pipeline": [
+  "prompt prefill (talker over text conditioning)",
+  "per frame: talker step -> first codec token; predictor 15 steps -> remaining groups; frame tokens [16] appended to the codes matrix",
+  "EOS: codec_eos_token_id 2150 on group 0 (natural termination)",
+  "speech tokenizer decode: codes [frames,16] -> PCM 24 kHz"
+ ],
+ "sampling_positions": [
+  "talker: official logits processors + multinomial (per frame)",
+  "predictor: official nested generate, multinomial per step (15/frame)"
+ ],
+ "kv_cache": {
+  "official": "DynamicCache grown per step (talker) / fresh DynamicCache per frame nested generate (predictor)",
+  "graph_path": "StaticCache capacity buckets 256..8192, in-place updates, device-built 4D additive mask (qtt/core.py:308-313, 353)"
+ },
+ "frame_rates": {
+  "frames_per_s": 12.5,
+  "audio_per_frame_s": 0.08,
+  "model_forwards_per_s_eager_frame": 200.0
+ }
+}

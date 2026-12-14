@@ -1,0 +1,5 @@
+model,workload,official_warm_median_s,f4_warm_median_s,speedup_paired_median,ci95_pair_bootstrap,ci95_process_cluster,warm_pairs,bit_exact
+VoiceDesign,Short,24.85,8.26,2.958,"[2.9048, 3.0443]","[2.9062, 3.0144]",15,60/60 formal matrix
+VoiceDesign,Technical,29.671,9.894,2.9493,"[2.9043, 2.9989]","[2.9129, 2.9989]",15,60/60 formal matrix
+Base ICL,Short,25.638,8.701,2.922,"[2.9008, 2.9357]","[2.9187, 2.9355]",15,60/60 formal matrix
+Base ICL,Technical,61.839,21.422,2.8945,"[2.8435, 2.9204]","[2.7991, 2.9101]",10,60/60 formal matrix

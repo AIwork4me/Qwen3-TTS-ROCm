@@ -1,0 +1,1119 @@
+{
+  "schema": "article-evidence-blob-index/1",
+  "scope": "selected existing data; no reruns",
+  "assets": [
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/arrays/graph_codec_tokens.npy",
+      "sha": "0bb593b244c40bc71a9469c7ec8accc3419d3e9d",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/arrays/graph_codec_tokens.npy",
+      "bytes": 27904
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/arrays/graph_native_pcm.npy",
+      "sha": "0e971aefce1083ff745d2aa358b4a006e5bde283",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/arrays/graph_native_pcm.npy",
+      "bytes": 1666688
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/arrays/official_codec_tokens.npy",
+      "sha": "0bb593b244c40bc71a9469c7ec8accc3419d3e9d",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/arrays/official_codec_tokens.npy",
+      "bytes": 27904
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/arrays/official_native_pcm.npy",
+      "sha": "0e971aefce1083ff745d2aa358b4a006e5bde283",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/arrays/official_native_pcm.npy",
+      "bytes": 1666688
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/audio/demo_generation.json",
+      "sha": "4fd0e7fb0558c30807f0322e5943652ec7001d4e",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/audio/demo_generation.json",
+      "bytes": 3312
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/audio/demo_input.md",
+      "sha": "3c43bca6f8bdea22723c2e26f113fec41771cb4d",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/audio/demo_input.md",
+      "bytes": 1934
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/audio/hip_graph_demo.wav",
+      "sha": "42e20d54c38f4e243d9735076b0b9edd58a5bdfc",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/audio/hip_graph_demo.wav",
+      "bytes": 833324
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/audio/official_demo.wav",
+      "sha": "42e20d54c38f4e243d9735076b0b9edd58a5bdfc",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/audio/official_demo.wav",
+      "bytes": 833324
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/audio/production_api_demo.wav",
+      "sha": "8e90f3f2f50594aed273ca0247c60bfd3de02a9e",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/audio/production_api_demo.wav",
+      "bytes": 779564
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/audio/representative_pair_manifest.json",
+      "sha": "78efc0481a0176d31d6582577e091e7dba393265",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/audio/representative_pair_manifest.json",
+      "bytes": 4178
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/ablation_summary.csv",
+      "sha": "142d10ba5ce28169fd8016ff9b22d6a1111b01c4",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/ablation_summary.csv",
+      "bytes": 2533
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/bit_exact_formal_matrix.json",
+      "sha": "755c2cd5a45fcbcd7e2fb591e14303d4d1ee7508",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/bit_exact_formal_matrix.json",
+      "bytes": 59217
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/bit_exact_summary.csv",
+      "sha": "6a91fa1ec0adf1bff32d96d5d26096b07e1506b8",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/bit_exact_summary.csv",
+      "bytes": 3533
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/capture_break_even.json",
+      "sha": "b8c28d1a4d31c4a682717c46dce902633b846d10",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/capture_break_even.json",
+      "bytes": 713
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/codec_frame_execution.json",
+      "sha": "243e2daa5c25a2bdc0553b5299e07d57f76f1462",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/codec_frame_execution.json",
+      "bytes": 1322
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/formal_performance.json",
+      "sha": "0648c6e16887d4eb1c9f2512f9ee4c6d3c37e2f4",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/formal_performance.json",
+      "bytes": 4238
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/graph_cost_summary.csv",
+      "sha": "68097c3b4e3b7b282829cb2f87e5063dccad4b31",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/graph_cost_summary.csv",
+      "bytes": 1219
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/long_form_results.json",
+      "sha": "2b498e3c010b6c7ae4ea812e874905c572772f53",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/long_form_results.json",
+      "bytes": 4110
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/mechanism_attribution.csv",
+      "sha": "a912c4dc63dca606436ae67b462d2d51bf8255a7",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/mechanism_attribution.csv",
+      "bytes": 721
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/memory_capacity.csv",
+      "sha": "08feb4e94bf92da5618a5c61552ecb2cf02d03c4",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/memory_capacity.csv",
+      "bytes": 225
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/model_structure.json",
+      "sha": "3078f9a7b9c18367b47b98f5ec69f461f15a3bf4",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/model_structure.json",
+      "bytes": 1372
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/official_vs_graph.csv",
+      "sha": "1ebe55662258993ccc5ab4ac1072962580375570",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/official_vs_graph.csv",
+      "bytes": 539
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/operator_microbench.csv",
+      "sha": "3c99859742d7ad49a10467fd7cafd72cb813659d",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/operator_microbench.csv",
+      "bytes": 1678
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/operator_shapes.json",
+      "sha": "7f0b474f061e81dda051018c12bb61be668d93ce",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/operator_shapes.json",
+      "bytes": 5490
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/pcm_difference.json",
+      "sha": "084924e82ddaf18b4c5f3de9cad0186c22d4efec",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/pcm_difference.json",
+      "bytes": 898
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/predictor_15_steps.json",
+      "sha": "7a2bf9a9045b89ac0f748b6df2b84a313ecd737e",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/predictor_15_steps.json",
+      "bytes": 890
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/realtime_speed.csv",
+      "sha": "a84803e9777159e3c2b372521a47a80a12590e3e",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/realtime_speed.csv",
+      "bytes": 1048
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/data/verified_scope.json",
+      "sha": "4f43e48bccebbb1bd17e572bbc03594cdc88fffc",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/data/verified_scope.json",
+      "bytes": 1258
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig01_official_vs_hip_graph_latency.png",
+      "sha": "dbac2ea5f936d6f455cadb9d696862d0cba62a4e",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig01_official_vs_hip_graph_latency.png",
+      "bytes": 126370
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig01_official_vs_hip_graph_latency.svg",
+      "sha": "e1dc58d67f962e66135fdd76c3a48e699ca2af48",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig01_official_vs_hip_graph_latency.svg",
+      "bytes": 75644
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig02_end_to_end_speedup.png",
+      "sha": "0df4a3c93d860c3695dd5baa123c8d188e4e5f2f",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig02_end_to_end_speedup.png",
+      "bytes": 125459
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig02_end_to_end_speedup.svg",
+      "sha": "e422bc5f1f80d3a9f6e3fcad200a6a15a42e2926",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig02_end_to_end_speedup.svg",
+      "bytes": 76126
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig03_realtime_speech_generation.png",
+      "sha": "066ab8b4018e1c63e1c024718e7602c1c3539e27",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig03_realtime_speech_generation.png",
+      "bytes": 113375
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig03_realtime_speech_generation.svg",
+      "sha": "07cf6d073fa72e81dd515daa35767f026890b90f",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig03_realtime_speech_generation.svg",
+      "bytes": 71783
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig04_codec_frame_generation.png",
+      "sha": "1ad99042e50e02600cb9b6e207021d1e97d2aa0b",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig04_codec_frame_generation.png",
+      "bytes": 160450
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig04_codec_frame_generation.svg",
+      "sha": "33c5c8b6e2733292f47a3493ebe32146b7522e46",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig04_codec_frame_generation.svg",
+      "bytes": 120318
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig05_one_step_expanded.png",
+      "sha": "e426219f889e275f8406ff3e7c3323b802820ed8",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig05_one_step_expanded.png",
+      "bytes": 114441
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig05_one_step_expanded.svg",
+      "sha": "90f17ea4e9f0f19fe36fadde9aa199eea49efca8",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig05_one_step_expanded.svg",
+      "bytes": 104561
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig06_official_per_frame_events.png",
+      "sha": "e938658af87b9ff2d5300e3194af569266108c6a",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig06_official_per_frame_events.png",
+      "bytes": 127388
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig06_official_per_frame_events.svg",
+      "sha": "e5a77214407d002d737e9d765a8bd145789d28a3",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig06_official_per_frame_events.svg",
+      "bytes": 92018
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig07_full_graph_per_frame_events.png",
+      "sha": "6d467e37ad65130872a058e24e289af6b78477d5",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig07_full_graph_per_frame_events.png",
+      "bytes": 138377
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig07_full_graph_per_frame_events.svg",
+      "sha": "ba0f51a0bd2bdf172fdbdc0cab2ec51bd603bdf7",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig07_full_graph_per_frame_events.svg",
+      "bytes": 88581
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig08_f1_vs_f4_matched_computation.png",
+      "sha": "250bb77579d0acaddf8de78e9a4029e363e5bb5a",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig08_f1_vs_f4_matched_computation.png",
+      "bytes": 140733
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig08_f1_vs_f4_matched_computation.svg",
+      "sha": "933393a51fd3b03b08bce2eddd0ff525ed1ac2fd",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig08_f1_vs_f4_matched_computation.svg",
+      "bytes": 108548
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig09_predictor_talker_breakdown.png",
+      "sha": "de4cfafbd26610f2f7af9a6fda67bee9872496bc",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig09_predictor_talker_breakdown.png",
+      "bytes": 109654
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig09_predictor_talker_breakdown.svg",
+      "sha": "cedef03fd2c11234e7f84a2bfce289ac0aef8704",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig09_predictor_talker_breakdown.svg",
+      "bytes": 220876
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig10_operator_eager_vs_graph.png",
+      "sha": "a7cdad2a5feda3f2a0a8ad280496607354ad2f15",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig10_operator_eager_vs_graph.png",
+      "bytes": 132385
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig10_operator_eager_vs_graph.svg",
+      "sha": "c488999a3f59d7b7ff1c89facd2b9f47eb9b4152",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig10_operator_eager_vs_graph.svg",
+      "bytes": 87202
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig11_dynamic_vs_static_cache.png",
+      "sha": "29d5a6e9e57831144fe32428779f61974de65874",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig11_dynamic_vs_static_cache.png",
+      "bytes": 96884
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig11_dynamic_vs_static_cache.svg",
+      "sha": "27d86a891a99c8999393411b05a4eb5dd9628943",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig11_dynamic_vs_static_cache.svg",
+      "bytes": 79135
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig12_device_side_4d_mask.png",
+      "sha": "08dde3e910cf2201045b7dda233762f2343f7975",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig12_device_side_4d_mask.png",
+      "bytes": 78169
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig12_device_side_4d_mask.svg",
+      "sha": "406f903bd45f71fa43304d6af8539337fe30e591",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig12_device_side_4d_mask.svg",
+      "bytes": 99293
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig13_predictor_graph_implementation.png",
+      "sha": "947ca4a45f987e69f6f64a0a543f73d9e7d03a4d",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig13_predictor_graph_implementation.png",
+      "bytes": 130920
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig13_predictor_graph_implementation.svg",
+      "sha": "c55f66e806fe53e878d18b6419f0c06a10cbbee9",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig13_predictor_graph_implementation.svg",
+      "bytes": 102790
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig14_full_hip_graph_implementation.png",
+      "sha": "9e1a55ed8283d06f73e04f5c7ba75d2d959d964f",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig14_full_hip_graph_implementation.png",
+      "bytes": 139480
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig14_full_hip_graph_implementation.svg",
+      "sha": "7090c0a8a23b8c8b468e8a160b7d835ac5034eaa",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig14_full_hip_graph_implementation.svg",
+      "bytes": 118349
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig15_complete_ablation.png",
+      "sha": "394f7458478d74f7f8981ebca12e05d79c555ff5",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig15_complete_ablation.png",
+      "bytes": 115300
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig15_complete_ablation.svg",
+      "sha": "7fd0699f264a88affce2727dff2c7a01d30af8d7",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig15_complete_ablation.svg",
+      "bytes": 96296
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig16_per_frame_latency.png",
+      "sha": "b0d9356329dbcd5e81bc54fb10ca07d9e351cfc9",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig16_per_frame_latency.png",
+      "bytes": 90431
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig16_per_frame_latency.svg",
+      "sha": "50e81a7e0a4638744ae29ff210be6f98fc9d41d5",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig16_per_frame_latency.svg",
+      "bytes": 73552
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig17_isolating_hip_graph_contribution.png",
+      "sha": "84d1cb3ecc88e806f33b7c70bbff96401077e241",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig17_isolating_hip_graph_contribution.png",
+      "bytes": 155282
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig17_isolating_hip_graph_contribution.svg",
+      "sha": "2ec70ba73c43e0804d0716d1b1e8ebe3aa9c726c",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig17_isolating_hip_graph_contribution.svg",
+      "bytes": 118251
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig18_predictor_vs_talker_graph.png",
+      "sha": "509351cc90de64ad07fba76b0f0c67a79e2364ef",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig18_predictor_vs_talker_graph.png",
+      "bytes": 88595
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig18_predictor_vs_talker_graph.svg",
+      "sha": "da94c8c8997bff44ff99313927346850541eaf5f",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig18_predictor_vs_talker_graph.svg",
+      "bytes": 57096
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig19_codec_token_matrix.png",
+      "sha": "07f61f7c6ebd91fc5a6ea96897787a0bc74f8d36",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig19_codec_token_matrix.png",
+      "bytes": 118965
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig19_codec_token_matrix.svg",
+      "sha": "85c3386c03ec512260ffc1f9aa4b03dd4d1a98fb",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig19_codec_token_matrix.svg",
+      "bytes": 83057
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig20_pcm_waveform_overlay.png",
+      "sha": "0c75cf7f9c7f7fcfa235787f169a1444edb42495",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig20_pcm_waveform_overlay.png",
+      "bytes": 312234
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig20_pcm_waveform_overlay.svg",
+      "sha": "a4a27cef5101c19a79132646dec20630c6d634b6",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig20_pcm_waveform_overlay.svg",
+      "bytes": 998982
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig21_pcm_difference.png",
+      "sha": "2958ce93cffef53c8748cb71624905a03ea06e2c",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig21_pcm_difference.png",
+      "bytes": 68687
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig21_pcm_difference.svg",
+      "sha": "aa8cd1d82df2605b1fd33df427efcd117551b284",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig21_pcm_difference.svg",
+      "bytes": 47249
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig22_formal_bit_exact_matrix.png",
+      "sha": "62d742fdd55a3df4ed5554ed0ecca4a01456f902",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig22_formal_bit_exact_matrix.png",
+      "bytes": 110989
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig22_formal_bit_exact_matrix.svg",
+      "sha": "1624b54866f45cdad93ebf7863075c1c4f649c89",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig22_formal_bit_exact_matrix.svg",
+      "bytes": 91767
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig23_cold_capture_warm_replay.png",
+      "sha": "b437945313a9ff53be6ef2e4460125207322e692",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig23_cold_capture_warm_replay.png",
+      "bytes": 118741
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig23_cold_capture_warm_replay.svg",
+      "sha": "6b0744d0df690387f820bc8c43d873e7644d3298",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig23_cold_capture_warm_replay.svg",
+      "bytes": 82862
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig24_graph_pool_memory.png",
+      "sha": "3abc8a54b7f9ea38fed0317e21bab884cfe19e5f",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig24_graph_pool_memory.png",
+      "bytes": 91127
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig24_graph_pool_memory.svg",
+      "sha": "a080e71fe30b60996604155be871bd6cfc43b949",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig24_graph_pool_memory.svg",
+      "bytes": 61715
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig25_capture_break_even.png",
+      "sha": "e348c8b5021d05f8ac2cc3c5f005682c20978586",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig25_capture_break_even.png",
+      "bytes": 136310
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig25_capture_break_even.svg",
+      "sha": "230c1ea5569e4831419c5f705e3d4485381f6758",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig25_capture_break_even.svg",
+      "bytes": 85903
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig26_long_form_f2.png",
+      "sha": "e4f543e93ea0184809610eb30596496e2ca7a4ac",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig26_long_form_f2.png",
+      "bytes": 89791
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig26_long_form_f2.svg",
+      "sha": "a16aeeff68fc688ee203835f2c4ae14d7f3adcc7",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig26_long_form_f2.svg",
+      "bytes": 60577
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig27_exact_range_and_fallback.png",
+      "sha": "7b7bde7671dc826529330e01c7c72a338e4b56fe",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig27_exact_range_and_fallback.png",
+      "bytes": 105736
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig27_exact_range_and_fallback.svg",
+      "sha": "ce08866276e0ee6535372ae74a4830aa1706b159",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig27_exact_range_and_fallback.svg",
+      "bytes": 95590
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig28_official_cpu_event_timeline.png",
+      "sha": "0ee801ff35d7ee9b5900f726c0360c3151642200",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig28_official_cpu_event_timeline.png",
+      "bytes": 158051
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig28_official_cpu_event_timeline.svg",
+      "sha": "f096ab29ab939e76d242a3db3ada6653624c0849",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig28_official_cpu_event_timeline.svg",
+      "bytes": 128659
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig29_full_graph_cpu_event_timeline.png",
+      "sha": "de98743d6ce1a6e5acc34d6b1d569e099da1f489",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig29_full_graph_cpu_event_timeline.png",
+      "bytes": 144869
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/figures/article/fig29_full_graph_cpu_event_timeline.svg",
+      "sha": "2d03d5c7157772f534ba8acd4d993466ad85800e",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/figures/article/fig29_full_graph_cpu_event_timeline.svg",
+      "bytes": 126962
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/profiling/extracted/per_frame_launches.csv",
+      "sha": "897174922dfd751ed11a4df6738fae1aaefb8f0f",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/profiling/extracted/per_frame_launches.csv",
+      "bytes": 1276
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/profiling/extracted/profile_event_summary.csv",
+      "sha": "a0ccda8cd124d58fecc00aa97f1d2dfbe1f17961",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/profiling/extracted/profile_event_summary.csv",
+      "bytes": 634
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/profiling/extracted/trace_taxonomies.json",
+      "sha": "132cde97757a1b82efa4ccedd4913cae881fb025",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/profiling/extracted/trace_taxonomies.json",
+      "bytes": 7935
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/profiling/raw/full_graph_capture_trace.json.gz",
+      "sha": "e11f3f34db1e1573aa66f6b174968d5afd3b6293",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/profiling/raw/full_graph_capture_trace.json.gz",
+      "bytes": 2118988
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/profiling/raw/full_graph_trace.json.gz",
+      "sha": "c95f21c589ebcd3d2280198faae0f8e905f37544",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/profiling/raw/full_graph_trace.json.gz",
+      "bytes": 38109
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/profiling/raw/official_trace.json.gz",
+      "sha": "6282dcd34a499fac29be514cabf189e7c41ffd8a",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/profiling/raw/official_trace.json.gz",
+      "bytes": 4673308
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/profiling/raw/pred_graph_trace.json.gz",
+      "sha": "8adaa77491d1c8aee62a7b80ca81b1936e285b84",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/profiling/raw/pred_graph_trace.json.gz",
+      "bytes": 1307392
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/profiling/raw/static_eager_trace.json.gz",
+      "sha": "e97aecdf63e41b0fb52c4fdb5c4a5ba4252aa8c6",
+      "source_ref": "010c47229fb5e3b0cb67fe8c3e20d071f9a6f5b1",
+      "source_path": "education/qwen3-tts-hip-graph/profiling/raw/static_eager_trace.json.gz",
+      "bytes": 4511136
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/ablation.json",
+      "sha": "d9c4952b1c6fb2b07057c3f835861f9115c4e777",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/ablation.json",
+      "bytes": 1843
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/base.json",
+      "sha": "10bac23fa47d7fc5660faade2f6191fb163b86f7",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/base.json",
+      "bytes": 4235
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/casting-control.json",
+      "sha": "9136fba19746b967bede503d96eb79c561c69dd6",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/casting-control.json",
+      "bytes": 547
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/casting.json",
+      "sha": "7da987a3fbe6208596480976a58be71f0cf521f7",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/casting.json",
+      "bytes": 657
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/design.json",
+      "sha": "804fb7ea76d6f9cf1edacd95af5f36fb90e027ba",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/design.json",
+      "bytes": 4242
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/engine-base.json",
+      "sha": "cb0cb7c3617fc90c7196ec2b2a105aa68ea261c5",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/engine-base.json",
+      "bytes": 465
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/engine-design.json",
+      "sha": "8da4f992884dcac527706ecfa799b472cf643a71",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/engine-design.json",
+      "bytes": 1402
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/f01.json",
+      "sha": "668bf1065d073025403e8c819c4314d3b9259b5d",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/f01.json",
+      "bytes": 1913
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f2/prefix.json",
+      "sha": "839c249f33656b155e4d603f487c2c22811827e8",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/evidence/gfx1152-f2/prefix.json",
+      "bytes": 2541
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/attempts.json",
+      "sha": "f3a709b1f8c5f2fdc8a5f84842228b25b25c3bf7",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/attempts.json",
+      "bytes": 1017
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/audit.json",
+      "sha": "4512bf9294b25c7964d5e476e324e2d4a8b61ae0",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/audit.json",
+      "bytes": 16059
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/decoder-workspaces.json",
+      "sha": "44453bfdbcf82c4a91332b3ee1f1351706a2fd46",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/decoder-workspaces.json",
+      "bytes": 29174
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/pairs.csv",
+      "sha": "daacdc6fea725a9ba616f9441b07bce71765e01a",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/pairs.csv",
+      "bytes": 28592
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/plan.json",
+      "sha": "a38dd520651e24789a78ca5aa6d25d051bea7628",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/plan.json",
+      "bytes": 3248
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/Base-q0.json",
+      "sha": "88222b07f199603bc13627cc76a25f9033ed105a",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/Base-q0.json",
+      "bytes": 26163
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/Base-q1.json",
+      "sha": "972f18b08b549718e433adeb0545b3012eb50987",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/Base-q1.json",
+      "bytes": 26176
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/Base-q2.json",
+      "sha": "fc820b16dd5129b0de02791fa5a34a57f06f287b",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/Base-q2.json",
+      "bytes": 26169
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/Base-q3.json",
+      "sha": "e37e1fc3b2de64112f76949b793a7ad9dd26a1e0",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/Base-q3.json",
+      "bytes": 26170
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/Base-q4.json",
+      "sha": "e35e3695a0b335d5fe397f0f7c89a89d283850fb",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/Base-q4.json",
+      "bytes": 26172
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/VoiceDesign-q0.json",
+      "sha": "3205550b507950525ab426e602c5caa9a94f56db",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/VoiceDesign-q0.json",
+      "bytes": 25830
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/VoiceDesign-q1.json",
+      "sha": "73bc10116e7b13eb46626963896afe361540e9bf",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/VoiceDesign-q1.json",
+      "bytes": 25835
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/VoiceDesign-q2.json",
+      "sha": "9b9015c64a9ff36e7b1778acb12cb9163d095175",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/VoiceDesign-q2.json",
+      "bytes": 25835
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/VoiceDesign-q3.json",
+      "sha": "b3dbf520684c1e2d7e2dc527ca55652b36759d7b",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/VoiceDesign-q3.json",
+      "bytes": 25831
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/VoiceDesign-q4.json",
+      "sha": "8ed854a343185876d657d8d1cfc3720bf906659f",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/VoiceDesign-q4.json",
+      "bytes": 25832
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_micro-201-B1.json",
+      "sha": "b70be1c4d1989b8d7ca3a00bf974b042c6ffae7b",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_micro-201-B1.json",
+      "bytes": 5644
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_micro-201-F4.json",
+      "sha": "66e1dfe6c627da0b6d1b88a59ac0bb4ab5fa1504",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_micro-201-F4.json",
+      "bytes": 5715
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_micro-202-B1.json",
+      "sha": "ab5d8d3b76615004aa27f12f553e2523aa62cde4",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_micro-202-B1.json",
+      "bytes": 5647
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_micro-202-F4.json",
+      "sha": "8bbb89a20aed0a172a0aac275de17632d888c36e",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_micro-202-F4.json",
+      "bytes": 5712
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_micro-203-B1.json",
+      "sha": "8cc94691899da1f9a9d1a1d680be79be032dcd4d",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_micro-203-B1.json",
+      "bytes": 5644
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_micro-203-F4.json",
+      "sha": "583de34d15684c54970c51ee5cc2f22e5e7e8188",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_micro-203-F4.json",
+      "bytes": 5712
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_short-201-B1.json",
+      "sha": "82324c46a3922801dc6e7a0634cd7d76b4f805a7",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_short-201-B1.json",
+      "bytes": 5658
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_short-201-F4.json",
+      "sha": "48efa9a30dfd7dc1eb576cafee4a2ea1401cb19d",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_short-201-F4.json",
+      "bytes": 5723
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_short-202-B1.json",
+      "sha": "13a3a2ecfa61288f78f65b8e60a4b43f6a9fdb24",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_short-202-B1.json",
+      "bytes": 5655
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_short-202-F4.json",
+      "sha": "0f770cd5bca3e7f82d3fde4b5cac56cac97ebdb0",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_short-202-F4.json",
+      "bytes": 5726
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_short-203-B1.json",
+      "sha": "fa300038730e38f22784e570650f20c6443883a0",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_short-203-B1.json",
+      "bytes": 5657
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_short-203-F4.json",
+      "sha": "9dec92aa0aa0c6897ab016c6ad82fa051703dfb1",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_short-203-F4.json",
+      "bytes": 5725
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_tech-202-B1.json",
+      "sha": "0574f71c39ba8d6b192a880857c36056a208aede",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_tech-202-B1.json",
+      "bytes": 5656
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_tech-202-F4.json",
+      "sha": "6c207918b3d70dfbb9f3d5fe985a79c8da49cb0f",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_tech-202-F4.json",
+      "bytes": 5751
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_tech-203-B1.json",
+      "sha": "a6bfb0731cdd0a2e3750d69a7205d32f9de67dad",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_tech-203-B1.json",
+      "bytes": 5677
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_tech-203-F4.json",
+      "sha": "cbe4375e14b4ccd0c7c72e67808aba643f33eb69",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_tech-203-F4.json",
+      "bytes": 5771
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_tech-204-B1.json",
+      "sha": "04253fe907e32985e57e50bb58de0dfbff136540",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_tech-204-B1.json",
+      "bytes": 5656
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/base_tech-204-F4.json",
+      "sha": "370a4f1951ae55f931fb4e0db65ad1b793e43918",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/base_tech-204-F4.json",
+      "bytes": 5746
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_micro-101-B1.json",
+      "sha": "f4aa3f6fe8b2f4d986a21a907dd4d884feeaf5c9",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_micro-101-B1.json",
+      "bytes": 5391
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_micro-101-F4.json",
+      "sha": "32592c2a4d13306f2e30c2fabe655dee85791acb",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_micro-101-F4.json",
+      "bytes": 5451
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_micro-102-B1.json",
+      "sha": "4063ed00d27ec3dcd11cab8580ec828813369004",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_micro-102-B1.json",
+      "bytes": 5392
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_micro-102-F4.json",
+      "sha": "29261e602c25ac304966a410304757ecb7b947e6",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_micro-102-F4.json",
+      "bytes": 5454
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_micro-103-B1.json",
+      "sha": "3ca725bdedc1fea4e3d1c9c7d67b48dbde4168ac",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_micro-103-B1.json",
+      "bytes": 5386
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_micro-103-F4.json",
+      "sha": "1f07b712983f43ec088918357e5c8093a8235c07",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_micro-103-F4.json",
+      "bytes": 5449
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_short-101-B1.json",
+      "sha": "d1825b6fce50bb692bbd06836304fd4ad469bd4d",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_short-101-B1.json",
+      "bytes": 5486
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_short-101-F4.json",
+      "sha": "4244a5ffad6c82b9d548afcd6ab50162f6bfde02",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_short-101-F4.json",
+      "bytes": 5442
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_short-102-B1.json",
+      "sha": "f8a7899e5b1ae492f15e2a212788228762d9b09f",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_short-102-B1.json",
+      "bytes": 5400
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_short-102-F4.json",
+      "sha": "be9f3a188cc3007d56176d4f2d5391fd145c6a6b",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_short-102-F4.json",
+      "bytes": 5440
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_short-103-B1.json",
+      "sha": "6d7caf4e7862740d164551783abb37bc83ea9307",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_short-103-B1.json",
+      "bytes": 5402
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_short-103-F4.json",
+      "sha": "9da993acba478be4d05a3d51399f6a818d762ffd",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_short-103-F4.json",
+      "bytes": 5441
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_tech-102-B1.json",
+      "sha": "410a1030831839e0f07d1c8b3ccfdf7da8cd68a6",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_tech-102-B1.json",
+      "bytes": 5397
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_tech-102-F4.json",
+      "sha": "4f279df8f45454a60b4bef57914036a03c545529",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_tech-102-F4.json",
+      "bytes": 5464
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_tech-103-B1.json",
+      "sha": "ce63828073dce99371374b1a2f5b5e063e6fc730",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_tech-103-B1.json",
+      "bytes": 5395
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_tech-103-F4.json",
+      "sha": "9a59b35211e5e4167f2e4acb3a85e215d65f605f",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_tech-103-F4.json",
+      "bytes": 5439
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_tech-104-B1.json",
+      "sha": "ef879b1a13d00bcb1bb72b065c47179db6d47dc8",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_tech-104-B1.json",
+      "bytes": 5397
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/raw/vd_tech-104-F4.json",
+      "sha": "ae70234c5ab5d0dc4f5c9224052c9cd2312987e6",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/raw/vd_tech-104-F4.json",
+      "bytes": 5438
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1152/f4-v2-exploratory/summary.json",
+      "sha": "22a7c205c4a17db84ef4626028c8e09c1a787849",
+      "source_ref": "6c3820fade7e43294b5af5625469a36f2a86eec3",
+      "source_path": "research/QTT-GRAPH-1.1/strict-860m/summary.json",
+      "bytes": 51531
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/rgp-r3/capture/F4_KERNEL_TIMELINE_STATUS.csv",
+      "sha": "d06633114e3f4dcb4e197f21d6918b32190ee1a6",
+      "source_ref": "4acfd6fc64d5f0a6db8b5a4f7aba8e5c6f0967b1",
+      "source_path": "research/QTT-GRAPH-1.2/capture/F4_KERNEL_TIMELINE_STATUS.csv",
+      "bytes": 1314
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/rgp-r3/capture/F4_PROFILE_INDEX.json",
+      "sha": "10e47ceb7ad99d77f2b38e18acb2510fbbbe8108",
+      "source_ref": "4acfd6fc64d5f0a6db8b5a4f7aba8e5c6f0967b1",
+      "source_path": "research/QTT-GRAPH-1.2/capture/F4_PROFILE_INDEX.json",
+      "bytes": 5009
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/rgp-r3/capture/F4_REAL_MODEL_TIMELINE.csv",
+      "sha": "c0e3e537e070a1784a8625c04b12927b19598165",
+      "source_ref": "4acfd6fc64d5f0a6db8b5a4f7aba8e5c6f0967b1",
+      "source_path": "research/QTT-GRAPH-1.2/capture/F4_REAL_MODEL_TIMELINE.csv",
+      "bytes": 3443
+    },
+    {
+      "path": "education/qwen3-tts-hip-graph-article/gfx1100/rgp-r3/kernel_sequence/graph_nodes_f4.json",
+      "sha": "71d45c6a8f36d6c88266921a3f54b9aa3e05b03f",
+      "source_ref": "4acfd6fc64d5f0a6db8b5a4f7aba8e5c6f0967b1",
+      "source_path": "research/QTT-GRAPH-1.2/kernel_sequence/graph_nodes_f4.json",
+      "bytes": 1528
+    }
+  ]
+}

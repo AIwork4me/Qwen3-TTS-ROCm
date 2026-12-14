@@ -1,0 +1,82 @@
+{
+  "protocol": "860M F4 v2 vs official / QTS05 transport 1",
+  "source": "669042294d8521774d6098bbb2d36e8cfebd2ea6",
+  "models": {
+    "VoiceDesign": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "Base": "fd4b254389122332181a7c3db7f27e918eec64e3"
+  },
+  "cases": {
+    "vd_short": [
+      "VoiceDesign",
+      "casting_short_vd",
+      [
+        101,
+        102,
+        103
+      ]
+    ],
+    "vd_tech": [
+      "VoiceDesign",
+      "new_text_a",
+      [
+        102,
+        103,
+        104
+      ]
+    ],
+    "base_short": [
+      "Base",
+      "new_text_a",
+      [
+        201,
+        202,
+        203
+      ]
+    ],
+    "base_tech": [
+      "Base",
+      "new_text_b",
+      [
+        202,
+        203,
+        204
+      ]
+    ],
+    "vd_micro": [
+      "VoiceDesign",
+      "new_text_a_intro",
+      [
+        101,
+        102,
+        103
+      ]
+    ],
+    "base_micro": [
+      "Base",
+      "new_text_a_intro",
+      [
+        201,
+        202,
+        203
+      ]
+    ]
+  },
+  "tags": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+  ],
+  "warmup": [
+    777,
+    48
+  ],
+  "max_new_tokens": 2048,
+  "language": "auto",
+  "timing": "Single GPU, serial. Per model first do every scenario/seed in isolated fresh B1 and F4 interpreters, alternate AB/BA by pair, each with one identical repeat. Process cold from before launch through first synchronized audio (includes imports, load, ICL, setup). No flushing system caches. Repeat = same-shape hot. Then QTS05: one load per tag, 48-token warmup both, rep -> scenario -> B1 then F4. Time synchronized API only. Pre-encode Base ICL once per process from the B1 cold vd_short/101 PCM16 plus spoken text.",
+  "admission": "Report every pair. Original QTS05 warm excludes in-call graph captures, incomplete, fallback, missing or duplicate records. In each q worker after all original calls, repeat each formal pair with F4 capture once in reverse order, reported separately and in a secondary coverage panel (first capture-free per cell). Never replace mismatches or slow results. Never pool isolated with q. Reject lossless interpretation on any bit, EOS, RNG, prompt or B1 reproducibility failure, fallback or dispatch miss.",
+  "equality": "Compare native new and decoder codes, PCM bytes (dtype, shape, rate), talker tokens including EOS, natural completion, CPU and GPU post-RNG. Check cross-process B1 by scenario/seed. F4 full_graph 860m-f4-v2, replay per frame, first-step check per bind/growth, eight immediate convs. No quantization.",
+  "statistics": "B1 seconds / F4 seconds. Per scenario paired median, 4000 percentile resamples by pair seed 0 and by whole process tag seed 1. Model geometric mean of scenario medians and secondary geometric mean of all eligible ratios. Report individual >=3 counts. Stable warm requires exact gate, each model and scenario median-based estimate and process CI95 lower >=3 in both q panels, plus all isolated hot ratios >=3. Universal claim also requires every warm pair >=3. Cold separate, n=3 per scenario, descriptive only including launch and generation-only.",
+  "extra": "Also isolated cold and repeat for the first question of new_text_a (both models), to give a wider length contrast. Do not mix these extra cases into QTS05."
+}
