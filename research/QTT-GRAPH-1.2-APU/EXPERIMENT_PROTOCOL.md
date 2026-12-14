@@ -25,3 +25,9 @@ in the local pre-main.bundle. Rebased the unpublished series before formal, no f
 differences. Both models failed F4 in both ablation cells; F2 passed all four.
 Use F2. Per the sealed taxonomy, also report secondary pair resampling (4000, seed 0)
 apart from primary process-cluster resampling (4000, seed 1), NumPy default_rng.
+
+## Supplemental width probe, outside confirmation
+After the stock cap512 failure, the pre-planned growth stream 301 was exact with
+384 → 512. Test (256,384,512,1024), initial_frames=1, separately on every
+ablation reference and synthetic valid lengths 201–1024. This is a diagnostic.
+No change to the original F1/F3/F4/F5 rows, F2 confirmation, defaults or auto gate.

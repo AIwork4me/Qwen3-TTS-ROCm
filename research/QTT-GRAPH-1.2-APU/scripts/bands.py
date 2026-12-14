@@ -19,27 +19,7 @@ def sweep():
 
         q, k, v = rand(16, 1), rand(8, 1024), rand(8, 1024)
         kk, vv = k.repeat_interleave(2, 1), v.repeat_interleave(2, 1)
-        widths = (
-            224,
-            256,
-            288,
-            320,
-            352,
-            384,
-            416,
-            448,
-            480,
-            511,
-            512,
-            576,
-            640,
-            704,
-            768,
-            832,
-            896,
-            960,
-            1024,
-        )
+        widths = (256, 384, 512, 1024)
         results = {}
         for n in range(201, 1025):
             ref = sdpa(q, k[:, :, :n].contiguous(), v[:, :, :n].contiguous(), enable_gqa=True)
@@ -58,9 +38,8 @@ def sweep():
         if any(d[n][next(c for c in widths if c >= n)] for d in out.values())
     ]
     print("padded mismatches", len(failed), failed[:30], flush=True)
-    if failed:
-        return
-    # Even a clean synthetic sweep is not a qualification. Check complete natural outputs.
+
+    # Check the observed 384 -> 512 route independently on all frozen workloads.
     for kind in ("vd", "base"):
         a = Study(kind + "bands", kind)
         refs = json.loads((D / (kind + "ablation.json")).read_bytes())["records"]
@@ -72,7 +51,7 @@ def sweep():
                 if r["scenario"] == sc and r["backend"] == "B1" and r["role"] == "ABLATION"
             )
             rec = a.one(sc, "F4", "DEBUG", rt, h.SCEN[sc][2])
-            print(sc, exact(ref, rec))
+            print(sc, exact(ref, rec), flush=True)
         a.data["done"] = True
         a.save()
 
