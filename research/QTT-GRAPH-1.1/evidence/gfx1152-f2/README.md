@@ -30,6 +30,22 @@ The [Studio worker](https://github.com/AIwork4me/VoiceDesignStudio/tree/b10e330c
 - [F01 B and C](casting.json) run consecutively in one isolated worker. Both outputs match the [prior official recordings](casting-control.json) sample for sample. This check uses the built-in F01 fixture and seeds 3185854026 and 3185854027. Across A, B and C, all 1,113,600 samples (46.40 s) matched. The user workspace, listening notes and approval state are outside the test.
 - [CPU guard tests](../../scripts/check_860m_guard.py) exercise code drift, RNG-only drift, skipped replays, unsupported parameters, platform and source changes, and propagation of device errors.
 
+## Why the 7900 XTX result differs
+
+The [1.1-S formal result](../../../QTT-GRAPH-1.1-S/FINAL_REPORT.md) is 2.9536× on the RX 7900 XTX (gfx1100, torch 2.12, HIP 7.14) with a **fused F4** graph. It combines two VoiceDesign scenarios using the geometric mean of their paired median speedups. The [predictor-only ablation](../../../QTT-GRAPH-1.1-S/ABLATION_REPORT.md) on that platform reached 2.19–2.21×. The 860M Studio F01 A result above is a **single guarded F2 pair** on gfx1152 with torch 2.14 and HIP 7.17. The ratio is 1.173×, or 14.8% less time.
+
+To check the remaining gap, the [prefix probe](../../scripts/measure_860m_prefix.py) used the original 1.1-S `vd_short` prompt, pronunciation rules, instructions and seed 101 with the Studio snapshot. It measured the first 24 frames through the decoder input in a separate process. Each backend had a five-frame warmup. Order was B1, F2, F4, F4, F2, B1. These are arithmetic means of [two observations per path](prefix.json) in milliseconds per frame.
+
+| 860M path | Wall time | Predictor host call | Predictor stream interval | Codes vs B1 |
+| --- | ---: | ---: | ---: | --- |
+| B1 official | 382.6 | 215.6 | 213.3 | reference |
+| F2 predictor only | 305.4 | 9.2 | 134.4 | identical |
+| F4 full graph, research only | 301.2 | inside graph | inside graph | both differ at frame 2, codebook 2 (one-based) |
+
+All four graph calls recorded 24 replays and zero fallbacks. F2 removes most host time inside the predictor call, but the stream still spends 134.4 ms per frame between events, and the rest of the pipeline remains substantial. Host and stream intervals overlap. Host time includes waits and stream events can include idle time. The [mechanism report](../../../QTT-GRAPH-1.1-S/STATISTICAL_AND_MECHANISM_REPORT.md) explains why removing individual kernel submissions leaves the GPU work in place. This probe cannot separate memory bandwidth, compute, driver and library costs.
+
+The raw F2 prefix ratio was 1.25× **without** the Studio guard, audio decoding or file handling. F4 showed similar wall time but failed parity. The prefix includes prefill, uses event instrumentation and stops before waveform generation. It is a diagnostic, not a replacement for the full-utterance or five-process measurements. No production settings changed.
+
 ## Reproduction
 
 From this repository root, use the [Studio environment and installation instructions](https://github.com/AIwork4me/VoiceDesignStudio/blob/b10e330cf1c19ba22b71d830459618ffa642badd/docs/amd-runtime.md) with the two snapshots in `VDS_MODELS/<revision>`. Use the Studio Python environment for `python` and set `PYTHONPATH` to the directory containing the pinned `qtt_runtime` package plus the 860M extension. The script below adds the sibling Studio checkout. Keep all local logs and recordings outside Git. Run each command in its own Python process.
@@ -43,6 +59,7 @@ $ref = "$out/probe-reference.wav"
 python "$s/check_860m_guard.py" -v
 python "$s/probe_studio.py" --kind VoiceDesign --out "$out/reference.json"
 python "$s/bench_860m_f2.py" ablation --out "$out/ablation.json"
+python "$s/measure_860m_prefix.py" --out "$out/prefix.json"
 python "$s/bench_860m_f2.py" design --out "$out/design.json"
 python "$s/bench_860m_f2.py" base --reference $ref --out "$out/base.json"
 python "$s/bench_860m_f2.py" f01 --out "$out/f01.json"
