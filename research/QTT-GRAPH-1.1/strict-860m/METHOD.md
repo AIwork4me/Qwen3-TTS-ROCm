@@ -28,6 +28,11 @@
 5. 与 QTS05 相同，分别按对与按进程整组有放回抽样 4000 次，NumPy 种子 0 和 1，取百分位 95% 区间。模型级整组抽样共享两个场景的进程索引。进程仅五个，同种子为重复测量。区间不涵盖跨机器、跨版本或未知文稿的系统误差。正式流程固定 B1 在前，不能排除顺序、共享功耗和温度影响。
 6. 完整性要求自然 EOS、无回退、每新增帧一次图回放、每次绑定与扩容各一次首帧检查、八次目标卷积。无损按同种子新生成与含参考声码、原始 PCM、采样率、形状、类型、全序列和 CPU/GPU 最终 RNG 比较，也检查 B1 跨进程复现。任何失败否决全局无损结论，速度慢和校验失败都不因结果被丢弃。稳达 3 倍要求无损、覆盖齐全、两种热态面板所有模型和场景点估计及进程区间下界均达 3，且独立同长度热态每对达 3。逐条保证还需覆盖面板每一对达标。
 
+## 运行期间的两项变更
+
+1. 初版在 B1 首次预热前进入 F4 上下文。VoiceDesign q0 两次在 B1 预热阶段发生 HIP 访问冲突，均未产出样本。[原始记录摘要](attempts.json) 保存了时间、日志哈希与退出码。[9abf9a6](https://github.com/AIwork4me/Qwen3-TTS-ROCm/commit/9abf9a642433f600bbf7074ab3cd2cd7c37b5b91) 改成先完成官方预热再准备 F4，单列 deferred_setup_s。保持全部正式记录的顺序。已完成的 18 个 VoiceDesign 独立进程保留原脚本指纹，两种脚本使用相同的独立进程执行方法。未定位底层崩溃原因。
+2. Base 首对独立进程在 20:04 完成后发现，原计划每句八次卷积的假设只适用于单块。首条 Base 输入含 228 帧参考码与 234 帧新增码，实测 16 次。核查 qwen-tts 0.1.1 的 modeling_qwen3_tts_tokenizer_v2.py 第 886–897、1015 行，本机文件 SHA-256 为 `844e8dd8c0182ef9c6463c874631c22ef3c5a4fd1899dd657016164cc5379628`。chunked_decode 每次推进 300 帧，保留 25 帧左上下文，每块调用一次 decoder。[运行时](../../../runtime/qtt_runtime/miopen_860m.py) 在每次调用中有八个目标卷积。因此检验式为 `8 × ceil(完整解码输入帧数 / 300)`。Base 在解码后裁掉参考，计算块数时必须计入参考。原计划、原始计数、调用、计时和速度入组规则均未修改。CSV 保留 dispatch_original_8、valid_original_8 和按块检查的 dispatch、valid，汇总见 decoder_check。逐位一致由实际输出与 RNG 独立判定。首轮结论与这个修正分别报告，不能把计数修正视作修复音频差异。
+
 ## 复现
 
 从 Qwen3-TTS-ROCm 根目录运行。只复算统计需要 Python 3.10+ 和 NumPy。脚本校验进程、顺序、采样配置、时间分解、文本指纹和配对唯一性，缺失进程会使完整汇总失败。
@@ -36,6 +41,7 @@
 $dir = "research/QTT-GRAPH-1.1/strict-860m"
 python "$dir/verify.py"
 python "$dir/summarize.py" "$dir/raw" --out "$env:TEMP/qtt-recalculated"
+python "$dir/audit.py" "$dir/raw" --summary "$env:TEMP/qtt-recalculated/summary.json" --out "$env:TEMP/qtt-recalculated/audit.json"
 ~~~
 
 重新合成需要与 [860M 设备记录](../evidence/gfx1152-studio/device.json) 一致的环境、[运行时 1.1.0](https://github.com/AIwork4me/Qwen3-TTS-ROCm/tree/72308a7df23c473a330c1d74983645b285367f77/runtime/qtt_runtime) 加 [六个本机扩展模块](https://github.com/AIwork4me/Qwen3-TTS-ROCm/tree/f35a5efca1193873f4ca290e10218803f7eb8fc3/runtime/qtt_runtime)，模型目录按 plan.json 的 revision 命名。下例沿用本机已安装环境，另开空目录，避免覆盖旧证据。

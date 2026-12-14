@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-from campaign import BOTH, PLAN, cases, digest, matrix, spoken, write_json
+from campaign import BOTH, INITIAL_VD, PLAN, cases, digest, matrix, spoken, write_json
 
 TESTS = list(PLAN["cases"])
 Q_CASES = TESTS[:4]
@@ -60,14 +60,20 @@ def expected(key, model, records):
             yield (phase, scenario, int(number), arm)
 
 
-def dispatch(row):
+def decoder_chunks(row):
+    # qwen-tts 0.1.1 chunked_decode advances by 300. The ICL prefix is decoded
+    # before trimming and the 25-frame left context does not advance the cursor.
+    return math.ceil(row["codes_shape"][0] / 300)
+
+
+def dispatch(row, *, original=False):
     if row["fallbacks"]:
         return False
     n = int(row["arm"] == "F4")
     return (
         row["frame_checks"] == n + row["grows"]
         and row["replays"] == n * row["frames"]
-        and row["immediate_convs"] == 8 * n
+        and row["immediate_convs"] == 8 * n * (1 if original else decoder_chunks(row))
         and (n or not (row["captures_ms"] or row["grows"]))
     )
 
@@ -75,6 +81,7 @@ def dispatch(row):
 def read(root, partial=False):
     manifest = {}
     pin = None
+    revisions = {}
     groups = defaultdict(dict)
     workers = {}
     for key, model in matrix():
@@ -93,6 +100,19 @@ def read(root, partial=False):
         )
         manifest[f.name] = digest(f.read_bytes())
         p = {k: data[k] for k in PIN}
+        p["source"] = p["source"].copy()
+        driver = p["source"].pop("campaign.py")
+        group = "vd_isolated" if key.startswith("vd_") else "remaining"
+        require(revisions.setdefault(group, driver) == driver, key + " worker revision drift")
+        if len(set(revisions.values())) > 1:
+            require(
+                revisions
+                == {
+                    "vd_isolated": INITIAL_VD,
+                    "remaining": "a76b0103202b5eaac10146be2c4bcd178014b66a52a2e36223e536157aa491ed",
+                },
+                key + " unexpected protocol revision",
+            )
         pin = pin or p
         require(pin == p, key + " environment drift")
         require(
@@ -152,6 +172,7 @@ def pair_rows(groups, partial=False):
             for r in [b, f]
         )
         sentry = dispatch(b) and dispatch(f)
+        original = dispatch(b, original=True) and dispatch(f, original=True)
         if phase != "warmup":
             old = refs.setdefault((case, seed), b)
             changed = [k for k in IDENTITY if b[k] != old[k]]
@@ -166,6 +187,10 @@ def pair_rows(groups, partial=False):
             "seed": seed,
             "equal": not problems,
             "differences": "|".join(problems),
+            "valid_original_8": done and original and not problems,
+            "dispatch_original_8": original,
+            "F4_chunks": decoder_chunks(f),
+            "F4_convs": f["immediate_convs"],
             "complete": done,
             "dispatch": sentry,
             "fallback": fallback,
@@ -203,6 +228,7 @@ def describe(rows, field="speed"):
     if not rows:
         return {"n": 0}
     ratios = [p[field] for p in rows]
+    valid = [p[field] for p in rows if p["valid"]]
     result = {
         "n": len(rows),
         "median": stat.median(ratios),
@@ -212,6 +238,8 @@ def describe(rows, field="speed"):
         "ge3": sum(x >= 3 for x in ratios),
         "bit_equal": sum(p["equal"] for p in rows),
         "valid": sum(p["valid"] for p in rows),
+        "valid_ge3": sum(x >= 3 for x in valid),
+        "valid_median": stat.median(valid) if valid else None,
         "captures": sum(p["capture"] for p in rows),
         "fallbacks": sum(p["fallback"] for p in rows),
     }
@@ -334,6 +362,30 @@ def computation(manifest, groups, workers):
         for p in calls
         if not p["valid"]
     ]
+    out["hot_totals"] = {"qts05": describe(warm), "coverage": describe(coverage)}
+    out["decoder_check"] = {}
+    for name, arr in {**phases, "qts05": warm, "coverage": coverage, "nonwarmup": calls}.items():
+        out["decoder_check"][name] = {}
+        for model in PLAN["models"]:
+            subset = [p for p in arr if p["scenario"] in cases(model)]
+            out["decoder_check"][name][model] = {
+                "n": len(subset),
+                "dispatch_original_8": sum(p["dispatch_original_8"] for p in subset),
+                "dispatch_per_chunk": sum(p["dispatch"] for p in subset),
+                "valid_original_8": sum(p["valid_original_8"] for p in subset),
+                "valid_per_chunk": sum(p["valid"] for p in subset),
+            }
+    out["isolated_by_model"] = {}
+    for model in PLAN["models"]:
+        isolated = {}
+        for label, phase, field in [
+            ("cold_e2e", "cold", "cold_ratio"),
+            ("cold_api", "cold", "speed"),
+            ("repeat", "repeat", "speed"),
+        ]:
+            subset = [p for p in phases[phase] if p["scenario"] in cases(model)]
+            isolated[label] = describe(subset, field)
+        out["isolated_by_model"][model] = isolated
     return out, pairs
 
 

@@ -65,10 +65,17 @@ class Validation(unittest.TestCase):
             "frame_checks": 3,
             "replays": 333,
             "frames": 333,
-            "immediate_convs": 8,
+            "codes_shape": [333, 16],
+            "immediate_convs": 16,
             "fallbacks": [],
         }
         self.assertTrue(dispatch(ok))
+        self.assertFalse(dispatch(ok, original=True))
+        for total, count in [(299, 8), (300, 8), (301, 16), (462, 16), (600, 16), (601, 24)]:
+            base = {**ok, "codes_shape": [total, 16], "replays": total - 228, "frames": total - 228}
+            self.assertTrue(dispatch({**base, "immediate_convs": count}))
+            self.assertFalse(dispatch({**base, "immediate_convs": count - 8}))
+            self.assertFalse(dispatch({**base, "immediate_convs": count + 8}))
         for key, miss in [
             ("frame_checks", 1),
             ("replays", 332),
