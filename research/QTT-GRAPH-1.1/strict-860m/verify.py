@@ -1,14 +1,63 @@
 """Calibration against the archived 7900 XTX QTS05 data and negative controls."""
 
+import csv
 import json
 import math
 import unittest
 
+import audit
 from campaign import HERE, PLAN, spoken
 from summarize import Q_CASES, dispatch, panel
 
 
 class Validation(unittest.TestCase):
+    def test_release(self):
+        proof = audit.reconstruct(HERE / "raw")
+        summary = json.loads((HERE / "summary.json").read_bytes())
+        audit.compare(proof, summary)
+        self.assertEqual(proof["hashes"], json.loads((HERE / "audit.json").read_bytes())["hashes"])
+        self.assertFalse(summary["stable_3x"])
+        self.assertFalse(summary["lossless_gate"])
+        self.assertTrue(proof["prompt_identical"])
+        self.assertEqual(proof["non_warmup"]["identical"], 103)
+        self.assertEqual(proof["non_warmup"]["valid"], 101)
+        self.assertEqual(proof["non_warmup"]["recorded_F4_replays"], 30421)
+        self.assertEqual(proof["non_warmup"]["F4_new_frames"], 30421)
+        with (HERE / "pairs.csv").open(encoding="utf8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 116)
+        formal = [r for r in rows if r["phase"] == "formal"]
+        self.assertEqual(len(formal), 60)
+        self.assertEqual(sum(r["equal"] == "True" for r in formal), 58)
+        self.assertEqual(sum(r["valid"] == "True" and float(r["speed"]) >= 3 for r in formal), 54)
+        self.assertEqual(sum(r["admit"] == "True" for r in formal), 50)
+
+    def test_workspace_evidence(self):
+        diagnostic = json.loads((HERE / "decoder-workspaces.json").read_bytes())
+        table = diagnostic["by_decoded_chunk_length"]
+        self.assertEqual(len(table), 18)
+        self.assertEqual(diagnostic["count_disagreements"], [])
+        checked = 0
+        partial = []
+        for path in (HERE / "raw").glob("*.json"):
+            for r in json.loads(path.read_bytes())["records"]:
+                if r["arm"] != "F4" or r["phase"] == "warmup":
+                    continue
+                n = r["codes_shape"][0]
+                sizes = [min(300, n - i) + min(25, i) for i in range(0, n, 300)]
+                ops = [op for k in sizes for op in table[str(k)]]
+                self.assertEqual(len(ops), 8 * len(sizes))
+                count = sum(
+                    op["status"] == 0 and 0 < op["workspace"] < 14 * op["channels"] * op["width"]
+                    for op in ops
+                )
+                self.assertEqual(count, r["immediate_convs"])
+                checked += 1
+                if count != len(ops):
+                    partial.append((path.stem, r["phase"], count))
+        self.assertEqual(checked, 106)
+        self.assertEqual(partial, [("base_micro-203-F4", "cold", 14), ("base_micro-203-F4", "repeat", 14)])
+
     def test_qts05(self):
         base = HERE.parents[1]
         ref = json.loads((base / "QTT-GRAPH-1.1-S/benchmark/formal_11S_summary.json").read_bytes())

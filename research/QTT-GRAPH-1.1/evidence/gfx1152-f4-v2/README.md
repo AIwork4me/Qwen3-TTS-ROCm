@@ -1,5 +1,7 @@
 # Radeon 860M · checked F4 v2
 
+**Follow-up** · [Multi-text, multi-seed validation on the same 860M](../../strict-860m/README.md) found 58/60 bit-identical formal pairs. Only 7/18 isolated same-length repeat pairs both matched and reached 3×. The two-pair observation below is specific to its original fixture.
+
 **2026-12-14 · Two warm pairs on the same 14.48 s F01 A waveform reached 3.207× and 3.146×.** The geometric mean is **3.1765×**. All six calls matched the stored official code and PCM hashes and final GPU RNG. Their CPU RNG states were also identical. The first v2 call including backend setup took 41.69 s. The 3× result applies to this warm example. It is not a first-job, all-text or all-voice guarantee.
 
 Windows 11 · Ryzen AI 7 PRO 350 · Radeon 860M (gfx1152) · torch 2.14.0+rocm10.2.0 · HIP 7.17.26434 · ROCm 10.2.0 · Transformers 4.57.3 · qwen-tts 0.1.1. Use the same model revisions and [device](../gfx1152-studio/device.json) as the [checked F4 v1 study](../gfx1152-f4/README.md). The optional overlay uses locally compiled HIP kernels and the MIOpen immediate API. The [7900 XTX evaluation](../../../QTT-GRAPH-1.1-S/FINAL_REPORT.md) used a different stack, PyTorch-only implementation and 60 paired samples.

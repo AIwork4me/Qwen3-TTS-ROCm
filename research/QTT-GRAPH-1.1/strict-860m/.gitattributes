@@ -1,0 +1,5 @@
+# Preserve the exact bytes hashed by the two independent reconstructions.
+raw/*.json -text whitespace=cr-at-eol
+campaign.py text eol=lf
+plan.json text eol=lf
+pairs.csv text eol=lf

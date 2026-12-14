@@ -60,4 +60,10 @@ $dest = Join-Path $env:TEMP ("qtt-860m-" + [guid]::NewGuid())
 & $py "$dir/summarize.py" "$dest" --out "$dest/analysis"
 ~~~
 
-只发布各工作进程的 JSON、配对表与汇总。日志和参考音频留在本机。控制进程依靠原子写入的 done 标志判断正常结束，Windows 下子进程按运行时约定使用 hard_exit。
+如需复核工作区估算，在上述固定环境、合成进程全部结束后单独运行下列命令。此步骤使用 GPU 上的 MIOpen 描述符，读取两个模型的 tokenizer 配置，不重跑 TTS。若只复验已存数值，verify.py 即可。
+
+~~~powershell
+& $py "$dir/decoder_probe.py" "$dir/raw" --out "$env:TEMP/qtt-recalculated/decoder-workspaces.json"
+~~~
+
+只发布各工作进程的 JSON、配对表与汇总。日志和参考音频留在本机。控制进程依靠原子写入的 done 标志判断正常结束，Windows 下子进程和独立查询进程按运行时约定使用 hard_exit。查询程序先写出 JSON 再退出。raw 文件保留采集时的 CRLF 字节，以便复验原始文件哈希。
