@@ -1,0 +1,17 @@
+﻿ControlType.Window | name=Radeon GPU Profiler - V2.7.1.13 | aid=MainWindow | cls=MainWindow
+  ControlType.Group | name= | aid=MainWindow.main_widget_ | cls=MessageOverlayContainer
+    ControlType.Group | name= | aid=MainWindow.main_widget_.main_tab_widget_ | cls=RgpMainTabWidget
+      ControlType.Custom | name= | aid=MainWindow.main_widget_.main_tab_widget_.qt_tabwidget_stackedwidget | cls=QStackedWidget
+        ControlType.Group | name= | aid=MainWindow.main_widget_.main_tab_widget_.qt_tabwidget_stackedwidget.start_tab_ | cls=QWidget
+      ControlType.Tab | name=START | aid= | cls=TabBar
+        ControlType.TabItem | name= | aid= | cls=
+        ControlType.TabItem | name=START | aid= | cls=
+        ControlType.TabItem | name=OVERVIEW | aid= | cls=
+        ControlType.TabItem | name=EVENTS | aid= | cls=
+        ControlType.TabItem | name= | aid= | cls=
+        ControlType.TabItem | name=SETTINGS | aid= | cls=
+  ControlType.MenuBar | name= | aid=MainWindow.menu_bar_ | cls=ScaledMenuBar
+    ControlType.MenuItem | name=File | aid= | cls=QAction
+    ControlType.MenuItem | name=Help | aid= | cls=QAction
+  ControlType.Group | name= | aid=MainWindow.file_loading_widget_ | cls=FileLoadingWidget
+

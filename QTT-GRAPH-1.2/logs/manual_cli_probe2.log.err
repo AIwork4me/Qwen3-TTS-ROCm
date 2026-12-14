@@ -1,0 +1,3 @@
+[WARNING] Event Tracing for Windows (ETW) is not fully configured.
+          DX12 Signal/Wait capture and memory trace resource naming may not function.
+          Please run scripts/AddUserToGroup.bat as Administrator to enable ETW.

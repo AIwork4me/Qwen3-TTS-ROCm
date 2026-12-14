@@ -1,0 +1,6 @@
+[2026-12-14T16:06:52.631] CLI_PROCESS_START backend=official label=B1 tag=health pid=17012
+[2026-12-14T16:07:00.422] MODEL_LOADED load_s=3.71
+[2026-12-14T16:07:00.432] GENERATION_START gen=0
+[2026-12-14T16:07:33.272] GENERATION_END gen=0 wall_s=32.834
+[2026-12-14T16:07:33.275] GEN_RESULT frames=227 eos=0 audio_s=18.16 codes=7de7a0ea73da5dc7 pcm=1327c65c55eefdd5
+[2026-12-14T16:07:33.277] WROTE research\QTT-GRAPH-1.2\reference\runs\ref_official_health.json process_wall_s=40.65

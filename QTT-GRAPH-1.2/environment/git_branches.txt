@@ -1,0 +1,5 @@
+﻿  main                                            d7a88fb chore: snapshot of upstream main f8e084a76ddbd8b78cbd28b27ae6f68fb61ceec3 (github.com unreachable; codeload tarball)
+  research/qtt-graph-1.0-windows-gfx1100          7e7ead8 QTT-GRAPH-1.0 R5-R10 closure: sampling/RNG + bucket verification all true; formal head-to-head (F4 3.1-3.5x bit-exact, 2.0x realtime; vd_long Tier B boundary); QG02 matrix closed on the real model; quality report + A/B page; filled final report; ledger 18 entries
+* research/qtt-graph-1.1-bit-exact-native-pytorch 8b53e17 QTT-GRAPH-1.1-S final sealing: base_tech warm B1 median 61.839s + CI taxonomy
+  research/qtt-graph-1.1-publication-evidence     d695edc QTT-GRAPH-1.1-PUB-FINAL: precision review — corrected event taxonomy, replay count, figure classes, performance scopes
++ research/qtt-graph-1.1-rgp-profiling            5df2271 (C:/Users/Rocm/Desktop/Qwen-TTS/QTT-PUB) QTT-GRAPH-1.1-RGP: native Windows GPU kernel timeline via Radeon GPU Profiler

@@ -1,0 +1,147 @@
+{
+ "schema": "qtt-graph-1.2/cpu-ops/1.0",
+ "backend": "official",
+ "label": "B1",
+ "frames": 11,
+ "wall_s": 2.796,
+ "max_new_tokens": 12,
+ "profile_total_cpu_ms": 8117.58,
+ "cpu_ms_per_frame": 737.962,
+ "distinct_op_keys": 135,
+ "total_op_calls": 345225,
+ "op_calls_per_frame": 31384.09,
+ "aten_calls": 345037,
+ "aten_calls_per_frame": 31367.0,
+ "aten_cpu_ms_per_frame": 737.649,
+ "top_ops_by_cpu": [
+  {
+   "key": "aten::convolution",
+   "count": 37,
+   "cpu_ms": 1356.28
+  },
+  {
+   "key": "aten::_convolution",
+   "count": 37,
+   "cpu_ms": 1355.92
+  },
+  {
+   "key": "aten::conv1d",
+   "count": 31,
+   "cpu_ms": 1106.07
+  },
+  {
+   "key": "aten::miopen_convolution",
+   "count": 29,
+   "cpu_ms": 1019.7
+  },
+  {
+   "key": "aten::matmul",
+   "count": 10877,
+   "cpu_ms": 303.57
+  },
+  {
+   "key": "aten::linear",
+   "count": 8541,
+   "cpu_ms": 252.22
+  },
+  {
+   "key": "aten::conv_transpose1d",
+   "count": 6,
+   "cpu_ms": 250.45
+  },
+  {
+   "key": "aten::miopen_convolution_transpose",
+   "count": 6,
+   "cpu_ms": 250.15
+  },
+  {
+   "key": "aten::scaled_dot_product_attention",
+   "count": 1169,
+   "cpu_ms": 227.68
+  },
+  {
+   "key": "aten::_scaled_dot_product_attention_math",
+   "count": 1169,
+   "cpu_ms": 224.83
+  },
+  {
+   "key": "aten::mm",
+   "count": 8361,
+   "cpu_ms": 180.46
+  },
+  {
+   "key": "aten::item",
+   "count": 398,
+   "cpu_ms": 141.91
+  },
+  {
+   "key": "aten::_local_scalar_dense",
+   "count": 398,
+   "cpu_ms": 141.53
+  },
+  {
+   "key": "aten::is_nonzero",
+   "count": 368,
+   "cpu_ms": 129.28
+  },
+  {
+   "key": "aten::to",
+   "count": 22875,
+   "cpu_ms": 124.2
+  },
+  {
+   "key": "aten::_to_copy",
+   "count": 16584,
+   "cpu_ms": 112.62
+  },
+  {
+   "key": "aten::copy_",
+   "count": 21915,
+   "cpu_ms": 90.27
+  },
+  {
+   "key": "aten::miopen_depthwise_convolution",
+   "count": 2,
+   "cpu_ms": 84.98
+  },
+  {
+   "key": "aten::mul",
+   "count": 18357,
+   "cpu_ms": 74.54
+  },
+  {
+   "key": "aten::bmm",
+   "count": 2516,
+   "cpu_ms": 63.27
+  },
+  {
+   "key": "aten::add",
+   "count": 9829,
+   "cpu_ms": 42.58
+  },
+  {
+   "key": "aten::cat",
+   "count": 5921,
+   "cpu_ms": 40.38
+  },
+  {
+   "key": "aten::repeat_interleave",
+   "count": 2322,
+   "cpu_ms": 39.2
+  },
+  {
+   "key": "aten::_safe_softmax",
+   "count": 1169,
+   "cpu_ms": 33.1
+  },
+  {
+   "key": "aten::clone",
+   "count": 3654,
+   "cpu_ms": 31.76
+  }
+ ],
+ "platform": "{'hip': '7.14.60850', 'fused_disabled': True, 'flash_enabled': False, 'mem_efficient_enabled': False, 'math_enabled': True}",
+ "torch": "2.12.0+rocm7.14.1",
+ "codes_sha256": "021857d033f1517d6c12685e82f22d84760cfbaaf59e2b05b30adbc916814ca2",
+ "generated_at": "2026-12-14T16:30:31"
+}

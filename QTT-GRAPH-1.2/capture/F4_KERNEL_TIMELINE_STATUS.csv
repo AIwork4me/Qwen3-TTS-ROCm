@@ -1,0 +1,14 @@
+field,status,reason_or_where
+kernel_name,NOT_AVAILABLE,"RGP container stores the code-object/symbol inventory (11,282 names extracted) but not the per-dispatch symbol binding; GUI 'Event timing' CSV required"
+kernel_start_timestamp,NOT_AVAILABLE,SQTT token stream is not decoded by any shipped CLI; GUI export required
+kernel_end_timestamp,NOT_AVAILABLE,same
+kernel_duration,NOT_AVAILABLE,same
+dispatch_order,NOT_AVAILABLE,same (indent order of GUI Event timing CSV)
+queue_info,NOT_AVAILABLE,GUI Event timing CSV column / Overview tab
+graph_replay_boundary,PARTIAL,1 replay == 1 frame is proven by the runtime (one CUDAGraph.replay per frame) and by the frame-boundary ticker; the intra-profile marker is GUI-visible only
+frame_boundary,AVAILABLE,F4_REAL_MODEL_TIMELINE.csv (host-side frame marks of the same run)
+gpu_busy_interval,PARTIAL,frame-level GPU span from CUDA events (benchmarks/timeline/*.json); kernel-level union NOT_AVAILABLE
+inter_kernel_gap,NOT_AVAILABLE,needs kernel start/end
+kernel_overlap,NOT_AVAILABLE,needs queue + kernel start/end
+hip_graph_launch_api_events,NOT_AVAILABLE,RGP API event stream is GUI-only; no headless export
+hardware_counters,NOT_AVAILABLE,--rgp-counter-collection was not used; enabling it on top of SQTT is not supported by this CLI for a dispatch capture

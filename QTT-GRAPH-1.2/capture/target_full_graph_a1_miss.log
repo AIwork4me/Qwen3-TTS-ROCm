@@ -1,0 +1,16 @@
+[2026-12-14T15:50:16.466] CLI_PROCESS_START backend=full_graph tag=a1_miss pid=6460
+[2026-12-14T15:50:26.270] MODEL_LOADED load_s=4.75
+[2026-12-14T15:50:26.270] MODEL_READY ready_file=C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.2\capture\barrier\a1_miss.ready -> waiting for go_file='C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.2\\capture\\barrier\\a1_miss.go'
+[2026-12-14T15:50:26.270] GENERATION_START (barrier released)
+[2026-12-14T15:50:26.270] GENERATION_START
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provided ptr: 0000000433B00000 size: 30600192
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provided ptr: 0000000433B00000 size: 30655488
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provided ptr: 0000000435900000 size: 57865728
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provided ptr: 0000000435900000 size: 57893376
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provided ptr: 0000000443300000 size: 112098048
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provided ptr: 0000000439100000 size: 112111872
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provided ptr: 0000000453F00000 size: 167495168
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provided ptr: 0000000453F00000 size: 167502080
+[2026-12-14T15:50:44.900] GENERATION_END wall_s=18.626
+[2026-12-14T15:50:44.912] WROTE research\QTT-GRAPH-1.2\capture\target_full_graph_a1_miss.json frames=227 codes=7de7a0ea73da5dc7 frames_host=227

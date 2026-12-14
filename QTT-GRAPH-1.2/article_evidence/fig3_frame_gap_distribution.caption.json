@@ -1,0 +1,11 @@
+{
+ "figure": "fig3_frame_gap_distribution",
+ "caption": "Distribution of the GPU-side per-frame span (left) and the host-side per-frame interval (right). The difference between the two is the time the GPU spent waiting for the next submission (frame-level idle estimate).",
+ "data_sources": [
+  "benchmarks/timeline/timeline_*.json"
+ ],
+ "experiment": "QTT-GRAPH-1.2-R3 / R3-04",
+ "hardware": "AMD Radeon RX 7900 XTX (gfx1100, 48 CU), driver 32.0.32029.2010",
+ "software": "Windows 11 10.0.26300 / HIP 7.14.60850 / PyTorch 2.12.0+rocm7.14.1 / transformers 4.57.3 / RGP 2.7.1.13",
+ "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign, vd_short, seed 101, 227 frames, no EOS"
+}

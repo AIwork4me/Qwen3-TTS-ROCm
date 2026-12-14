@@ -1,0 +1,72 @@
+{
+ "schema": "qtt-graph-1.2/kernel-sequence-diff/1.0",
+ "reference_codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+ "level1": {
+  "verdict": "PASS",
+  "evidence": "15 benchmark generations + 13 reference runs, all identical"
+ },
+ "level2": {
+  "verdict": "PASS by construction of the implementation + bit-exact output: the graph backends execute the same modules in the same order; the op-call counts per frame differ only in the host-side sampling/loop work",
+  "aten_calls_per_frame": {
+   "B1": 31367.0,
+   "F1": 30722.82,
+   "F2": 9885.0,
+   "F4": 1496.82
+  },
+  "note": "CPU-side counts, not GPU dispatch counts"
+ },
+ "level3": {
+  "verdict": "PARTIAL",
+  "available": "F4 replay node inventory (kernel/memcpy counts + geometries) and the RGP code-object kernel inventory of the captured F4 process",
+  "not_available": "per-dispatch kernel order, start/end timestamps, queue ids, per-kernel duration",
+  "reason": "RGP 2.7.1.13 has no headless event-timing export and the GUI could not load the 193 MB trace on this host",
+  "f4_graph_nodes": {
+   "nodes": 8308,
+   "types": {
+    "kernel": 8205,
+    "memcpy": 103
+   },
+   "kernel_nodes": 8205,
+   "geometry_histogram": "NOT_AVAILABLE",
+   "distinct_geometries": "NOT_AVAILABLE",
+   "geometry_note": "hipGraphKernelNodeGetParams returned values outside any valid dim3 range with the struct layout used (blockDim read as a heap pointer), i.e. the ABI of the params struct in this HIP build does not match the documented layout. Node COUNT and node TYPE are reliable (they come from hipGraphGetNodes/hipGraphNodeGetType); the launch geometry is therefore reported as NOT_AVAILABLE rather than as plausible-looking noise."
+  },
+  "f4_replay_ms": {
+   "median": 41.541,
+   "min": 41.083,
+   "max": 43.759,
+   "raw": [
+    43.25,
+    41.544,
+    41.541,
+    41.737,
+    43.759,
+    41.413,
+    41.522,
+    41.083,
+    41.396,
+    41.41
+   ]
+  }
+ },
+ "rgp_container_inventories": {
+  "rgp_inspect_b_mid_1.json": {
+   "kd_symbols": 11282,
+   "amdhsa_kernels_markers": 178,
+   "family_histogram": {
+    "other": 2822,
+    "Tensile/MIOpen GEMM (Cijk_*)": 478,
+    "HIP runtime helper": 219,
+    "C++ mangled (aten/torch)": 7745
+   }
+  },
+  "rgp_inspect_synthetic_v007.json": {
+   "kd_symbols": 522,
+   "amdhsa_kernels_markers": 3,
+   "family_histogram": {
+    "other": 73,
+    "C++ mangled (aten/torch)": 431
+   }
+  }
+ }
+}

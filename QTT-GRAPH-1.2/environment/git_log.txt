@@ -1,0 +1,15 @@
+﻿8b53e17 QTT-GRAPH-1.1-S final sealing: base_tech warm B1 median 61.839s + CI taxonomy
+b881519 QTT-GRAPH-1.1-S-FINAL: bounded scientific review & closure
+e565ee3 QTT-GRAPH-1.1-S: record publication (remote 09159ab, Draft PR #6) in state+ledger
+8945be0 QTT-GRAPH-1.1-S: PR body lineage note (co-developed QGC13-16 commits)
+043a0a0 final artifact manifest + acceptance matrix (QGC15 clean PASS, bit-exact MP4)
+6743504 publish: PR-number pinning + draft force-update; RVL PR body final numbers
+ec112e8 QTT-GRAPH-1.1-S closure: bit-exact graph acceleration science pack
+2c78593 QGC15 root cause + fix: SDPA platform probe consumed the default CUDA RNG (private generator now); S06 A/B bit-exact end to end (8/8 rows, master.wav and full MP4 byte-identical), TTS 2.46x
+45ee3ed publish_1_1: retry logic + refs/ prefix + URL-encoded ref updates (published PRs #4/#5/#10, verified)
+e61fa09 QTT-GRAPH-1.1 QGC14-QGC16: RVL integration evidence, acceptance matrix, final report, PR bodies, artifact manifest
+53f7640 QTT-GRAPH-1.1: evidence governance, scientific correction, source-review fixes, quality gates, evaluators, OPEN closure, stability, gfx1100 requalification, production runtime package
+31cbd9c QTT-GRAPH-1.1-S: adopt prior QGC01-QGC12 work as baseline
+7e7ead8 QTT-GRAPH-1.0 R5-R10 closure: sampling/RNG + bucket verification all true; formal head-to-head (F4 3.1-3.5x bit-exact, 2.0x realtime; vd_long Tier B boundary); QG02 matrix closed on the real model; quality report + A/B page; filled final report; ledger 18 entries
+16742eb QTT-GRAPH-1.0: exclude h2h_summary.json from the raw-record globs
+18f3c57 QTT-GRAPH-1.0: guard close_qg02 against meta keys in mask_leak evidence

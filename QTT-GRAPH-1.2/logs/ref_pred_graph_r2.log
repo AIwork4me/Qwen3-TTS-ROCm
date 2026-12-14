@@ -1,0 +1,30 @@
+﻿[2026-12-14T15:38:03.016] CLI_PROCESS_START backend=pred_graph label=F2 tag=r2 pid=1880
+[2026-12-14T15:38:10.671] MODEL_LOADED load_s=3.65
+[2026-12-14T15:38:10.671] GENERATION_START gen=0
+python.exe : Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+所在位置 行:13 字符: 5
++     & $Py $Script --backend $b --tag $tag --dump *>&1 | Out-File -Fil ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Setting `pad_to...end generation.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provide
+d ptr: 000000392FE40000 size: 30600192
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provide
+d ptr: 000000392FE40000 size: 30655488
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provid
+ed ptr: 0000003933840000 size: 57865728
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provid
+ed ptr: 0000003933840000 size: 57893376
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provid
+ed ptr: 0000003941240000 size: 112098048
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provid
+ed ptr: 0000003937040000 size: 112111872
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provid
+ed ptr: 0000003951E40000 size: 167495168
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provid
+ed ptr: 0000003951E40000 size: 167502080
+[2026-12-14T15:38:31.232] GENERATION_END gen=0 wall_s=20.558
+[2026-12-14T15:38:31.234] STATS gen=0 replays=227 graph_frames=227 eager_frames=0 grows=0 fallbacks=0 capture_ms={'predictor_graph_ms': 197.7}
+[2026-12-14T15:38:31.234] GEN_RESULT frames=227 eos=0 audio_s=18.16 codes=7de7a0ea73da5dc7 pcm=1327c65c55eefdd5
+[2026-12-14T15:38:31.235] WROTE research\QTT-GRAPH-1.2\reference\runs\ref_pred_graph_r2.json process_wall_s=28.22

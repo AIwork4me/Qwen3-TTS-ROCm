@@ -1,0 +1,28 @@
+{
+ "schema": "qtt-graph-1.2/stop-probe/1.0",
+ "backend": "pred_graph",
+ "label": "F2",
+ "tag": "s1",
+ "frames_codes": 227,
+ "audio_s": 18.16,
+ "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+ "wall_s": 21.296,
+ "talker_tokens": 228,
+ "talker_last_token": 2150,
+ "talker_eos_positions": [
+  227
+ ],
+ "talker_tail": [
+  1460,
+  769,
+  1353,
+  759,
+  1226,
+  1431,
+  898,
+  2150
+ ],
+ "platform": "{'hip': '7.14.60850', 'fused_disabled': True, 'flash_enabled': False, 'mem_efficient_enabled': False, 'math_enabled': True}",
+ "torch": "2.12.0+rocm7.14.1",
+ "generated_at": "2026-12-14T16:36:05"
+}

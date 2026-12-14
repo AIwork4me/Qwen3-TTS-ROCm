@@ -1,0 +1,30 @@
+ARGV: C:\Users\Rocm\Desktop\Qwen-TTS\rgp-suite-dl\extracted\RadeonDeveloperToolSuite-2026-10-02-1872\RadeonDeveloperPanelCLI.exe --mode profiling --process python --rgp-capture-mode dispatch --rgp-render-op-count 3000 --rgp-sqtt-buffer-size high --verbose -o C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.2\capture\raw\a1_miss.rgp
+RadeonDeveloperPanelCLI - Profiling (RGP) Mode
+========================================
+[DevDriver] Failed to query AMD driver service name - STATUS_INVALID_PARAMETER (0xc000000d)
+Capture API initialized successfully
+[WARNING] Event Tracing for Windows (ETW) is not fully configured.
+          DX12 Signal/Wait capture and memory trace resource naming may not function.
+          Please run scripts/AddUserToGroup.bat as Administrator to enable ETW.
+Profiling (RGP) feature enabled
+Waiting for GPU application to connect...
+Process filter: python
+Press Ctrl+C to exit.
+
+Connecting to process: C:\Users\Rocm\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe (PID: 6460)
+[INFO] [RGP Trace Source] (PID:6460) Client connected [1526 HIP]
+[INFO] [RGP Trace Source] (PID:6460) Client reached init state [1526 HIP]
+[Status] Disconnected
+[INFO] [RGP Trace Source] (PID:6460) Initialized new client [1526 HIP]
+[Status] Ready for capture
+Process connected: C:\Users\Rocm\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe (PID: 6460)
+Profiling (RGP) is ready for capture
+
+Commands:
+  c, capture              - Trigger a capture
+  mode [value[:N]]        - View or set capture mode (default, frame, draw, dispatch)
+                            N = render op count for draw/dispatch mode
+  q, quit     - Exit the application
+
+> Capture mode set to: dispatch:3000
+> 

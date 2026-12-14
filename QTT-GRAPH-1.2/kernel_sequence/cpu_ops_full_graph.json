@@ -1,0 +1,147 @@
+{
+ "schema": "qtt-graph-1.2/cpu-ops/1.0",
+ "backend": "full_graph",
+ "label": "F4",
+ "frames": 11,
+ "wall_s": 1.913,
+ "max_new_tokens": 12,
+ "profile_total_cpu_ms": 7264.83,
+ "cpu_ms_per_frame": 660.439,
+ "distinct_op_keys": 135,
+ "total_op_calls": 16543,
+ "op_calls_per_frame": 1503.91,
+ "aten_calls": 16465,
+ "aten_calls_per_frame": 1496.82,
+ "aten_cpu_ms_per_frame": 660.114,
+ "top_ops_by_cpu": [
+  {
+   "key": "aten::convolution",
+   "count": 37,
+   "cpu_ms": 1357.57
+  },
+  {
+   "key": "aten::_convolution",
+   "count": 37,
+   "cpu_ms": 1357.48
+  },
+  {
+   "key": "aten::conv1d",
+   "count": 31,
+   "cpu_ms": 1108.62
+  },
+  {
+   "key": "aten::miopen_convolution",
+   "count": 29,
+   "cpu_ms": 1024.46
+  },
+  {
+   "key": "aten::isin",
+   "count": 49,
+   "cpu_ms": 431.49
+  },
+  {
+   "key": "aten::item",
+   "count": 57,
+   "cpu_ms": 430.83
+  },
+  {
+   "key": "aten::_local_scalar_dense",
+   "count": 57,
+   "cpu_ms": 430.74
+  },
+  {
+   "key": "aten::_unique",
+   "count": 24,
+   "cpu_ms": 427.24
+  },
+  {
+   "key": "aten::conv_transpose1d",
+   "count": 6,
+   "cpu_ms": 249.05
+  },
+  {
+   "key": "aten::miopen_convolution_transpose",
+   "count": 6,
+   "cpu_ms": 248.9
+  },
+  {
+   "key": "aten::miopen_depthwise_convolution",
+   "count": 2,
+   "cpu_ms": 83.37
+  },
+  {
+   "key": "aten::copy_",
+   "count": 1111,
+   "cpu_ms": 10.91
+  },
+  {
+   "key": "aten::matmul",
+   "count": 328,
+   "cpu_ms": 9.43
+  },
+  {
+   "key": "aten::scaled_dot_product_attention",
+   "count": 36,
+   "cpu_ms": 8.31
+  },
+  {
+   "key": "aten::linear",
+   "count": 269,
+   "cpu_ms": 8.24
+  },
+  {
+   "key": "aten::_scaled_dot_product_attention_math",
+   "count": 36,
+   "cpu_ms": 8.04
+  },
+  {
+   "key": "aten::to",
+   "count": 832,
+   "cpu_ms": 6.16
+  },
+  {
+   "key": "aten::mm",
+   "count": 254,
+   "cpu_ms": 5.79
+  },
+  {
+   "key": "aten::_to_copy",
+   "count": 536,
+   "cpu_ms": 5.67
+  },
+  {
+   "key": "aten::is_nonzero",
+   "count": 16,
+   "cpu_ms": 3.63
+  },
+  {
+   "key": "VmappedVmappedVmappedVmappedModIndex",
+   "count": 4,
+   "cpu_ms": 3.53
+  },
+  {
+   "key": "aten::mul",
+   "count": 658,
+   "cpu_ms": 2.94
+  },
+  {
+   "key": "aten::bmm",
+   "count": 74,
+   "cpu_ms": 2.03
+  },
+  {
+   "key": "aten::clone",
+   "count": 211,
+   "cpu_ms": 1.99
+  },
+  {
+   "key": "aten::where",
+   "count": 154,
+   "cpu_ms": 1.9
+  }
+ ],
+ "platform": "{'hip': '7.14.60850', 'fused_disabled': True, 'flash_enabled': False, 'mem_efficient_enabled': False, 'math_enabled': True}",
+ "torch": "2.12.0+rocm7.14.1",
+ "codes_sha256": "021857d033f1517d6c12685e82f22d84760cfbaaf59e2b05b30adbc916814ca2",
+ "generated_at": "2026-12-14T16:32:04"
+}

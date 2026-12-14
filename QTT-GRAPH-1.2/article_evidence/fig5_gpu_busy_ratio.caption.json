@@ -1,0 +1,11 @@
+{
+ "figure": "fig5_gpu_busy_ratio",
+ "caption": "GPU-observed busy ratio = sum of per-frame GPU spans / generation wall time. This is a frame-level observed ratio, NOT the hardware GPU busy counter (RGP counter collection was not enabled) and NOT a kernel-active-time union.",
+ "data_sources": [
+  "benchmarks/timeline/timeline_*.json"
+ ],
+ "experiment": "QTT-GRAPH-1.2-R3 / R3-04",
+ "hardware": "AMD Radeon RX 7900 XTX (gfx1100, 48 CU), driver 32.0.32029.2010",
+ "software": "Windows 11 10.0.26300 / HIP 7.14.60850 / PyTorch 2.12.0+rocm7.14.1 / transformers 4.57.3 / RGP 2.7.1.13",
+ "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign, vd_short, seed 101, 227 frames, no EOS"
+}

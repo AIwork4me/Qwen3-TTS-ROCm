@@ -1,0 +1,164 @@
+{
+ "schema": "qtt-graph-1.2/reference-run/1.0",
+ "experiment": "QTT-GRAPH-1.2-R3",
+ "backend": "full_graph",
+ "label": "F4",
+ "tag": "r1",
+ "pid": 11880,
+ "started_at": "2026-12-14T15:36:23",
+ "note": "",
+ "platform": "{'hip': '7.14.60850', 'fused_disabled': True, 'flash_enabled': False, 'mem_efficient_enabled': False, 'math_enabled': True}",
+ "load_s": 3.83,
+ "workload": {
+  "scenario": "vd_short",
+  "seed": 101,
+  "text_key": "casting_short_vd",
+  "instruct_key": "voice_description_v4_0",
+  "dtype": "bfloat16",
+  "attn": "sdpa_math",
+  "language": "auto",
+  "max_new_tokens": "official default"
+ },
+ "sampling": {
+  "generation_config": {
+   "do_sample": true,
+   "temperature": 0.9,
+   "top_p": 1.0,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "max_new_tokens": 8192,
+   "max_length": 20,
+   "num_beams": 1,
+   "guidance_scale": null,
+   "eos_token_id": null,
+   "pad_token_id": null,
+   "subtalker_dosample": true,
+   "subtalker_temperature": 0.9,
+   "subtalker_top_p": 1.0,
+   "subtalker_top_k": 50
+  },
+  "attn_implementation": "sdpa",
+  "text_config_attn": "None",
+  "dtype": "torch.bfloat16",
+  "model_id": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\models\\Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "tts_model_type": "voice_design",
+  "num_code_groups": 16,
+  "hidden_size": 2048,
+  "talker_text_hidden": null
+ },
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "gpu": "AMD Radeon RX 7900 XTX",
+ "records": [
+  {
+   "backend": "full_graph",
+   "seed": 101,
+   "wall_s": 19.072,
+   "audio_s": 18.16,
+   "frames": 227,
+   "sr": 24000,
+   "codes_shape": [
+    227,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.0502,
+   "realtime_speed": 0.9522,
+   "ms_per_frame": 84.02,
+   "frames_per_s": 11.9,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 898,
+   "peak_vram": {
+    "allocated_mb": 4840.5,
+    "reserved_mb": 5014.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 227,
+    "graph_frames": 227,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap512_official": 529.3
+    },
+    "hybrid_decisions": []
+   },
+   "tag": "r1_g0",
+   "gen_index": 0,
+   "t_gen_start_s": 8.078,
+   "codes_dtype": "torch.int64",
+   "codes_tensor_shape": [
+    227,
+    16
+   ],
+   "codes_first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "codes_last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "pcm_len_samples": 435840,
+   "codes_unique_cb0": 186
+  }
+ ],
+ "runtime_stats": {
+  "requests": 1,
+  "replays": 227,
+  "grows": 0,
+  "lean_frames": 0,
+  "graph_frames": 227,
+  "eager_frames": 0,
+  "capture_ms": {
+   "talker_step_cap512_official": 529.3
+  },
+  "hybrid_decisions": [],
+  "step_attention": {
+   "cap512": "official"
+  },
+  "frames_by_attention": {
+   "official": 227,
+   "gqa": 0
+  }
+ },
+ "runtime_fallbacks": [],
+ "finished_at": "2026-12-14T15:36:42",
+ "process_wall_s": 27.16
+}

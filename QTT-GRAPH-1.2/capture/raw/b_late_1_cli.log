@@ -1,0 +1,8 @@
+ARGV: C:\Users\Rocm\Desktop\Qwen-TTS\rgp-suite-dl\extracted\RadeonDeveloperToolSuite-2026-10-02-1872\RadeonDeveloperPanelCLI.exe --mode profiling --process python --rgp-capture-mode dispatch --rgp-render-op-count 2000 --rgp-sqtt-buffer-size high --verbose -o C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.2\capture\raw\b_late_1.rgp
+RadeonDeveloperPanelCLI - Profiling (RGP) Mode
+========================================
+[DevDriver] Failed to query AMD driver service name - STATUS_INVALID_PARAMETER (0xc000000d)
+Capture API initialized successfully
+[WARNING] Event Tracing for Windows (ETW) is not fully configured.
+          DX12 Signal/Wait capture and memory trace resource naming may not function.
+          Please run scripts/AddUserToGroup.bat as Administrator to enable ETW.
