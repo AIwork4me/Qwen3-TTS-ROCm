@@ -20,6 +20,7 @@ PLAN = json.loads((HERE / "plan.json").read_bytes())
 ASSETS = HERE.parents[1] / "QTT-GRAPH-1.0/configs/f01_assets.json"
 F01 = json.loads(ASSETS.read_bytes())
 BOTH = ["B1", "F4"]
+INITIAL_VD = "1eb6abbe50760fc9bfb2827f7547fb8bf582fe2f8046bdefc96be42baaec7042"
 
 
 def digest(buf):
@@ -67,7 +68,10 @@ def run(out):
         dest = out / (key + ".json")
         if dest.exists():
             prev = json.loads(dest.read_bytes())
-            if prev["done"] and prev["source"] == fingerprints() and prev["key"] == key:
+            allowed = [fingerprints()]
+            if key.startswith("vd_"):
+                allowed.append({**allowed[0], "campaign.py": INITIAL_VD})
+            if prev["done"] and prev["source"] in allowed and prev["key"] == key:
                 continue
             raise RuntimeError(f"Archive incomplete or changed run before retrying {key}")
         print(time.strftime("%H:%M:%S"), key, flush=True)
@@ -131,13 +135,16 @@ def worker(out, key, launched):
         )
         ref_frames = len(prompt[0].ref_code)
     encoded = now()
-    use_graph = formal or key.endswith("-F4")
-    with fused_860m.backend(tts, rev) if use_graph else contextlib.nullcontext() as sel:
+    with contextlib.ExitStack() as stack:
+
+        def start_graph():
+            sel = stack.enter_context(fused_860m.backend(tts, rev))
+            if sel.backend != "full_graph" or sel.stats.get("profile") != "860m-f4-v2":
+                raise RuntimeError(sel.reason)
+            return sel.runtime, sel.stats
+
+        rt, stats = start_graph() if key.endswith("-F4") else (None, {})
         ready = now()
-        if use_graph and (sel.backend != "full_graph" or sel.stats.get("profile") != "860m-f4-v2"):
-            raise RuntimeError(sel.reason)
-        rt = sel.runtime if use_graph else None
-        stats = sel.stats if use_graph else {}
         rows = []
         data = {
             "key": key,
@@ -287,8 +294,13 @@ def worker(out, key, launched):
 
         if formal:
             short = cases(model)[0]
-            for arm in BOTH:
-                measure("warmup", short, PLAN["warmup"][0], arm, PLAN["warmup"][1])
+            # Do not overlap asynchronous MIOpen initialization with the first B1 warmup.
+            seed, cap = PLAN["warmup"]
+            measure("warmup", short, seed, "B1", cap)
+            begin = now()
+            rt, stats = start_graph()
+            data.update(deferred_setup_s=now() - begin, profile=stats["profile"])
+            measure("warmup", short, seed, "F4", cap)
             captures = []
             for rep in range(3):
                 for scenario in cases(model)[:2]:
