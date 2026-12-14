@@ -39,3 +39,15 @@ voices/
 
 # Upstream PR preparation scratch (Task 9): PR body + user-gate summary
 .work-upstream/
+
+# QTT-GRAPH-1.1-S: out-of-scope eval assets kept on disk, never committed
+research/QTT-GRAPH-1.1/.eval-venv/
+research/QTT-GRAPH-1.1/eval_models/
+artifacts/
+runtime/
+
+# QTT-GRAPH-1.1 evaluation assets (isolated evaluator env + ASR/speaker models)
+research/QTT-GRAPH-1.1/.eval-venv/
+research/QTT-GRAPH-1.1/eval_models/
+# S06 A/B listening exports
+artifacts/QTT-GRAPH-1.1/
