@@ -88,28 +88,29 @@
   "share_of_frame_time": "76-80% of official frame time (historical T9 microbench: predictor 91.6 ms vs official frame ~110-121 ms)"
  },
  "official_execution": {
-  "gpu_launch_records_per_frame": {
-   "value": 29140.0,
-   "unit": "records/frame",
+  "aten_operator_events_per_frame": {
+   "value": 30115,
+   "unit": "events/frame",
    "evidence_id": "PUB04-TRACE-OFF",
    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
    "source_commit": "a735a3b (remote main, PR #6 merged)",
    "source_file": "profiling/extracted/trace_taxonomies.json",
    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
-   "measurement_scope": "stable decode window frames 30-39, profiled run (counts valid)",
+   "measurement_scope": "stable decode window frames 30-39, complete windows only, profiled run (counts valid)",
    "evidence_class": "MEASURED_TRACE"
   },
-  "aten_ops_per_frame": {
-   "value": 30115.0,
-   "unit": "ops/frame",
+  "host_to_device_flow_events_per_frame": {
+   "value": 29129,
+   "unit": "events/frame",
    "evidence_id": "PUB04-TRACE-OFF",
    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
    "source_commit": "a735a3b (remote main, PR #6 merged)",
    "source_file": "profiling/extracted/trace_taxonomies.json",
    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
-   "measurement_scope": "same window",
+   "measurement_scope": "same window; kineto flow-start records, NOT HIP kernel launch API calls",
    "evidence_class": "MEASURED_TRACE"
   },
+  "estimated_kernels_per_frame_note": "7,700 kernels/frame is the historical R3 op-instance ESTIMATE; no GPU kernel timeline exists on this stack and CPU traces cannot verify the kernel count",
   "estimated_kernels_per_frame": {
    "value": 7700,
    "unit": "kernels/frame (estimate)",
@@ -312,61 +313,107 @@
  },
  "actual_profile_events": {
   "official": {
-   "window_frames": [
-    30,
-    39
-   ],
-   "n_frames_annotated": 10,
-   "events_total": 593293,
-   "aten_op_events": 301150,
-   "aten_ops_per_frame_median": 30115.0,
-   "gpu_launch_flow_events": 292033,
-   "gpu_launch_records_per_frame_median": 29140.0,
-   "graph_replay_events": 0,
-   "replays_per_frame_median": 0.0
+   "trace_events_total": 593293,
+   "aten_operator_event_count": 301150,
+   "host_to_device_flow_event_count": 292033,
+   "flow_start_count": 292033,
+   "unique_flow_count": 292033,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 10,
+   "graph_replay_annotation_count": 0,
+   "actual_graph_replay_count": 0,
+   "runtime_replay_counter_whole_generation": 0,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 30115,
+   "flow_events_per_frame_median": 29129,
+   "replays_per_frame_median": 0,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 30115,
+    "host_to_device_flow_events": 29647,
+    "actual_graph_replays": 0
+   }
   },
   "static_eager": {
-   "window_frames": [
-    30,
-    39
-   ],
-   "n_frames_annotated": 10,
-   "events_total": 584215,
-   "aten_op_events": 294530,
-   "aten_ops_per_frame_median": 29453.0,
-   "gpu_launch_flow_events": 289575,
-   "gpu_launch_records_per_frame_median": 28962.0,
-   "graph_replay_events": 0,
-   "replays_per_frame_median": 0.0
+   "trace_events_total": 584215,
+   "aten_operator_event_count": 294530,
+   "host_to_device_flow_event_count": 289575,
+   "flow_start_count": 289575,
+   "unique_flow_count": 289575,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 10,
+   "graph_replay_annotation_count": 0,
+   "actual_graph_replay_count": 0,
+   "runtime_replay_counter_whole_generation": 0,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 29453,
+   "flow_events_per_frame_median": 28968,
+   "replays_per_frame_median": 0,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 29431,
+    "host_to_device_flow_events": 28882,
+    "actual_graph_replays": 0
+   }
   },
   "pred_graph": {
-   "window_frames": [
-    30,
-    39
-   ],
-   "n_frames_annotated": 10,
-   "events_total": 170792,
-   "aten_op_events": 86330,
-   "aten_ops_per_frame_median": 8633.0,
-   "gpu_launch_flow_events": 84442,
-   "gpu_launch_records_per_frame_median": 8421.0,
-   "graph_replay_events": 20,
-   "replays_per_frame_median": 2.0
+   "trace_events_total": 170792,
+   "aten_operator_event_count": 86330,
+   "host_to_device_flow_event_count": 84442,
+   "flow_start_count": 84442,
+   "unique_flow_count": 84442,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 19,
+   "graph_replay_annotation_count": 20,
+   "actual_graph_replay_count": 10,
+   "runtime_replay_counter_whole_generation": 217,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 8633,
+   "flow_events_per_frame_median": 8415,
+   "replays_per_frame_median": 1,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 8618,
+    "host_to_device_flow_events": 8473,
+    "actual_graph_replays": 1
+   }
   },
   "full_graph": {
-   "window_frames": [
-    30,
-    39
-   ],
-   "n_frames_annotated": 10,
-   "events_total": 4514,
-   "aten_op_events": 2270,
-   "aten_ops_per_frame_median": 227.0,
-   "gpu_launch_flow_events": 2224,
-   "gpu_launch_records_per_frame_median": 223.0,
-   "graph_replay_events": 20,
-   "replays_per_frame_median": 2.0
+   "trace_events_total": 4514,
+   "aten_operator_event_count": 2270,
+   "host_to_device_flow_event_count": 2224,
+   "flow_start_count": 2224,
+   "unique_flow_count": 2224,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 20,
+   "graph_replay_annotation_count": 20,
+   "actual_graph_replay_count": 10,
+   "runtime_replay_counter_whole_generation": 217,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 227,
+   "flow_events_per_frame_median": 223,
+   "replays_per_frame_median": 1,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 227,
+    "host_to_device_flow_events": 224,
+    "actual_graph_replays": 1
+   }
   }
+ },
+ "actual_graph_replay": {
+  "per_frame": 1,
+  "whole_generation_vd_short": 217,
+  "evidence": "trace X-with-duration records (10 in window) + runtime counter 217/generation",
+  "evidence_class": "MEASURED_TRACE"
  },
  "operator_microbenchmarks": [
   {
@@ -1388,6 +1435,7 @@
     "workload": "Short",
     "pairs": 15,
     "official_gen_s_median": 24.85,
+    "official_gen_s_median_source": "b1_gen_s_median (all warm pairs)",
     "f4_gen_s_median": 8.26,
     "audio_s_median": 16.08,
     "official_realtime_speed_median": 0.6635,
@@ -1428,6 +1476,7 @@
     "workload": "Technical",
     "pairs": 15,
     "official_gen_s_median": 29.671,
+    "official_gen_s_median_source": "b1_gen_s_median (all warm pairs)",
     "f4_gen_s_median": 9.894,
     "audio_s_median": 19.6,
     "official_realtime_speed_median": 0.6577,
@@ -1468,6 +1517,7 @@
     "workload": "Short",
     "pairs": 15,
     "official_gen_s_median": 25.638,
+    "official_gen_s_median_source": "b1_gen_s_median (all warm pairs)",
     "f4_gen_s_median": 8.701,
     "audio_s_median": 17.12,
     "official_realtime_speed_median": 0.6756,
@@ -1507,11 +1557,12 @@
     "model_id": "Qwen3-TTS-12Hz-1.7B-Base",
     "workload": "Technical",
     "pairs": 10,
-    "official_gen_s_median": 62.423,
+    "official_gen_s_median": 61.839,
+    "official_gen_s_median_source": "warm-pair denominator (10 warm pairs, FINAL_REPORT §B correction); the all-15-record median is 62.423",
     "f4_gen_s_median": 21.422,
     "audio_s_median": 41.64,
-    "official_realtime_speed_median": 0.6732,
-    "f4_realtime_speed_median": 1.9523,
+    "official_realtime_speed_median": 0.6727,
+    "f4_realtime_speed_median": 1.9566,
     "generated_frames_median": 737,
     "speedup_paired_median": 2.8945,
     "speedup_pair_bootstrap_ci95": [

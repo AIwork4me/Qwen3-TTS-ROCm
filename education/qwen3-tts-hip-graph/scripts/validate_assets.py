@@ -50,7 +50,7 @@ def sha(p):
 def main() -> int:
     man = json.load(open(os.path.join(PUB, "FIGURE_MANIFEST.json"), encoding="utf-8"))
     figs = man["figures"]
-    check(len({f["figure_id"] for f in figs}) == 27, f"figure manifest has 27 unique figure ids (got {len({f['figure_id'] for f in figs})})")
+    check(len({f["figure_id"] for f in figs}) == 29, f"figure manifest has 29 unique figure ids (got {len({f['figure_id'] for f in figs})})")
     for f in figs:
         for rel in f["files"]:
             p = os.path.join(PUB, rel)
@@ -78,6 +78,18 @@ def main() -> int:
     check(bit["cold_records_among_them"] == 5, "5 cold records included in correctness")
     diff = json.load(open(os.path.join(PUB, "data", "pcm_difference.json"), encoding="utf-8"))
     check(diff["verdict"] == "BIT_EXACT" and diff["nonzero_difference_samples"] == 0, "arrays BIT_EXACT (disk recheck)")
+    check(diff["sample_count"] == 416640 and diff["tokens_shape"] == [217, 16],
+          f"native PCM 416,640 samples + tokens 217x16 (got {diff['sample_count']}, {diff['tokens_shape']})")
+    tax = json.load(open(os.path.join(PUB, "profiling", "extracted", "trace_taxonomies.json"), encoding="utf-8"))
+    t = tax["traces"]
+    check(t["official"]["aten_ops_per_frame_median"] == 30115, "official 30,115 aten ops/frame")
+    check(t["full_graph"]["aten_ops_per_frame_median"] == 227, "F4 227 aten ops/frame")
+    check(t["full_graph"]["actual_graph_replay_count"] == 10
+          and t["full_graph"]["replays_per_frame_median"] == 1
+          and t["pred_graph"]["replays_per_frame_median"] == 1, "actual replays: 1/frame (window=10, runtime=217)")
+    check(t["official"]["host_to_device_flow_event_count"] == t["official"]["unique_flow_count"]
+          == t["official"]["flow_start_count"], "flow ids all unique (taxonomy fields consistent)")
+    check(tax["no_hip_runtime_api_trace"] is True, "no HIP runtime API trace recorded")
 
     # traces readable
     for b in ("official", "static_eager", "pred_graph", "full_graph"):

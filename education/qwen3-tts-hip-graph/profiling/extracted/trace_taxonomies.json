@@ -1,80 +1,163 @@
 {
- "schema": "qtt-pub/trace-taxonomy/1.1",
+ "schema": "qtt-pub/trace-taxonomy/2.0",
+ "supersedes": "1.1 (cpu_to_cuda mislabelled as launch API records; replay annotations mis-divided by 2)",
+ "no_hip_runtime_api_trace": true,
+ "legacy_values_v1": {
+  "official": 29140,
+  "static_eager": 28962,
+  "pred_graph": 8421,
+  "full_graph": 223,
+  "note": "v1 counted ALL cpu_to_cuda records per frame (flow events incl. annotation-named ones) and labelled them host launch API calls; v1 replay median 2.0/frame counted begin+flow pairs; the v1 flow medians happened to be close to the v2 aten-op medians because flows pair ~97% of ops"
+ },
  "traces": {
   "official": {
-   "window_frames": [
-    30,
-    39
-   ],
-   "n_frames_annotated": 10,
-   "events_total": 593293,
-   "aten_op_events": 301150,
-   "aten_ops_per_frame_median": 30115.0,
-   "gpu_launch_flow_events": 292033,
-   "gpu_launch_records_per_frame_median": 29140.0,
-   "graph_replay_events": 0,
-   "replays_per_frame_median": 0.0,
+   "trace_events_total": 593293,
+   "aten_operator_event_count": 301150,
+   "host_to_device_flow_event_count": 292033,
+   "flow_start_count": 292033,
+   "unique_flow_count": 292033,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 10,
+   "graph_replay_annotation_count": 0,
+   "actual_graph_replay_count": 0,
+   "replay_durations_us": [],
+   "runtime_replay_counter_whole_generation": 0,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 30115,
+   "flow_events_per_frame_median": 29129,
+   "replays_per_frame_median": 0,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 30115,
+    "host_to_device_flow_events": 29647,
+    "actual_graph_replays": 0
+   },
    "definitions": {
-    "aten_op_events": "host-side aten op calls recorded by the profiler (one X record each; includes host-only ops)",
-    "gpu_launch_flow_events": "per-op host->GPU launch linkage records (cat cpu_to_cuda, ph 's'); the closest thing to a host launch count this build exports; NOT a GPU kernel timeline (GPU kernel count remains an estimate)",
-    "profiler_overhead": "event counts valid; wall durations inflated (official window 7.3 s vs ~1.2 s uninstrumented)"
+    "aten_operator_event_count": "complete ('X') profiler records of aten op calls; host-side dispatch work actually executed per frame",
+    "host_to_device_flow_event_count": "kineto flow-START records (cat cpu_to_cuda, ph 's', unique flow id) linking profiler records toward the device context; emitted for ~97% of aten ops AND for annotations on this build; their names include pure host metadata ops (as_strided/view/empty_strided), so they are NOT HIP kernel launch API calls",
+    "actual_graph_replay_count": "'X' records named qtt_graph_replay that carry a real duration (each replay emits exactly one such record plus one flow record at the same ts)",
+    "no_gpu_kernel_timeline": "confirmed: no HIP runtime API events and no GPU-side events exist in these traces (PROFILER_CAPABILITY_REPORT)",
+    "last_frame_window": "excluded from medians; sensitivity row keeps the extrapolated-end variant"
    }
   },
   "static_eager": {
-   "window_frames": [
-    30,
-    39
-   ],
-   "n_frames_annotated": 10,
-   "events_total": 584215,
-   "aten_op_events": 294530,
-   "aten_ops_per_frame_median": 29453.0,
-   "gpu_launch_flow_events": 289575,
-   "gpu_launch_records_per_frame_median": 28962.0,
-   "graph_replay_events": 0,
-   "replays_per_frame_median": 0.0,
+   "trace_events_total": 584215,
+   "aten_operator_event_count": 294530,
+   "host_to_device_flow_event_count": 289575,
+   "flow_start_count": 289575,
+   "unique_flow_count": 289575,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 10,
+   "graph_replay_annotation_count": 0,
+   "actual_graph_replay_count": 0,
+   "replay_durations_us": [],
+   "runtime_replay_counter_whole_generation": 0,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 29453,
+   "flow_events_per_frame_median": 28968,
+   "replays_per_frame_median": 0,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 29431,
+    "host_to_device_flow_events": 28882,
+    "actual_graph_replays": 0
+   },
    "definitions": {
-    "aten_op_events": "host-side aten op calls recorded by the profiler (one X record each; includes host-only ops)",
-    "gpu_launch_flow_events": "per-op host->GPU launch linkage records (cat cpu_to_cuda, ph 's'); the closest thing to a host launch count this build exports; NOT a GPU kernel timeline (GPU kernel count remains an estimate)",
-    "profiler_overhead": "event counts valid; wall durations inflated (official window 7.3 s vs ~1.2 s uninstrumented)"
+    "aten_operator_event_count": "complete ('X') profiler records of aten op calls; host-side dispatch work actually executed per frame",
+    "host_to_device_flow_event_count": "kineto flow-START records (cat cpu_to_cuda, ph 's', unique flow id) linking profiler records toward the device context; emitted for ~97% of aten ops AND for annotations on this build; their names include pure host metadata ops (as_strided/view/empty_strided), so they are NOT HIP kernel launch API calls",
+    "actual_graph_replay_count": "'X' records named qtt_graph_replay that carry a real duration (each replay emits exactly one such record plus one flow record at the same ts)",
+    "no_gpu_kernel_timeline": "confirmed: no HIP runtime API events and no GPU-side events exist in these traces (PROFILER_CAPABILITY_REPORT)",
+    "last_frame_window": "excluded from medians; sensitivity row keeps the extrapolated-end variant"
    }
   },
   "pred_graph": {
-   "window_frames": [
-    30,
-    39
+   "trace_events_total": 170792,
+   "aten_operator_event_count": 86330,
+   "host_to_device_flow_event_count": 84442,
+   "flow_start_count": 84442,
+   "unique_flow_count": 84442,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 19,
+   "graph_replay_annotation_count": 20,
+   "actual_graph_replay_count": 10,
+   "replay_durations_us": [
+    3334.5,
+    3456.5,
+    3282.2,
+    3228.5,
+    3337.5,
+    3526.8,
+    3334.2,
+    5216.8,
+    5409.0,
+    4992.2
    ],
-   "n_frames_annotated": 10,
-   "events_total": 170792,
-   "aten_op_events": 86330,
-   "aten_ops_per_frame_median": 8633.0,
-   "gpu_launch_flow_events": 84442,
-   "gpu_launch_records_per_frame_median": 8421.0,
-   "graph_replay_events": 20,
-   "replays_per_frame_median": 2.0,
+   "runtime_replay_counter_whole_generation": 217,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 8633,
+   "flow_events_per_frame_median": 8415,
+   "replays_per_frame_median": 1,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 8618,
+    "host_to_device_flow_events": 8473,
+    "actual_graph_replays": 1
+   },
    "definitions": {
-    "aten_op_events": "host-side aten op calls recorded by the profiler (one X record each; includes host-only ops)",
-    "gpu_launch_flow_events": "per-op host->GPU launch linkage records (cat cpu_to_cuda, ph 's'); the closest thing to a host launch count this build exports; NOT a GPU kernel timeline (GPU kernel count remains an estimate)",
-    "profiler_overhead": "event counts valid; wall durations inflated (official window 7.3 s vs ~1.2 s uninstrumented)"
+    "aten_operator_event_count": "complete ('X') profiler records of aten op calls; host-side dispatch work actually executed per frame",
+    "host_to_device_flow_event_count": "kineto flow-START records (cat cpu_to_cuda, ph 's', unique flow id) linking profiler records toward the device context; emitted for ~97% of aten ops AND for annotations on this build; their names include pure host metadata ops (as_strided/view/empty_strided), so they are NOT HIP kernel launch API calls",
+    "actual_graph_replay_count": "'X' records named qtt_graph_replay that carry a real duration (each replay emits exactly one such record plus one flow record at the same ts)",
+    "no_gpu_kernel_timeline": "confirmed: no HIP runtime API events and no GPU-side events exist in these traces (PROFILER_CAPABILITY_REPORT)",
+    "last_frame_window": "excluded from medians; sensitivity row keeps the extrapolated-end variant"
    }
   },
   "full_graph": {
-   "window_frames": [
-    30,
-    39
+   "trace_events_total": 4514,
+   "aten_operator_event_count": 2270,
+   "host_to_device_flow_event_count": 2224,
+   "flow_start_count": 2224,
+   "unique_flow_count": 2224,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 20,
+   "graph_replay_annotation_count": 20,
+   "actual_graph_replay_count": 10,
+   "replay_durations_us": [
+    3846.2,
+    3658.0,
+    3828.0,
+    3885.8,
+    4012.5,
+    3886.2,
+    3938.2,
+    3687.5,
+    4036.2,
+    3575.5
    ],
-   "n_frames_annotated": 10,
-   "events_total": 4514,
-   "aten_op_events": 2270,
-   "aten_ops_per_frame_median": 227.0,
-   "gpu_launch_flow_events": 2224,
-   "gpu_launch_records_per_frame_median": 223.0,
-   "graph_replay_events": 20,
-   "replays_per_frame_median": 2.0,
+   "runtime_replay_counter_whole_generation": 217,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 227,
+   "flow_events_per_frame_median": 223,
+   "replays_per_frame_median": 1,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 227,
+    "host_to_device_flow_events": 224,
+    "actual_graph_replays": 1
+   },
    "definitions": {
-    "aten_op_events": "host-side aten op calls recorded by the profiler (one X record each; includes host-only ops)",
-    "gpu_launch_flow_events": "per-op host->GPU launch linkage records (cat cpu_to_cuda, ph 's'); the closest thing to a host launch count this build exports; NOT a GPU kernel timeline (GPU kernel count remains an estimate)",
-    "profiler_overhead": "event counts valid; wall durations inflated (official window 7.3 s vs ~1.2 s uninstrumented)"
+    "aten_operator_event_count": "complete ('X') profiler records of aten op calls; host-side dispatch work actually executed per frame",
+    "host_to_device_flow_event_count": "kineto flow-START records (cat cpu_to_cuda, ph 's', unique flow id) linking profiler records toward the device context; emitted for ~97% of aten ops AND for annotations on this build; their names include pure host metadata ops (as_strided/view/empty_strided), so they are NOT HIP kernel launch API calls",
+    "actual_graph_replay_count": "'X' records named qtt_graph_replay that carry a real duration (each replay emits exactly one such record plus one flow record at the same ts)",
+    "no_gpu_kernel_timeline": "confirmed: no HIP runtime API events and no GPU-side events exist in these traces (PROFILER_CAPABILITY_REPORT)",
+    "last_frame_window": "excluded from medians; sensitivity row keeps the extrapolated-end variant"
    }
   }
  }

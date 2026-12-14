@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-14T09:44:26.970094</dc:date>
+    <dc:date>2026-12-14T10:18:23.068888</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 18.44928 41.927616 18.44928 45.78624
 L 18.44928 161.54496 
 Q 18.44928 165.403584 25.9488 165.403584 
 z
-" clip-path="url(#pb421da7709)" style="fill: #f4e7e5; stroke: #d93a2b; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p244f29421d)" style="fill: #f4e7e5; stroke: #d93a2b; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 244.6848 165.403584 
@@ -53,7 +53,7 @@ Q 237.18528 41.927616 237.18528 45.78624
 L 237.18528 161.54496 
 Q 237.18528 165.403584 244.6848 165.403584 
 z
-" clip-path="url(#pb421da7709)" style="fill: #fdf3e3; stroke: #f2a33c; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p244f29421d)" style="fill: #fdf3e3; stroke: #f2a33c; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 457.1712 165.403584 
@@ -66,7 +66,7 @@ Q 449.67168 41.927616 449.67168 45.78624
 L 449.67168 161.54496 
 Q 449.67168 165.403584 457.1712 165.403584 
 z
-" clip-path="url(#pb421da7709)" style="fill: #eaf2fb; stroke: #2d7ff9; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#p244f29421d)" style="fill: #eaf2fb; stroke: #2d7ff9; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Talker 解码步 ×1 -->
@@ -5332,7 +5332,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pb421da7709">
+  <clipPath id="p244f29421d">
    <rect x="7.2" y="7.2" width="624.96" height="321.552"/>
   </clipPath>
  </defs>

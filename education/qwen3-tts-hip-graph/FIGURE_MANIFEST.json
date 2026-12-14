@@ -333,66 +333,68 @@
   },
   {
    "figure_id": "fig06",
-   "slug": "official_cpu_timeline",
-   "title_cn": "图06 官方 PyTorch CPU Timeline（稳定 decode 窗口，10 帧）",
-   "title_en": "official cpu timeline",
+   "slug": "official_per_frame_events",
+   "title_cn": "图06 官方路径每帧 CPU 事件统计（稳定 decode 完整窗口，9 帧）",
+   "title_en": "official per frame events",
    "article_section": "§6 Profiling",
-   "evidence_class": "MEASURED_TRACE",
-   "evidence_source": "profiling/raw/official_trace.json.gz + profiling/extracted/per_frame_launches.csv",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "profiling/extracted/per_frame_launches.csv ← profiling/raw/official_trace.json.gz",
    "source_commit": "a735a3b (remote main, PR #6 merged)",
    "raw_data": "education/qwen3-tts-hip-graph/data/",
    "plotting_script": "scripts/generate_figures.py",
-   "caption_cn": "图06 官方 PyTorch CPU Timeline（稳定 decode 窗口，10 帧）",
-   "caption_en": "official cpu timeline",
-   "limitations": "CPU Timeline；GPU kernel timeline 本栈不可用（能力审计报告）；profiler 开销使时长失真但计数有效",
+   "caption_cn": "图06 官方路径每帧 CPU 事件统计（稳定 decode 完整窗口，9 帧）",
+   "caption_en": "official per frame events",
+   "limitations": "cpu_to_cuda 为 kineto flow-start 关联记录（含纯 host 元数据算子），不等于 HIP kernel launch API 次数；每帧 replay 次数由带时长 X 记录+runtime 计数器双证",
    "public_release": true,
    "files": [
-    "figures/article/fig06_official_cpu_timeline.png",
-    "figures/article/fig06_official_cpu_timeline.svg",
-    "figures/landscape/fig06_official_cpu_timeline.png",
-    "figures/portrait/fig06_official_cpu_timeline.png"
+    "figures/article/fig06_official_per_frame_events.png",
+    "figures/article/fig06_official_per_frame_events.svg",
+    "figures/landscape/fig06_official_per_frame_events.png",
+    "figures/portrait/fig06_official_per_frame_events.png"
    ]
   },
   {
    "figure_id": "fig07",
-   "slug": "full_graph_cpu_timeline",
-   "title_cn": "图07 F4 Full HIP Graph CPU Timeline（同窗口，10 帧）",
-   "title_en": "full graph cpu timeline",
+   "slug": "full_graph_per_frame_events",
+   "title_cn": "图07 F4 每帧 CPU 事件统计（同窗口，9 帧）",
+   "title_en": "full graph per frame events",
    "article_section": "§6 Profiling",
-   "evidence_class": "MEASURED_TRACE",
-   "evidence_source": "profiling/raw/full_graph_trace.json.gz + profiling/extracted/per_frame_launches.csv",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "profiling/extracted/per_frame_launches.csv ← profiling/raw/full_graph_trace.json.gz",
    "source_commit": "a735a3b (remote main, PR #6 merged)",
    "raw_data": "education/qwen3-tts-hip-graph/data/",
    "plotting_script": "scripts/generate_figures.py",
-   "caption_cn": "图07 F4 Full HIP Graph CPU Timeline（同窗口，10 帧）",
-   "caption_en": "full graph cpu timeline",
-   "limitations": "CPU Timeline；GPU kernel timeline 本栈不可用（能力审计报告）；profiler 开销使时长失真但计数有效",
+   "caption_cn": "图07 F4 每帧 CPU 事件统计（同窗口，9 帧）",
+   "caption_en": "full graph per frame events",
+   "limitations": "cpu_to_cuda 为 kineto flow-start 关联记录（含纯 host 元数据算子），不等于 HIP kernel launch API 次数；每帧 replay 次数由带时长 X 记录+runtime 计数器双证",
    "public_release": true,
    "files": [
-    "figures/article/fig07_full_graph_cpu_timeline.png",
-    "figures/article/fig07_full_graph_cpu_timeline.svg",
-    "figures/landscape/fig07_full_graph_cpu_timeline.png",
-    "figures/portrait/fig07_full_graph_cpu_timeline.png"
+    "figures/article/fig07_full_graph_per_frame_events.png",
+    "figures/article/fig07_full_graph_per_frame_events.svg",
+    "figures/landscape/fig07_full_graph_per_frame_events.png",
+    "figures/portrait/fig07_full_graph_per_frame_events.png"
    ]
   },
   {
    "figure_id": "fig08",
    "slug": "f1_vs_f4_matched_computation",
-   "title_cn": "图08 F1/F4 相同计算路径对照",
-   "title_en": "F1 vs F4 matched-computation timeline",
+   "title_cn": "图08 F1/F4 相同计算路径事件统计对照",
+   "title_en": "F1 vs F4 matched-computation event statistics",
    "article_section": "§6 Profiling",
-   "evidence_class": "MEASURED_TRACE",
-   "evidence_source": "profiling/raw/static_eager_trace.json.gz + full_graph_trace.json.gz",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "profiling/extracted/per_frame_launches.csv ← static_eager_trace.json.gz + full_graph_trace.json.gz",
    "source_commit": "a735a3b (remote main, PR #6 merged)",
    "raw_data": "education/qwen3-tts-hip-graph/data/",
    "plotting_script": "scripts/generate_figures.py",
-   "caption_cn": "图08 F1/F4 相同计算路径对照",
-   "caption_en": "F1 vs F4 matched-computation timeline",
-   "limitations": "计数为 Host→GPU 启动记录；F4 的 GPU kernel 数量不减少",
+   "caption_cn": "图08 F1/F4 相同计算路径事件统计对照",
+   "caption_en": "F1 vs F4 matched-computation event statistics",
+   "limitations": "统计对照图（非原始 Profiler 截图）；不能据此宣称 GPU kernel 数量不变或已证",
    "public_release": true,
    "files": [
     "figures/article/fig08_f1_vs_f4_matched_computation.png",
-    "figures/article/fig08_f1_vs_f4_matched_computation.svg"
+    "figures/article/fig08_f1_vs_f4_matched_computation.svg",
+    "figures/landscape/fig08_f1_vs_f4_matched_computation.png",
+    "figures/portrait/fig08_f1_vs_f4_matched_computation.png"
    ]
   },
   {
@@ -413,6 +415,50 @@
    "files": [
     "figures/article/fig09_predictor_talker_breakdown.png",
     "figures/article/fig09_predictor_talker_breakdown.svg"
+   ]
+  },
+  {
+   "figure_id": "fig28",
+   "slug": "official_cpu_event_timeline",
+   "title_cn": "图28 官方 PyTorch CPU 事件时间轴（真实 trace，帧 30–39 窗口）",
+   "title_en": "official cpu event timeline",
+   "article_section": "§6 Profiling",
+   "evidence_class": "MEASURED_TRACE",
+   "evidence_source": "profiling/raw/official_trace.json.gz（真实 ts/dur 字段）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图28 官方 PyTorch CPU 事件时间轴（真实 trace，帧 30–39 窗口）",
+   "caption_en": "official cpu event timeline",
+   "limitations": "插桩时间轴含测量开销，不得用于证明加速倍率；最后一段窗口右边界为相邻帧间隔推算（虚线）；未绘制 GPU kernel 轨道（本栈不存在）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig28_official_cpu_event_timeline.png",
+    "figures/article/fig28_official_cpu_event_timeline.svg",
+    "figures/landscape/fig28_official_cpu_event_timeline.png",
+    "figures/portrait/fig28_official_cpu_event_timeline.png"
+   ]
+  },
+  {
+   "figure_id": "fig29",
+   "slug": "full_graph_cpu_event_timeline",
+   "title_cn": "图29 F4 Full HIP Graph CPU 事件时间轴（同一窗口）",
+   "title_en": "full graph cpu event timeline",
+   "article_section": "§6 Profiling",
+   "evidence_class": "MEASURED_TRACE",
+   "evidence_source": "profiling/raw/full_graph_trace.json.gz（真实 ts/dur 字段）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图29 F4 Full HIP Graph CPU 事件时间轴（同一窗口）",
+   "caption_en": "full graph cpu event timeline",
+   "limitations": "插桩时间轴含测量开销，不得用于证明加速倍率；最后一段窗口右边界为相邻帧间隔推算（虚线）；未绘制 GPU kernel 轨道（本栈不存在）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig29_full_graph_cpu_event_timeline.png",
+    "figures/article/fig29_full_graph_cpu_event_timeline.svg",
+    "figures/landscape/fig29_full_graph_cpu_event_timeline.png",
+    "figures/portrait/fig29_full_graph_cpu_event_timeline.png"
    ]
   },
   {

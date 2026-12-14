@@ -113,20 +113,32 @@ def formal():
                 key = (model, r["scenario"])
                 raw.setdefault(key, {"official": [], "full_graph": []}).setdefault(
                     "full_graph" if r["backend"] == "full_graph" else "official", []
-                ).append((r["audio_s"], r["wall_s"], r["seed"], f"q{q}", r["backend"] in ("official", "full_graph")))
+                ).append((r["audio_s"], r["wall_s"], r["seed"], f"q{q}", r["backend"],
+                          r.get("rep"), bool((r.get("runtime") or {}).get("captured_this_run_ms")
+                                             if isinstance(r.get("runtime"), dict) else False)))
     rt_rows = []
     import statistics
     for scen, v in out["scenarios"].items():
         model = "voice-design" if v["model"] == "VoiceDesign" else "base"
         e = raw[(model, scen)]
-        of_speed = statistics.median([a / w for a, w, *_ in e["official"]])
-        fg_speed = statistics.median([a / w for a, w, *_ in e["full_graph"]])
+        # warm-only for the primary medians; base_tech all-records median kept as a
+        # separate, clearly-labelled column (5 cold capture records change the official wall)
+        of_warm = [a / w for a, w, seed, tag, be, rep, cold in e["official"]
+                   if not (scen == "base_tech" and seed == 202 and rep == 0)]
+        of_all = [a / w for a, w, *_ in e["official"]]
+        fg_warm = [a / w for a, w, seed, tag, be, rep, cold in e["full_graph"]
+                   if not (scen == "base_tech" and seed == 202 and rep == 0)]
+        of_speed = statistics.median(of_warm)
+        fg_speed = statistics.median(fg_warm)
         rt_rows.append({"model": v["model"], "workload": v["workload"],
-                        "official_realtime_speed_median": round(of_speed, 4),
-                        "graph_realtime_speed_median": round(fg_speed, 4),
-                        "note": "realtime speed = audio_s / generation_s (median over formal records; "
-                                "warm+cold base_tech official records included for the official median, "
-                                "F4 medians use warm records)"})
+                        "official_realtime_speed_median_warm": round(of_speed, 4),
+                        "official_realtime_speed_median_all_records":
+                            round(statistics.median(of_all), 4) if scen == "base_tech" else "",
+                        "graph_realtime_speed_median_warm": round(fg_speed, 4),
+                        "official_warm_records": len(of_warm), "official_all_records": len(of_all),
+                        "note": "realtime speed = audio_s / generation_s; medians over warm formal "
+                                "records; base_tech additionally reports the all-15-records median "
+                                "(5 cold capture-in-record records lower it)"})
         out["scenarios"][scen]["official_realtime_speed_median"] = round(of_speed, 4)
         out["scenarios"][scen]["f4_realtime_speed_median"] = round(fg_speed, 4)
     write_json(out, "formal_performance.json")

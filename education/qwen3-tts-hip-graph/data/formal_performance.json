@@ -140,8 +140,8 @@
    "official_gen_s_median_source": "warm-pair denominator (10 warm pairs, FINAL_REPORT §B correction); the all-15-record median is 62.423",
    "f4_gen_s_median": 21.422,
    "audio_s_median": 41.64,
-   "official_realtime_speed_median": 0.6732,
-   "f4_realtime_speed_median": 1.9523,
+   "official_realtime_speed_median": 0.6727,
+   "f4_realtime_speed_median": 1.9566,
    "generated_frames_median": 737,
    "speedup_paired_median": 2.8945,
    "speedup_pair_bootstrap_ci95": [

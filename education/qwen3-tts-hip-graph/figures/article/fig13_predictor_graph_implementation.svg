@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-14T09:44:31.361930</dc:date>
+    <dc:date>2026-12-14T10:18:30.744454</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 25.9488 53.7696 25.9488 56.87424
 L 25.9488 162.432 
 Q 25.9488 165.53664 32.1984 165.53664 
 z
-" clip-path="url(#pfbb9d6d9c0)" style="fill: #fdf3e3; stroke: #f2a33c; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pab3b17cd67)" style="fill: #fdf3e3; stroke: #f2a33c; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 238.4352 165.53664 
@@ -53,7 +53,7 @@ Q 232.1856 53.7696 232.1856 56.87424
 L 232.1856 162.432 
 Q 232.1856 165.53664 238.4352 165.53664 
 z
-" clip-path="url(#pfbb9d6d9c0)" style="fill: #f4e7e5; stroke: #d93a2b; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pab3b17cd67)" style="fill: #f4e7e5; stroke: #d93a2b; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 444.672 165.53664 
@@ -66,7 +66,7 @@ Q 438.4224 53.7696 438.4224 56.87424
 L 438.4224 162.432 
 Q 438.4224 165.53664 444.672 165.53664 
 z
-" clip-path="url(#pfbb9d6d9c0)" style="fill: #eaf2fb; stroke: #2d7ff9; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pab3b17cd67)" style="fill: #eaf2fb; stroke: #2d7ff9; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- 官方嵌套 generate -->
@@ -4540,7 +4540,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pfbb9d6d9c0">
+  <clipPath id="pab3b17cd67">
    <rect x="7.2" y="7.2" width="624.96" height="310.464"/>
   </clipPath>
  </defs>

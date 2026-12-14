@@ -63,9 +63,11 @@
      "predictor 15 steps"
     ],
     "measured": {
-     "official_gpu_launch_records_per_frame": 29140.0,
-     "f4_gpu_launch_records_per_frame": 223.0,
-     "f4_replays_per_frame": 1
+     "official_aten_operator_events_per_frame": 30115,
+     "f4_aten_operator_events_per_frame": 227,
+     "official_host_to_device_flow_events_per_frame": 29129,
+     "f4_replays_per_frame": 1,
+     "note": "flow events are kineto flow-start links, not HIP kernel launch API calls"
     }
    }
   },

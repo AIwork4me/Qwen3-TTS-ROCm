@@ -1,5 +1,5 @@
-backend,window_frames,n_frames_annotated,events_total,aten_op_events,aten_ops_per_frame_median,gpu_launch_flow_events,gpu_launch_records_per_frame_median,graph_replay_events,replays_per_frame_median
-official,"[30, 39]",10,593293,301150,30115.0,292033,29140.0,0,0.0
-static_eager,"[30, 39]",10,584215,294530,29453.0,289575,28962.0,0,0.0
-pred_graph,"[30, 39]",10,170792,86330,8633.0,84442,8421.0,20,2.0
-full_graph,"[30, 39]",10,4514,2270,227.0,2224,223.0,20,2.0
+backend,trace_events_total,aten_operator_event_count,host_to_device_flow_event_count,flow_start_count,unique_flow_count,flow_ids_all_unique,graph_replay_annotation_count,actual_graph_replay_count,runtime_replay_counter_whole_generation,replay_counter_consistent,aten_ops_per_frame_median,flow_events_per_frame_median,replays_per_frame_median,frames_in_complete_windows
+,593293,301150,292033,292033,292033,True,0,0,0,True,30115,29129,0,9
+,584215,294530,289575,289575,289575,True,0,0,0,True,29453,28968,0,9
+,170792,86330,84442,84442,84442,True,20,10,217,True,8633,8415,1,9
+,4514,2270,2224,2224,2224,True,20,10,217,True,227,223,1,9

@@ -15,6 +15,9 @@
 - **可用结论**：F01 冻结工作负载 = 真实中文科技讲解文本 + V1.8.0 发音词典（ROCm→"Rock 'em"）+ V4.0 声音描述（纪录片女声）。
 - **素材**：`audio/official_demo.wav`、`audio/hip_graph_demo.wav`（同一文本/描述/seed 101 的官方与 Graph 输出，逐位一致）；`data/model_structure.json`、`profiling/logs/array_export_run.log`（真实运行日志）；示例代码 `code/official_inference_example.py` / `code/hip_graph_inference_example.py`。
 - **条件注明**：BF16、batch=1、qwen-tts 0.1.1 默认采样、VoiceDesign 模型。
+- **口径区分**：本轮单次演示（16.852 s → 8.653 s，1.9475×）是未受控会话的逐位复现证明，
+  只用于展示同一 seed 输出逐字节一致；正式结论只能引用 A 正式口径（24.850→8.260，2.958×）
+  与 C 几何平均（2.9536×）；未做受控实验，不得将演示数值差异归因于热状态或进程构成。
 - **勿用表述**："媲美商用 TTS"（未做主观评测，任务纪律禁止 MOS/听审）。
 
 ## 第 2 章 官方 qwen-tts 包的 PyTorch 原生推理性能
@@ -23,10 +26,10 @@
 
 | 场景 | 官方耗时 | F4 耗时 | 配对加速 | 实时倍率（官方→Graph） |
 |---|---:|---:|---:|---|
-| VoiceDesign Short | 24.850 s | 8.260 s | 2.958× | 0.66→1.98 |
-| VoiceDesign Technical | 29.671 s | 9.894 s | 2.949× | 0.66→1.98 |
-| Base ICL Short | 25.638 s | 8.701 s | 2.922× | 0.66→1.97 |
-| Base ICL Technical | 61.839 s | 21.422 s | 2.895× | 0.66→1.96 |
+| VoiceDesign Short | 24.850 s | 8.260 s | 2.958× | 0.664→1.975 |
+| VoiceDesign Technical | 29.671 s | 9.894 s | 2.949× | 0.658→1.980 |
+| Base ICL Short | 25.638 s | 8.701 s | 2.922× | 0.676→1.972 |
+| Base ICL Technical | 61.839 s | 21.422 s | 2.895× | 0.673→1.957（warm） |
 
 - **图表**：fig01（延迟）、fig02（配对加速+进程聚类 CI95）、fig03（实时倍率）。
 - **条件注明**：基线是当前 Windows ROCm 环境可运行的官方 SDPA MATH（官方默认 fused SDPA 在本平台无法运行，r1/r2 平台证据，从不作为对照）；官方基线在轻进程中更快。
@@ -35,15 +38,27 @@
 ## 第 3 章 如何通过 Profiling 定位性能瓶颈
 
 - **核心结论**：一帧 = 16 次模型前向（15 Predictor + 1 Talker，语义追踪 T1/T9 实测）；eager 每帧约 7,700 次小 kernel，每 kernel host 提交约 5–6 µs（微基准）。
-- **本轮新增直接测量**：真实 CPU trace 中官方路径每帧 host 启动 API 调用（`profiling/extracted/per_frame_launches.csv`，Fig 06）；F4 每帧 1 次 replay + 少量图外采样提交（Fig 07）；F1↔F4 同计算路径千次→1 次对照（Fig 08）；Predictor 占帧时间约 76–80%（Fig 09，CPU 墙钟归因，与历史 T9 互证）。
+- **本轮新增直接测量**（P00 修订口径）：真实 CPU trace 中官方路径每帧 **≈30,115 次 aten 算子
+  调用事件**（Fig 06）；F4 每帧 **≈227 次算子事件 + 实际 1 次 Graph Replay**（Fig 07；带时长
+  X 记录与 runtime 计数器 217/代 双重印证）；F1↔F4 同计算路径 ≈29,453 → ≈227 次对照（Fig 08）；
+  Predictor 占帧时间约 76–80%（Fig 09）；真实 ts/dur 事件时间轴 Fig 28（官方）/Fig 29（F4）。
+  注意：trace 中不存在 HIP runtime API 事件；cpu_to_cuda 是 kineto flow-start 关联记录
+  （含 as_strided/view 等纯 host 元数据算子），不等于 kernel launch API 次数。
 - **图表**：fig04（帧结构示意）、fig05（单步算子展开示意）、fig06–09（真实 trace 统计）。
-- **条件注明（重要）**：本栈 Kineto HIP activity 不可用（`PROFILER_CAPABILITY_REPORT.md`），fig06/07 是 **CPU Timeline**；"约 7,700 kernel/帧" 保持**估算口径**（本轮 CPU trace 实测的是同量级 launch API 调用/帧）；GPU kernel 数量不因图而减少。
-- **勿用表述**：不要把 fig06/07 描述为 GPU 时间轴；不要把 ~5 µs/算子称为"纯 CPU Launch 成本"（含同步与测量边界）。
+- **条件注明（重要）**：本栈 Kineto HIP activity 不可用（`PROFILER_CAPABILITY_REPORT.md`），
+  不存在 GPU kernel 时间线，也不存在 HIP runtime API trace；『约 7,700 kernel/帧』保持历史
+  **估算口径**且无法用 CPU trace 核验；CPU trace 能证明的是 host 侧算子调用次数的量级差异。
+- **勿用表述**：不要把 fig06/07 称为 Timeline（它们是逐帧事件统计图；真实时间轴是 fig28/29）；
+  不要把 cpu_to_cuda flow 事件说成 launch API 调用；不要把 ~5 µs/算子称为『纯 CPU Launch 成本』
+ （含同步与测量边界）；不得宣称 GPU kernel 数量不变已被证明（无法直接测量）。
 
 ## 第 4 章 HIP Graph 加速原理
 
 - **核心结论**：CUDA/HIP Graph 把固定形状计算序列录制成图，一次 replay 一次 host 提交；Qwen3-TTS decode 每帧形状固定 → 天然适合。
-- **素材**：fig07（F4 CPU Timeline：每帧 1 replay vs 官方数千次提交）；`code/minimal_hip_graph_demo.py`（RX 7900 XTX 实机可运行教学示例）；`code/code_snippets.md` S4（capture_graph 源码，fork_rng RNG 保护）。
+- **素材**：fig07（F4 每帧事件统计）+ fig28/fig29（真实 ts/dur CPU 事件时间轴：官方连续稠密
+  事件墙 vs F4 每帧一次事件簇 + 单次 replay 块）；`code/minimal_hip_graph_demo.py`
+ （RX 7900 XTX 实机可运行教学示例）；`code/code_snippets.md` S4（capture_graph 源码，fork_rng
+  RNG 保护）。
 - **勿用表述**：不要说"数千 kernel 自动融合成一个 kernel"——kernel 数量不变，减少的是 host 逐个提交的调度开销。
 
 ## 第 5 章 StaticCache、Predictor Graph、Full HIP Graph 的具体实现

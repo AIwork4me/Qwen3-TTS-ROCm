@@ -13,15 +13,21 @@
 
 | 场景 | 官方 PyTorch | F4 HIP Graph | 配对加速 | 实时倍率（官方→Graph） | 逐位一致 |
 |---|---:|---:|---:|---|---|
-| VoiceDesign Short | 24.850 s | 8.260 s | **2.958×** | 0.66→1.98 | 15/15 |
-| VoiceDesign Technical | 29.671 s | 9.894 s | **2.949×** | 0.66→1.98 | 15/15 |
-| Base ICL Short | 25.638 s | 8.701 s | **2.922×** | 0.66→1.97 | 15/15 |
-| Base ICL Technical | 61.839 s | 21.422 s | **2.895×** | 0.66→1.96 | 15/15（含 5 冷） |
+| VoiceDesign Short | 24.850 s | 8.260 s | **2.958×** | 0.664→1.975 | 15/15 |
+| VoiceDesign Technical | 29.671 s | 9.894 s | **2.949×** | 0.658→1.980 | 15/15 |
+| Base ICL Short | 25.638 s | 8.701 s | **2.922×** | 0.676→1.972 | 15/15 |
+| Base ICL Technical | 61.839 s | 21.422 s | **2.895×** | 0.673→1.957（warm 口径） | 15/15（含 5 冷） |
 
 主场景几何平均 **2.9536×（约 3×）**；60/60 对 codec tokens + 原生 PCM 逐位一致。
-机制：StaticCache+设备端掩码 ≈1.2×；其余 ≈2.55× 来自 HIP Graph 消除每帧数千次小 kernel
-的 host 提交开销（**GPU kernel 数量不变**）。本轮真实 CPU trace 直接测得：官方每帧
-≈29,000 条 host→GPU 启动记录 → F4 每帧 ≈223 条 + 1 次 replay。
+**口径区分（勿混用）**：A 正式 vd_short = 24.850 s → 8.260 s（配对中位 2.958×）；
+B 本轮单次演示 = 16.852 s → 8.653 s（1.9475×，未受控会话，仅证明逐位复现，不做归因）；
+C 正式主场景几何平均 = 2.9536×。
+机制：StaticCache+设备端掩码 ≈1.2×；其余 ≈2.55× 来自 HIP Graph 消除每帧数千次小算子的
+host 逐个提交开销。本轮真实 CPU trace 直接测得（新口径，P00 修订）：官方每帧 ≈30,115 次
+aten 算子调用事件 → F4 每帧 ≈227 次 + **实际 1 次 Graph Replay**（带时长 X 记录 + runtime
+计数器 217/代 双重印证）。注意：trace 中的 cpu_to_cuda 事件是 kineto flow-start 关联记录
+（含 as_strided/view 等纯 host 元数据算子），**不等于 HIP kernel launch API 次数**；
+本栈未取得 HIP runtime API trace，也不存在 GPU kernel 时间线。
 
 ## 目录导览
 
@@ -53,8 +59,11 @@
 2. 基线 = 当前 Windows ROCm 环境可运行的官方 SDPA MATH（官方默认 fused SDPA 本平台无法运行）。
 3. 60/60 是**已测样本**上的逐位一致，不是对所有输入的数学证明。
 4. GPU kernel 时间线在本 Windows ROCm 栈不可用（Kineto HIP activity 不支持，探针记录在
-   `PROFILER_CAPABILITY_REPORT.md`）；fig06/07 为 CPU Timeline；GPU kernel 计数（≈7,700/帧）
-   保持估算口径；图节点数不可导出（debug_dump 失败已记录）。
+   `PROFILER_CAPABILITY_REPORT.md`）；不存在 HIP runtime API trace；trace 中的 cpu_to_cuda
+   为 flow-start 关联记录而非 launch API 调用；GPU kernel 计数（≈7,700/帧，历史估算口径）
+   无法直接核验，也不能凭 CPU trace 证明"kernel 数量完全不变"；图节点数不可导出
+  （debug_dump 失败已记录）。fig06/07 为逐帧事件统计图，fig28/29 为真实 ts/dur CPU
+   事件时间轴（插桩含 ~6× 开销，仅用于结构展示，不得用于时长/加速结论）。
 5. F4 已验证范围：自然 EOS 至 KV≈900、固定长度探针 KV=1952；KV≈3300+ 非逐位一致（已排除）；
    `exact_max_cap=2048` 是运行时限制；超限回退官方重跑仍逐位一致。长文本精确加速用 F2（2.047×）。
 6. 历史混合进程口径 3.13×–3.40× 仅作次要数据；Radeon 8060S（gfx1151）结果由独立 Mission 提供。

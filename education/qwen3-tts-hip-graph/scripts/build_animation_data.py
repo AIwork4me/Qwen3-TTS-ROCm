@@ -67,14 +67,21 @@ def main() -> int:
         "codec_frame_execution": frame,
         "predictor_15_steps": pred15,
         "official_execution": {
-            "gpu_launch_records_per_frame": m(tax["official"]["gpu_launch_records_per_frame_median"],
-                                              "records/frame", "PUB04-TRACE-OFF",
-                                              "profiling/extracted/trace_taxonomies.json",
-                                              "stable decode window frames 30-39, profiled run (counts valid)",
-                                              "MEASURED_TRACE"),
-            "aten_ops_per_frame": m(tax["official"]["aten_ops_per_frame_median"], "ops/frame",
-                                    "PUB04-TRACE-OFF", "profiling/extracted/trace_taxonomies.json",
-                                    "same window", "MEASURED_TRACE"),
+            "aten_operator_events_per_frame": m(tax["official"]["aten_ops_per_frame_median"],
+                                                "events/frame", "PUB04-TRACE-OFF",
+                                                "profiling/extracted/trace_taxonomies.json",
+                                                "stable decode window frames 30-39, complete windows "
+                                                "only, profiled run (counts valid)",
+                                                "MEASURED_TRACE"),
+            "host_to_device_flow_events_per_frame": m(tax["official"]["flow_events_per_frame_median"],
+                                                      "events/frame", "PUB04-TRACE-OFF",
+                                                      "profiling/extracted/trace_taxonomies.json",
+                                                      "same window; kineto flow-start records, NOT "
+                                                      "HIP kernel launch API calls",
+                                                      "MEASURED_TRACE"),
+            "estimated_kernels_per_frame_note": "7,700 kernels/frame is the historical R3 op-instance "
+                                                "ESTIMATE; no GPU kernel timeline exists on this "
+                                                "stack and CPU traces cannot verify the kernel count",
             "estimated_kernels_per_frame": m(7700, "kernels/frame (estimate)", "R3-KC",
                                              R3KC, "op-instance structure estimate, not directly measured "
                                              "on this stack (GPU kernel timeline unavailable)", "DERIVED_FROM_MEASUREMENTS"),
@@ -129,8 +136,13 @@ def main() -> int:
             "note": "CPU API duration is not GPU execution time; GPU kernel count unchanged by graphs",
         },
         "actual_profile_events": {
-            tax_b: {k: v for k, v in t.items() if k != "definitions"} for tax_b, t in tax.items()
+            tax_b: {k: v for k, v in t.items() if k not in ("definitions", "replay_durations_us")}
+            for tax_b, t in tax.items()
         },
+        "actual_graph_replay": {
+            "per_frame": 1, "whole_generation_vd_short": 217,
+            "evidence": "trace X-with-duration records (10 in window) + runtime counter 217/generation",
+            "evidence_class": "MEASURED_TRACE"},
         "operator_microbenchmarks": [
             {"op": o["op"], "eager": m(o["eager_us"], "us", "R3-KC", R3KC, "same op/shape/dtype, eager",
                                        "MEASURED_TRACE"),
@@ -189,11 +201,15 @@ def main() -> int:
              "data": {"per_frame_outside_graph": ["outer sampling _draw", "EOS stopping check",
                                                   "ctrl writes", "bucket growth (rare)"],
                       "per_frame_inside_graph": ["talker step", "predictor 15 steps"],
-                      "measured": {"official_gpu_launch_records_per_frame":
-                                   tax["official"]["gpu_launch_records_per_frame_median"],
-                                   "f4_gpu_launch_records_per_frame":
-                                   tax["full_graph"]["gpu_launch_records_per_frame_median"],
-                                   "f4_replays_per_frame": 1}}},
+                      "measured": {"official_aten_operator_events_per_frame":
+                                   tax["official"]["aten_ops_per_frame_median"],
+                                   "f4_aten_operator_events_per_frame":
+                                   tax["full_graph"]["aten_ops_per_frame_median"],
+                                   "official_host_to_device_flow_events_per_frame":
+                                   tax["official"]["flow_events_per_frame_median"],
+                                   "f4_replays_per_frame": 1,
+                                   "note": "flow events are kineto flow-start links, not HIP "
+                                           "kernel launch API calls"}}},
             {"id": "codec_frame", "figure": "fig04",
              "source": "data/codec_frame_execution.json",
              "data": {"forwards_per_frame": 16, "predictor_steps": 15, "talker_steps": 1,

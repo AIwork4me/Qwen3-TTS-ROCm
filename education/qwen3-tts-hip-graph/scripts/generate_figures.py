@@ -15,6 +15,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import re
 import sys
 
 import matplotlib
@@ -196,7 +197,7 @@ def fig_01_02_03():
     ax.set_xticks(x, labels)
     ax.set_ylabel("实时生成倍率（音频秒 / 生成秒）")
     ax.set_ylim(0, 2.5)
-    ax.set_title("图03 实时语音生成倍率：官方 ≈0.66×→ Graph ≈1.96×")
+    ax.set_title("图03 实时语音生成倍率：官方 ≈0.66–0.68× → Graph ≈1.95–1.98×")
     ax.legend(loc="upper left")
     show_note(fig, "Projected from measured real-time speed（1 分钟旁白 ≈ 0.66 分钟/1.96 分钟生成）")
     save(fig, "fig03", "realtime_speech_generation",
@@ -588,7 +589,9 @@ def fig_04_05():
 
 # --------------------------------------------------------------------------- #
 def fig_06_07_08_09():
-    """CPU timelines + matched-computation + predictor/talker split (from real traces)."""
+    """Per-frame event statistics + matched-computation + predictor/talker split.
+    NOTE (P02): these bar charts are computed statistics from real traces, NOT timelines
+    and NOT profiler screenshots. The real CPU event timelines are fig28/fig29."""
     tax = json.load(open(os.path.join(PUB, "profiling", "extracted", "trace_taxonomies.json"),
                          encoding="utf-8")) if os.path.exists(
         os.path.join(PUB, "profiling", "extracted", "trace_taxonomies.json")) else None
@@ -601,64 +604,71 @@ def fig_06_07_08_09():
         return
     phases = {p["backend"]: p for p in brk["phases"]}
 
-    # --- Figure 06/07: representative per-frame op/launch count bars (official vs F4) ---
     def frame_counts(backend):
-        rows = [r for r in csv.DictReader(open(pf, encoding="utf-8")) if r["backend"] == backend]
-        return ([int(r["aten_ops"]) for r in rows],
-                [int(r["gpu_launch_records"]) for r in rows],
-                [int(r["replays"]) // 2 for r in rows])   # each replay emits begin+end events
+        rows = [r for r in csv.DictReader(open(pf, encoding="utf-8"))
+                if r["backend"] == backend and r["window_end_determined"] == "True"]
+        return ([int(r["aten_operator_events"]) for r in rows],
+                [int(r["host_to_device_flow_events"]) for r in rows],
+                [int(r["actual_graph_replays"]) for r in rows])
 
     off_ops, off_l, _ = frame_counts("official")
     f4_ops, f4_l, f4_r = frame_counts("full_graph")
+    off_med = int(np.median(off_ops)); f4_med = int(np.median(f4_ops))
     for fid, slug, title, b, ops, lch, repl in (
-            ("fig06", "official_cpu_timeline", "图06 官方 PyTorch CPU Timeline（稳定 decode 窗口，10 帧）",
+            ("fig06", "official_per_frame_events", "图06 官方路径每帧 CPU 事件统计（稳定 decode 完整窗口，9 帧）",
              "official", off_ops, off_l, None),
-            ("fig07", "full_graph_cpu_timeline", "图07 F4 Full HIP Graph CPU Timeline（同窗口，10 帧）",
+            ("fig07", "full_graph_per_frame_events", "图07 F4 每帧 CPU 事件统计（同窗口，9 帧）",
              "full_graph", f4_ops, f4_l, f4_r)):
         fig, ax = plt.subplots(figsize=(10.8, 5.4))
         xs = np.arange(len(ops))
-        ax.bar(xs - 0.2, ops, 0.38, color=C_OFF, label="PyTorch 算子调用（CPU 事件）")
-        ax.bar(xs + 0.2, lch, 0.38, color=C_F4, label="Host→GPU 启动记录（cpu_to_cuda）")
+        ax.bar(xs - 0.2, ops, 0.38, color=C_OFF, label="aten 算子调用事件")
+        ax.bar(xs + 0.2, lch, 0.38, color="#B8462F", label="cpu_to_cuda flow-start 事件")
         for x, o, l in zip(xs, ops, lch):
             ax.text(x - 0.2, o * 1.02 + 300, f"{o:,}", ha="center", fontsize=9.3)
             ax.text(x + 0.2, l * 1.02 + 300, f"{l:,}", ha="center", fontsize=9.3)
         ax.set_xticks(xs, [f"帧 {30+i}" for i in range(len(xs))], fontsize=10)
-        ax.set_ylabel("每帧事件计数（真实 CPU trace 直接统计）")
+        ax.set_ylabel("每帧事件计数（真实 trace 直接统计）")
         ax.set_title(title)
         if repl:
             ax2 = ax.twinx()
-            ax2.plot(xs, repl, "o-", color=C_ACC, lw=1.6, ms=7, label="Graph Replay（每帧 1 次）")
-            ax2.set_ylim(0, 3); ax2.set_ylabel("Graph Replay 次数", color=C_ACC)
+            ax2.plot(xs, repl, "o-", color=C_ACC, lw=1.6, ms=7, label="实际 Graph Replay（每帧 1 次）")
+            ax2.set_ylim(0, 3); ax2.set_ylabel("Replay 次数", color=C_ACC)
             ax2.tick_params(axis="y", colors=C_ACC)
         ax.legend(loc="upper right", fontsize=10.5)
-        show_note(fig, "MEASURED_TRACE: torch.profiler CPU activity on RX 7900 XTX; GPU kernel "
-                       "timeline unsupported on this stack (Kineto HIP activity)")
-        save(fig, fid, slug, title, slug.replace("_", " "), "MEASURED_TRACE",
-             f"profiling/raw/{b}_trace.json.gz + profiling/extracted/per_frame_launches.csv",
-             "§6 Profiling", "CPU Timeline；GPU kernel timeline 本栈不可用（能力审计报告）；"
-             "profiler 开销使时长失真但计数有效", core=True)
+        show_note(fig, "statistics computed from real torch.profiler traces; NOT a timeline, "
+                       "NOT a profiler screenshot; no HIP runtime API events exist on this stack")
+        save(fig, fid, slug, title, slug.replace("_", " "), "DERIVED_FROM_MEASUREMENTS",
+             f"profiling/extracted/per_frame_launches.csv ← profiling/raw/{b}_trace.json.gz",
+             "§6 Profiling",
+             "cpu_to_cuda 为 kineto flow-start 关联记录（含纯 host 元数据算子），"
+             "不等于 HIP kernel launch API 次数；每帧 replay 次数由带时长 X 记录+runtime 计数器双证",
+             core=True)
 
-    # --- Figure 08: F1 vs F4 matched computation ---
+    # --- Figure 08: matched computation (aten op events, F1 vs F4) ---
     f1_ops, f1_l, _ = frame_counts("static_eager")
     fig, ax = plt.subplots(figsize=(10.4, 5.4))
     xs = np.arange(len(f1_ops))
-    ax.bar(xs - 0.21, f1_l, 0.4, color=C_F1, label="F1 StaticCache Eager（同计算路径）")
-    ax.bar(xs + 0.21, [max(v, 1) for v in f4_l], 0.4, color=C_F4, label="F4 Full HIP Graph")
-    for x, a, b in zip(xs, f1_l, f4_l):
+    ax.bar(xs - 0.21, f1_ops, 0.4, color=C_F1, label="F1 StaticCache Eager（同计算路径，无图）")
+    ax.bar(xs + 0.21, [max(v, 0.5) for v in f4_ops], 0.4, color=C_F4, label="F4 Full HIP Graph")
+    for x, a, b in zip(xs, f1_ops, f4_ops):
         ax.text(x - 0.21, a * 1.04 + 150, f"{a:,}", ha="center", fontsize=9.5)
-        ax.text(x + 0.21, max(b, 1) + 120, f"{b} + 1 replay", ha="center", fontsize=9.5,
+        ax.text(x + 0.21, max(b, 0.5) + 120, f"{b} + 1 replay", ha="center", fontsize=9.5,
                 fontweight="bold", color=C_F4)
     ax.set_yscale("log")
-    ax.set_ylim(1, 200000)
+    ax.set_ylim(0.4, 200000)
     ax.set_xticks(xs, [f"帧 {30+i}" for i in range(len(xs))])
-    ax.set_ylabel("每帧 Host→GPU 启动记录数（对数轴）")
-    ax.set_title("图08 F1 vs F4 相同计算路径：≈29,000 条提交记录 → 1 次 Replay")
+    ax.set_ylabel("每帧 aten 算子事件数（对数轴）")
+    ax.set_title("图08 F1 vs F4 相同计算路径：每帧 ≈30,000 次算子调用 → ≈227 次 + 1 次 Replay")
     ax.legend()
-    show_note(fig, "identical computation (bit-identical outputs); only the execution mechanism differs")
+    show_note(fig, "identical computation (bit-identical outputs); event-statistics comparison "
+                   "computed from real traces — not a raw profiler screenshot")
     save(fig, "fig08", "f1_vs_f4_matched_computation",
-         "图08 F1/F4 相同计算路径对照", "F1 vs F4 matched-computation timeline",
-         "MEASURED_TRACE", "profiling/raw/static_eager_trace.json.gz + full_graph_trace.json.gz",
-         "§6 Profiling", "计数为 Host→GPU 启动记录；F4 的 GPU kernel 数量不减少")
+         "图08 F1/F4 相同计算路径事件统计对照", "F1 vs F4 matched-computation event statistics",
+         "DERIVED_FROM_MEASUREMENTS",
+         "profiling/extracted/per_frame_launches.csv ← static_eager_trace.json.gz + full_graph_trace.json.gz",
+         "§6 Profiling",
+         "统计对照图（非原始 Profiler 截图）；不能据此宣称 GPU kernel 数量不变或已证",
+         core=True)
 
     # --- Figure 09: predictor/talker split from the official phase run ---
     off = phases.get("official", {})
@@ -689,7 +699,6 @@ def fig_06_07_08_09():
              "§6 Profiling", "CPU 墙钟归因（段边界含同步），与历史 T9 微基准互证")
 
 
-# --------------------------------------------------------------------------- #
 # --------------------------------------------------------------------------- #
 def fig_11_12_13_14():
     """Implementation schematics from the sealed source (MECHANISM_SCHEMATIC)."""
@@ -788,8 +797,9 @@ def fig_11_12_13_14():
     ax.text(0.85, 0.27, "图外（必要时）:\nbucket 增长（copy_state）\n超限 → 官方回退", ha="center", fontsize=9.5)
     for x in (0.27, 0.73):
         ax.plot([x, x], [0.27, 0.44], color="#888888", lw=1.1, ls=":")
-    ax.text(0.5, 0.10, "GPU kernel 数量不变；消除的是每帧数千次逐 kernel host 提交（本轮 CPU trace 实测 "
-                       "≈29,000 → ≈223 条启动记录/帧 + 1 次 replay）", ha="center", fontsize=11, color="#444444")
+    ax.text(0.5, 0.10, "消除的是每帧数千次小算子的 host 逐个提交（本轮 CPU trace 实测：官方 ≈30,115 次 "
+                       "aten 算子事件/帧 → F4 ≈227 次 + 实际 1 次 replay/帧）；"
+                       "GPU kernel 数量无法在本栈直接核验", ha="center", fontsize=10.5, color="#444444")
     ax.text(0.5, 0.02, "Schematic of GraphRuntime._loop (qtt/core.py:675-760)", ha="center",
             fontsize=9.5, color="#999999")
     ax.set_xlim(0, 1); ax.set_ylim(0, 1)
@@ -797,6 +807,83 @@ def fig_11_12_13_14():
          "图14 Full HIP Graph 实现", "Full HIP graph implementation",
          "MECHANISM_SCHEMATIC", "code_snippets.md S5 + 本轮 trace 提取", "§8 具体实现",
          "示意图；启动记录数为真实 trace 统计（MEASURED_TRACE 交叉引用）", core=True)
+
+
+def fig_28_29():
+    """Real CPU event timelines drawn from actual ts/dur fields (P02).
+    Structure-only: the instrumented wall clock carries profiler overhead, so these
+    timelines must not be used to argue end-to-end speedup. No GPU track is drawn."""
+    import gzip as _gzip
+    for b, fid, slug, title in (
+            ("official", "fig28", "official_cpu_event_timeline",
+             "图28 官方 PyTorch CPU 事件时间轴（真实 trace，帧 30–39 窗口）"),
+            ("full_graph", "fig29", "full_graph_cpu_event_timeline",
+             "图29 F4 Full HIP Graph CPU 事件时间轴（同一窗口）")):
+        path = os.path.join(PUB, "profiling", "raw", f"{b}_trace.json.gz")
+        if not os.path.exists(path):
+            print("fig28/29: missing", path)
+            continue
+        with _gzip.open(path, "rt", encoding="utf-8") as fh:
+            tr = json.load(fh)
+        ev = tr if isinstance(tr, list) else tr.get("traceEvents", [])
+        markers = {}
+        for e in ev:
+            m = re.fullmatch(r"qtt_frame_(\d+)", str(e.get("name", "")))
+            if m and e.get("ph") == "X":
+                markers[int(m.group(1))] = e["ts"]
+        fidx = sorted(markers)
+        t0 = markers[fidx[0]]
+        step = np.median(np.diff([markers[i] for i in fidx]))
+        t_end_est = markers[fidx[-1]] + step          # estimated window end (dashed)
+        win = [(e.get("ts"), e) for e in ev
+               if isinstance(e, dict) and e.get("ts") is not None and t0 <= e["ts"] < t_end_est]
+        aten_ts = np.array([ts for ts, e in win
+                            if e.get("ph") == "X" and str(e.get("name", "")).startswith("aten::")])
+        replays = [(e["ts"], e["dur"]) for ts, e in win
+                   if e.get("ph") == "X" and str(e.get("name", "")) == "qtt_graph_replay"
+                   and e.get("dur") is not None]
+        fig, axes = plt.subplots(2, 1, figsize=(11.6, 7.0), gridspec_kw={"height_ratios": [1, 1.35]})
+        ax = axes[0]
+        rel = (aten_ts - t0) / 1e6
+        bins = np.linspace(0, (t_end_est - t0) / 1e6, 90)
+        ax.step(bins[:-1], np.histogram(rel, bins=bins)[0], where="post", color=C_OFF, lw=1.2)
+        ax.fill_between(bins[:-1], np.histogram(rel, bins=bins)[0], step="post", alpha=0.35, color=C_OFF)
+        for i, fi in enumerate(fidx):
+            ax.axvline((markers[fi] - t0) / 1e6, color="#2D7FF9", lw=0.9, alpha=0.8)
+            ax.text((markers[fi] - t0) / 1e6, ax.get_ylim()[1] * 0.97, f"帧{fi}",
+                    rotation=90, va="top", fontsize=8, color="#2D7FF9")
+        ax.axvline((t_end_est - t0) / 1e6, color="#2D7FF9", lw=0.9, ls="--", alpha=0.8)
+        for ts, dur in replays:
+            ax.axvspan((ts - t0) / 1e6, (ts + dur - t0) / 1e6, color=C_F4, alpha=0.55, zorder=5)
+        ax.set_ylabel("每 20ms 桶内事件数")
+        ax.set_xlabel("窗口相对时间（秒，插桩时间轴）")
+        ax.set_title(title + " — 事件密度（上）与单帧事件栅格（下）", fontsize=14)
+        ax = axes[1]
+        z0, z1 = markers[35], markers[36]          # fully-determined single-frame zoom
+        fr = [e for e in win if z0 <= e[0] < z1]
+        a_ts = [(ts - z0) / 1e3 for ts, e in fr
+                if e.get("ph") == "X" and str(e.get("name", "")).startswith("aten::")]
+        a_ann = [(ts - z0) / 1e3 for ts, e in fr
+                 if e.get("ph") == "X" and str(e.get("name", "")).startswith("qtt_")]
+        ax.vlines(a_ts, 0.45, 0.95, color=C_OFF, lw=0.25, alpha=0.55, rasterized=True)
+        ax.vlines(a_ann, 0.05, 0.35, color="#2D7FF9", lw=1.6)
+        for ts, dur in replays:
+            if z0 <= ts < z1:
+                ax.axvspan((ts - z0) / 1e3, (ts + dur - z0) / 1e3, color=C_F4, alpha=0.6, zorder=5)
+                ax.text(((ts + ts + dur) / 2 - z0) / 1e3, 0.985,
+                        f"replay {dur/1e3:.2f} ms", ha="center", fontsize=10, color=C_F4,
+                        fontweight="bold")
+        ax.set_ylim(0, 1.05)
+        ax.set_yticks([0.2, 0.7], ["标注", f"aten 算子事件（{len(a_ts):,} 个）"], fontsize=10.5)
+        ax.set_xlabel(f"帧 35 内相对时间（毫秒，插桩；完整窗口 [帧35.ts, 帧36.ts)）")
+        show_note(fig, "MEASURED_TRACE: real ts/dur from torch.profiler traces; instrumented wall "
+                       "clock (~6x slowdown) — structure only, NOT for speedup claims; no GPU "
+                       "kernel track exists on this stack (see PROFILER_CAPABILITY_REPORT)")
+        save(fig, fid, slug, title, slug.replace("_", " "), "MEASURED_TRACE",
+             f"profiling/raw/{b}_trace.json.gz（真实 ts/dur 字段）",
+             "§6 Profiling",
+             "插桩时间轴含测量开销，不得用于证明加速倍率；最后一段窗口右边界为相邻帧间隔推算（虚线）；"
+             "未绘制 GPU kernel 轨道（本栈不存在）", core=True)
 
 
 def fig_19_20_21():
@@ -883,6 +970,7 @@ def main():
     fig_22()
     fig_23_24_25_26_27()
     fig_06_07_08_09()
+    fig_28_29()
     fig_11_12_13_14()
     fig_19_20_21()
     with open(os.path.join(PUB, "FIGURE_MANIFEST.json"), "w", encoding="utf-8") as f:

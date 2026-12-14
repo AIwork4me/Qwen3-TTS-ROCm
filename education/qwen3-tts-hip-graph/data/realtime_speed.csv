@@ -1,5 +1,5 @@
-model,workload,official_realtime_speed_median,graph_realtime_speed_median,note
-VoiceDesign,Short,0.6635,1.9748,"realtime speed = audio_s / generation_s (median over formal records; warm+cold base_tech official records included for the official median, F4 medians use warm records)"
-VoiceDesign,Technical,0.6577,1.9798,"realtime speed = audio_s / generation_s (median over formal records; warm+cold base_tech official records included for the official median, F4 medians use warm records)"
-Base ICL,Short,0.6756,1.9718,"realtime speed = audio_s / generation_s (median over formal records; warm+cold base_tech official records included for the official median, F4 medians use warm records)"
-Base ICL,Technical,0.6732,1.9523,"realtime speed = audio_s / generation_s (median over formal records; warm+cold base_tech official records included for the official median, F4 medians use warm records)"
+model,workload,official_realtime_speed_median_warm,official_realtime_speed_median_all_records,graph_realtime_speed_median_warm,official_warm_records,official_all_records,note
+VoiceDesign,Short,0.6635,,1.9748,15,15,realtime speed = audio_s / generation_s; medians over warm formal records; base_tech additionally reports the all-15-records median (5 cold capture-in-record records lower it)
+VoiceDesign,Technical,0.6577,,1.9798,15,15,realtime speed = audio_s / generation_s; medians over warm formal records; base_tech additionally reports the all-15-records median (5 cold capture-in-record records lower it)
+Base ICL,Short,0.6756,,1.9718,15,15,realtime speed = audio_s / generation_s; medians over warm formal records; base_tech additionally reports the all-15-records median (5 cold capture-in-record records lower it)
+Base ICL,Technical,0.6727,0.6732,1.9566,10,15,realtime speed = audio_s / generation_s; medians over warm formal records; base_tech additionally reports the all-15-records median (5 cold capture-in-record records lower it)
