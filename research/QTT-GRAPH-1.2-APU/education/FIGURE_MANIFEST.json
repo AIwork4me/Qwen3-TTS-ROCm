@@ -3,352 +3,416 @@
     "id": 1,
     "title": "推理一帧，模型要做什么？",
     "scope": "VoiceDesign Short  /  B1 · seed 101 · PROFILE",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "B1.trace · profB1",
     "stem": "01-wide-dark",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "42fd0fe4528898b6ede6358ca3c13853049874136b6ebad15b265aa462fe7965",
-    "png_sha256": "154b39747a22d291b7242e278b55a67e9aafe2169fb25bcd545d05f1c8b9ceed"
+    "svg_sha256": "c02b073d1cd38bffe4e0aef8912924d3692416bdcb7547f3cec09443245526e2",
+    "png_sha256": "73f3fb3914d66da4a8bd7ba88b320dbb14b4aa7587cbafd1905cfaf57ba7ac2c"
   },
   {
     "id": 2,
     "title": "同一组计算，三种提交方式",
     "scope": "原理示意  /  短线表示提交分组，方块表示前向",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "qtt/core.py · profB1/F2/F4",
     "stem": "02-wide-dark",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "c5b27193575756c812826eb18047f7dd1e6857ce4264a2d8953872fc0064fd7c",
-    "png_sha256": "cec0d5584a9d2814301b1849d5d6cbd896928e97e928074e49b6d78397889bfc"
+    "svg_sha256": "f91234945ecc26cd756cf9faa18bb72f8dfea47fcda3b56d01b0a3fe9e9fc012",
+    "png_sha256": "574bb5e879b592db05dba7ecae9af6ba67a33a6167d103702235712ca379a34e"
   },
   {
     "id": 3,
     "title": "一次重放占用多少主机时间？",
     "scope": "CPU Trace 重建  /  第 3 帧 · seed 101 · 原始桶",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "traces/*.gz · trace_spans.csv",
     "stem": "03-wide-dark",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "abe15742a115c01bc0c982b5c79f5f3f224601e10e9760c054f3ec3ff67ffdde",
-    "png_sha256": "2311fdcb0bd2c911c19f93d7be0e1ae537790d8cdddef5fb20171e4f9fd26f4e"
+    "svg_sha256": "ecf80f68be2836346e6dac88f63e471ee8365b61dd0f0e855dd4b4e97359a62d",
+    "png_sha256": "07439bd91a244612a740dc99bf4a86e47d0b9f5bb472d340e04b4df303c9d2bf"
   },
   {
     "id": 4,
     "title": "先看逐位一致，再看倍率",
     "scope": "VoiceDesign Short  /  8060S 单对 · 7900 XTX 两对",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151 + gfx1100",
     "source": "ladder.csv · ablation_raw",
     "stem": "04-wide-dark",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "d5a33be5821f770fb328ac756529a40beb47c5435c6df56ace716d9d1b622a32",
-    "png_sha256": "e9ab516662f8c5b6dd4ebfc270a587a0df9e20d8ca53eecf7719bd04b44ef5a1"
+    "svg_sha256": "fb06c055bfaa57bb49bb0b441a4939ce6c9c945d165064a347a1266826af5b2e",
+    "png_sha256": "134a1f40895f9e374da27590667283f39e574fdebfedf1fb1bea6d6b3b8b4bd0"
   },
   {
     "id": 5,
     "title": "两个数组，逐字节核验",
     "scope": "VoiceDesign Short  /  B1 vs F2 · seed 101",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "proof.json · matrix.csv",
     "stem": "05-wide-dark",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "0bd93330effd4eb78fadcf7cf8eb5b74dcd780d9be960f2fc41ef92700694069",
-    "png_sha256": "cb8350fb7d1918b9c6504f595d143cadf216163f322fa356ca5c3454c1c11ae0"
+    "svg_sha256": "fa9ec554bba8db3bef497d61c9d7011cdda30fc2cfbaf7c01a188a34ecdbe595",
+    "png_sha256": "9198b7e46815efe99e7550eeff0bc2a663cc63da65901cb8a413a250ed16bb0b"
   },
   {
     "id": 6,
     "title": "首次捕获需要多少帧回本？",
     "scope": "F2  /  单次捕获与短句均摊成本 · 线性估算",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "capture_model.csv · ablation_raw",
     "stem": "06-wide-dark",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "c9eb17ce00a9409012fbaf7e8ee9da993217c05aeb0a066dd871db3c528a0356",
-    "png_sha256": "5065d13a956c5a8cf598c4062e5b108bad62ce5cadfd3b703f87f48decf5c538"
+    "svg_sha256": "adb8bc5e1cbc9d3073c7618a063e1077a53d6d1923af2e2cec40b81cb43f2371",
+    "png_sha256": "6be0e44be2ba40be3f68a7622263a074e342674966eed0dda10be98375343688"
   },
   {
     "id": 7,
     "title": "长文本保留动态缓存",
     "scope": "VoiceDesign Long  /  B1 vs F2 · seed 104",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "vdlong.json · width.json",
     "stem": "07-wide-dark",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "b3257927695e509217f2d5822cc7047b6bcdc43a13fe819eb311b302a6de6ee8",
-    "png_sha256": "f0a051fbf046b8d17b6952e6878613432920a413b7b4ade3a7983f05cb382257"
+    "svg_sha256": "4e7c48f40ddc8e5559cb148aece55e06f3be19cece455844b02fb21ef99cb1a9",
+    "png_sha256": "9844048a79ab8cd7c26e67989f7b822192ee43f935df01b3de8b52ee1cd4a0ac"
   },
   {
     "id": 8,
     "title": "两种架构，各自配对验证",
-    "scope": "VoiceDesign Short  /  Warm 配对中位数",
+    "scope": "VD Short  /  F4 · 各机 B1 配对中位数",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151 + gfx1100",
     "source": "cross.csv · narrow_summary",
     "stem": "08-wide-dark",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "61d7bdf31465b55d14a367fc83afbe5f020ad86793b13ce5a231b8e50e478ee9",
-    "png_sha256": "1e3986b0492f03a1dee30325c0a9accb793e586dc0e835e3196526af6fe3d118"
+    "svg_sha256": "d56d7839a877cbbe0933718d4e91866daa5bf1e639c7b56636359485ebc2bdd8",
+    "png_sha256": "1668beb7083aabb48bd859c9864b6f885a0c07b01b8807d3de72cce0614607b3"
   },
   {
     "id": 1,
     "title": "推理一帧，模型要做什么？",
     "scope": "VoiceDesign Short  /  B1 · seed 101 · PROFILE",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "B1.trace · profB1",
     "stem": "01-wide-light",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "255cc061228bd9983ba5cb6fb73bd12dcdbffd086d630e3d00a0d444b317068c",
-    "png_sha256": "3f9bc2714ab79f2f939bc6ed1139dd7f349dc1483cb5177bfb3d08940a496daa"
+    "svg_sha256": "69b01237b7f5f23f7b3b97ae5779147d549bd1d054ed7cf5c66b87bd8a23d71d",
+    "png_sha256": "78dd1f47095654737838e2392cab8f3baeafd2e861561c021ec4700e53a7114a"
   },
   {
     "id": 2,
     "title": "同一组计算，三种提交方式",
     "scope": "原理示意  /  短线表示提交分组，方块表示前向",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "qtt/core.py · profB1/F2/F4",
     "stem": "02-wide-light",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "cc3b9c2b9298480560a56a56936f3db3f0072295a14248495f434b335537c9aa",
-    "png_sha256": "628d402733d937a3934c774cdb573d4ccb4455ba6e0fcf976fba4518f8d8b6e6"
+    "svg_sha256": "8f53a46bf295157bf16050af812fa9ec80473f2ba1412afe80d602e35ed45da9",
+    "png_sha256": "9608a95cfff77222554c510d8196c96a73d9c7cfd31c1786796228dbbd845102"
   },
   {
     "id": 3,
     "title": "一次重放占用多少主机时间？",
     "scope": "CPU Trace 重建  /  第 3 帧 · seed 101 · 原始桶",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "traces/*.gz · trace_spans.csv",
     "stem": "03-wide-light",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "d5aac5681273909b5489c3d3a08bcf92b4a7d3d487f72e3f24deee43bd5fa9ea",
-    "png_sha256": "52dc40d04a16140196d5b069e5d5a2f5c4f68ec9e0b8b353b1fd99111e886f7f"
+    "svg_sha256": "5f9a6c3effa45f8c290d7833655983d31674c225708984e80b84847146a73f8a",
+    "png_sha256": "509c298c8402623ce2a0ac76fec4dbf8e077e0479bd096df030dd9e0cf36de32"
   },
   {
     "id": 4,
     "title": "先看逐位一致，再看倍率",
     "scope": "VoiceDesign Short  /  8060S 单对 · 7900 XTX 两对",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151 + gfx1100",
     "source": "ladder.csv · ablation_raw",
     "stem": "04-wide-light",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "89dcc70be56159c03327dc2f633060a10663503af721f67689f4b81ac6fd50f7",
-    "png_sha256": "b00b4d867dea16dc4baa6563c1d37d3d17aac904bb0f1afd22ad75d98a75d7b3"
+    "svg_sha256": "4f4ed9bed1d147c28dd494d420940ed5bc283fc0d53907e0a6274a02451a2c98",
+    "png_sha256": "4b712273c6afba5827a88b866fa1ee3b86141407040bcd102e41ece1e6aad857"
   },
   {
     "id": 5,
     "title": "两个数组，逐字节核验",
     "scope": "VoiceDesign Short  /  B1 vs F2 · seed 101",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "proof.json · matrix.csv",
     "stem": "05-wide-light",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "47a5524f62ece6c2036c04e51cd813903e458b2dfa1a1a15faacc79475bb60ad",
-    "png_sha256": "515e8ac627ca6c8be6f7286c2fa99e7ef7bbf327c8f0194fb431e6b6e37db11c"
+    "svg_sha256": "6b352e1a68764d2f7546835106d016e636c6a23dde5fbcf5a9233b6439f00f48",
+    "png_sha256": "a84b323b6f9c6cbec791bc8c485e9078c0046873925ebe5485fd5f07eacad426"
   },
   {
     "id": 6,
     "title": "首次捕获需要多少帧回本？",
     "scope": "F2  /  单次捕获与短句均摊成本 · 线性估算",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "capture_model.csv · ablation_raw",
     "stem": "06-wide-light",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "463e11a2b2808c1435b66df0450751daef61a791be5030678a08c8bc92bcd557",
-    "png_sha256": "afa2a66b011d310c75ff19797bce0e51f45488aceb7cc58453c31292a9720fe7"
+    "svg_sha256": "fe5009726aa05bcdbfebe0d3af49b35769f876adc49a50b0701494b36f575186",
+    "png_sha256": "6a45b24152600e1fb117ba30acfe774d6e8ec23e439ec7110f9b92ccdbb49678"
   },
   {
     "id": 7,
     "title": "长文本保留动态缓存",
     "scope": "VoiceDesign Long  /  B1 vs F2 · seed 104",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "vdlong.json · width.json",
     "stem": "07-wide-light",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "866f95f8c9951b72fb47bdc2076cbbae2fb1f238d42c4613f8605d1e23f60c26",
-    "png_sha256": "6cfefd9ec756965d19b17bfc26de0ec18dd31aec501d0b2a83de953969855a01"
+    "svg_sha256": "d30913998877f048f609240e1b7385cf7f451b7d6e5ef030c00677dda30d49cd",
+    "png_sha256": "b187e762d6b421a857094a8eb197a60f9a0a17b0e3b3bf0d7a160d60fdccdccc"
   },
   {
     "id": 8,
     "title": "两种架构，各自配对验证",
-    "scope": "VoiceDesign Short  /  Warm 配对中位数",
+    "scope": "VD Short  /  F4 · 各机 B1 配对中位数",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151 + gfx1100",
     "source": "cross.csv · narrow_summary",
     "stem": "08-wide-light",
     "width": 1920,
     "height": 1080,
-    "svg_sha256": "cf7d44bfdda1cc1cc14e18e9be890e131e017f4e1c0f1cf0ea46bdd345129ed8",
-    "png_sha256": "c5fcff6c708cc4230480c3e39993ed2053c7cb6d649d0d14a46ae01d760bdfa9"
+    "svg_sha256": "0978c614aadcf2c53180602c9b305d6a7ef83edf8fe3d210120897a60869cdc2",
+    "png_sha256": "09f78120e5e93c8372de44b55f106ccb60c7b16bc7c91dcca31414f7478ca92f"
   },
   {
     "id": 1,
     "title": "推理一帧，模型要做什么？",
     "scope": "VoiceDesign Short  /  B1 · seed 101 · PROFILE",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "B1.trace · profB1",
     "stem": "01-phone-dark",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "5a6e884301256a34d277030d91c84f8637e0db6df58b72b6d8f70fd40c3c6da4",
-    "png_sha256": "08bab7855ef677f16da5dc14e35727feffdd47e0a2b2cbc462b596ef75acbaeb"
+    "svg_sha256": "a07b1fdd5cfd42f146a7d500b9348ef71f5cf82b7e281e2871e66d3861509574",
+    "png_sha256": "39596d1c4168421847bc92f3058828825edd5a3e860295d8803faf06f3b385a6"
   },
   {
     "id": 2,
     "title": "同一组计算，三种提交方式",
     "scope": "原理示意  /  短线表示提交分组，方块表示前向",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "qtt/core.py · profB1/F2/F4",
     "stem": "02-phone-dark",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "afced1900b35a797e349a0eace55b4df54546100822bf0944aa6387750c86551",
-    "png_sha256": "b74ef9295832730f8c4ca784141b6a377542bcf1dfb5b4d84ef5bc43ef8bb60d"
+    "svg_sha256": "37e884c43cfcee6ab397a4e53bb5cd869a221a954f264921a6e06e7f6bbd988d",
+    "png_sha256": "ae4fd70a9aa18a1102a5b0b18fdead4f07e47d3ec7002ff2a277515a209a9543"
   },
   {
     "id": 3,
     "title": "一次重放占用多少主机时间？",
     "scope": "CPU Trace 重建  /  第 3 帧 · seed 101 · 原始桶",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "traces/*.gz · trace_spans.csv",
     "stem": "03-phone-dark",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "226efe5af9e66e73332093bd2bc3b4c58beb4c338b2c44aaaafd55e9600706ab",
-    "png_sha256": "b22f1e305b9fb64ce1bcd8bcec5707873d736ab5e6b86796596de34e3e1fc73e"
+    "svg_sha256": "b8dc958979a7aedea311a9aa80e79c1f4393642121d7530b3f66cfd47401f382",
+    "png_sha256": "5b1a27450ede3cd92f006834fe9abaa0e14fe1582040b1105cab0849d39368b2"
   },
   {
     "id": 4,
     "title": "先看逐位一致，再看倍率",
     "scope": "VoiceDesign Short  /  8060S 单对 · 7900 XTX 两对",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151 + gfx1100",
     "source": "ladder.csv · ablation_raw",
     "stem": "04-phone-dark",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "337f9d9d7b63228776843d150e3bfa1faffe3a98a7a068d302b0e0b96e24b0d1",
-    "png_sha256": "abcb2a7e4a745e76b15ec87d3d203a09c2f9dc522135515c6c8bb6c4b2e8e0db"
+    "svg_sha256": "a5213463cc8ea63c708455095c5edb33a832f0e642db8456d9db9e0ba8bb8a21",
+    "png_sha256": "8e63ea8a5e4a6e69fd326a9727426385932f0d7ed6a46b9abee1cbfd7f14fc61"
   },
   {
     "id": 5,
     "title": "两个数组，逐字节核验",
     "scope": "VoiceDesign Short  /  B1 vs F2 · seed 101",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "proof.json · matrix.csv",
     "stem": "05-phone-dark",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "7783d9a519a18d2780a98d72d993354c7880b9fc46caecb817b0744d8e5dd48a",
-    "png_sha256": "46e44d9520a2ae8828634b821d8e3dec192ba06b3229b8411f0fae4a948c8cb0"
+    "svg_sha256": "8a0e491f41cfa5619218561d6f983d05a8b46507775307ff4e42980ecb3f3661",
+    "png_sha256": "20ffd5f4b7f61ccda5414cbb8464eaff64198f39e3120ddcdad47522d75e30e1"
   },
   {
     "id": 6,
     "title": "首次捕获需要多少帧回本？",
     "scope": "F2  /  单次捕获与短句均摊成本 · 线性估算",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "capture_model.csv · ablation_raw",
     "stem": "06-phone-dark",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "a92a4049d3c8ad1489f51da1a76a88821d17aaec9412d8482d6cc02b7a656d26",
-    "png_sha256": "8cf40406ac8c69a18fd4750960a5ab218bfd4f92de0bf3ad11f98f183ea9c473"
+    "svg_sha256": "c49037056d9d75ca5bb71965ad14701b2182587193f972591c89214157ad9565",
+    "png_sha256": "bb96b257329f54c066e8f9b3890322df42fe431890389d128d8b4c89ba7b378e"
   },
   {
     "id": 7,
     "title": "长文本保留动态缓存",
     "scope": "VoiceDesign Long  /  B1 vs F2 · seed 104",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "vdlong.json · width.json",
     "stem": "07-phone-dark",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "e07f15b07137d654b4b7f5fce079c6ead554d1385f884d69db64f10cb21f1594",
-    "png_sha256": "d8efc48bc03fbdfe1037f4b63dbd251e1eca5ae24121c4692378f3c7eef4a60c"
+    "svg_sha256": "38f62851020544c241a16d70f44a8639e52f0efd9f84bab63aed1d53a947b56d",
+    "png_sha256": "26f480d9f3dc10882dd050d48ffd64ce853708419bc167cdc0fe32938282d07a"
   },
   {
     "id": 8,
     "title": "两种架构，各自配对验证",
-    "scope": "VoiceDesign Short  /  Warm 配对中位数",
+    "scope": "VD Short  /  F4 · 各机 B1 配对中位数",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151 + gfx1100",
     "source": "cross.csv · narrow_summary",
     "stem": "08-phone-dark",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "1d3a8083d78784966d392b952de7e16664bee2a13fa490d74e161a1eab37cc80",
-    "png_sha256": "4fbb46728449c79ab546735e5aea7a1b96518c082db231b48a0d146e300cf7f0"
+    "svg_sha256": "68e69f7ae2b64a42330dd189d6d97d085ce2df58df3bfe9d8df6c83913d8e8be",
+    "png_sha256": "65846625f7e7dc0c1ac5dbc66c94f526a10344f1cae89cb710904838b419133c"
   },
   {
     "id": 1,
     "title": "推理一帧，模型要做什么？",
     "scope": "VoiceDesign Short  /  B1 · seed 101 · PROFILE",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "B1.trace · profB1",
     "stem": "01-phone-light",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "8b4f5f409affb91fe38ba6ecb42a22e3ccd77c2980efe2943b7d38a28c6bad46",
-    "png_sha256": "69d945642778f9c36c2578d79e6d1e604cefda9132e3a468c0d6da99bd18e457"
+    "svg_sha256": "21ba1ee83144e92ba1713f4ec7af6c9824af9e213ea6afe1505eef828e27c798",
+    "png_sha256": "85ba0d5450d2f763c1ad00777e35e0f2e1fa0a8f706c6d8622c32e0fbdad6a7f"
   },
   {
     "id": 2,
     "title": "同一组计算，三种提交方式",
     "scope": "原理示意  /  短线表示提交分组，方块表示前向",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "qtt/core.py · profB1/F2/F4",
     "stem": "02-phone-light",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "d9c1cb3e465c5701f5714c3deea86ba667200e19595dd80ed23235bdc0224b49",
-    "png_sha256": "70e9abac2a430d8897fb8a72a697290467ca5c1a7973fd347878f4101eaad72a"
+    "svg_sha256": "4fb234705904d35adcf4b7f25b9ce117a8ab2a1e8adff7593ae51444df481db7",
+    "png_sha256": "9bd28aaf466b5f870669fc0af7b3d22ddf082411617f45b47e008c192e880a6e"
   },
   {
     "id": 3,
     "title": "一次重放占用多少主机时间？",
     "scope": "CPU Trace 重建  /  第 3 帧 · seed 101 · 原始桶",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "traces/*.gz · trace_spans.csv",
     "stem": "03-phone-light",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "0d2b47579710a1af91006332705d1ecdadcdc1934b1eee824ed02154f2f706f4",
-    "png_sha256": "9ff8438a6875b5d02db1b8a18f11ad6a79b078e5f233520e0867289db8313a8b"
+    "svg_sha256": "8429d5769220b93130aaaed5cc811942c2b20da57f9e339ad7d161c3b55d1be4",
+    "png_sha256": "6ec79ff1bbfb5939c9fe5d9b9e14d26c64e91c0a373289f6db96e62a88f27e5d"
   },
   {
     "id": 4,
     "title": "先看逐位一致，再看倍率",
     "scope": "VoiceDesign Short  /  8060S 单对 · 7900 XTX 两对",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151 + gfx1100",
     "source": "ladder.csv · ablation_raw",
     "stem": "04-phone-light",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "078ff4327b8d6790587f2b1c89d43b6996233fb6dd9412e2489b35d2109d581c",
-    "png_sha256": "1779763a06d489a795558927fee9d895e7a8da5fe0420152fd0870d041926db1"
+    "svg_sha256": "b57adcd75d50a11e0c7692e575a5b0f961063d2bdfb6e0cb9abdad5807ace528",
+    "png_sha256": "5ddc51d075881882517ff84eaac55108734a852e2292679adb2121946e0456c6"
   },
   {
     "id": 5,
     "title": "两个数组，逐字节核验",
     "scope": "VoiceDesign Short  /  B1 vs F2 · seed 101",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "proof.json · matrix.csv",
     "stem": "05-phone-light",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "79770ceb1c4b513643676c1cbbfc5127c967b8de66f613a398dc4fff4e3b4f91",
-    "png_sha256": "4f30119cfa8e3ee9ed4a2897e08f5fee60357d2bc5ef525a3036e43f7846773e"
+    "svg_sha256": "8c8f9db1ed883dd4417ddf78832be638c5104be5a28a8524d86e022c36d79757",
+    "png_sha256": "b27b54db70722fbf80392cd64940f069eda947b417625582195f4d96e69fc22c"
   },
   {
     "id": 6,
     "title": "首次捕获需要多少帧回本？",
     "scope": "F2  /  单次捕获与短句均摊成本 · 线性估算",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "capture_model.csv · ablation_raw",
     "stem": "06-phone-light",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "e7624f5fd29ca3c39b51c9766db315e747231ca3f65b562954d8f0cdbec2caa9",
-    "png_sha256": "77b201c28a050ba9311543e6f8d0950f58ee6d639b97526d559124e739a5064f"
+    "svg_sha256": "4c877b78eb59f856a46742920f4926463e66e4076217dc23b144b9acbd88ba57",
+    "png_sha256": "0e997b9e7a80646caf50541d4dc875f31da38bae0311e62490b1ff9dda398f19"
   },
   {
     "id": 7,
     "title": "长文本保留动态缓存",
     "scope": "VoiceDesign Long  /  B1 vs F2 · seed 104",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151",
     "source": "vdlong.json · width.json",
     "stem": "07-phone-light",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "1a0f9a34c8f55a04a5ecba7ce44c273918dec2ad7602f750732d69466c945ecc",
-    "png_sha256": "644177fc4b69e155ae5b19319bf015e546b4187eeaf0c439cade6ca96cb5891c"
+    "svg_sha256": "3d085c383da9f3f3732412f5f6ae8e429b9952ebceaf5d4299f9774dee6d14f1",
+    "png_sha256": "e9cff62ae77000e122031536a0ce26d5d1bf9194556a006d9d7b346196082421"
   },
   {
     "id": 8,
     "title": "两种架构，各自配对验证",
-    "scope": "VoiceDesign Short  /  Warm 配对中位数",
+    "scope": "VD Short  /  F4 · 各机 B1 配对中位数",
+    "baseline": "Official B1 SDPA MATH, not default B0",
+    "platform": "gfx1151 + gfx1100",
     "source": "cross.csv · narrow_summary",
     "stem": "08-phone-light",
     "width": 1080,
     "height": 1920,
-    "svg_sha256": "d8f4050a2cb37338011b3c96ca3da6ea63e61b51f62390b600bf62854d1e61eb",
-    "png_sha256": "12de578c105048a20c198594af31432e9e057a1fc7c15d536cdb09458a946302"
+    "svg_sha256": "e40a20ee60b84427286b525f1bda0739d20dbbdadbe2211906e971ab613f3e68",
+    "png_sha256": "32d376b6411f4800bd176635091d90fde200afc928e2d0bae7913a37afc4a739"
   }
 ]

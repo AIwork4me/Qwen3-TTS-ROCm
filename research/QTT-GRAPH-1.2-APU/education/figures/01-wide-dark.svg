@@ -6,7 +6,7 @@
 <text x="96" y="164" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="68" font-weight="750" text-anchor="start">推理一帧，模型要做什么？</text>
 <text x="96" y="222" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">VoiceDesign Short  /  B1 · seed 101 · PROFILE</text>
 <rect x="96.00" y="975.00" width="1728.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
-<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH  ·  gfx1151</text>
 <text x="1824" y="1032" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">B1.trace · profB1</text>
 <text x="96" y="317.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="48" font-weight="700" text-anchor="start">80 ms 音频   /   1,920 samples</text>
 <text x="96" y="410.5" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">Talker 先取第 1 组，Predictor 依次补齐其余 15 组</text>

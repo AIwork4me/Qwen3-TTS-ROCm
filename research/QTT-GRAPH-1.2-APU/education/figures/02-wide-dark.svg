@@ -6,7 +6,7 @@
 <text x="96" y="164" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="68" font-weight="750" text-anchor="start">同一组计算，三种提交方式</text>
 <text x="96" y="222" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">原理示意  /  短线表示提交分组，方块表示前向</text>
 <rect x="96.00" y="975.00" width="1728.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
-<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH  ·  gfx1151</text>
 <text x="1824" y="1032" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">qtt/core.py · profB1/F2/F4</text>
 <text x="96" y="295.0" fill="#85AFFF" font-family="Segoe UI, Microsoft YaHei" font-size="52" font-weight="700" text-anchor="start">B1</text>
 <text x="306" y="295.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="600" text-anchor="start">CPU    逐步调用 Predictor，再执行 Talker</text>

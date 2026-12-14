@@ -6,7 +6,7 @@
 <text x="96" y="164" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="68" font-weight="750" text-anchor="start">长文本保留动态缓存</text>
 <text x="96" y="222" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">VoiceDesign Long  /  B1 vs F2 · seed 104</text>
 <rect x="96.00" y="975.00" width="1728.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
-<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH  ·  gfx1151</text>
 <text x="1824" y="1032" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">vdlong.json · width.json</text>
 <text x="96" y="300.5" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="52" font-weight="700" text-anchor="start">2,365 帧    /    189.20 s 音频</text>
 <text x="96" y="416.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="700" text-anchor="start">B1</text>
@@ -15,7 +15,7 @@
 <text x="96" y="570.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="700" text-anchor="start">F2</text>
 <rect x="204.00" y="530.00" width="863.13" height="48.00" rx="5" fill="#53E3BC" opacity="1"/>
 <text x="1824" y="570.0" fill="#F1F6FC" font-family="Consolas, Microsoft YaHei" font-size="43" font-weight="600" text-anchor="end">263.83 s</text>
-<text x="96" y="707.5" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="700" text-anchor="start">1.573×    /    Token 与 PCM 逐位一致</text>
+<text x="96" y="707.5" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="700" text-anchor="start">1.5734×    /    Token 与 PCM 逐位一致</text>
 <text x="96" y="817.5" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="34" font-weight="500" text-anchor="start">有效 KV 3218   ·   上限 4096   ·   单对含捕获</text>
 <text x="96" y="938" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="start">原始 F4 短句分叉。修正版限 1024，长文用 F2。</text>
 </svg>

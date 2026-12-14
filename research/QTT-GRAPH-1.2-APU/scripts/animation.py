@@ -107,7 +107,7 @@ add(
 add(
     "ablation_results",
     "benchmark/ablation_summary.json",
-    "one paired trial per scene, stock runtime",
+    "One paired trial per scene against B1 MATH. Stock F4 failed all four. Keep failed timings separate.",
     "s, ms/frame, MiB, counts and ratios",
     read(B / "ablation_summary.json"),
 )
@@ -115,7 +115,7 @@ for key, prefix in (("benchmark_results", "formal"), ("width_aware_F4", "narrow"
     add(
         key,
         f"benchmark/{prefix}_summary.json",
-        "warm paired ratios; independent processes",
+        "Official B1 SDPA MATH within this round only. Independent rounds do not rank F2 vs F4. Sample-specific.",
         "s, MiB, frames, ratios and CI95",
         read(B / (prefix + "_summary.json")),
     )
@@ -134,7 +134,7 @@ for x in cross:
 add(
     "cross_gpu_results",
     "education/data/cross.csv",
-    "matched MATH within device; warm medians",
+    "Within-device MATH, warm medians. Different hardware, software and Base reference. APU uses width-aware F4.",
     "s, ratios and pairs",
     cross,
     gpu="gfx1151 + gfx1100",
@@ -143,7 +143,7 @@ x, y = read(E / "vdlong.json")["records"]
 add(
     "long_form_strategy",
     "evidence/vdlong.json",
-    "VoiceDesign seed 104 single cold pair",
+    "VoiceDesign seed 104 single pair vs B1 MATH, includes cold capture",
     "s, frames, tokens, ratio",
     {
         "B1": x["wall_s"],
@@ -193,7 +193,7 @@ add(
 add(
     "trace_spans",
     "education/data/trace_spans.csv",
-    "CPU record_function boundaries only; frame 3",
+    "Host frame 3. B1 spans the frame forward. Stock F4 spans replay only. No event reduction percentage.",
     "ms",
     [
         {
@@ -214,4 +214,30 @@ for label, control, scope in [
             {k: v if k == "scene" else float(v) for k, v in row.items()} for row in csv.DictReader(f)
         ]
     add(label, "benchmark/" + control + ".csv", scope, "seconds, ratios", values)
+add(
+    "claim_scope",
+    "APU_FINAL_REVIEW.md",
+    "Interpretation limits for every scene",
+    "text",
+    {
+        "baseline": "Official B1 SDPA MATH. Default B0 Flash/Efficient runs with different outputs.",
+        "width": "KV=269 identifies width sensitivity in the tested shapes only. The 60 exact pairs do not prove all inputs.",
+        "comparison": "Use matched_graph_control for a single supplementary comparison per scene. Do not rank using the two independent formal rounds.",
+        "auto": "gfx1151 stays official unless the research path is explicitly selected.",
+        "profile": "F4's two ATen events span replay only. B1's 29880 span frame forward. No comparable percentage.",
+    },
+    "illustrative",
+)
+add(
+    "voice_design_geomeans",
+    "CROSS_ARCHITECTURE_REPORT.md",
+    "Geometric mean of Short and Technical median paired speedups. Separate B1 MATH controls.",
+    "ratio",
+    {
+        "gfx1100_F4": 2.9536,
+        "gfx1151_F2": round(read(B / "formal_summary.json")["vd_geomean"], 4),
+        "gfx1151_width_aware_F4": round(read(B / "narrow_summary.json")["vd_geomean"], 4),
+    },
+    gpu="gfx1151 + gfx1100",
+)
 write(U / "animation_data.json", fields)

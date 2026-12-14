@@ -6,7 +6,7 @@
 <text x="96" y="164" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="68" font-weight="750" text-anchor="start">一次重放占用多少主机时间？</text>
 <text x="96" y="222" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">CPU Trace 重建  /  第 3 帧 · seed 101 · 原始桶</text>
 <rect x="96.00" y="975.00" width="1728.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
-<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH  ·  gfx1151</text>
 <text x="1824" y="1032" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">traces/*.gz · trace_spans.csv</text>
 <rect x="96.00" y="317.00" width="2.00" height="478.50" rx="0" fill="#243B4D" opacity="1"/>
 <text x="96.0" y="300.5" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="28" font-weight="500" text-anchor="middle">0</text>
@@ -48,5 +48,5 @@
 <text x="96" y="713.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="650" text-anchor="start">F4    原始桶，仅重放调用</text>
 <text x="1824" y="713.0" fill="#53E3BC" font-family="Consolas, Microsoft YaHei" font-size="35" font-weight="700" text-anchor="end">7.13 ms</text>
 <rect x="96.00" y="735.00" width="66.57" height="48.00" rx="0" fill="#85AFFF" opacity="1"/>
-<text x="96" y="938" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="start">单位 ms。绿色标出 Predictor，深浅变化标出其分步。</text>
+<text x="96" y="938" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="start">F4 仅统计重放，不能与 B1 整帧换算降幅。</text>
 </svg>

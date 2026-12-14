@@ -27,7 +27,7 @@ B1 的 16 帧内有 240 次 Predictor 前向，内层 generate 在外层 Talker 
 | aten::sin | 16 / 0.13 | 16 / 0.08 | 1 / 0.01 | 0 / 0.00 |
 | aten::embedding | 30 / 0.25 | 30 / 0.10 | 16 / 0.05 | 0 / 0.00 |
 
-相同输入下，F2 将内层循环重放一次，外层框架仍执行。ATen 主机调用从 29880 降为 8398，item 从 32 降为 2，真实输出未变。F4 仅见两次 fill_ 和重放标记。图重放减少了 Python、框架分派、标量读回和反复提交的机会，原有矩阵乘等计算仍然执行。不能将以上减少量全部换算成 Host Launch 时间。
+相同输入下，F2 将内层循环重放一次，外层框架仍执行。ATen 主机调用从 29880 降为 8398，item 从 32 降为 2，真实输出未变。F4 仅见两次 fill_ 和重放标记。F4 的两条 ATen 事件只覆盖重放调用，B1 的 29,880 条覆盖整帧前向，不能计算两者的减少百分比。图重放减少了 Python、框架分派、标量读回和反复提交的机会，原有矩阵乘等计算仍然执行。不能将以上减少量全部换算成 Host Launch 时间。
 
 本机 supported_activities 只有 CPU。GPU 活跃时间、空隙、精确 launch / Kernel / Graph Node 计数、各 GPU 算子耗时均 UNAVAILABLE。rsqrt、三角函数、cat 只是相关底层操作，不能断言是 RMSNorm、RoPE、KV 的完整耗时。详见 [16 帧记录](evidence/profB1.json)、[算子记录](evidence/B1-operators.json) 和 [分阶段实测](OFFICIAL_PYTORCH_BASELINE.md)。
 

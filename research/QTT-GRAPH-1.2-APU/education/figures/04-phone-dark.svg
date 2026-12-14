@@ -6,7 +6,7 @@
 <text x="70" y="190" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="59" font-weight="750" text-anchor="start">先看逐位一致，再看倍率</text>
 <text x="70" y="268" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">VoiceDesign Short  /  8060S 单对 · 7900 XTX 两对</text>
 <rect x="70.00" y="1815.00" width="940.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
-<text x="70" y="1872" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="70" y="1872" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH</text>
 <text x="1010" y="1872" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">ladder.csv · ablation_raw</text>
 <text x="166" y="420" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">8060S  /  ms / 帧</text>
 <text x="572.9000000000001" y="420" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">配对倍率   APU / XTX</text>

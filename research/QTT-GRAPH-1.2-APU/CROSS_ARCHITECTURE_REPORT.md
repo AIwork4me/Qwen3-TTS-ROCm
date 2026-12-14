@@ -1,6 +1,6 @@
 # Radeon 8060S 与 RX 7900 XTX
 
-比较各机的合格 F4。gfx1100 取 [封存重建](../QTT-GRAPH-1.1-S/benchmark/final01_reconstruction.json)，8060S 取修正宽度独立矩阵。均为 BF16、官方 MATH、同步生成时间中位数，配对比和实时倍率各自主样本取中位数。峰值列为 F4 Warm 的 PyTorch allocated 中位数。
+各机均与本机官方 SDPA MATH（B1）配对。8060S 的 B0 Flash/Efficient 可运行且输出不同，本文不给出相对 B0 的无损倍率。下表只比较各机的合格 F4。gfx1100 取 [封存重建](../QTT-GRAPH-1.1-S/benchmark/final01_reconstruction.json)，8060S 取修正宽度独立矩阵。均为 BF16、官方 MATH、同步生成时间中位数，配对比和实时倍率各自主样本取中位数。峰值列为 F4 Warm 的 PyTorch allocated 中位数。
 
 | 场景 | GPU | B1秒 | F4秒 | 配对× | 实时× | 峰值分配MiB | Warm |
 |---|---|---|---|---|---|---|---|
@@ -22,6 +22,8 @@
 | VoiceDesign 几何平均 | 2.9536× | 1.4536× |
 | F2 长文 | 304.796 → 148.91 秒，2470 帧，2.047× | 415.100 → 263.832 秒，2365 帧，1.573× |
 | 原始短句 F4 预热构图 | 306.8 ms | 360.2 ms，原始路径不精确 |
+
+RX 7900 XTX 的 VoiceDesign F4 几何平均为 **2.9536×**。Radeon 8060S 的 F2 和修正 F4 在各自独立实验中分别为 **1.8379×** 和 **1.4536×**。两轮 B1 不同，不能由此推断 F2 或 F4 的绝对速度排名。[同进程补充对照](benchmark/matched.csv) 每场景仅一组。
 
 [原始消融](education/data/ladder.csv) 按相同 ID 比较 gfx1100 双 seed 中位数与 gfx1151 单对。失败格不填无损倍率。
 

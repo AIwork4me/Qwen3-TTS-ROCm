@@ -2,7 +2,7 @@
 
 从 [教学讲解](TEACHING_NOTES_CN.md) 和 [动画数据](animation_data.json) 开始。图表可从 [清单](FIGURE_MANIFEST.json) 按图号、方向和主题选取。[横屏](figures/01-wide-dark.png) 与 [竖屏](figures/01-phone-light.png) 使用独立排版。wide 为 1920×1080，phone 为 1080×1920。SVG 可编辑，PNG 按 1.5 倍输出。dark 与 light 各一版，共 32 个版式、64 个文件。
 
-默认环境为 [Windows gfx1151，ROCm 10.2，BF16](../ENVIRONMENT.md)。VD 是 VoiceDesign。除跨架构图外，以本机官方 B1 MATH 为对应精确基准。单点、插桩测量、示意步骤和正式样本需分开标示。
+默认环境为 [Windows gfx1151，ROCm 10.2，BF16](../ENVIRONMENT.md)。VD 是 VoiceDesign。每台设备都使用本机官方 B1 SDPA MATH。默认 B0 可用但输出不同。图 08 只展示短句，不能代替两场景几何平均。单点、插桩测量、示意步骤和正式样本需分开标示。
 
 | 图 | 画面与建议用途 | 原始数据与口径 |
 |---|---|---|

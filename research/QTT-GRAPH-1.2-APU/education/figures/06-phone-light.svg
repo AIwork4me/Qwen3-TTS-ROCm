@@ -6,7 +6,7 @@
 <text x="70" y="190" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="59" font-weight="750" text-anchor="start">首次捕获需要多少帧回本？</text>
 <text x="70" y="268" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">F2  /  单次捕获与短句均摊成本 · 线性估算</text>
 <rect x="70.00" y="1815.00" width="940.00" height="2.00" rx="0" fill="#D5DFDF" opacity="1"/>
-<text x="70" y="1872" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="70" y="1872" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH  ·  gfx1151</text>
 <text x="1010" y="1872" fill="#415964" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">capture_model.csv · ablation_raw</text>
 <text x="70" y="444.0" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="650" text-anchor="start">234.3 ms 捕获    /    每帧节省 60.7 ms</text>
 <text x="70" y="636.0" fill="#006E58" font-family="Segoe UI, Microsoft YaHei" font-size="46" font-weight="700" text-anchor="start">理论平衡点   3.86 帧</text>

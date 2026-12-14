@@ -1,6 +1,6 @@
 # 8060S 上的严格无损 HIP Graph
 
-**推荐保留动态 Talker 的 F2。** 四个场景 60/60 对精确，VoiceDesign 几何平均 **1.8379×**。超长单对 **1.5734×**，自然 EOS。原始 F4 四格分叉。按有效长度选择更窄的静态桶后，另起 10 个进程，修正 F4 同样 **60/60** 精确，VoiceDesign 几何平均 **1.4536×**。两轮速度不能直接相除，常规长度还可按同进程对照选修正版 F4。约 3× 标题只适用于 7900 XTX 封存结果。
+**正式基线为官方 SDPA MATH（B1）。** 默认 B0 用 Flash 与 Efficient，可正常运行，输出与 B1 不同。下列倍率不代表相对默认 B0 的逐位无损加速。推荐保留动态 Talker 的 F2。四个场景 60/60 对精确，VoiceDesign 几何平均 **1.8379×**。超长单对 **1.5734×**，自然 EOS。原始 F4 四格分叉。按有效长度选择更窄的静态桶后，另起 10 个进程，修正 F4 同样 **60/60** 精确，VoiceDesign 几何平均 **1.4536×**。同一场景两轮 B1 耗时不同，原因未隔离。正式倍率不能用于比较 F2 和 F4 的绝对速度。RX 7900 XTX 的 2.9536× 单独归属于该机 F4。
 
 | 场景 | Graph | B1秒 | 图秒 | 配对× | 中位数比× | 实时×(B1/图) | 一致 | Warm |
 |---|---|---|---|---|---|---|---|---|
@@ -15,6 +15,8 @@
 
 逐位门禁覆盖生成码、完整解码器输入、原生 PCM、采样率、帧数、EOS 和回退。两轮分别按各自配对 B1 计时。实时倍率为音频秒数除以生成秒数。F4 短句接近实时，不能保证实时。
 
+[最终独立复核](APU_FINAL_REVIEW.md) 核对了 20 个进程的原始 JSON、两轮 B1 哈希、CI 与备份。有效 KV=269 的隔离实验仅证明当前测试形状的宽度敏感性。修正分桶的结论限于已测样本。
+
 ## 同进程补充对照
 
 | 场景 | B1秒 | F1秒 | F2秒 | F4秒 | B1/F1 | F1/F4 | F2/F4 | B1/F4 |
@@ -24,15 +26,19 @@
 | base_short | 43.198 | 35.911 | 20.319 | 17.044 | 1.203 | 2.107 | 1.192 | 2.534 |
 | base_tech | 99.789 | 87.175 | 49.156 | 44.663 | 1.145 | 1.952 | 1.101 | 2.234 |
 
-每格一条，均逐位一致。F1 与 F4 使用修正分桶，同样的 4D mask。冷暖、CI95、P95 及每进程结果见 [正式报告](FORMAL_PERFORMANCE_REPORT.md)。[原始消融](ABLATION_REPORT.md) 保留失败与首次捕获。
+每场景一组同进程补充对照，均逐位一致。仅可描述该组观测。F1 与 F4 使用修正分桶，同样的 4D mask。冷暖、CI95、P95 及每进程结果见 [正式报告](FORMAL_PERFORMANCE_REPORT.md)。[原始消融](ABLATION_REPORT.md) 保留失败与首次捕获。
 
 ## 可核验边界
 
 - [平台](ENVIRONMENT.md) 与 [官方基线](OFFICIAL_PYTORCH_BASELINE.md)。默认 SDPA 可用，输出不同。Base 参考按旧配方重建，与历史字节不同。
 - [精度](BIT_EXACT_QUALIFICATION.md) 与 [实现](GFX1151_IMPLEMENTATION_CHANGES.md)。F2 仅对精确研究指纹开放，F4 为研究配置。未扩大产品 auto。
-- [机制](PROFILING_AND_MECHANISM_REPORT.md)、[长文](LONG_FORM_REPORT.md)、[跨架构](CROSS_ARCHITECTURE_REPORT.md)。Host Trace 真实，GPU Kernel 活动不可见。
+- [机制](PROFILING_AND_MECHANISM_REPORT.md)、[长文](LONG_FORM_REPORT.md)、[跨架构](CROSS_ARCHITECTURE_REPORT.md)。F4 的 2 条 ATen 事件仅覆盖重放，不能与 B1 整帧前向的 29,880 条计算减少率。GPU Kernel 活动不可见。
 - [教学包](education/README.md)、[复现](REPRODUCE.md)、[逐项验收](ACCEPTANCE_MATRIX.md)。未制作视频、未听审、未更改模型或 Kernel。
 
 ## 额外对照
 
 默认官方 B0 在本机可以运行。短句与技术段的 VoiceDesign 单点为 32.245 和 27.669 秒，Base 为 32.632 和 67.589 秒，长文为 352.968 秒。其输入相同但输出与 MATH 不同，详见 [官方路径](OFFICIAL_PYTORCH_BASELINE.md)。独立 [无图对照](benchmark/static.csv) 中 F0/F1 依次为 1.168、1.165、1.157、0.886 倍。保留 Base 技术段的负收益。
+
+## 封存状态
+
+[审阅报告与可引用数据](APU_FINAL_REVIEW.md) · [逐项状态](ACCEPTANCE_MATRIX.md) · [恢复索引](evidence/final/recovery.json)。两个本地归档均通过完整恢复验证，仅有同盘副本。仓库 Python 3.12 检查在历史 Ruff 问题处失败，维护者仍须审阅。

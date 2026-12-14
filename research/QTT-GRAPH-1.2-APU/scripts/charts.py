@@ -144,7 +144,7 @@ labels = [
         "capture_model.csv · ablation_raw",
     ),
     ("长文本保留动态缓存", "VoiceDesign Long  /  B1 vs F2 · seed 104", "vdlong.json · width.json"),
-    ("两种架构，各自配对验证", "VoiceDesign Short  /  Warm 配对中位数", "cross.csv · narrow_summary"),
+    ("两种架构，各自配对验证", "VD Short  /  F4 · 各机 B1 配对中位数", "cross.csv · narrow_summary"),
 ]
 manifest = []
 for portrait in (False, True):
@@ -192,7 +192,14 @@ for portrait in (False, True):
             txt(m, 190 if portrait else 164, title, 59 if portrait else 68, ink, 750)
             txt(m, 268 if portrait else 222, scope, 33 if portrait else 32, dim)
             rect(m, H - 105, L, 2, line)
-            txt(m, H - 48, "gfx1151   •   Windows ROCm", 26, dim, 650)
+            txt(
+                m,
+                H - 48,
+                "B1  ·  官方 SDPA MATH" + ("  ·  gfx1151" if idx not in (4, 8) else ""),
+                26,
+                dim,
+                650,
+            )
             txt(W - m, H - 48, src, 24, dim, 500, "end", True)
             if idx == 1:
                 txt(m, at(0.04), "80 ms 音频   /   1,920 samples", 48, ink, 700)
@@ -264,7 +271,7 @@ for portrait in (False, True):
                             48 if color != bg else 22,
                             color,
                         )
-                note("单位 ms。绿色标出 Predictor，深浅变化标出其分步。")
+                note("F4 仅统计重放，不能与 B1 整帧换算降幅。")
             elif idx == 4:
                 x1 = m + 96
                 x2 = m + L * 0.535
@@ -365,7 +372,7 @@ for portrait in (False, True):
                 txt(
                     m,
                     at(0.75),
-                    f"{x['wall_s'] / y['wall_s']:.3f}×    /    Token 与 PCM 逐位一致",
+                    f"{x['wall_s'] / y['wall_s']:.4f}×    /    Token 与 PCM 逐位一致",
                     42,
                     a,
                     700,
@@ -375,8 +382,15 @@ for portrait in (False, True):
             elif idx == 8:
                 for j, r in enumerate([r for r in cross if r["scenario"] == "vd_short"]):
                     z = at(0.04 + j * 0.52)
-                    txt(m, z, r["gpu"] + "   /   " + r["graph"], 46, ink, 700)
-                    txt(W - m, z, f"{r['speedup']:.3f}×", 53, a, 750, "end")
+                    txt(
+                        m,
+                        z,
+                        r["gpu"] + ("   /   F4 修正桶" if r["gpu"] == "8060S" else "   /   F4"),
+                        46,
+                        ink,
+                        700,
+                    )
+                    txt(W - m, z, f"{r['speedup']:.4f}×", 53, a, 750, "end")
                     for i, k in enumerate(("B1", "G")):
                         yy = z + (92 if portrait else 70) + i * (79 if portrait else 62)
                         txt(m, yy, "B1" if not i else r["graph"], 35, dim)
@@ -390,7 +404,7 @@ for portrait in (False, True):
                             blue if not i else a,
                             4,
                         )
-                        txt(W - m, yy, f"{r[k]:.2f} s", 36, ink, 600, "end", True)
+                        txt(W - m, yy, f"{r[k]:.3f} s", 36, ink, 600, "end", True)
                     txt(
                         m,
                         z + (280 if portrait else 201),
@@ -398,7 +412,7 @@ for portrait in (False, True):
                         31,
                         dim,
                     )
-                note("各自对比本机 MATH。软件栈与分桶策略不同。")
+                note("两机软硬件与分桶不同。结果限于实测样本。")
             out.append("</svg>")
             key = f"{idx:02}-{'phone' if portrait else 'wide'}-{'light' if light else 'dark'}"
             file = F / (key + ".svg")
@@ -408,6 +422,8 @@ for portrait in (False, True):
                     "id": idx,
                     "title": title,
                     "scope": scope,
+                    "baseline": "Official B1 SDPA MATH, not default B0",
+                    "platform": "gfx1151 + gfx1100" if idx in (4, 8) else "gfx1151",
                     "source": src,
                     "stem": key,
                     "width": W,

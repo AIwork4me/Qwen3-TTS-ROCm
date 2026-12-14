@@ -321,7 +321,7 @@
   "ablation_results": {
     "evidence_id": "APU-08",
     "source_file": "benchmark/ablation_summary.json",
-    "measurement_scope": "one paired trial per scene, stock runtime",
+    "measurement_scope": "One paired trial per scene against B1 MATH. Stock F4 failed all four. Keep failed timings separate.",
     "unit": "s, ms/frame, MiB, counts and ratios",
     "platform": "gfx1151",
     "measured_or_illustrative": "measured",
@@ -891,7 +891,7 @@
   "benchmark_results": {
     "evidence_id": "APU-09",
     "source_file": "benchmark/formal_summary.json",
-    "measurement_scope": "warm paired ratios; independent processes",
+    "measurement_scope": "Official B1 SDPA MATH within this round only. Independent rounds do not rank F2 vs F4. Sample-specific.",
     "unit": "s, MiB, frames, ratios and CI95",
     "platform": "gfx1151",
     "measured_or_illustrative": "measured",
@@ -1056,7 +1056,7 @@
   "width_aware_F4": {
     "evidence_id": "APU-10",
     "source_file": "benchmark/narrow_summary.json",
-    "measurement_scope": "warm paired ratios; independent processes",
+    "measurement_scope": "Official B1 SDPA MATH within this round only. Independent rounds do not rank F2 vs F4. Sample-specific.",
     "unit": "s, MiB, frames, ratios and CI95",
     "platform": "gfx1151",
     "measured_or_illustrative": "measured",
@@ -1400,7 +1400,7 @@
   "cross_gpu_results": {
     "evidence_id": "APU-12",
     "source_file": "education/data/cross.csv",
-    "measurement_scope": "matched MATH within device; warm medians",
+    "measurement_scope": "Within-device MATH, warm medians. Different hardware, software and Base reference. APU uses width-aware F4.",
     "unit": "s, ratios and pairs",
     "platform": "gfx1151 + gfx1100",
     "measured_or_illustrative": "measured",
@@ -1506,7 +1506,7 @@
   "long_form_strategy": {
     "evidence_id": "APU-13",
     "source_file": "evidence/vdlong.json",
-    "measurement_scope": "VoiceDesign seed 104 single cold pair",
+    "measurement_scope": "VoiceDesign seed 104 single pair vs B1 MATH, includes cold capture",
     "unit": "s, frames, tokens, ratio",
     "platform": "gfx1151",
     "measured_or_illustrative": "measured",
@@ -3228,7 +3228,7 @@
   "trace_spans": {
     "evidence_id": "APU-16",
     "source_file": "education/data/trace_spans.csv",
-    "measurement_scope": "CPU record_function boundaries only; frame 3",
+    "measurement_scope": "Host frame 3. B1 spans the frame forward. Stock F4 spans replay only. No event reduction percentage.",
     "unit": "ms",
     "platform": "gfx1151",
     "measured_or_illustrative": "measured",
@@ -3548,5 +3548,33 @@
         "B1_F4": 2.234
       }
     ]
+  },
+  "claim_scope": {
+    "evidence_id": "APU-19",
+    "source_file": "APU_FINAL_REVIEW.md",
+    "measurement_scope": "Interpretation limits for every scene",
+    "unit": "text",
+    "platform": "gfx1151",
+    "measured_or_illustrative": "illustrative",
+    "value": {
+      "baseline": "Official B1 SDPA MATH. Default B0 Flash/Efficient runs with different outputs.",
+      "width": "KV=269 identifies width sensitivity in the tested shapes only. The 60 exact pairs do not prove all inputs.",
+      "comparison": "Use matched_graph_control for a single supplementary comparison per scene. Do not rank using the two independent formal rounds.",
+      "auto": "gfx1151 stays official unless the research path is explicitly selected.",
+      "profile": "F4's two ATen events span replay only. B1's 29880 span frame forward. No comparable percentage."
+    }
+  },
+  "voice_design_geomeans": {
+    "evidence_id": "APU-20",
+    "source_file": "CROSS_ARCHITECTURE_REPORT.md",
+    "measurement_scope": "Geometric mean of Short and Technical median paired speedups. Separate B1 MATH controls.",
+    "unit": "ratio",
+    "platform": "gfx1151 + gfx1100",
+    "measured_or_illustrative": "measured",
+    "value": {
+      "gfx1100_F4": 2.9536,
+      "gfx1151_F2": 1.8379,
+      "gfx1151_width_aware_F4": 1.4536
+    }
   }
 }
