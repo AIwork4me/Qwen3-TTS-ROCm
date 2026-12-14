@@ -16,6 +16,7 @@ for directory in (
     E / "logs",
     B,
     B / "formal_raw",
+    B / "narrow_raw",
     U / "audio",
     U / "traces",
     U / "data",
@@ -24,19 +25,29 @@ for directory in (
     directory.mkdir(exist_ok=True, parents=True)
 
 manifest = []
-for f in sorted(D.iterdir()):
+for f in sorted([*D.iterdir(), *(D / "source").iterdir()]):
     if f.is_file():
-        manifest.append(dict(file=f.name, bytes=f.stat().st_size, sha256=sha(f)))
+        manifest.append(dict(file=f.relative_to(D).as_posix(), bytes=f.stat().st_size, sha256=sha(f)))
 write(E / "local_manifest.json", dict(path=str(D), files=manifest))
 for f in D.glob("*.log"):
     shutil.copyfile(f, E / "logs" / f.name)
+models = {}
+for p in Path("models").glob("*/config.json"):
+    cfg = read(p)["talker_config"]
+    extract = lambda c: {
+        k: c[k] for k in ("num_code_groups", "num_attention_heads", "num_hidden_layers", "head_dim")
+    }
+    models[p.parent.name] = dict(
+        talker=extract(cfg), predictor=extract(cfg["code_predictor_config"]), config_sha256=sha(p)
+    )
+write(E / "model_structure.json", models)
 docs = []
 ledger = []
 for f in sorted(D.glob("*.json")):
     if f.name.endswith(".trace.json"):
         continue
     d = read(f)
-    dest = B / "formal_raw" if f.name.startswith("formal-") else E
+    dest = B / (f.stem.split("-")[0] + "_raw") if f.name.startswith(("formal-", "narrow-")) else E
     if "records" not in d or not isinstance(d, dict):
         write(dest / f.name, d)
         continue
@@ -97,6 +108,9 @@ for f in sorted(D.glob("*.json")):
         ):
             shutil.copyfile(path, U / "audio" / (r["backend"] + ".wav"))
             shutil.copyfile(path.with_suffix(".npz"), U / "data" / (r["backend"] + ".npz"))
+        if f.stem == "vdbands" and r["scenario"] == "vd_short":
+            shutil.copyfile(path, U / "audio" / "F4-width.wav")
+            shutil.copyfile(path.with_suffix(".npz"), U / "data" / "F4-width.npz")
 assert len(ledger) == len({r["id"] for r in ledger})
 (A / "EXPERIMENT_LEDGER.jsonl").write_text(
     "".join(json.dumps(r) + "\n" for r in sorted(ledger, key=lambda r: r["utc"])),
@@ -108,4 +122,5 @@ for f in D.glob("*.trace.json.gz"):
 write(B / "ablation_raw.json", docs)
 ablation()
 formal()
+formal("narrow")
 print(len(ledger), "requests,", sum("wav" in f["file"] for f in manifest), "WAVs")

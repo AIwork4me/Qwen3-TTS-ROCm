@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"><title>一次重放占用多少主机时间？</title>
+<rect x="0.00" y="0.00" width="1080.00" height="1920.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="70.00" y="65.00" width="38.00" height="8.00" rx="0" fill="#53E3BC" opacity="1"/>
+<text x="127" y="80" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="700" text-anchor="start">QWEN3-TTS    /    HIP GRAPH</text>
+<text x="1010" y="80" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="29" font-weight="600" text-anchor="end">03   /   08</text>
+<text x="70" y="190" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="59" font-weight="750" text-anchor="start">一次重放占用多少主机时间？</text>
+<text x="70" y="268" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">CPU Trace 重建  /  第 3 帧 · seed 101 · 原始桶</text>
+<rect x="70.00" y="1815.00" width="940.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="70" y="1872" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="1010" y="1872" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">traces/*.gz · trace_spans.csv</text>
+<rect x="70.00" y="468.00" width="2.00" height="1044.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="70.0" y="432.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="28" font-weight="500" text-anchor="middle">0</text>
+<rect x="222.43" y="468.00" width="2.00" height="1044.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="222.43243243243242" y="432.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="28" font-weight="500" text-anchor="middle">30</text>
+<rect x="374.86" y="468.00" width="2.00" height="1044.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="374.86486486486484" y="432.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="28" font-weight="500" text-anchor="middle">60</text>
+<rect x="527.30" y="468.00" width="2.00" height="1044.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="527.2972972972973" y="432.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="28" font-weight="500" text-anchor="middle">90</text>
+<rect x="679.73" y="468.00" width="2.00" height="1044.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="679.7297297297297" y="432.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="28" font-weight="500" text-anchor="middle">120</text>
+<rect x="832.16" y="468.00" width="2.00" height="1044.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="832.1621621621621" y="432.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="28" font-weight="500" text-anchor="middle">150</text>
+<rect x="984.59" y="468.00" width="2.00" height="1044.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="984.5945945945946" y="432.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="28" font-weight="500" text-anchor="middle">180</text>
+<text x="70" y="612.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="650" text-anchor="start">B1    官方整帧前向</text>
+<text x="1010" y="612.0" fill="#53E3BC" font-family="Consolas, Microsoft YaHei" font-size="35" font-weight="700" text-anchor="end">171.40 ms</text>
+<rect x="70.00" y="634.00" width="870.90" height="48.00" rx="0" fill="#85AFFF" opacity="1"/>
+<rect x="74.97" y="634.00" width="686.87" height="48.00" rx="0" fill="#53E3BC" opacity="1"/>
+<rect x="83.64" y="634.00" width="47.54" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="137.84" y="634.00" width="32.53" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="179.78" y="634.00" width="28.92" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="217.30" y="634.00" width="25.51" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="255.10" y="634.00" width="31.37" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="294.87" y="634.00" width="26.59" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="330.04" y="634.00" width="26.11" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="365.33" y="634.00" width="25.36" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="399.77" y="634.00" width="91.32" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="506.96" y="634.00" width="39.91" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="558.92" y="634.00" width="33.79" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="602.30" y="634.00" width="32.05" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="648.36" y="634.00" width="28.89" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="685.81" y="634.00" width="33.12" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="727.55" y="634.00" width="26.55" height="22.00" rx="0" fill="#091520" opacity="1"/>
+<text x="70" y="972.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="650" text-anchor="start">F2    含 Predictor 重放的前向</text>
+<text x="1010" y="972.0" fill="#53E3BC" font-family="Consolas, Microsoft YaHei" font-size="35" font-weight="700" text-anchor="end">77.17 ms</text>
+<rect x="70.00" y="994.00" width="392.12" height="48.00" rx="0" fill="#85AFFF" opacity="1"/>
+<rect x="71.13" y="994.00" width="30.70" height="48.00" rx="0" fill="#53E3BC" opacity="1"/>
+<text x="70" y="1332.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="650" text-anchor="start">F4    原始桶，仅重放调用</text>
+<text x="1010" y="1332.0" fill="#53E3BC" font-family="Consolas, Microsoft YaHei" font-size="35" font-weight="700" text-anchor="end">7.13 ms</text>
+<rect x="70.00" y="1354.00" width="36.21" height="48.00" rx="0" fill="#85AFFF" opacity="1"/>
+<text x="70" y="1778" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">单位 ms。绿色标出 Predictor，深浅变化标出其分步。</text>
+</svg>

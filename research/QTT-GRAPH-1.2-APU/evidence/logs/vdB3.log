@@ -1,0 +1,78 @@
+vdB3 load 5.461177899996983
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 199, in <module>
+    run(*sys.argv[1:])
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 181, in run
+    a.one(s,mode,"SMOKE",seed=777,limit=48)
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 137, in one
+    wavs,sr=fn(**kw)
+            ^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\inference\qwen3_tts_model.py", line 727, in generate_voice_design
+    wavs, fs = self.model.speech_tokenizer.decode([{"audio_codes": c} for c in talker_codes_list])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 116, in observe
+    return decode(items,*args,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\inference\qwen3_tts_tokenizer.py", line 358, in decode
+    dec = self.model.decode(audio_codes_padded, return_dict=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 1015, in decode
+    audio_values = self.decoder.chunked_decode(audio_codes.transpose(1, 2)).squeeze(1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 893, in chunked_decode
+    wav_chunk = self(codes_chunk)
+                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 876, in forward
+    hidden = self.pre_transformer(inputs_embeds=hidden).last_hidden_state
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\utils\generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 559, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 455, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\utils\deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 340, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\integrations\sdpa_attention.py", line 96, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend

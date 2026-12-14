@@ -1,0 +1,54 @@
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+MIOpen: Warning [LgbmPcfgMetadata] lgbm_pcfg: cannot open "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\lgbm_pcfg.bin"; picker will abstain
+MIOpen: Warning [LgbmMetadata] LGBM metadata load failed (DESKTOP-IF0424E:C:/home/runner/_work/rockrel/rockrel/rocm-libraries/projects/miopen/src/include\miopen/conv/heuristics/ai_heuristics.hpp:123: Unable to load file: C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\_rocm_sdk_libraries\bin\lgbm_model_meta.json); picker will abstain
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 599040, provided ptr: 000004800699DC00 size: 424448
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 599040, provided ptr: 000004800699DC00 size: 424704
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 599040, provided ptr: 000004800699DC00 size: 424960
+baseB0 load 5.672585399996024
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 87736320, provided ptr: 0000048010EA0000 size: 33352704
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 87736320, provided ptr: 0000048010EA0000 size: 33408000
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 219340800, provided ptr: 0000048031600000 size: 64747008
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 219340800, provided ptr: 0000048031600000 size: 64774656
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 438681600, provided ptr: 00000480425F0000 size: 125860608
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 438681600, provided ptr: 00000480425F0000 size: 125874432
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 658022400, provided ptr: 0000048058FC0000 size: 188139008
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 658022400, provided ptr: 0000048058FC0000 size: 188145920
+baseB0-00-base_short-B0 9.327 47 255 747 48 dee26e9f28 4e19bb4c76 {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 103219200, provided ptr: 000004803E9F0000 size: 37776384
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 103219200, provided ptr: 000004803E9F0000 size: 37831680
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 258048000, provided ptr: 00000480371F0000 size: 75806208
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 258048000, provided ptr: 00000480371F0000 size: 75833856
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 516096000, provided ptr: 0000048058FC0000 size: 147979008
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 516096000, provided ptr: 0000048058FC0000 size: 147992832
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 774144000, provided ptr: 000004807B170000 size: 221316608
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 774144000, provided ptr: 000004807B170000 size: 221323520
+MIOpen: Error [EvaluateInvokers] DESKTOP-IF0424E:C:/home/runner/_work/rockrel/rockrel/rocm-libraries/projects/miopen/src/conv/solver_finders.cpp:535: Invalid elapsed time detected in EvaluateInvokers, failed condition: elapsed <= 0
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 50921472, provided ptr: 000004802FE00000 size: 22834176
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 50921472, provided ptr: 0000047FFB560000 size: 22889472
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 127303680, provided ptr: 000004803E9F0000 size: 38450688
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 127303680, provided ptr: 000004803E9F0000 size: 38478336
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 254607360, provided ptr: 00000480425F0000 size: 73267968
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 254607360, provided ptr: 00000480425F0000 size: 73281792
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 381911040, provided ptr: 0000048058FC0000 size: 109250048
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 381911040, provided ptr: 0000048058FC0000 size: 109256960
+baseB0-01-base_short-B0 32.632 215 423 2150 8192 f89100a936 7610e0ecf4 {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 111820800, provided ptr: 000004803E9F0000 size: 40233984
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 111820800, provided ptr: 000004803E9F0000 size: 40289280
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 279552000, provided ptr: 00000480425F0000 size: 81950208
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 279552000, provided ptr: 00000480425F0000 size: 81977856
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 559104000, provided ptr: 0000048088C70000 size: 160267008
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 559104000, provided ptr: 0000048088C70000 size: 160280832
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 838656000, provided ptr: 00000480B3AA0000 size: 239748608
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 838656000, provided ptr: 00000480B3AA0000 size: 239755520
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 57114624, provided ptr: 000004802FE00000 size: 24603648
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 57114624, provided ptr: 0000047FFC4F4000 size: 24658944
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 142786560, provided ptr: 0000048049FF0000 size: 42874368
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 142786560, provided ptr: 0000048049FF0000 size: 42902016
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 285573120, provided ptr: 00000480425F0000 size: 82115328
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 285573120, provided ptr: 00000480425F0000 size: 82129152
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 428359680, provided ptr: 000004807B170000 size: 122521088
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 428359680, provided ptr: 000004807B170000 size: 122528000
+baseB0-02-base_tech-B0 67.589 533 741 2150 8192 1f6e5af232 b2ba7dd8de {}

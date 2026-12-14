@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"><title>长文本保留动态缓存</title>
+<rect x="0.00" y="0.00" width="1080.00" height="1920.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="70.00" y="65.00" width="38.00" height="8.00" rx="0" fill="#53E3BC" opacity="1"/>
+<text x="127" y="80" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="700" text-anchor="start">QWEN3-TTS    /    HIP GRAPH</text>
+<text x="1010" y="80" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="29" font-weight="600" text-anchor="end">07   /   08</text>
+<text x="70" y="190" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="59" font-weight="750" text-anchor="start">长文本保留动态缓存</text>
+<text x="70" y="268" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">VoiceDesign Long  /  B1 vs F2 · seed 104</text>
+<rect x="70.00" y="1815.00" width="940.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="70" y="1872" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="1010" y="1872" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">vdlong.json · width.json</text>
+<text x="70" y="432.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="52" font-weight="700" text-anchor="start">2,365 帧    /    189.20 s 音频</text>
+<text x="70" y="684.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="700" text-anchor="start">B1</text>
+<rect x="178.00" y="644.00" width="570.00" height="48.00" rx="5" fill="#85AFFF" opacity="1"/>
+<text x="1010" y="684.0" fill="#F1F6FC" font-family="Consolas, Microsoft YaHei" font-size="43" font-weight="600" text-anchor="end">415.10 s</text>
+<text x="70" y="1020.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="700" text-anchor="start">F2</text>
+<rect x="178.00" y="980.00" width="362.28" height="48.00" rx="5" fill="#53E3BC" opacity="1"/>
+<text x="1010" y="1020.0" fill="#F1F6FC" font-family="Consolas, Microsoft YaHei" font-size="43" font-weight="600" text-anchor="end">263.83 s</text>
+<text x="70" y="1320.0" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="700" text-anchor="start">1.573×    /    Token 与 PCM 逐位一致</text>
+<text x="70" y="1560.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="34" font-weight="500" text-anchor="start">有效 KV 3218   ·   上限 4096   ·   单对含捕获</text>
+<text x="70" y="1778" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">原始 F4 短句分叉。修正版限 1024，长文用 F2。</text>
+</svg>

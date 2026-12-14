@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"><title>两种架构，各自配对验证</title>
+<rect x="0.00" y="0.00" width="1080.00" height="1920.00" rx="0" fill="#F5F7F4" opacity="1"/>
+<rect x="70.00" y="65.00" width="38.00" height="8.00" rx="0" fill="#006E58" opacity="1"/>
+<text x="127" y="80" fill="#006E58" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="700" text-anchor="start">QWEN3-TTS    /    HIP GRAPH</text>
+<text x="1010" y="80" fill="#415964" font-family="Consolas, Microsoft YaHei" font-size="29" font-weight="600" text-anchor="end">08   /   08</text>
+<text x="70" y="190" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="59" font-weight="750" text-anchor="start">两种架构，各自配对验证</text>
+<text x="70" y="268" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">VoiceDesign Short  /  Warm 配对中位数</text>
+<rect x="70.00" y="1815.00" width="940.00" height="2.00" rx="0" fill="#D5DFDF" opacity="1"/>
+<text x="70" y="1872" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">gfx1151   •   Windows ROCm</text>
+<text x="1010" y="1872" fill="#415964" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">cross.csv · narrow_summary</text>
+<text x="70" y="468.0" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="46" font-weight="700" text-anchor="start">7900 XTX   /   F4</text>
+<text x="1010" y="468.0" fill="#006E58" font-family="Segoe UI, Microsoft YaHei" font-size="53" font-weight="750" text-anchor="end">2.958×</text>
+<text x="70" y="560.0" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">B1</text>
+<rect x="165.00" y="530.00" width="581.00" height="32.00" rx="4" fill="#2953AE" opacity="1"/>
+<text x="1010" y="560.0" fill="#0D2431" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="end">24.85 s</text>
+<text x="70" y="639.0" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">F4</text>
+<rect x="165.00" y="609.00" width="193.12" height="32.00" rx="4" fill="#006E58" opacity="1"/>
+<text x="1010" y="639.0" fill="#0D2431" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="end">8.26 s</text>
+<text x="70" y="748.0" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="31" font-weight="500" text-anchor="start">1.975× 实时   /   4780 MiB   /   15 对一致</text>
+<text x="70" y="1092.0" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="46" font-weight="700" text-anchor="start">8060S   /   F4</text>
+<text x="1010" y="1092.0" fill="#006E58" font-family="Segoe UI, Microsoft YaHei" font-size="53" font-weight="750" text-anchor="end">1.533×</text>
+<text x="70" y="1184.0" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">B1</text>
+<rect x="165.00" y="1154.00" width="630.00" height="32.00" rx="4" fill="#2953AE" opacity="1"/>
+<text x="1010" y="1184.0" fill="#0D2431" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="end">26.95 s</text>
+<text x="70" y="1263.0" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">F4</text>
+<rect x="165.00" y="1233.00" width="396.55" height="32.00" rx="4" fill="#006E58" opacity="1"/>
+<text x="1010" y="1263.0" fill="#0D2431" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="end">16.96 s</text>
+<text x="70" y="1372.0" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="31" font-weight="500" text-anchor="start">0.998× 实时   /   4969 MiB   /   15 对一致</text>
+<text x="70" y="1778" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">各自对比本机 MATH。软件栈与分桶策略不同。</text>
+</svg>

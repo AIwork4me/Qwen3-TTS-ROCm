@@ -3,3 +3,4 @@
 *.png binary
 *.gz binary
 *.npz binary
+*.log binary

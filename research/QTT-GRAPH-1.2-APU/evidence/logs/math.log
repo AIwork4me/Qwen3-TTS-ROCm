@@ -1,0 +1,46 @@
+[math] talker_prefill L=64 causal_nomask              ok
+[math] talker_prefill L=64 additive_mask              ok
+[math] talker_prefill L=64 bool_mask                  ok
+[math] talker_prefill L=64 leftpad_mask               ok
+[math] talker_prefill L=512 causal_nomask             ok
+[math] talker_prefill L=512 additive_mask             ok
+[math] talker_prefill L=512 bool_mask                 ok
+[math] talker_prefill L=512 leftpad_mask              ok
+[math] talker_decode N=17 nomask                      ok
+[math] talker_decode N=17 float_mask_zero             ok
+[math] talker_decode N=17 float_mask_tailmin          ok
+[math] talker_decode N=17 bool_mask                   ok
+[math] talker_decode N=100 nomask                     ok
+[math] talker_decode N=100 float_mask_zero            ok
+[math] talker_decode N=100 float_mask_tailmin         ok
+[math] talker_decode N=100 bool_mask                  ok
+[math] talker_decode N=512 nomask                     ok
+[math] talker_decode N=512 float_mask_zero            ok
+[math] talker_decode N=512 float_mask_tailmin         ok
+[math] talker_decode N=512 bool_mask                  ok
+[math] talker_decode N=2048 nomask                    ok
+[math] talker_decode N=2048 float_mask_zero           ok
+[math] talker_decode N=2048 float_mask_tailmin        ok
+[math] talker_decode N=2048 bool_mask                 ok
+[math] predictor_prefill L=2 causal_nomask            ok
+[math] predictor_prefill L=2 additive_mask            ok
+[math] predictor_prefill L=16 causal_nomask           ok
+[math] talker_prefill L=8 causal_nomask               ok
+[math] talker_prefill L=16 causal_nomask              ok
+[math] talker_prefill L=32 causal_nomask              ok
+[math] talker_prefill L=48 causal_nomask              ok
+[math] talker_prefill L=63 causal_nomask              ok
+[math] talker_prefill L=65 causal_nomask              ok
+[math] talker_prefill L=128 causal_nomask             ok
+[math] prefill L=64 H=1 causal_nomask                 ok
+[math] prefill L=64 H=2 causal_nomask                 ok
+[math] prefill L=64 H=4 causal_nomask                 ok
+[math] prefill L=64 H=8 causal_nomask                 ok
+[math] talker_prefill L=64 causal_nomask fp16         ok
+[math] talker_decode N=100 nomask fp16                ok
+[math] prefill L=64 H=8 causal_nomask fp16            ok
+[math] talker_prefill L=64 causal_nomask fp32         ok
+[math] talker_decode N=100 nomask fp32                ok
+[math] prefill L=64 H=8 causal_nomask fp32            ok
+[math] talker_prefill L=64 noncausal_nomask           ok
+@@JSON@@{"backend": "math", "torch": "2.14.0+rocm10.2.0", "hip": "7.17.26434", "device": "AMD Radeon(TM) 8060S Graphics", "rows": {"talker_prefill L=64 causal_nomask": {"ok": true, "sum": 32965.0}, "talker_prefill L=64 additive_mask": {"ok": true, "sum": 32965.0}, "talker_prefill L=64 bool_mask": {"ok": true, "sum": 32965.0}, "talker_prefill L=64 leftpad_mask": {"ok": true, "sum": 32027.8}, "talker_prefill L=512 causal_nomask": {"ok": true, "sum": 109890.2}, "talker_prefill L=512 additive_mask": {"ok": true, "sum": 109890.2}, "talker_prefill L=512 bool_mask": {"ok": true, "sum": 109890.2}, "talker_prefill L=512 leftpad_mask": {"ok": true, "sum": 109471.3}, "talker_decode N=17 nomask": {"ok": true, "sum": 585.8}, "talker_decode N=17 float_mask_zero": {"ok": true, "sum": 585.8}, "talker_decode N=17 float_mask_tailmin": {"ok": true, "sum": 605.1}, "talker_decode N=17 bool_mask": {"ok": true, "sum": 585.8}, "talker_decode N=100 nomask": {"ok": true, "sum": 268.6}, "talker_decode N=100 float_mask_zero": {"ok": true, "sum": 268.6}, "talker_decode N=100 float_mask_tailmin": {"ok": true, "sum": 271.4}, "talker_decode N=100 bool_mask": {"ok": true, "sum": 268.6}, "talker_decode N=512 nomask": {"ok": true, "sum": 119.3}, "talker_decode N=512 float_mask_zero": {"ok": true, "sum": 119.3}, "talker_decode N=512 float_mask_tailmin": {"ok": true, "sum": 119.4}, "talker_decode N=512 bool_mask": {"ok": true, "sum": 119.3}, "talker_decode N=2048 nomask": {"ok": true, "sum": 57.8}, "talker_decode N=2048 float_mask_zero": {"ok": true, "sum": 57.8}, "talker_decode N=2048 float_mask_tailmin": {"ok": true, "sum": 57.9}, "talker_decode N=2048 bool_mask": {"ok": true, "sum": 57.8}, "predictor_prefill L=2 causal_nomask": {"ok": true, "sum": 2968.1}, "predictor_prefill L=2 additive_mask": {"ok": true, "sum": 2968.1}, "predictor_prefill L=16 causal_nomask": {"ok": true, "sum": 13910.5}, "talker_prefill L=8 causal_nomask": {"ok": true, "sum": 8527.6}, "talker_prefill L=16 causal_nomask": {"ok": true, "sum": 13910.5}, "talker_prefill L=32 causal_nomask": {"ok": true, "sum": 21896.7}, "talker_prefill L=48 causal_nomask": {"ok": true, "sum": 27963.9}, "talker_prefill L=63 causal_nomask": {"ok": true, "sum": 33015.6}, "talker_prefill L=65 causal_nomask": {"ok": true, "sum": 33407.8}, "talker_prefill L=128 causal_nomask": {"ok": true, "sum": 50737.0}, "prefill L=64 H=1 causal_nomask": {"ok": true, "sum": 2117.5}, "prefill L=64 H=2 causal_nomask": {"ok": true, "sum": 4141.8}, "prefill L=64 H=4 causal_nomask": {"ok": true, "sum": 8244.3}, "prefill L=64 H=8 causal_nomask": {"ok": true, "sum": 16428.6}, "talker_prefill L=64 causal_nomask fp16": {"ok": true, "sum": 32966.9}, "talker_decode N=100 nomask fp16": {"ok": true, "sum": 268.7}, "prefill L=64 H=8 causal_nomask fp16": {"ok": true, "sum": 16429.5}, "talker_prefill L=64 causal_nomask fp32": {"ok": true, "sum": 32966.6}, "talker_decode N=100 nomask fp32": {"ok": true, "sum": 268.7}, "prefill L=64 H=8 causal_nomask fp32": {"ok": true, "sum": 16429.3}, "talker_prefill L=64 noncausal_nomask": {"ok": true, "sum": 20311.1}}}

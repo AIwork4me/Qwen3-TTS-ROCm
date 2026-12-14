@@ -129,13 +129,13 @@ def ablation():
     table(B / "ablation_summary.csv", rows)
 
 
-def formal():
+def formal(group="formal"):
     records = defaultdict(list)
     inputs = {}
     ids = set()
     docs = []
     signatures = {}
-    for file in sorted((B / "formal_raw").glob("formal-*.json")):
+    for file in sorted((B / (group + "_raw")).glob(group + "-*.json")):
         d = read(file)
         assert file.stem == d["tag"] and d["tag"] not in ids
         ids.add(d["tag"])
@@ -221,12 +221,13 @@ def formal():
         if all(result.get(s, {}).get("warm") for s in ("vd_short", "vd_tech"))
         else None
     )
-    write(B / "formal_summary.json", dict(scenes=result, vd_geomean=gm))
-    write(B / "formal_manifest.json", dict(processes=docs, pairs=records))
+    write(B / (group + "_summary.json"), dict(scenes=result, vd_geomean=gm))
+    write(B / (group + "_manifest.json"), dict(processes=docs, pairs=records))
     if result:
-        table(B / "formal_summary.csv", list(result.values()))
+        table(B / (group + "_summary.csv"), list(result.values()))
 
 
 if __name__ == "__main__":
     ablation()
     formal()
+    formal("narrow")

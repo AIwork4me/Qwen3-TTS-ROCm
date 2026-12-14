@@ -1,12 +1,10 @@
 """Editable bilingual teaching figures from archived observations. No GPU required."""
 
 from html import escape
-from pathlib import Path
 from statistics import median
 import csv
 import gzip
 import json
-import math
 import numpy as np
 from playwright.sync_api import sync_playwright
 from rebuild import A, B, read, write, table, sha
@@ -18,7 +16,7 @@ F = U / "figures"
 old = A.parent / "QTT-GRAPH-1.1-S"
 historical = read(old / "benchmark/final01_reconstruction.json")
 old_abl = read(old / "evidence/qts01_ablation_voice-design.json")["summary"]
-formal = read(B / "formal_summary.json")
+formal = read(B / "narrow_summary.json")
 abl = read(B / "ablation_summary.json")
 short = {r["backend"]: r for r in abl if r["scenario"] == "vd_short"}
 proof = read(D / "proof.json")
@@ -55,6 +53,11 @@ table(D / "profile.csv", profiles_rows)
 fraction = sum(e["host_ms"] for e in profiles["B1"]["events"] if e["label"] == "predictor") / sum(
     e["host_ms"] for e in profiles["B1"]["events"] if e["label"] == "talker_frame"
 )
+xtx = {}
+for f in (A.parent / "QTT-GRAPH-1.0/benchmark").glob("h2h_*_sdpa_math_q?.json"):
+    for row in read(f)["records"]:
+        if row["backend"] == "full_graph" and not row["runtime"]["captured_this_run_ms"]:
+            xtx.setdefault(row["scenario"], []).append(row["peak_vram"]["allocated_mb"])
 cross = []
 for s, r in formal["scenes"].items():
     o = historical["C8_per_scenario"][s]
@@ -69,6 +72,8 @@ for s, r in formal["scenes"].items():
                 speedup=o["median_paired_speedup"],
                 realtime=o["realtime_speed_median"],
                 n=o["n_warm"],
+                allocated_MiB=median(xtx[s]),
+                exact=o["all_warm_pairs_bit_exact"],
             ),
             dict(
                 scenario=s,
@@ -79,6 +84,8 @@ for s, r in formal["scenes"].items():
                 speedup=r["speedup"],
                 realtime=r["realtime"],
                 n=r["warm"],
+                allocated_MiB=r["allocated_MiB"],
+                exact=r["exact"] == r["n"],
             ),
         ]
     )
@@ -116,7 +123,7 @@ labels = [
     ),
     (
         "一次重放占用多少主机时间？",
-        "CPU Trace 重建  /  第 3 帧 · seed 101",
+        "CPU Trace 重建  /  第 3 帧 · seed 101 · 原始桶",
         "traces/*.gz · trace_spans.csv",
     ),
     (
@@ -131,7 +138,7 @@ labels = [
         "capture_model.csv · ablation_raw",
     ),
     ("长文本保留动态缓存", "VoiceDesign Long  /  B1 vs F2 · seed 104", "vdlong.json · width.json"),
-    ("同一任务，两条合格路径", "VoiceDesign Short  /  Warm 配对中位数", "cross.csv · formal_summary"),
+    ("两种架构，各自配对验证", "VoiceDesign Short  /  Warm 配对中位数", "cross.csv · narrow_summary"),
 ]
 manifest = []
 for portrait in (False, True):
@@ -238,7 +245,7 @@ for portrait in (False, True):
                     label = {
                         "B1": "官方整帧前向",
                         "F2": "含 Predictor 重放的前向",
-                        "F4": "仅重放调用，输出分叉",
+                        "F4": "原始桶，仅重放调用",
                     }[backend]
                     txt(m, y, f"{backend}    {label}", 35, ink, 650)
                     txt(W - m, y, f"{top['duration_ms']:.2f} ms", 35, a, 700, "end", True)
@@ -277,7 +284,7 @@ for portrait in (False, True):
                         "end",
                         True,
                     )
-                note("橙色为分叉输出，仅保留耗时，不计算无损倍率。")
+                note("原始桶，橙色为分叉输出，仅保留耗时，不计算无损倍率。")
             elif idx == 5:
                 p = proof["B1"]
                 txt(
@@ -358,7 +365,7 @@ for portrait in (False, True):
                     700,
                 )
                 txt(m, at(0.95), f"有效 KV {x['kv']}   ·   上限 {x['cap']}   ·   单对含捕获", 34, dim)
-                note("F4 已在短句分叉。2048 是配置上限，不保证无损。")
+                note("原始 F4 短句分叉。修正版限 1024，长文用 F2。")
             elif idx == 8:
                 for j, r in enumerate([r for r in cross if r["scenario"] == "vd_short"]):
                     z = at(0.04 + j * 0.52)
@@ -381,11 +388,11 @@ for portrait in (False, True):
                     txt(
                         m,
                         z + (280 if portrait else 201),
-                        f"实时倍率 {r['realtime']:.2f}×   /   {r['n']} 对",
+                        f"{r['realtime']:.3f}× 实时   /   {r['allocated_MiB']:.0f} MiB   /   {r['n']} 对一致",
                         31,
                         dim,
                     )
-                note("分母均为本机 MATH。软件栈和合格 Graph 路径不同。")
+                note("各自对比本机 MATH。软件栈与分桶策略不同。")
             out.append("</svg>")
             key = f"{idx:02}-{'phone' if portrait else 'wide'}-{'light' if light else 'dark'}"
             file = F / (key + ".svg")

@@ -27,7 +27,7 @@ def compare(x, y):
 
 def proof():
     rows = {}
-    for b in ("B1", "F2", "F4"):
+    for b in ("B1", "F2", "F4", "F4-width"):
         rows[b] = np.load(D / (b + ".npz"))
     records = {
         r["backend"]: r
@@ -35,6 +35,7 @@ def proof():
         for r in doc["records"]
         if r["scenario"] == "vd_short" and r["role"] == "ABLATION"
     }
+    records["F4-width"] = read(A / "evidence/vdbands.json")["records"][0]
     data = {}
     for b, v in rows.items():
         rec = records[b]

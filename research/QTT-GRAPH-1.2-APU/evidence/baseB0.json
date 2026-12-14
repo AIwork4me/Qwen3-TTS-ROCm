@@ -1,0 +1,213 @@
+{
+  "tag": "baseB0",
+  "utc": "2026-12-14T00:06:40.034186+00:00",
+  "pid": 46644,
+  "commit": "c758dd444859b2cff6b2e62e9fea9a5928808eb9",
+  "status": "",
+  "torch": "2.14.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "sources": {
+    "research/QTT-GRAPH-1.0/qtt/attention.py": "1c822ebe8763ed323092e57a5a44eb44de1b9084bb5e12cfeb044782f7b1a163",
+    "research/QTT-GRAPH-1.0/qtt/core.py": "df719d23cafcf25aad958c7c5d63c3df14feaabb099513006bc04c48853abd6c",
+    "research/QTT-GRAPH-1.0/qtt/select.py": "1918fac734bc7664713c175ced3bbc2fe22cafe960fe0744fc4d841bba2df3d0",
+    "research/QTT-GRAPH-1.0/qtt/trace.py": "ab0cbf57827963fe9e4a05cf509e7db1f4b31fe582530cffc1d55604ad93c0d2",
+    "research/QTT-GRAPH-1.0/qtt/__init__.py": "057c7d91fbb706f94218d1e9ea4ecba4ffd0ed86b481a3995f6a29e568901806",
+    "research/QTT-GRAPH-1.0/scripts/bench_h2h.py": "be93f10ecd49895929d0ea85272f7b0d94c96a3d711a35829adae9f099bc0cd9",
+    "research/QTT-GRAPH-1.0/scripts/bench_b0.py": "b8345a85b9e38f1e01147b7facd30b4e98d5e708268f339dd611c5da23e43d72",
+    "research/QTT-GRAPH-1.0/configs/f01_assets.json": "d6e3bb0af35f3c82a57d47d9a85c37c6c3d5cd43075d5a9e6981eb0a1d5774e6",
+    "src/qwen3_tts_rocm/cli_check.py": "27ebce7de618ea21275d347615b5c557425d141da185bcd071e463b76a0ef62f",
+    "src/qwen3_tts_rocm/cli_demo.py": "13594d85e8e3a1807c14c150abb348d81e184f6196560eba44053501571daf88",
+    "src/qwen3_tts_rocm/compat.py": "ef27165b093e503351ff5173751ffcd7dddcc8d5d04454f652ce5bed67979c68",
+    "src/qwen3_tts_rocm/env.py": "cc86f184e43a00bbbc5d3cce9f4a1b9e095624d8b4a4d9eeda552803774e2739",
+    "src/qwen3_tts_rocm/gfx.py": "86f8f52aa6634360e06a673be0fe5061d7e894fb1ca2b47a28bb66ef77a0dfd1",
+    "src/qwen3_tts_rocm/loader.py": "790ed13b0fa408140ecfb2dd22da2d532ef87ba8bc8f648e576364a200536dfe",
+    "src/qwen3_tts_rocm/models.py": "da7df616550f198eaf3377ff9c21a7bb105e30b3c4fa5b9a06ab216aa7d4a40c",
+    "src/qwen3_tts_rocm/testing.py": "f2b49b3500d1ddc9eb3d37761da9d9d7db809bcc5ccb69f96afb0b9a1d7f722f",
+    "src/qwen3_tts_rocm/voice_workflow.py": "3ac35ee3faf472f424da69f134b11dd80e8b89d7ff9378d97dea9322a9e0feb7",
+    "src/qwen3_tts_rocm/__init__.py": "69643807d48716274695c39bd34fb1019fc2b8ccdf8e35602b7b65bcab08334c",
+    "research/QTT-GRAPH-1.2-APU/scripts/archive.py": "ffb1c3a37ea945ac829799149db965272d9800a6894ca841b544bfb6b27ebe24",
+    "research/QTT-GRAPH-1.2-APU/scripts/dispatch.py": "db0259e9f04400a108454df18e8503883ad4ccc443c71f685d97e4768cefacab",
+    "research/QTT-GRAPH-1.2-APU/scripts/environment.py": "f5ca38c41ac92dcc95ef8c328a8db0e8f8e6d1ceeca029d081b0de3155b25223",
+    "research/QTT-GRAPH-1.2-APU/scripts/formal.py": "3ab37ac26dc59ab8fe1daac1c39c40593a45ae82f85169c6ac96da56615798a4",
+    "research/QTT-GRAPH-1.2-APU/scripts/measure.py": "30ed0c1aacf3c8973daaab12401f95b20b390de04a8824657dd08f94c423ae19",
+    "research/QTT-GRAPH-1.2-APU/scripts/phases.py": "13ad6c43af4dca3eb1d92dea61436464c9db105c5906fc567cb779a810b63f4f",
+    "research/QTT-GRAPH-1.2-APU/scripts/rebuild.py": "f4b104133e74f4f3190b1f566e1672e79c8958b9d31d5daa6c379185304d869f",
+    "research/QTT-GRAPH-1.2-APU/scripts/run.py": "ce250b3db73468169fb3471d5d18e4ab0dfe3a7ab6b27813353f55c0cf54e9f1",
+    "research/QTT-GRAPH-1.2-APU/scripts/sequence.py": "20d2a90ea58e5326cbcd5f0a76d2231e2c50f3a4aaa3ba965b5e075a762e14bc",
+    "research/QTT-GRAPH-1.2-APU/scripts/verify.py": "e9c2fb5e16b34b7d7bc9bffee396779054fb30edb645714c1ce1ee6b0cfe33d7",
+    "research/QTT-GRAPH-1.2-APU/scripts/width.py": "6276e92bec353c124fb9e9b0e79e9fc8f282bd03a40c44b9eb7c40a4b39db909"
+  },
+  "weights": {
+    "model.safetensors": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+    "speech_tokenizer/model.safetensors": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+  },
+  "model": "base",
+  "generation": {
+    "do_sample": true,
+    "repetition_penalty": 1.05,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+    "subtalker_dosample": true,
+    "subtalker_temperature": 0.9,
+    "subtalker_top_p": 1.0,
+    "subtalker_top_k": 50,
+    "max_new_tokens": 8192
+  },
+  "records": [
+    {
+      "id": "baseB0-00-base_short-B0",
+      "utc": "2026-12-14T00:07:00.210847+00:00",
+      "scenario": "base_short",
+      "backend": "B0",
+      "role": "SMOKE",
+      "seed": 777,
+      "wall_s": 9.326654500007862,
+      "input_sha256": "4a1b8f86265264d732f75ad6faf36d4a6fd568c30113a3b0c5c0c5836b412a62",
+      "frames": 47,
+      "decoder_input": {
+        "shape": [
+          255,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "e18d74e460a618f2e5b29e39137aa4fa1904baee097e144bcff9cfc7b1ca2a99"
+      },
+      "tokens": {
+        "shape": [
+          47,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "dee26e9f28e6095ac4117da667b26025cbe09c752f2c9c52a8f2cb3d80a139d7"
+      },
+      "pcm": {
+        "shape": [
+          90240
+        ],
+        "dtype": "float32",
+        "sha256": "4e19bb4c76768e8a12f5d70abe59b5805c2135401ee07c4819f60626b37c0744"
+      },
+      "sr": 24000,
+      "audio_s": 3.76,
+      "ms_frame": 198.43945744697578,
+      "realtime": 0.4031456295498917,
+      "rtf": 2.4804932180871972,
+      "last": 747,
+      "natural": false,
+      "cap": 48,
+      "l0": 217,
+      "kv": 264,
+      "rng": "b0d426def92d4d61cae303ec776cf82e88fe1a5e0238019f4285e7a32d66c695",
+      "runtime": {},
+      "allocated_MiB": 4720.7802734375,
+      "reserved_MiB": 4860.0,
+      "process_pool_MiB": 0.0
+    },
+    {
+      "id": "baseB0-01-base_short-B0",
+      "utc": "2026-12-14T00:07:09.544320+00:00",
+      "scenario": "base_short",
+      "backend": "B0",
+      "role": "DEBUG",
+      "seed": 201,
+      "wall_s": 32.63215620000847,
+      "input_sha256": "4207ae7dbc20cf9ee3befa5fd90b7843ef32dafda8daeffb0194f36a0ec7c513",
+      "frames": 215,
+      "decoder_input": {
+        "shape": [
+          423,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "4c706bb2f436a93b9e7330a4192bb74da5a3fe40112972af0a31b409fe2987ef"
+      },
+      "tokens": {
+        "shape": [
+          215,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "f89100a936ac1cfe530c80883d60516148e27c09c50b0e14bc76f35bd1c8b12d"
+      },
+      "pcm": {
+        "shape": [
+          412800
+        ],
+        "dtype": "float32",
+        "sha256": "7610e0ecf41e9aaa778f94052d4ee43b9f29d2ea611e1d89ffda275ee9a594ff"
+      },
+      "sr": 24000,
+      "audio_s": 17.2,
+      "ms_frame": 151.7774706977138,
+      "realtime": 0.5270874500164208,
+      "rtf": 1.8972183837214225,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 432,
+      "rng": "9bc75c9c765837073e0f0114f5522f89d2b5fd6c4c5e21836b2c9a232cba217b",
+      "runtime": {},
+      "allocated_MiB": 4826.93310546875,
+      "reserved_MiB": 4988.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "e5d359f4271ad21822212a7854cf1bf2ad9a5ca866d01bea2e1b7e2a4b51bcf8"
+    },
+    {
+      "id": "baseB0-02-base_tech-B0",
+      "utc": "2026-12-14T00:07:42.194356+00:00",
+      "scenario": "base_tech",
+      "backend": "B0",
+      "role": "DEBUG",
+      "seed": 202,
+      "wall_s": 67.5893161999993,
+      "input_sha256": "3eb4cf7aa91848179d8dbfa35c7516f248d97db3777d04e3f7df48c00f80195a",
+      "frames": 533,
+      "decoder_input": {
+        "shape": [
+          741,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "1b00a018ee65d38067c6a9f528f526ca527d7d200e11b74a3faf40478b0394bd"
+      },
+      "tokens": {
+        "shape": [
+          533,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "1f6e5af2327a4cfba2e11e253efe7ad7793c77e75f0b97e3234b61f680147e10"
+      },
+      "pcm": {
+        "shape": [
+          1023360
+        ],
+        "dtype": "float32",
+        "sha256": "b2ba7dd8de65ea57c21e190e61da835fae08224e3e86f51da6209568d1308fa0"
+      },
+      "sr": 24000,
+      "audio_s": 42.64,
+      "ms_frame": 126.80922363977355,
+      "realtime": 0.6308689360582767,
+      "rtf": 1.5851152954971695,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 750,
+      "rng": "9429a346762df7ba5c01ed77cb9d3ae6e2c6896811f13668e10d897c3e62e743",
+      "runtime": {},
+      "allocated_MiB": 4887.96044921875,
+      "reserved_MiB": 5320.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "9798ecf48e9c0dd9966141b3380b378eefcce7cfea82482f0fdab50f054a2bbc"
+    }
+  ],
+  "load_s": 5.672585399996024,
+  "attn": "sdpa",
+  "reference": "b5919ddae1ff786e6067ed1158f1adcd9199f8f1baead1b4dca72cd68b90d294",
+  "reference_encode_s": 12.08393639998394,
+  "done": true
+}
