@@ -1,0 +1,282 @@
+{
+  "APU/talker_frame": {
+    "count": 1,
+    "self_us": 9683.25,
+    "inclusive_us": 77173.5
+  },
+  "aten::embedding": {
+    "count": 16,
+    "self_us": 50.5,
+    "inclusive_us": 200.25
+  },
+  "aten::reshape": {
+    "count": 355,
+    "self_us": 210.5,
+    "inclusive_us": 444.75
+  },
+  "aten::view": {
+    "count": 483,
+    "self_us": 335.25,
+    "inclusive_us": 335.25
+  },
+  "aten::index_select": {
+    "count": 16,
+    "self_us": 85.75,
+    "inclusive_us": 126.5
+  },
+  "aten::empty": {
+    "count": 101,
+    "self_us": 129.25,
+    "inclusive_us": 129.25
+  },
+  "aten::resize_": {
+    "count": 17,
+    "self_us": 33.5,
+    "inclusive_us": 33.5
+  },
+  "aten::cat": {
+    "count": 172,
+    "self_us": 1141.25,
+    "inclusive_us": 1141.25
+  },
+  "aten::copy_": {
+    "count": 594,
+    "self_us": 2122.0,
+    "inclusive_us": 2122.0
+  },
+  "APU/predictor_replay": {
+    "count": 1,
+    "self_us": 6036.5,
+    "inclusive_us": 6042.5
+  },
+  "aten::fill_": {
+    "count": 30,
+    "self_us": 97.5,
+    "inclusive_us": 97.5
+  },
+  "aten::slice": {
+    "count": 408,
+    "self_us": 493.0,
+    "inclusive_us": 615.75
+  },
+  "aten::as_strided": {
+    "count": 1208,
+    "self_us": 428.75,
+    "inclusive_us": 428.75
+  },
+  "aten::sum": {
+    "count": 1,
+    "self_us": 28.75,
+    "inclusive_us": 28.75
+  },
+  "aten::add": {
+    "count": 228,
+    "self_us": 1100.25,
+    "inclusive_us": 1100.25
+  },
+  "aten::select": {
+    "count": 171,
+    "self_us": 226.0,
+    "inclusive_us": 273.75
+  },
+  "aten::eq": {
+    "count": 1,
+    "self_us": 21.5,
+    "inclusive_us": 21.5
+  },
+  "aten::is_nonzero": {
+    "count": 2,
+    "self_us": 6.5,
+    "inclusive_us": 37916.0
+  },
+  "aten::item": {
+    "count": 2,
+    "self_us": 6.75,
+    "inclusive_us": 37909.5
+  },
+  "aten::_local_scalar_dense": {
+    "count": 2,
+    "self_us": 37902.75,
+    "inclusive_us": 37902.75
+  },
+  "aten::arange": {
+    "count": 2,
+    "self_us": 29.25,
+    "inclusive_us": 52.25
+  },
+  "aten::expand": {
+    "count": 173,
+    "self_us": 167.0,
+    "inclusive_us": 220.25
+  },
+  "aten::unsqueeze": {
+    "count": 117,
+    "self_us": 140.5,
+    "inclusive_us": 181.75
+  },
+  "aten::to": {
+    "count": 486,
+    "self_us": 214.25,
+    "inclusive_us": 2504.0
+  },
+  "aten::_to_copy": {
+    "count": 369,
+    "self_us": 552.75,
+    "inclusive_us": 2289.75
+  },
+  "aten::empty_strided": {
+    "count": 425,
+    "self_us": 561.5,
+    "inclusive_us": 561.5
+  },
+  "aten::all": {
+    "count": 29,
+    "self_us": 200.25,
+    "inclusive_us": 200.5
+  },
+  "aten::matmul": {
+    "count": 254,
+    "self_us": 863.75,
+    "inclusive_us": 8539.0
+  },
+  "aten::_reshape_alias": {
+    "count": 30,
+    "self_us": 43.0,
+    "inclusive_us": 43.0
+  },
+  "aten::bmm": {
+    "count": 57,
+    "self_us": 1938.0,
+    "inclusive_us": 1938.0
+  },
+  "aten::_unsafe_view": {
+    "count": 254,
+    "self_us": 117.25,
+    "inclusive_us": 117.25
+  },
+  "aten::transpose": {
+    "count": 338,
+    "self_us": 330.75,
+    "inclusive_us": 494.25
+  },
+  "aten::cos": {
+    "count": 1,
+    "self_us": 14.75,
+    "inclusive_us": 14.75
+  },
+  "aten::mul": {
+    "count": 424,
+    "self_us": 1893.75,
+    "inclusive_us": 1893.75
+  },
+  "aten::sin": {
+    "count": 1,
+    "self_us": 9.75,
+    "inclusive_us": 9.75
+  },
+  "aten::pow": {
+    "count": 113,
+    "self_us": 762.75,
+    "inclusive_us": 811.0
+  },
+  "aten::result_type": {
+    "count": 113,
+    "self_us": 20.0,
+    "inclusive_us": 20.0
+  },
+  "aten::mean": {
+    "count": 113,
+    "self_us": 668.0,
+    "inclusive_us": 668.0
+  },
+  "aten::rsqrt": {
+    "count": 113,
+    "self_us": 411.5,
+    "inclusive_us": 411.5
+  },
+  "aten::linear": {
+    "count": 197,
+    "self_us": 367.75,
+    "inclusive_us": 6747.0
+  },
+  "aten::t": {
+    "count": 197,
+    "self_us": 261.75,
+    "inclusive_us": 517.25
+  },
+  "aten::mm": {
+    "count": 197,
+    "self_us": 5093.5,
+    "inclusive_us": 5093.5
+  },
+  "aten::clone": {
+    "count": 112,
+    "self_us": 158.0,
+    "inclusive_us": 784.25
+  },
+  "aten::neg": {
+    "count": 56,
+    "self_us": 325.25,
+    "inclusive_us": 325.25
+  },
+  "aten::scaled_dot_product_attention": {
+    "count": 28,
+    "self_us": 84.75,
+    "inclusive_us": 6269.0
+  },
+  "aten::_scaled_dot_product_attention_math": {
+    "count": 28,
+    "self_us": 388.5,
+    "inclusive_us": 6184.25
+  },
+  "aten::repeat_interleave": {
+    "count": 56,
+    "self_us": 138.75,
+    "inclusive_us": 796.25
+  },
+  "aten::empty_like": {
+    "count": 56,
+    "self_us": 49.5,
+    "inclusive_us": 123.75
+  },
+  "aten::flatten": {
+    "count": 56,
+    "self_us": 45.0,
+    "inclusive_us": 92.5
+  },
+  "aten::_safe_softmax": {
+    "count": 28,
+    "self_us": 395.0,
+    "inclusive_us": 1319.0
+  },
+  "aten::softmax": {
+    "count": 28,
+    "self_us": 120.75,
+    "inclusive_us": 280.0
+  },
+  "aten::_softmax": {
+    "count": 28,
+    "self_us": 159.25,
+    "inclusive_us": 159.25
+  },
+  "aten::isneginf": {
+    "count": 28,
+    "self_us": 146.75,
+    "inclusive_us": 146.75
+  },
+  "aten::scalar_tensor": {
+    "count": 28,
+    "self_us": 50.75,
+    "inclusive_us": 183.75
+  },
+  "aten::where": {
+    "count": 28,
+    "self_us": 131.75,
+    "inclusive_us": 131.75
+  },
+  "aten::silu": {
+    "count": 28,
+    "self_us": 178.25,
+    "inclusive_us": 178.25
+  }
+}

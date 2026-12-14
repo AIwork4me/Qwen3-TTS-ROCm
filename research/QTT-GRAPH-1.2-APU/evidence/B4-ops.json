@@ -1,0 +1,50 @@
+[
+  {
+    "key": "torch.bfloat16-64-64-mask=False",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 24, in probe\n    x = func()\n        ^^^^^^\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n"
+  },
+  {
+    "key": "torch.bfloat16-2-2-mask=False",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 24, in probe\n    x = func()\n        ^^^^^^\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n"
+  },
+  {
+    "key": "torch.bfloat16-1-100-mask=False",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 24, in probe\n    x = func()\n        ^^^^^^\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n"
+  },
+  {
+    "key": "torch.bfloat16-1-512-mask=True",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_efficient_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-64-64-mask=False",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 24, in probe\n    x = func()\n        ^^^^^^\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n"
+  },
+  {
+    "key": "torch.float16-2-2-mask=False",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 24, in probe\n    x = func()\n        ^^^^^^\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n"
+  },
+  {
+    "key": "torch.float16-1-100-mask=False",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 24, in probe\n    x = func()\n        ^^^^^^\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n"
+  },
+  {
+    "key": "torch.float16-1-512-mask=True",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_efficient_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 268, 128]-[1, 8, 268, 128]-False",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py\", line 24, in probe\n    x = func()\n        ^^^^^^\nRuntimeError: Invalid backend\n"
+  }
+]

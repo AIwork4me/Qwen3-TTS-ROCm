@@ -1,0 +1,417 @@
+{
+  "APU/static_frame": {
+    "count": 1,
+    "self_us": 10510.5,
+    "inclusive_us": 125328.5
+  },
+  "aten::slice": {
+    "count": 724,
+    "self_us": 1359.75,
+    "inclusive_us": 1603.0
+  },
+  "aten::as_strided": {
+    "count": 3542,
+    "self_us": 1271.0,
+    "inclusive_us": 1271.0
+  },
+  "aten::view": {
+    "count": 1758,
+    "self_us": 1204.75,
+    "inclusive_us": 1204.75
+  },
+  "aten::sub": {
+    "count": 1,
+    "self_us": 18.5,
+    "inclusive_us": 18.5
+  },
+  "aten::embedding": {
+    "count": 30,
+    "self_us": 97.0,
+    "inclusive_us": 676.75
+  },
+  "aten::reshape": {
+    "count": 1371,
+    "self_us": 954.0,
+    "inclusive_us": 2376.5
+  },
+  "aten::index_select": {
+    "count": 30,
+    "self_us": 471.75,
+    "inclusive_us": 540.75
+  },
+  "aten::empty": {
+    "count": 407,
+    "self_us": 573.0,
+    "inclusive_us": 573.0
+  },
+  "aten::resize_": {
+    "count": 51,
+    "self_us": 78.0,
+    "inclusive_us": 78.0
+  },
+  "aten::cat": {
+    "count": 446,
+    "self_us": 3091.0,
+    "inclusive_us": 3091.0
+  },
+  "APU/static_predictor": {
+    "count": 1,
+    "self_us": 2305.75,
+    "inclusive_us": 86357.75
+  },
+  "aten::to": {
+    "count": 1955,
+    "self_us": 1213.0,
+    "inclusive_us": 11033.5
+  },
+  "aten::_to_copy": {
+    "count": 1444,
+    "self_us": 2815.25,
+    "inclusive_us": 9820.5
+  },
+  "aten::empty_strided": {
+    "count": 1515,
+    "self_us": 2032.75,
+    "inclusive_us": 2032.75
+  },
+  "aten::copy_": {
+    "count": 1854,
+    "self_us": 6940.75,
+    "inclusive_us": 6940.75
+  },
+  "aten::lift_fresh": {
+    "count": 10,
+    "self_us": 0.25,
+    "inclusive_us": 0.25
+  },
+  "aten::detach_": {
+    "count": 10,
+    "self_us": 5.0,
+    "inclusive_us": 8.25
+  },
+  "detach_": {
+    "count": 10,
+    "self_us": 3.25,
+    "inclusive_us": 3.25
+  },
+  "aten::ones": {
+    "count": 6,
+    "self_us": 15.25,
+    "inclusive_us": 55.0
+  },
+  "aten::fill_": {
+    "count": 119,
+    "self_us": 370.0,
+    "inclusive_us": 370.0
+  },
+  "APU/pred_step": {
+    "count": 15,
+    "self_us": 21589.5,
+    "inclusive_us": 80709.5
+  },
+  "aten::linear": {
+    "count": 752,
+    "self_us": 1360.0,
+    "inclusive_us": 27788.5
+  },
+  "aten::t": {
+    "count": 752,
+    "self_us": 961.75,
+    "inclusive_us": 1993.0
+  },
+  "aten::transpose": {
+    "count": 1283,
+    "self_us": 1582.25,
+    "inclusive_us": 2129.75
+  },
+  "aten::addmm": {
+    "count": 15,
+    "self_us": 798.75,
+    "inclusive_us": 798.75
+  },
+  "aten::unsqueeze": {
+    "count": 492,
+    "self_us": 821.25,
+    "inclusive_us": 986.0
+  },
+  "aten::expand": {
+    "count": 667,
+    "self_us": 1020.0,
+    "inclusive_us": 1221.75
+  },
+  "aten::matmul": {
+    "count": 959,
+    "self_us": 3670.0,
+    "inclusive_us": 34125.0
+  },
+  "aten::bmm": {
+    "count": 222,
+    "self_us": 7300.5,
+    "inclusive_us": 7300.5
+  },
+  "aten::_unsafe_view": {
+    "count": 1015,
+    "self_us": 468.75,
+    "inclusive_us": 468.75
+  },
+  "aten::cos": {
+    "count": 16,
+    "self_us": 102.0,
+    "inclusive_us": 102.0
+  },
+  "aten::mul": {
+    "count": 1609,
+    "self_us": 7031.25,
+    "inclusive_us": 7031.25
+  },
+  "aten::sin": {
+    "count": 16,
+    "self_us": 81.5,
+    "inclusive_us": 81.5
+  },
+  "aten::pow": {
+    "count": 428,
+    "self_us": 2416.75,
+    "inclusive_us": 2598.75
+  },
+  "aten::result_type": {
+    "count": 428,
+    "self_us": 78.0,
+    "inclusive_us": 78.0
+  },
+  "aten::mean": {
+    "count": 428,
+    "self_us": 2479.5,
+    "inclusive_us": 2479.5
+  },
+  "aten::add": {
+    "count": 842,
+    "self_us": 3691.25,
+    "inclusive_us": 3691.25
+  },
+  "aten::rsqrt": {
+    "count": 428,
+    "self_us": 1599.0,
+    "inclusive_us": 1599.0
+  },
+  "aten::mm": {
+    "count": 737,
+    "self_us": 20292.0,
+    "inclusive_us": 20292.0
+  },
+  "aten::neg": {
+    "count": 206,
+    "self_us": 1178.0,
+    "inclusive_us": 1178.0
+  },
+  "aten::scaled_dot_product_attention": {
+    "count": 103,
+    "self_us": 291.5,
+    "inclusive_us": 23635.25
+  },
+  "aten::_scaled_dot_product_attention_math": {
+    "count": 103,
+    "self_us": 1625.75,
+    "inclusive_us": 23343.75
+  },
+  "aten::tril": {
+    "count": 5,
+    "self_us": 39.5,
+    "inclusive_us": 39.5
+  },
+  "aten::scalar_tensor": {
+    "count": 113,
+    "self_us": 200.75,
+    "inclusive_us": 699.75
+  },
+  "aten::where": {
+    "count": 114,
+    "self_us": 544.0,
+    "inclusive_us": 632.0
+  },
+  "aten::repeat_interleave": {
+    "count": 150,
+    "self_us": 724.25,
+    "inclusive_us": 2780.25
+  },
+  "aten::clone": {
+    "count": 282,
+    "self_us": 660.5,
+    "inclusive_us": 2515.75
+  },
+  "aten::empty_like": {
+    "count": 241,
+    "self_us": 230.0,
+    "inclusive_us": 617.0
+  },
+  "aten::flatten": {
+    "count": 150,
+    "self_us": 126.25,
+    "inclusive_us": 244.0
+  },
+  "aten::_reshape_alias": {
+    "count": 109,
+    "self_us": 148.5,
+    "inclusive_us": 148.5
+  },
+  "aten::add_": {
+    "count": 33,
+    "self_us": 270.0,
+    "inclusive_us": 270.0
+  },
+  "aten::_safe_softmax": {
+    "count": 103,
+    "self_us": 761.25,
+    "inclusive_us": 3619.25
+  },
+  "aten::softmax": {
+    "count": 118,
+    "self_us": 113.25,
+    "inclusive_us": 709.25
+  },
+  "aten::_softmax": {
+    "count": 118,
+    "self_us": 596.0,
+    "inclusive_us": 596.0
+  },
+  "aten::isneginf": {
+    "count": 103,
+    "self_us": 482.25,
+    "inclusive_us": 482.25
+  },
+  "aten::all": {
+    "count": 103,
+    "self_us": 648.25,
+    "inclusive_us": 648.25
+  },
+  "aten::contiguous": {
+    "count": 5,
+    "self_us": 3.5,
+    "inclusive_us": 47.25
+  },
+  "aten::silu": {
+    "count": 103,
+    "self_us": 642.0,
+    "inclusive_us": 642.0
+  },
+  "aten::select": {
+    "count": 199,
+    "self_us": 462.75,
+    "inclusive_us": 522.5
+  },
+  "aten::div": {
+    "count": 30,
+    "self_us": 221.25,
+    "inclusive_us": 221.25
+  },
+  "aten::topk": {
+    "count": 15,
+    "self_us": 251.25,
+    "inclusive_us": 251.25
+  },
+  "aten::lt": {
+    "count": 30,
+    "self_us": 195.25,
+    "inclusive_us": 195.25
+  },
+  "aten::masked_fill": {
+    "count": 15,
+    "self_us": 43.0,
+    "inclusive_us": 290.0
+  },
+  "aten::masked_fill_": {
+    "count": 15,
+    "self_us": 89.5,
+    "inclusive_us": 89.5
+  },
+  "aten::multinomial": {
+    "count": 15,
+    "self_us": 463.25,
+    "inclusive_us": 1788.25
+  },
+  "aten::aminmax": {
+    "count": 15,
+    "self_us": 181.25,
+    "inclusive_us": 191.0
+  },
+  "aten::ge": {
+    "count": 15,
+    "self_us": 118.75,
+    "inclusive_us": 118.75
+  },
+  "aten::bitwise_and": {
+    "count": 15,
+    "self_us": 84.0,
+    "inclusive_us": 84.0
+  },
+  "aten::_assert_async": {
+    "count": 30,
+    "self_us": 78.25,
+    "inclusive_us": 78.25
+  },
+  "aten::sum": {
+    "count": 16,
+    "self_us": 135.25,
+    "inclusive_us": 138.75
+  },
+  "aten::eq": {
+    "count": 15,
+    "self_us": 99.0,
+    "inclusive_us": 99.0
+  },
+  "aten::any": {
+    "count": 15,
+    "self_us": 65.5,
+    "inclusive_us": 122.5
+  },
+  "aten::view_as": {
+    "count": 15,
+    "self_us": 11.75,
+    "inclusive_us": 22.25
+  },
+  "aten::bitwise_not": {
+    "count": 15,
+    "self_us": 74.0,
+    "inclusive_us": 74.0
+  },
+  "aten::exponential_": {
+    "count": 15,
+    "self_us": 117.5,
+    "inclusive_us": 117.5
+  },
+  "aten::argmax": {
+    "count": 15,
+    "self_us": 92.0,
+    "inclusive_us": 92.0
+  },
+  "aten::squeeze": {
+    "count": 15,
+    "self_us": 42.5,
+    "inclusive_us": 49.0
+  },
+  "aten::minimum": {
+    "count": 1,
+    "self_us": 13.0,
+    "inclusive_us": 13.0
+  },
+  "aten::index": {
+    "count": 1,
+    "self_us": 23.0,
+    "inclusive_us": 24.25
+  },
+  "aten::le": {
+    "count": 1,
+    "self_us": 9.25,
+    "inclusive_us": 9.25
+  },
+  "aten::index_copy_": {
+    "count": 58,
+    "self_us": 455.25,
+    "inclusive_us": 489.0
+  },
+  "aten::alias": {
+    "count": 28,
+    "self_us": 42.0,
+    "inclusive_us": 42.0
+  }
+}

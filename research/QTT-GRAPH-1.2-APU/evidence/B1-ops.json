@@ -1,0 +1,326 @@
+[
+  {
+    "key": "torch.bfloat16-64-64-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.bfloat16-2-2-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.bfloat16-1-100-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.bfloat16-1-512-mask=True",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-64-64-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-2-2-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-1-100-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-1-512-mask=True",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 268, 128]-[1, 8, 268, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 2, 128]-[1, 8, 2, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 3, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 4, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 5, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 6, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 7, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 8, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 9, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 10, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 11, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 12, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 13, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 14, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 15, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 16, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 269, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 270, 128]-False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "codec-torch.bfloat16-[1, 16, 2, 64]-[1, 16, 2, 64]-True",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_safe_softmax",
+      "aten::softmax",
+      "aten::_softmax"
+    ],
+    "finite": true,
+    "replay_equal": true
+  }
+]

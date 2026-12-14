@@ -64,13 +64,17 @@ VoiceDesign 两个主场景几何平均 **2.95× 加速**；四场景正式实�
 
 [正式报告](research/QTT-GRAPH-1.1-S/FINAL_REPORT.md) · [统计报告](research/QTT-GRAPH-1.1-S/FORMAL_HEAD_TO_HEAD_REPORT.md) · [复现指南](research/QTT-GRAPH-1.1-S/REPRODUCE.md)。
 
-Windows 11、gfx1100、24 GB、torch 2.12.0+rocm7.14.1、qwen-tts 0.1.1、BF16、batch 1。对照为可运行的官方 SDPA MATH 路径（该环境默认融合 SDPA 失败）。5 个独立进程、3 个种子、4 个场景；Base 技术稿 15 条中 10 条 warm 配对。表中耗时为 warm 配对中位数，加速为配对比值中位数，不是两列中位数之比。
+Windows 11、gfx1100、24 GB、torch 2.12.0+rocm7.14.1、qwen-tts 0.1.1、BF16、batch 1。对照为可运行的官方 SDPA MATH 路径（该环境默认融合 SDPA 失败）。每模型 5 个独立进程（合计10个）、每场景 3 个种子、4 个场景；Base 技术稿 15 条中 10 条 warm 配对。表中耗时为 warm 配对中位数，加速为配对比值中位数，不是两列中位数之比。
 
 F4 在已测超长文本上不逐位一致；独立长文 F2 测试 2,470 帧一致，304.80 → 148.91 秒（2.047×，单对）。容量保护不等于任意输入的数学证明。
 
 ### Windows + Radeon 8060S
 
-[PR #8](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/8) 报告 F2 VoiceDesign 几何平均 **1.8379×**、四场景 60/60 逐位一致。基线为独立测量的 SDPA MATH，不代表相对默认融合 SDPA 的加速。该研究仍在评审，普通 auto 保留官方后端。
+[已合并的 PR #8](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/8) 报告 F2 VoiceDesign 几何平均 **1.8379×**、限定分桶 F4 **1.4536×**，两轮各 60/60 逐位一致。两轮采用各自独立的官方 SDPA MATH 基线，不代表相对默认融合 SDPA 的加速，也不能直接按倍率比较 F2 与 F4 的绝对速度。普通 auto 保留官方后端。[科研终审与复现](research/QTT-GRAPH-1.2-APU/FINAL_REPORT_CN.md)。
+
+### Windows + Radeon 860M
+
+[既有 F2 代表性实验](https://github.com/AIwork4me/Qwen3-TTS-ROCm/blob/6c3820fade7e43294b5af5625469a36f2a86eec3/research/QTT-GRAPH-1.1/evidence/gfx1152-f2/README.md)显示 VoiceDesign 9.64→8.27 s、Base ICL 8.54→7.54 s、F01 A 65.88→56.14 s；每个场景为单对比较，记录的 codec、原生 PCM 和最终 GPU RNG 哈希一致。仅证明方法迁移的实例，不代表完整统计或生产资格。含专用 kernel 与 MIOpen immediate 的 F4 v2 另有失配，不作为纯 HIP Graph 无损结论。
 
 HIP Graph 减少重复主机调度，不等于自动融合 GPU kernel。真实 GPU 硬件归因及跨会话参考复现仍在研究，见 [PR #9](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/9)。
 
@@ -81,7 +85,8 @@ HIP Graph 减少重复主机调度，不等于自动融合 GPU kernel。真实 G
 | Linux Radeon Pro W7900D / gfx1100 | [v0.3 实测](evidence/gfx1100-v0.3/) |
 | Linux Radeon 8060S / gfx1151 | [历史实测](evidence/README.md) |
 | Windows RX 7900 XTX | [已合入科研证据](research/QTT-GRAPH-1.1-S/FINAL_REPORT.md) |
-| Windows Radeon 8060S | [研究评审中](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/8) |
+| Windows Radeon 8060S | [已合并科研证据](research/QTT-GRAPH-1.2-APU/FINAL_REPORT_CN.md) |
+| Windows Radeon 860M | [代表性 F2 证据](https://github.com/AIwork4me/Qwen3-TTS-ROCm/blob/6c3820fade7e43294b5af5625469a36f2a86eec3/research/QTT-GRAPH-1.1/evidence/gfx1152-f2/README.md)；无生产资格 |
 | 其他设备 / WSL | 欢迎提交验证，不继承 Graph 资格 |
 
 [完整使用指南](README_VALIDATION_CN.md) · [故障排查](docs/troubleshooting.md) · [Docker](docker/README.md) · [微调](docs/finetuning-rocm.md) · [性能基准](docs/benchmarks-v2.md) · [vLLM-Omni](docs/vllm-omni-gfx1151-serving.md) · [证据索引](evidence/README.md)。

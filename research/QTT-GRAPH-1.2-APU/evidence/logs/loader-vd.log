@@ -1,0 +1,13 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+MIOpen: Warning [LgbmPcfgMetadata] lgbm_pcfg: cannot open "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\lgbm_pcfg.bin"; picker will abstain
+MIOpen: Warning [LgbmMetadata] LGBM metadata load failed (DESKTOP-IF0424E:C:/home/runner/_work/rockrel/rockrel/rocm-libraries/projects/miopen/src/include\miopen/conv/heuristics/ai_heuristics.hpp:123: Unable to load file: C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\_rocm_sdk_libraries\bin\lgbm_model_meta.json); picker will abstain
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 72941568, provided ptr: 000003F331AE0000 size: 29125632
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 72941568, provided ptr: 000003F331AE0000 size: 29180928
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 182353920, provided ptr: 000003F3372D0000 size: 54179328
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 182353920, provided ptr: 000003F3372D0000 size: 54206976
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 364707840, provided ptr: 000003F3455B0000 size: 104725248
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 364707840, provided ptr: 000003F3455B0000 size: 104739072
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 547061760, provided ptr: 000003F358160000 size: 156435968
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 547061760, provided ptr: 000003F358160000 size: 156442880
+PASS voice-design {'sr': 24000, 'decoder_input': {'shape': [212, 16], 'dtype': 'int64', 'sha256': '55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde'}, 'pcm': {'shape': [407040], 'dtype': 'float32', 'sha256': 'c7344948637bcd0354bff69f5a655ac999d7a9f99ee8bd2b079cfe73bb6f8f11'}} {'requests': 212, 'fallbacks': [], 'replays': 212, 'grows': 0, 'lean_frames': 0, 'graph_frames': 212, 'eager_frames': 0, 'capture_ms': {'predictor_graph_ms': 416.9}, 'hybrid_decisions': [], 'step_attention': {}, 'frames_by_attention': {'official': 0, 'gqa': 0}}

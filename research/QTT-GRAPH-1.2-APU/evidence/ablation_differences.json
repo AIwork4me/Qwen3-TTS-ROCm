@@ -1,0 +1,538 @@
+[
+  {
+    "id": "baseablation-04-base_short-F0",
+    "reference": "baseablation-01-base_short-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 3328,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    },
+    "pcm": {
+      "common_elements": 399360,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "id": "baseablation-05-base_tech-F0",
+    "reference": "baseablation-02-base_tech-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 8064,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    },
+    "pcm": {
+      "common_elements": 967680,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "id": "baseablation-07-base_short-F1",
+    "reference": "baseablation-01-base_short-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 3328,
+      "unequal": 3241,
+      "unpaired": 0,
+      "first": [
+        2,
+        1
+      ],
+      "max_abs": 2017.0
+    },
+    "pcm": {
+      "common_elements": 399360,
+      "unequal": 395331,
+      "unpaired": 0,
+      "first": [
+        3840
+      ],
+      "max_abs": 0.80859375
+    }
+  },
+  {
+    "id": "baseablation-08-base_tech-F1",
+    "reference": "baseablation-02-base_tech-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 8000,
+      "unequal": 7653,
+      "unpaired": 64,
+      "first": [
+        1,
+        7
+      ],
+      "max_abs": 2013.0
+    },
+    "pcm": {
+      "common_elements": 960000,
+      "unequal": 957422,
+      "unpaired": 7680,
+      "first": [
+        1920
+      ],
+      "max_abs": 1.04296875
+    }
+  },
+  {
+    "id": "baseablation-10-base_short-F2",
+    "reference": "baseablation-01-base_short-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 3328,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    },
+    "pcm": {
+      "common_elements": 399360,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "id": "baseablation-11-base_tech-F2",
+    "reference": "baseablation-02-base_tech-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 8064,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    },
+    "pcm": {
+      "common_elements": 967680,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "id": "baseablation-13-base_short-F3",
+    "reference": "baseablation-01-base_short-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 3328,
+      "unequal": 3241,
+      "unpaired": 0,
+      "first": [
+        2,
+        1
+      ],
+      "max_abs": 2017.0
+    },
+    "pcm": {
+      "common_elements": 399360,
+      "unequal": 395331,
+      "unpaired": 0,
+      "first": [
+        3840
+      ],
+      "max_abs": 0.80859375
+    }
+  },
+  {
+    "id": "baseablation-14-base_tech-F3",
+    "reference": "baseablation-02-base_tech-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 8000,
+      "unequal": 7653,
+      "unpaired": 64,
+      "first": [
+        1,
+        7
+      ],
+      "max_abs": 2013.0
+    },
+    "pcm": {
+      "common_elements": 960000,
+      "unequal": 957422,
+      "unpaired": 7680,
+      "first": [
+        1920
+      ],
+      "max_abs": 1.04296875
+    }
+  },
+  {
+    "id": "baseablation-16-base_short-F4",
+    "reference": "baseablation-01-base_short-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 3328,
+      "unequal": 3241,
+      "unpaired": 0,
+      "first": [
+        2,
+        1
+      ],
+      "max_abs": 2017.0
+    },
+    "pcm": {
+      "common_elements": 399360,
+      "unequal": 395331,
+      "unpaired": 0,
+      "first": [
+        3840
+      ],
+      "max_abs": 0.80859375
+    }
+  },
+  {
+    "id": "baseablation-17-base_tech-F4",
+    "reference": "baseablation-02-base_tech-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 8000,
+      "unequal": 7653,
+      "unpaired": 64,
+      "first": [
+        1,
+        7
+      ],
+      "max_abs": 2013.0
+    },
+    "pcm": {
+      "common_elements": 960000,
+      "unequal": 957422,
+      "unpaired": 7680,
+      "first": [
+        1920
+      ],
+      "max_abs": 1.04296875
+    }
+  },
+  {
+    "id": "baseablation-19-base_short-F5",
+    "reference": "baseablation-01-base_short-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 3328,
+      "unequal": 3241,
+      "unpaired": 0,
+      "first": [
+        2,
+        1
+      ],
+      "max_abs": 2017.0
+    },
+    "pcm": {
+      "common_elements": 399360,
+      "unequal": 395331,
+      "unpaired": 0,
+      "first": [
+        3840
+      ],
+      "max_abs": 0.80859375
+    }
+  },
+  {
+    "id": "baseablation-20-base_tech-F5",
+    "reference": "baseablation-02-base_tech-B1",
+    "kv_at_first_frame": 218,
+    "tokens": {
+      "common_elements": 8000,
+      "unequal": 7653,
+      "unpaired": 64,
+      "first": [
+        1,
+        7
+      ],
+      "max_abs": 2013.0
+    },
+    "pcm": {
+      "common_elements": 960000,
+      "unequal": 957422,
+      "unpaired": 7680,
+      "first": [
+        1920
+      ],
+      "max_abs": 1.04296875
+    }
+  },
+  {
+    "id": "vdablation-04-vd_short-F0",
+    "reference": "vdablation-01-vd_short-B1",
+    "kv_at_first_frame": 269,
+    "tokens": {
+      "common_elements": 3392,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    },
+    "pcm": {
+      "common_elements": 407040,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "id": "vdablation-05-vd_tech-F0",
+    "reference": "vdablation-02-vd_tech-B1",
+    "kv_at_first_frame": 267,
+    "tokens": {
+      "common_elements": 3488,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    },
+    "pcm": {
+      "common_elements": 418560,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "id": "vdablation-07-vd_short-F1",
+    "reference": "vdablation-01-vd_short-B1",
+    "kv_at_first_frame": 269,
+    "tokens": {
+      "common_elements": 3392,
+      "unequal": 3199,
+      "unpaired": 80,
+      "first": [
+        1,
+        3
+      ],
+      "max_abs": 2039.0
+    },
+    "pcm": {
+      "common_elements": 407040,
+      "unequal": 404786,
+      "unpaired": 9600,
+      "first": [
+        1920
+      ],
+      "max_abs": 1.015625
+    }
+  },
+  {
+    "id": "vdablation-08-vd_tech-F1",
+    "reference": "vdablation-02-vd_tech-B1",
+    "kv_at_first_frame": 267,
+    "tokens": {
+      "common_elements": 3488,
+      "unequal": 3213,
+      "unpaired": 176,
+      "first": [
+        4,
+        14
+      ],
+      "max_abs": 2025.0
+    },
+    "pcm": {
+      "common_elements": 418560,
+      "unequal": 415487,
+      "unpaired": 21120,
+      "first": [
+        120
+      ],
+      "max_abs": 0.751953125
+    }
+  },
+  {
+    "id": "vdablation-10-vd_short-F2",
+    "reference": "vdablation-01-vd_short-B1",
+    "kv_at_first_frame": 269,
+    "tokens": {
+      "common_elements": 3392,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    },
+    "pcm": {
+      "common_elements": 407040,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "id": "vdablation-11-vd_tech-F2",
+    "reference": "vdablation-02-vd_tech-B1",
+    "kv_at_first_frame": 267,
+    "tokens": {
+      "common_elements": 3488,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    },
+    "pcm": {
+      "common_elements": 418560,
+      "unequal": 0,
+      "unpaired": 0,
+      "first": null,
+      "max_abs": 0.0
+    }
+  },
+  {
+    "id": "vdablation-13-vd_short-F3",
+    "reference": "vdablation-01-vd_short-B1",
+    "kv_at_first_frame": 269,
+    "tokens": {
+      "common_elements": 3392,
+      "unequal": 3199,
+      "unpaired": 80,
+      "first": [
+        1,
+        3
+      ],
+      "max_abs": 2039.0
+    },
+    "pcm": {
+      "common_elements": 407040,
+      "unequal": 404786,
+      "unpaired": 9600,
+      "first": [
+        1920
+      ],
+      "max_abs": 1.015625
+    }
+  },
+  {
+    "id": "vdablation-14-vd_tech-F3",
+    "reference": "vdablation-02-vd_tech-B1",
+    "kv_at_first_frame": 267,
+    "tokens": {
+      "common_elements": 3488,
+      "unequal": 3213,
+      "unpaired": 176,
+      "first": [
+        4,
+        14
+      ],
+      "max_abs": 2025.0
+    },
+    "pcm": {
+      "common_elements": 418560,
+      "unequal": 415487,
+      "unpaired": 21120,
+      "first": [
+        120
+      ],
+      "max_abs": 0.751953125
+    }
+  },
+  {
+    "id": "vdablation-16-vd_short-F4",
+    "reference": "vdablation-01-vd_short-B1",
+    "kv_at_first_frame": 269,
+    "tokens": {
+      "common_elements": 3392,
+      "unequal": 3199,
+      "unpaired": 80,
+      "first": [
+        1,
+        3
+      ],
+      "max_abs": 2039.0
+    },
+    "pcm": {
+      "common_elements": 407040,
+      "unequal": 404786,
+      "unpaired": 9600,
+      "first": [
+        1920
+      ],
+      "max_abs": 1.015625
+    }
+  },
+  {
+    "id": "vdablation-17-vd_tech-F4",
+    "reference": "vdablation-02-vd_tech-B1",
+    "kv_at_first_frame": 267,
+    "tokens": {
+      "common_elements": 3488,
+      "unequal": 3213,
+      "unpaired": 176,
+      "first": [
+        4,
+        14
+      ],
+      "max_abs": 2025.0
+    },
+    "pcm": {
+      "common_elements": 418560,
+      "unequal": 415487,
+      "unpaired": 21120,
+      "first": [
+        120
+      ],
+      "max_abs": 0.751953125
+    }
+  },
+  {
+    "id": "vdablation-19-vd_short-F5",
+    "reference": "vdablation-01-vd_short-B1",
+    "kv_at_first_frame": 269,
+    "tokens": {
+      "common_elements": 3392,
+      "unequal": 3199,
+      "unpaired": 80,
+      "first": [
+        1,
+        3
+      ],
+      "max_abs": 2039.0
+    },
+    "pcm": {
+      "common_elements": 407040,
+      "unequal": 404786,
+      "unpaired": 9600,
+      "first": [
+        1920
+      ],
+      "max_abs": 1.015625
+    }
+  },
+  {
+    "id": "vdablation-20-vd_tech-F5",
+    "reference": "vdablation-02-vd_tech-B1",
+    "kv_at_first_frame": 267,
+    "tokens": {
+      "common_elements": 3488,
+      "unequal": 3213,
+      "unpaired": 176,
+      "first": [
+        4,
+        14
+      ],
+      "max_abs": 2025.0
+    },
+    "pcm": {
+      "common_elements": 418560,
+      "unequal": 415487,
+      "unpaired": 21120,
+      "first": [
+        120
+      ],
+      "max_abs": 0.751953125
+    }
+  }
+]

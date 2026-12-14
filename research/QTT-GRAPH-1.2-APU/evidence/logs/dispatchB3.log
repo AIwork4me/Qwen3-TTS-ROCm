@@ -1,0 +1,130 @@
+{'key': 'torch.bfloat16-64-64-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.bfloat16-2-2-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.bfloat16-1-100-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 54, in <lambda>
+    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'torch.bfloat16-1-512-mask=True', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n'}
+{'key': 'torch.float16-64-64-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.float16-2-2-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.float16-1-100-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 54, in <lambda>
+    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'torch.float16-1-512-mask=True', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n'}
+dispatchB3 load 5.439700300019467
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 79, in <module>
+    a.one("vd_short", b, "SMOKE", seed=101, limit=3)
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 170, in one
+    wavs, sr = fn(**kw)
+               ^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\inference\qwen3_tts_model.py", line 727, in generate_voice_design
+    wavs, fs = self.model.speech_tokenizer.decode([{"audio_codes": c} for c in talker_codes_list])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 147, in observe
+    return decode(items, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 65, in codec
+    return orig(*args, **kw)
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\inference\qwen3_tts_tokenizer.py", line 358, in decode
+    dec = self.model.decode(audio_codes_padded, return_dict=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 1015, in decode
+    audio_values = self.decoder.chunked_decode(audio_codes.transpose(1, 2)).squeeze(1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 893, in chunked_decode
+    wav_chunk = self(codes_chunk)
+                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 876, in forward
+    hidden = self.pre_transformer(inputs_embeds=hidden).last_hidden_state
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\utils\generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 559, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 455, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\utils\deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\tokenizer_12hz\modeling_qwen3_tts_tokenizer_v2.py", line 340, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\integrations\sdpa_attention.py", line 96, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 73, in track
+    return sdpa(q, k, v, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'model-torch.bfloat16-[1, 16, 268, 128]-[1, 8, 268, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 2, 128]-[1, 8, 2, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 3, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 4, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 5, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 6, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 7, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 8, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 9, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 10, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 11, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 12, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 13, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 14, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 15, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 16, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 269, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'model-torch.bfloat16-[1, 16, 1, 128]-[1, 8, 270, 128]-False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+RuntimeError: Invalid backend
+{'key': 'codec-torch.bfloat16-[1, 16, 2, 64]-[1, 16, 2, 64]-True', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\nRuntimeError: Invalid backend\n'}

@@ -1,0 +1,3851 @@
+{
+  "main": "a735a3b694c43640d3587aa1ac55ee4674da2cce",
+  "head_reviewed": "f67b844914ed731b867a3084403ebbbac6b91dff",
+  "runs": [
+    49185928341,
+    49233095593
+  ],
+  "ruff": "0.17.7",
+  "added": 0,
+  "removed": 0,
+  "matched": 422,
+  "moved": 10,
+  "rule_counts": {
+    "I001": 33,
+    "RUF022": 3,
+    "F401": 18,
+    "S110": 4,
+    "SIM102": 2,
+    "UP045": 11,
+    "UP037": 1,
+    "RUF023": 2,
+    "UP034": 1,
+    "RUF100": 131,
+    "UP035": 1,
+    "EXE001": 31,
+    "SIM115": 73,
+    "C408": 5,
+    "FURB167": 2,
+    "F841": 9,
+    "F821": 3,
+    "B023": 37,
+    "PLW1510": 10,
+    "UP031": 1,
+    "F541": 2,
+    "RUF046": 3,
+    "BLE001": 8,
+    "PLW0127": 1,
+    "ISC004": 5,
+    "RUF059": 24,
+    "PERF102": 1
+  },
+  "columns": [
+    "file",
+    "code",
+    "notice",
+    "main_line",
+    "column",
+    "line_sha256",
+    "pr_line"
+  ],
+  "rows": [
+    [
+      "research/QTT-GRAPH-1.0/qtt/__init__.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      2,
+      1,
+      "de2abade832c8e350a1bdc98cfcdb1e202ac4749c5fc51a4a970d41736b6df5c",
+      2
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/__init__.py",
+      "RUF022",
+      "[*] `__all__` is not sorted",
+      20,
+      11,
+      "507b85f8a53572495a60da178d81ae32e3e79811b9c542b93aa9b4f9cad6c9ce",
+      20
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "F401",
+      "[*] `transformers.generation.stopping_criteria.StoppingCriteriaList` imported but unused",
+      44,
+      55,
+      "03db00499e8437bd548eb0ad5c75436eff6ca474a0dee895358c2d719f4e7704",
+      44
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      31,
+      1,
+      "a6284e6d3d43bdfbf0da732945adb2b4f31147c92bea47aee100d7f556c22d00",
+      31
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "RUF022",
+      "[*] `__all__` is not sorted",
+      49,
+      11,
+      "507b85f8a53572495a60da178d81ae32e3e79811b9c542b93aa9b4f9cad6c9ce",
+      49
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "RUF023",
+      "[*] `_Prepared.__slots__` is not sorted",
+      471,
+      17,
+      "f0accbc04816e0e05466da420b6819fc8ff0de50ebab159591ec639f9889b8b5",
+      471
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "RUF023",
+      "[*] `_StepOut.__slots__` is not sorted",
+      463,
+      17,
+      "a905e0eabe355671ebb86e889baba7196e4f3e4485398293c3405f9f5403fe66",
+      463
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "S110",
+      "`try`-`except`-`pass` detected, consider logging the exception",
+      85,
+      9,
+      "4fa14b16e65eb539053cfd003038bfb4adbe50645601e5fb256c974bf847ee36",
+      85
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "SIM102",
+      "Use a single `if` statement instead of nested `if` statements",
+      180,
+      9,
+      "9f4b69821423b68dc0a0c9eec0dfbb1d2d62d55f28d169ebd80646f4112bc903",
+      180
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP034",
+      "[*] Avoid extraneous parentheses",
+      756,
+      27,
+      "e691e41e97f0f0f7da8df14a38554ef4c699419c4732352b8854720f920387df",
+      756
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP037",
+      "[*] Remove quotes from type annotation",
+      444,
+      38,
+      "c9dbf7a281973750f9d9a97487defa7b00917404fd2c2326d4a868523b122bab",
+      444
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      295,
+      53,
+      "084f1eacfdda897386f25ea5ecad1918b77085e2148025068afe704c7905a69a",
+      295
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      327,
+      22,
+      "e72d35f8f507f826aa15ade324d1980063674afb68d1031ec15ad6f91fb55039",
+      327
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      329,
+      26,
+      "b531de3b5028219958db28f5d103188e0eb6591e3e31e362ee436e3c8ded47bc",
+      329
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      331,
+      23,
+      "e34a6253f25df2c6a1f34b7da3fdd70e165a617021f6d51d5c2dc39b7c5ff033",
+      331
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      420,
+      19,
+      "9d1e4912e681b083e8c59cde11d6da617a84334d7c5080768a70c25f7259bd69",
+      420
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      501,
+      31,
+      "b52f47788ef21784a9be0c7237d649540defe78cdb327f72819b7450a589c94b",
+      501
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      502,
+      67,
+      "362ee14c2748d174d566f15b64a482e9ba31ce256953daf6a231d239c4295a5e",
+      502
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/core.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      792,
+      39,
+      "70f686812ede6c15a87320ea2b9193d9987e2405e0fcaaa21010c8268d737c96",
+      792
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/select.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      49,
+      5,
+      "3cf5f45849a29d1c02874a7360ce70ba3bbecd3faa9112cbc28b23d8b7ee09aa",
+      50
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/select.py",
+      "RUF022",
+      "[*] `__all__` is not sorted",
+      127,
+      11,
+      "30b04987272870c9cc0dca800e0a65af55295c370ba5b7206aa4df88af990ca9",
+      128
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/select.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (unused: `F401`)",
+      29,
+      78,
+      "a19915a46943d09d4f8e535e0d323640b4f6706213d0bf35c946e7004c6071cf",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/select.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      61,
+      24,
+      "a202d1a1fe26a0568b97a54ab1dc5e7b56e5824f09de5fab976f7fa289aa8769",
+      62
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/select.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      69,
+      47,
+      "a82bad9ea56368a87b8cbfbf7a34f2866b7cdb837eb8146550f1b5796b8b568c",
+      70
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/trace.py",
+      "UP035",
+      "[*] Import from `collections.abc` instead: `Sequence`",
+      12,
+      1,
+      "fcea7df988104015380b7b76d129154746bf5848c4e77cad281bce690c0859cf",
+      12
+    ],
+    [
+      "research/QTT-GRAPH-1.0/qtt/trace.py",
+      "UP045",
+      "[*] Use `X | None` for type annotations",
+      22,
+      47,
+      "8e31f75a41085ea6558546e1a5ca98c41b390527262d49f0dfdf8d1c55bd353a",
+      22
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_b0.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_b0.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      43,
+      1,
+      "6f11581db2b4487aaaf6eb8704a9acbe89cddd1ccde4652211c1a838bc70efde",
+      43
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_b0.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      68,
+      20,
+      "e48125a1403c52b0b9080aa072250e756f15410c0290e1a993bf065edc751189",
+      68
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_b0.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      256,
+      13,
+      "95ce9bb05eccdbaa490610aac6200a93b8f0f8c5ebc409d9456991d499831b10",
+      256
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_b0.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      261,
+      23,
+      "a35bf3485d95aec443807d0f448f0c55a0b480ea6b8d49a9d2cf1bbbdbe28928",
+      261
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_b0.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      294,
+      83,
+      "5285bbbd790e9bc48d85e0164308b2d5fcaa78fa676754818b07e6f9f6c1ad27",
+      294
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "C408",
+      "Unnecessary `dict()` call (rewrite as a literal)",
+      31,
+      7,
+      "5d3f299c69e1d5f1f4b3b4d71470b373581533f08059f45276f4c2ba638ce5f5",
+      31
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "F401",
+      "[*] `qtt.BUCKETS` imported but unused",
+      28,
+      17,
+      "0933d84114cd32d169f0f4daa7bbf65b374d843be1afe58f5aba1041678e7c33",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "F401",
+      "[*] `qtt.GraphRuntime` imported but unused",
+      28,
+      26,
+      "0933d84114cd32d169f0f4daa7bbf65b374d843be1afe58f5aba1041678e7c33",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "FURB167",
+      "[*] Use of regular expression alias `re.I`",
+      43,
+      70,
+      "047969403b9b4d227cd14c8617d1dd28af6cf310610f31fba3b5821f20cb023f",
+      43
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "FURB167",
+      "[*] Use of regular expression alias `re.I`",
+      44,
+      70,
+      "810e8e8eedfc8279a26303bbc2aec91e55119b150821901a47bbdc62556dc9ce",
+      44
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      25,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      27,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      28,
+      102,
+      "0933d84114cd32d169f0f4daa7bbf65b374d843be1afe58f5aba1041678e7c33",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_graphs.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      40,
+      15,
+      "6326dec0e6590014f4f9207a083f01eaac446a7a9bb8910289a0a6e7b034ddd1",
+      40
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      45,
+      1,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      45
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      45,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      45
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      46,
+      25,
+      "074757a9402ab14f129b4c87b7268f0b06842cbab4bf18fb5919c37ee0844de2",
+      46
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      47,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      47
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      49,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      49
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      50,
+      24,
+      "adc70c7869309827864d982c1edf10087b473a38856d8a3db6300940cbee9c11",
+      50
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      51,
+      69,
+      "f3596417edc74f64bb19425dfdbb6f99e47588e0d2da71f060e488e687036afd",
+      51
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      210,
+      9,
+      "fbd6fd9fb3f3717d30d37d3f945ed47f4cc31d92641f2bc287caad806472121b",
+      210
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      216,
+      19,
+      "c3069705a55c5e0ab3a07ff277cab005b6faca41b4d66f9f2e818c3278bd836d",
+      216
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      224,
+      79,
+      "0745f97e705426ab70f759915cecae8470dcf97beca3383783197beeca40a4e4",
+      224
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "C408",
+      "Unnecessary `dict()` call (rewrite as a literal)",
+      182,
+      11,
+      "becd366660a2bb4dc57cfa24993f7ae04a4b082349176a3e00bdfcdcee4bccd5",
+      182
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "F401",
+      "[*] `qtt.BUCKETS` imported but unused",
+      28,
+      17,
+      "68c9748b012fce4294f9667906db1bc27edb211ac2bdf5e4f5216b001ff4271e",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      24,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      24
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      87,
+      5,
+      "14f1e189f18cb590e02a1433837bf9ff11d863caff50e7927e61c49d9bd59b7b",
+      87
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      24,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      24
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      34,
+      "3da4aad35e94909f8089557628de0ad2dcab134b8094f062a670b0d587332101",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      27,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      28,
+      71,
+      "68c9748b012fce4294f9667906db1bc27edb211ac2bdf5e4f5216b001ff4271e",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      29,
+      37,
+      "89bb8b61b0c9b591bb3ecad5585efaca685e3730380326cc6b3b7c6ef89b0da4",
+      29
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/bench_kernels.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      77,
+      24,
+      "069eb7afd62a275f1b091ebd7d85a3e31092da1ae19143786723352ed05d2dcd",
+      77
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "F401",
+      "[*] `qtt.PredictorRunner` imported but unused",
+      35,
+      31,
+      "c7d08649dbb1cb78284bafe051f02b5d617e1f7dea4e8fb744b196ecbfb98ecf",
+      35
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "F401",
+      "[*] `qtt.TalkerStepRunner` imported but unused",
+      35,
+      48,
+      "c7d08649dbb1cb78284bafe051f02b5d617e1f7dea4e8fb744b196ecbfb98ecf",
+      35
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "F841",
+      "Local variable `tk` is assigned to but never used",
+      231,
+      5,
+      "c591dbc75956c8bf08f86cbf0533ac568e84a52fe828ee91b728314703e85dee",
+      231
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "F841",
+      "Local variable `twg` is assigned to but never used",
+      59,
+      5,
+      "ebf249663718474d4953cbe7fd10fb2ad4470dc4a828780db8b702c359c51e37",
+      59
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      32,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      32,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      34,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      34
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      35,
+      104,
+      "c7d08649dbb1cb78284bafe051f02b5d617e1f7dea4e8fb744b196ecbfb98ecf",
+      35
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      36,
+      24,
+      "821626162d2d80d8ad6dc61368aaa0186d3e3d41605b9bef73ab2bed4ae19d0a",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      37,
+      26,
+      "655094e4b3ce94ac170f84471410d411db549a9f507b59e8d23e51bc95c02994",
+      37
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/close_qg02.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      259,
+      20,
+      "2b88e94e4493ea9d311a2dd409c9be85fefda39308219648b253861ab109f58e",
+      259
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_cache_inspect.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_cache_inspect.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      21,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      21
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_cache_inspect.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      21,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      21
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_cache_inspect.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_cache_inspect.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      24,
+      69,
+      "5afb12f5cabe0c80aad10b27ee6d044430d3775373c4234be0ea767af5c3565e",
+      24
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_cache_inspect.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      36,
+      "64567655142ab7921c98121c9daccb5dc02c36a119c6c3cda94b2d84a0a6219e",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_cache_inspect.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      81,
+      20,
+      "027214d8fde678a66907d400176e409fda521d6ebaf5d6c75d274cb7f7cd0903",
+      81
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_determinism.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_determinism.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      25,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_determinism.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_determinism.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      27,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_determinism.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      28,
+      69,
+      "5afb12f5cabe0c80aad10b27ee6d044430d3775373c4234be0ea767af5c3565e",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_determinism.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      29,
+      36,
+      "64567655142ab7921c98121c9daccb5dc02c36a119c6c3cda94b2d84a0a6219e",
+      29
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_determinism.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      88,
+      20,
+      "167cde50a38bd2cac3d4d1d92f5d6731d3b4fc581b75eb94621233233b3f5a85",
+      88
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "F821",
+      "Undefined name `r`",
+      51,
+      27,
+      "71b443663e6087d88165ab132b78df689cd981ddf62bebc389a3ea9aec2bc874",
+      51
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "F821",
+      "Undefined name `r`",
+      51,
+      71,
+      "71b443663e6087d88165ab132b78df689cd981ddf62bebc389a3ea9aec2bc874",
+      51
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      20,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      20
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      20,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      20
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      22,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      22
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      69,
+      "5afb12f5cabe0c80aad10b27ee6d044430d3775373c4234be0ea767af5c3565e",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      24,
+      37,
+      "7169e870506689ba491b2fae15fa96f68aeae2a44f7af41c9d84b184a6266b3e",
+      24
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      36,
+      "64567655142ab7921c98121c9daccb5dc02c36a119c6c3cda94b2d84a0a6219e",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_frames.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      58,
+      24,
+      "622705995c8e489206fd68d17492b4c4948ed0338d9e94dd2ac49bc1f060b8dd",
+      58
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `L`",
+      102,
+      89,
+      "fff4013732329d65979321ad45b6fe1fbed43a4d7a5790bbb789a0c7ab01a5d6",
+      102
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `k`",
+      98,
+      54,
+      "a2bb737dc5daf9a8a3028eeb92257edfbdb09fc0bee4d70a9f1734c12e4be578",
+      98
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `k`",
+      102,
+      35,
+      "fff4013732329d65979321ad45b6fe1fbed43a4d7a5790bbb789a0c7ab01a5d6",
+      102
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `k`",
+      108,
+      32,
+      "4e1611ff69b4cc895e52c5eb0e8b7c98275fafc7f115170bb3f41fbb26cfdfa2",
+      108
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `k`",
+      131,
+      74,
+      "ddd29d6511b6df77ce7bf0ed286113b1397d41e0abd7e772bb7a7abd049df0aa",
+      131
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `k`",
+      131,
+      77,
+      "ddd29d6511b6df77ce7bf0ed286113b1397d41e0abd7e772bb7a7abd049df0aa",
+      131
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `mask`",
+      98,
+      70,
+      "a2bb737dc5daf9a8a3028eeb92257edfbdb09fc0bee4d70a9f1734c12e4be578",
+      98
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `mask`",
+      102,
+      70,
+      "fff4013732329d65979321ad45b6fe1fbed43a4d7a5790bbb789a0c7ab01a5d6",
+      102
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `mask`",
+      110,
+      35,
+      "598a3408fdec1489c341431bf57b9ab634e01c8147dd9ba6d229235d1223df47",
+      110
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `mask`",
+      131,
+      90,
+      "ddd29d6511b6df77ce7bf0ed286113b1397d41e0abd7e772bb7a7abd049df0aa",
+      131
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `mod`",
+      75,
+      48,
+      "02f317b8e0a576b7e5598bfef87aec05a2b095c06265f9cd4b9961bd4a6a0a14",
+      75
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `mod`",
+      78,
+      84,
+      "f42c83c3dd5dfcc72e96cc9a12bb0e3a5fa2f20c84e8fbb2ce62ace596e58f25",
+      78
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `mod`",
+      78,
+      96,
+      "f42c83c3dd5dfcc72e96cc9a12bb0e3a5fa2f20c84e8fbb2ce62ace596e58f25",
+      78
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `s`",
+      101,
+      42,
+      "bac1a370750044178599915aba7e29a4b068ec7c9123f858447f966d88d4e9be",
+      101
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `s`",
+      109,
+      55,
+      "fcf030712f9331f35f001a74a32c7fe72ba88f9aec34fd341f1c6748ccb8a69d",
+      109
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `shape`",
+      78,
+      77,
+      "f42c83c3dd5dfcc72e96cc9a12bb0e3a5fa2f20c84e8fbb2ce62ace596e58f25",
+      78
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `v`",
+      98,
+      57,
+      "a2bb737dc5daf9a8a3028eeb92257edfbdb09fc0bee4d70a9f1734c12e4be578",
+      98
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `v`",
+      104,
+      36,
+      "34c85bfee7c881bf975c9b4fa62dad6b89e8e5c9458119e2ec7eb2cec75a31ca",
+      104
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `v`",
+      108,
+      49,
+      "4e1611ff69b4cc895e52c5eb0e8b7c98275fafc7f115170bb3f41fbb26cfdfa2",
+      108
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `x`",
+      75,
+      52,
+      "02f317b8e0a576b7e5598bfef87aec05a2b095c06265f9cd4b9961bd4a6a0a14",
+      75
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "B023",
+      "Function definition does not bind loop variable `x`",
+      78,
+      74,
+      "f42c83c3dd5dfcc72e96cc9a12bb0e3a5fa2f20c84e8fbb2ce62ace596e58f25",
+      78
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "F401",
+      "[*] `qwen_tts.core.models.modeling_qwen3_tts.Qwen3TTSRMSNorm` imported but unused",
+      65,
+      57,
+      "f1bbb2fc9c13ec5fb855cd1392a2730bbef734bb048a16eb2e975eb28002fdc4",
+      65
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "F841",
+      "Local variable `worst` is assigned to but never used",
+      141,
+      5,
+      "5e8019ba1662041640109f707bea3711b6448eca0758bd60fd7b5d814dc93e0d",
+      141
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      25,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      26,
+      34,
+      "3da4aad35e94909f8089557628de0ad2dcab134b8094f062a670b0d587332101",
+      26
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      28,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      29,
+      44,
+      "01c84bf958d46a45f7a75211472943853b64e0976426433cb5320485014efb37",
+      29
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      30,
+      37,
+      "89bb8b61b0c9b591bb3ecad5585efaca685e3730380326cc6b3b7c6ef89b0da4",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_fusion.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      86,
+      20,
+      "6d79fc256f20c85868b01a49c43953b3c0e6facc9b43d53c42b2a9dd6ad489cd",
+      86
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "B023",
+      "Function definition does not bind loop variable `fn`",
+      66,
+      39,
+      "9ec3aeca31e4fc76271967720b5f571b044e7e92df821983089fbcc5cd8aa88a",
+      66
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "B023",
+      "Function definition does not bind loop variable `fn`",
+      71,
+      35,
+      "45ed47bb241a91922cd34ac8e6723d3dd2b7eaa0a65ea974af30a0376d258b8c",
+      71
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "B023",
+      "Function definition does not bind loop variable `ks`",
+      66,
+      42,
+      "9ec3aeca31e4fc76271967720b5f571b044e7e92df821983089fbcc5cd8aa88a",
+      66
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "B023",
+      "Function definition does not bind loop variable `ks`",
+      71,
+      38,
+      "45ed47bb241a91922cd34ac8e6723d3dd2b7eaa0a65ea974af30a0376d258b8c",
+      71
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "B023",
+      "Function definition does not bind loop variable `out_holder`",
+      71,
+      17,
+      "45ed47bb241a91922cd34ac8e6723d3dd2b7eaa0a65ea974af30a0376d258b8c",
+      71
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "B023",
+      "Function definition does not bind loop variable `vs`",
+      66,
+      46,
+      "9ec3aeca31e4fc76271967720b5f571b044e7e92df821983089fbcc5cd8aa88a",
+      66
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "B023",
+      "Function definition does not bind loop variable `vs`",
+      71,
+      42,
+      "45ed47bb241a91922cd34ac8e6723d3dd2b7eaa0a65ea974af30a0376d258b8c",
+      71
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      18,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      18
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      18,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      18
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      19,
+      34,
+      "3da4aad35e94909f8089557628de0ad2dcab134b8094f062a670b0d587332101",
+      19
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      21,
+      55,
+      "41c6168a8d70b33ff03644dca34d7037051569485c2fa8f721e651a2cfcf25da",
+      21
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      22,
+      50,
+      "60ec290c523f906f946002f110c6a589a1d5f075630f134594f3b3dbfe39e775",
+      22
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      37,
+      "89bb8b61b0c9b591bb3ecad5585efaca685e3730380326cc6b3b7c6ef89b0da4",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      24,
+      65,
+      "5e225128d1bb315706061274831e130ec00d4ab7e39431c22bb583f1bd11008a",
+      24
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      89,
+      20,
+      "568ccc521e9cd08239bad35480295d58d12d70736ea23ac7fa1c27b5337cb29b",
+      89
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_multinomial.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py",
+      "C408",
+      "Unnecessary `dict()` call (rewrite as a literal)",
+      25,
+      7,
+      "5d3f299c69e1d5f1f4b3b4d71470b373581533f08059f45276f4c2ba638ce5f5",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py",
+      "F401",
+      "[*] `qtt.GraphRuntime` imported but unused",
+      23,
+      17,
+      "c7d08649dbb1cb78284bafe051f02b5d617e1f7dea4e8fb744b196ecbfb98ecf",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      20,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      20
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      20,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      20
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      22,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      22
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      104,
+      "c7d08649dbb1cb78284bafe051f02b5d617e1f7dea4e8fb744b196ecbfb98ecf",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      67,
+      20,
+      "0862e033fe9446dd6215dcb651761db98067bb10c6336a8146619097705a5deb",
+      67
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_order.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_order.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      21,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      21
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_order.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      21,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      21
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_order.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      28,
+      "43dea6b2d5fd3200e8940d133a6770b799dcd08bee253a8c65d848c57227bae6",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_order.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      24,
+      37,
+      "89bb8b61b0c9b591bb3ecad5585efaca685e3730380326cc6b3b7c6ef89b0da4",
+      24
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_rng_order.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      100,
+      20,
+      "9a383738a02e37043e16eecc892a55d2af246e07a29d144b09149650b258dbfd",
+      100
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_sdpa.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_sdpa.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      133,
+      13,
+      "2ca58bf495fd300174cc01eb2f9d04b6733d1c6845e8e95ecfbe2f8e974467da",
+      133
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_sdpa.py",
+      "UP031",
+      "Use format specifiers instead of percent format",
+      159,
+      11,
+      "e9a1988a50f54093e33dc380143f0829c8964034e20acb6f3aac1c72c1a966ad",
+      159
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "C408",
+      "Unnecessary `dict()` call (rewrite as a literal)",
+      64,
+      11,
+      "becd366660a2bb4dc57cfa24993f7ae04a4b082349176a3e00bdfcdcee4bccd5",
+      64
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "F401",
+      "[*] `qtt.GraphRuntime` imported but unused",
+      22,
+      17,
+      "c7d08649dbb1cb78284bafe051f02b5d617e1f7dea4e8fb744b196ecbfb98ecf",
+      22
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      19,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      19
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      19,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      19
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      21,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      21
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      22,
+      104,
+      "c7d08649dbb1cb78284bafe051f02b5d617e1f7dea4e8fb744b196ecbfb98ecf",
+      22
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      36,
+      "64567655142ab7921c98121c9daccb5dc02c36a119c6c3cda94b2d84a0a6219e",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_state.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      110,
+      20,
+      "b3c5dd5611c9be948147fe96448cb3e219b675482484a4df7a47d034649d879f",
+      110
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_toolchain.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_toolchain.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      20,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      20
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_toolchain.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      36,
+      16,
+      "d9cf1e948f8ecbc1cc59c72cb42aae124688633d51bbd85b66c1bdef699597db",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_twograph.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_twograph.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      23,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_twograph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_twograph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_twograph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      26,
+      69,
+      "5afb12f5cabe0c80aad10b27ee6d044430d3775373c4234be0ea767af5c3565e",
+      26
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_twograph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      27,
+      37,
+      "7169e870506689ba491b2fae15fa96f68aeae2a44f7af41c9d84b184a6266b3e",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_twograph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      28,
+      36,
+      "64567655142ab7921c98121c9daccb5dc02c36a119c6c3cda94b2d84a0a6219e",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/diag_twograph.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      77,
+      20,
+      "b339a07223dbcbfefd7356b2cc7504e61d89e80881b5b0b43eda2feef43d1424",
+      77
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/fill_report.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/fill_report.py",
+      "F401",
+      "[*] `subprocess` imported but unused",
+      17,
+      8,
+      "7d8752c4c7ea34c2c6d04a15aa31a1f25f62848f8c3c82528fd62439c01a225b",
+      17
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/fill_report.py",
+      "F541",
+      "[*] f-string without any placeholders",
+      127,
+      26,
+      "b305b80e023488609deec5f1191a32ba2c78ea87eb64b86b917316f07c4cff75",
+      127
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/fill_report.py",
+      "F541",
+      "[*] f-string without any placeholders",
+      165,
+      33,
+      "07b4d21ca935acd1112895340c7eb0b51c866e03879af524210f832c139f891e",
+      165
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/fill_report.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      135,
+      27,
+      "f02da545d57a3c6afbf7b99ad1b4b9c60dd56dffb79073ea2887a8bee0498f3e",
+      135
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/fill_report.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      173,
+      9,
+      "6059512ddf79ac3f9f1c41ea10869f2c12f73c37dc4fb91543c60360a00a158e",
+      173
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/fill_report.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      178,
+      5,
+      "873e67490fad143ef3d0ecfbf5e999d92c4d61e4ab694f26ca91d732fd9885f4",
+      178
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/ledger.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/ledger.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      45,
+      11,
+      "50a56871aee4e656f050dcaa31cd9a8bb3e91864ff7e75947335058deddc275d",
+      45
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/ledger.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      63,
+      11,
+      "50a56871aee4e656f050dcaa31cd9a8bb3e91864ff7e75947335058deddc275d",
+      63
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/ledger.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      84,
+      27,
+      "b7edc774f9fb115b64a2a8767e9f426c4ecfdf31fcdc98df63aca841c304c5d4",
+      84
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/make_ab_page.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/make_ab_page.py",
+      "F401",
+      "[*] `hashlib` imported but unused",
+      15,
+      8,
+      "ada1d9e0a360cda0fd1c8757d297aa74a4fc8d7193a69d3c28b43afc6950e9f9",
+      15
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/make_ab_page.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      88,
+      23,
+      "aaba3d1e9f07bef80ac5c97992486ab3afb4b0cba19b2800bef0313dd7bd327f",
+      88
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/make_ab_page.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      125,
+      5,
+      "7c04ea1d68df5d5358e3bc4eb7b9f5ee86c5fa1cb4784818e9f7c49d100b2984",
+      125
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/make_ab_page.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      126,
+      87,
+      "f3cbb9d4f9ecb2f95adefeeeeea7172c1cc8a3dd0fb5c8876654a5868adc505d",
+      126
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/probe_official.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/probe_official.py",
+      "RUF046",
+      "Value being cast to `int` is already an integer",
+      95,
+      14,
+      "5f759fe03d5919e64542de3fa48683bc9c53519803cefc9b1fd5681c2c540392",
+      95
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/probe_official.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      29,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      29
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/probe_official.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      30,
+      25,
+      "074757a9402ab14f129b4c87b7268f0b06842cbab4bf18fb5919c37ee0844de2",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/probe_official.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      31,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      31
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/probe_official.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      33,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      33
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/probe_official.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      111,
+      20,
+      "353e294bb7eb843231e8253f42a72d176144a07d32b219d1eff7b359a2765451",
+      111
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/push_via_api.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/push_via_api.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      42,
+      9,
+      "894f01182d1a73aaa99dc90fd6746294a38d5c7cccb11a7f03f659b5d3c1bd15",
+      42
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/push_via_api.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      109,
+      13,
+      "0fabee7c73c466bc27dd873f8e8fee8c4a7dd1eb0f6aa9dc914f362d6006a37a",
+      109
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `cache`",
+      640,
+      17,
+      "6898cc8f64ce686fc94dc72d9c4fe7c84f2f6c19cca5a74b50a776147bfa77d9",
+      640
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `k`",
+      184,
+      61,
+      "59bf17051f9cbb92e2837ee9bd4586dfc7ffdb5ea3fdbb8ed3c1c605fafb3761",
+      184
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `k`",
+      640,
+      30,
+      "6898cc8f64ce686fc94dc72d9c4fe7c84f2f6c19cca5a74b50a776147bfa77d9",
+      640
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `mask`",
+      184,
+      77,
+      "59bf17051f9cbb92e2837ee9bd4586dfc7ffdb5ea3fdbb8ed3c1c605fafb3761",
+      184
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `out`",
+      184,
+      17,
+      "59bf17051f9cbb92e2837ee9bd4586dfc7ffdb5ea3fdbb8ed3c1c605fafb3761",
+      184
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `pos`",
+      640,
+      58,
+      "6898cc8f64ce686fc94dc72d9c4fe7c84f2f6c19cca5a74b50a776147bfa77d9",
+      640
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `q`",
+      184,
+      58,
+      "59bf17051f9cbb92e2837ee9bd4586dfc7ffdb5ea3fdbb8ed3c1c605fafb3761",
+      184
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `v`",
+      184,
+      64,
+      "59bf17051f9cbb92e2837ee9bd4586dfc7ffdb5ea3fdbb8ed3c1c605fafb3761",
+      184
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "B023",
+      "Function definition does not bind loop variable `v`",
+      640,
+      33,
+      "6898cc8f64ce686fc94dc72d9c4fe7c84f2f6c19cca5a74b50a776147bfa77d9",
+      640
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "BLE001",
+      "Do not catch blind exception: `Exception`",
+      167,
+      12,
+      "8d53ea2562bbf0054f93c67c3bd36c668eb74e69545abcf7d2036b566afdc3c0",
+      167
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "BLE001",
+      "Do not catch blind exception: `Exception`",
+      247,
+      12,
+      "22d8392dcd7ccd030470afe780f502d8a4fcccabd9554c64c86dee5d3529ec00",
+      247
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "BLE001",
+      "Do not catch blind exception: `Exception`",
+      258,
+      16,
+      "013bb15e59f62af9c6da2c19b1f946d1b9e713014bcc8b6f4463731acabcdc9e",
+      258
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "BLE001",
+      "Do not catch blind exception: `Exception`",
+      270,
+      12,
+      "22d8392dcd7ccd030470afe780f502d8a4fcccabd9554c64c86dee5d3529ec00",
+      270
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "BLE001",
+      "Do not catch blind exception: `Exception`",
+      409,
+      12,
+      "22d8392dcd7ccd030470afe780f502d8a4fcccabd9554c64c86dee5d3529ec00",
+      409
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "BLE001",
+      "Do not catch blind exception: `Exception`",
+      517,
+      12,
+      "22d8392dcd7ccd030470afe780f502d8a4fcccabd9554c64c86dee5d3529ec00",
+      517
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "BLE001",
+      "Do not catch blind exception: `Exception`",
+      648,
+      16,
+      "99b852e0729c2ff221c40fee4ea3343594fe2c705efd14396a279b5f01ee4f06",
+      648
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "F821",
+      "Undefined name `cache`",
+      640,
+      17,
+      "6898cc8f64ce686fc94dc72d9c4fe7c84f2f6c19cca5a74b50a776147bfa77d9",
+      640
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      283,
+      5,
+      "07cbb67d5d456f98dd6ca5a4ebccb335b95084113c4deccc5803979bd85fb18a",
+      283
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      501,
+      5,
+      "996330768b0700ba80464c0a64c84202e9e22753627125dcf1146f72370cc04c",
+      501
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "S110",
+      "`try`-`except`-`pass` detected, consider logging the exception",
+      247,
+      5,
+      "22d8392dcd7ccd030470afe780f502d8a4fcccabd9554c64c86dee5d3529ec00",
+      247
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "S110",
+      "`try`-`except`-`pass` detected, consider logging the exception",
+      409,
+      5,
+      "22d8392dcd7ccd030470afe780f502d8a4fcccabd9554c64c86dee5d3529ec00",
+      409
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py",
+      "S110",
+      "`try`-`except`-`pass` detected, consider logging the exception",
+      517,
+      5,
+      "22d8392dcd7ccd030470afe780f502d8a4fcccabd9554c64c86dee5d3529ec00",
+      517
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_run_all.py",
+      "BLE001",
+      "Do not catch blind exception: `Exception`",
+      54,
+      16,
+      "013bb15e59f62af9c6da2c19b1f946d1b9e713014bcc8b6f4463731acabcdc9e",
+      54
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/qg02_run_all.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/quality_metrics.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/quality_metrics.py",
+      "F841",
+      "Local variable `key` is assigned to but never used",
+      73,
+      9,
+      "751c76ee7623df160687db0216b292a7e3dd37595d8eba23a6b692b6e986b13c",
+      73
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/quality_metrics.py",
+      "PLW0127",
+      "Self-assignment of variable `sr`",
+      40,
+      8,
+      "05f36eb40dbbf02ec2f68931842e037c4c44ed885a8ce6ca68f099afd4eaa8ac",
+      40
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/quality_metrics.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      63,
+      23,
+      "05b796aeda953d373b4933ba95362e5a3c51f0aeb6697cc06ef0cc8e93858bcb",
+      63
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/quality_metrics.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      126,
+      20,
+      "ee2d51ec48ed5a56923e54b5b997b07b6840068e08540b7aa5a662d4ce2093a6",
+      126
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/quality_metrics.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      143,
+      5,
+      "f248b7877d31a742d0452b3484c6e89e47e30a0671a1a6f9d71b495705b6372b",
+      143
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/r0_recovery_audit.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/r0_recovery_audit.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      88,
+      16,
+      "eae6ed27b650ff39d9a2488f8157a4c17765e8ee1ab08726a3771bcf2791c0c6",
+      88
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/r0_recovery_audit.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      114,
+      27,
+      "5c4ec70d4a9e1aac7b7f0ad99ad9dac4e8b74c20c1d9a02b3546381abbd197a1",
+      114
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/r0_recovery_audit.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      121,
+      31,
+      "b9fa33de4c7e891b02d8547e9afbdca5b88836d76fb6b5f972317300f3462887",
+      121
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/r0_recovery_audit.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      126,
+      42,
+      "1f0aeadae8d4e9ee5f4307f1a91c81042363e4aa8eb929780ac3f1f8d1d242c2",
+      126
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/summarize_h2h.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/summarize_h2h.py",
+      "ISC004",
+      "Unparenthesized implicit string concatenation in collection",
+      223,
+      10,
+      "863e4e68715234a20146e98c74eb5f7f10b65c43cecc346d760cd0cffe06fd45",
+      223
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/summarize_h2h.py",
+      "ISC004",
+      "Unparenthesized implicit string concatenation in collection",
+      251,
+      11,
+      "7c6b7038619277356dd7a79bfaff876266f5c9db93be15a8f0d5fc5c9b9b8260",
+      251
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/summarize_h2h.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      78,
+      23,
+      "05b796aeda953d373b4933ba95362e5a3c51f0aeb6697cc06ef0cc8e93858bcb",
+      78
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "F401",
+      "[*] `soundfile` imported but unused",
+      173,
+      25,
+      "a36ea4c1559d0d5a6750af4a3040fc0ba2acc29551d1f28d401d6f8a82419b10",
+      173
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "F841",
+      "Local variable `codes` is assigned to but never used",
+      174,
+      5,
+      "f185f4a1943b151752f58418f1be86122e16d2535d1192b90e157b2f6dba5159",
+      174
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "F841",
+      "Local variable `frame` is assigned to but never used",
+      115,
+      5,
+      "a22d8292654353a11bd7a8d8ea947466c0e3e6999680895f4997b5f9f10f0edc",
+      115
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "RUF059",
+      "Unpacked variable `sr` is never used",
+      166,
+      15,
+      "190e036c2528fe95a3aa800acb092788b8a6e29b961593b3dd3658436c3e7269",
+      166
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "RUF059",
+      "Unpacked variable `wavs` is never used",
+      166,
+      9,
+      "190e036c2528fe95a3aa800acb092788b8a6e29b961593b3dd3658436c3e7269",
+      166
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      30,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      31,
+      60,
+      "256abf7111ac6afbac8f90ed0c5f00ec994780d2f13cfcc08182efb7fa5a2e01",
+      31
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      33,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      33
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      173,
+      29,
+      "a36ea4c1559d0d5a6750af4a3040fc0ba2acc29551d1f28d401d6f8a82419b10",
+      173
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/trace_official.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      193,
+      21,
+      "aae0ffd8e8fc40fd92a5aaa406cfb8b7ce1563fa10c59afb1c593e923bb9ddf9",
+      193
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "C408",
+      "Unnecessary `dict()` call (rewrite as a literal)",
+      46,
+      7,
+      "5d3f299c69e1d5f1f4b3b4d71470b373581533f08059f45276f4c2ba638ce5f5",
+      46
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      37,
+      1,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      37
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF046",
+      "[*] Value being cast to `int` is already an integer",
+      277,
+      35,
+      "5f217a88bfb875e3958469e92a71d9f4694030b41812f56d8f8a4378cc70017b",
+      284
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF046",
+      "[*] Value being cast to `int` is already an integer",
+      278,
+      44,
+      "e3a7b4e5c3b4f98ff8a882c3dbc13b2dae68e03288ce854516a543fa3833af6d",
+      285
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF059",
+      "Unpacked variable `sr` is never used",
+      292,
+      25,
+      "3dae199f859ce600a6ccbe6502c5279c8f0e2cd08e09b53088821013eac6b68d",
+      299
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      37,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      37
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      38,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      38
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      39,
+      34,
+      "3da4aad35e94909f8089557628de0ad2dcab134b8094f062a670b0d587332101",
+      39
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      41,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      41
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      42,
+      113,
+      "e0a5bdaeb47eccf45e5d83c84decf0866660e3e4bbe58e6efe8886bd4bb45735",
+      42
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      43,
+      37,
+      "7169e870506689ba491b2fae15fa96f68aeae2a44f7af41c9d84b184a6266b3e",
+      43
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      140,
+      24,
+      "6cf9d2f181a0a86b4c59868035d965c69cda9f33757c972cc70ad9e334ff89af",
+      147
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_graph.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      156,
+      30,
+      "9a58da956ae8a71395c36b4e13f8b4fe783e819be98157039054302578c1edf8",
+      163
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "F841",
+      "Local variable `tk` is assigned to but never used",
+      85,
+      5,
+      "c591dbc75956c8bf08f86cbf0533ac568e84a52fe828ee91b728314703e85dee",
+      85
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      29,
+      1,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      29
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF059",
+      "Unpacked variable `D_wav_g` is never used",
+      137,
+      8,
+      "ba2f4a88a44e1aa8a30e68f3eaf2bf050177f67e0bc0dcbbf0024b6e3cf7a04c",
+      137
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF059",
+      "Unpacked variable `rH1` is never used",
+      175,
+      15,
+      "114887341ca41ffecd62df5bba55aef30297b70f3825fa1e5ffa3ada72a9b673",
+      175
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF059",
+      "Unpacked variable `rH2` is never used",
+      176,
+      16,
+      "1c472d0dbb456240fda7f718c4d9394e8287ce8d10474bc7a8411d1030e62830",
+      176
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF059",
+      "Unpacked variable `rH3` is never used",
+      177,
+      16,
+      "f57bc887e6859fd427ab0b8269fcad8e5350a460b904a31534b560b5f9d2714a",
+      177
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      29,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      29
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      30,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      32,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      33,
+      69,
+      "5afb12f5cabe0c80aad10b27ee6d044430d3775373c4234be0ea767af5c3565e",
+      33
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      34,
+      24,
+      "821626162d2d80d8ad6dc61368aaa0186d3e3d41605b9bef73ab2bed4ae19d0a",
+      34
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      35,
+      26,
+      "655094e4b3ce94ac170f84471410d411db549a9f507b59e8d23e51bc95c02994",
+      35
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E731`)",
+      132,
+      96,
+      "55e5b44c629b37661ca89fe5a35a7de3b72a71921901a15904a5c91ca7f5812a",
+      132
+    ],
+    [
+      "research/QTT-GRAPH-1.0/scripts/verify_sampling.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      101,
+      24,
+      "189fb3aa57aac00d0eb668fc23745354d0c6904db04a6846aea31842422793de",
+      101
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      32,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "RUF059",
+      "Unpacked variable `codes` is never used",
+      95,
+      31,
+      "4bfd0499b284eddb0514cffe002fc89116e0afcc02941bb81aa083fb180f1ae2",
+      95
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "RUF059",
+      "Unpacked variable `sr` is never used",
+      95,
+      27,
+      "4bfd0499b284eddb0514cffe002fc89116e0afcc02941bb81aa083fb180f1ae2",
+      95
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "RUF059",
+      "Unpacked variable `wav` is never used",
+      95,
+      22,
+      "4bfd0499b284eddb0514cffe002fc89116e0afcc02941bb81aa083fb180f1ae2",
+      95
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      32,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      34,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      34
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      35,
+      24,
+      "821626162d2d80d8ad6dc61368aaa0186d3e3d41605b9bef73ab2bed4ae19d0a",
+      35
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      36,
+      26,
+      "655094e4b3ce94ac170f84471410d411db549a9f507b59e8d23e51bc95c02994",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      37,
+      69,
+      "f3596417edc74f64bb19425dfdbb6f99e47588e0d2da71f060e488e687036afd",
+      37
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      61,
+      24,
+      "79c7bdcae798341dc4d0688cd57aafa13d52b4c6b9eaa749dfde4c525feb24f4",
+      61
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      71,
+      57,
+      "53182dcffa3efaaad417afcf9b4d3d2db9babda2f12452f620c23fcf7ffdc8f6",
+      71
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py",
+      "F401",
+      "[*] `qtt.GraphRuntime` imported but unused",
+      26,
+      17,
+      "3ba9e3eb615d71209488fbe84c39ca877d9dce5e09f455beaa7fb67363bf0778",
+      26
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py",
+      "F401",
+      "[*] `torch` imported but unused",
+      23,
+      8,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      23,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      26,
+      104,
+      "3ba9e3eb615d71209488fbe84c39ca877d9dce5e09f455beaa7fb67363bf0778",
+      26
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      45,
+      19,
+      "c99d6b45317aa3499f02e06baa1ea15a1780b694f920d63c19ddae138c356368",
+      45
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      54,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      54
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/push_via_api_11S.py",
+      "EXE001",
+      "Shebang is present but file is not executable",
+      1,
+      1,
+      "76ef2f289986e89e0d7b3370a0a13cb37b395b6d047b76858e6c310cbc49c458",
+      1
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/push_via_api_11S.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      47,
+      9,
+      "894f01182d1a73aaa99dc90fd6746294a38d5c7cccb11a7f03f659b5d3c1bd15",
+      47
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/push_via_api_11S.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      115,
+      13,
+      "e66d1e4dca3b5aa9aaafa347cada042389e4d09b1f68fd50e8ba1e39f6c838f1",
+      115
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/reconstruct_stats_final.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      54,
+      23,
+      "05b796aeda953d373b4933ba95362e5a3c51f0aeb6697cc06ef0cc8e93858bcb",
+      54
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/reconstruct_stats_final.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      132,
+      20,
+      "c7366cead8bd983e3537a61667073e814d32f1b5b453da513dde5bdbd92bced4",
+      132
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/summarize_formal_11S.py",
+      "F401",
+      "[*] `glob` imported but unused",
+      25,
+      8,
+      "8dcc5586a68c609650a756013373065ab3420194ef93432821ecee0554fa4817",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/summarize_formal_11S.py",
+      "ISC004",
+      "Unparenthesized implicit string concatenation in collection",
+      184,
+      10,
+      "a41556be50ffd958a55724c94df60e2bb36c6b2cb70a0b56d1b7fe4bb3970a35",
+      184
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/summarize_formal_11S.py",
+      "ISC004",
+      "Unparenthesized implicit string concatenation in collection",
+      194,
+      11,
+      "2c6419572dc4b819d691ca6ec0cd0172149f7a975e899ce231a24236a5fae3c0",
+      194
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/summarize_formal_11S.py",
+      "ISC004",
+      "Unparenthesized implicit string concatenation in collection",
+      196,
+      11,
+      "1f59c88e10d4c474afbf2da4d9106fbbd20fb1394f638f244f3fa10f766ea58f",
+      196
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/summarize_formal_11S.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      71,
+      27,
+      "f02da545d57a3c6afbf7b99ad1b4b9c60dd56dffb79073ea2887a8bee0498f3e",
+      71
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/summarize_formal_11S.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      178,
+      20,
+      "97b58a0e1e09ca79ed8315ccd6c201cda64deda87b87322c0f805df8eecd0a4b",
+      178
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/summarize_formal_11S.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      206,
+      5,
+      "6a63e31db4ed93fff394b2ab319ab575d8bf9cf87032622a1dc10abba5305f0d",
+      206
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      36,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF059",
+      "Unpacked variable `sr_g2` is never used",
+      74,
+      21,
+      "a42323bb180489a2231ec7483d62c10f24244a337ccb31af53a5ef14bc02ded1",
+      74
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF059",
+      "Unpacked variable `sr_g3` is never used",
+      96,
+      21,
+      "971399681fb1ca78c18c241a9c2fd56b8f3f2c3e7a9c3c71767c473db7acc4d6",
+      96
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF059",
+      "Unpacked variable `sr_g` is never used",
+      61,
+      19,
+      "92e5016b5b149270f4c6393653572a459de4b592eac7fcf0af1466104c38115a",
+      61
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF059",
+      "Unpacked variable `sr_o2` is never used",
+      76,
+      21,
+      "9a3d868d952d862dcd4c60eb8925488b3e9dfe5fcd38728162fb70e27b3eda5a",
+      76
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF059",
+      "Unpacked variable `sr_o3` is never used",
+      98,
+      21,
+      "091ba5918b9b75991c6709d24d8020012b5680e37e626352e38951b35def78b4",
+      98
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF059",
+      "Unpacked variable `sr_o` is never used",
+      62,
+      19,
+      "5d69df140f46802894a98e0bb0319ec924b5ee1844be6b5cf7e4d8ed2a66af27",
+      62
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      36,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      38,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      38
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      39,
+      24,
+      "821626162d2d80d8ad6dc61368aaa0186d3e3d41605b9bef73ab2bed4ae19d0a",
+      39
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      40,
+      26,
+      "655094e4b3ce94ac170f84471410d411db549a9f507b59e8d23e51bc95c02994",
+      40
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      41,
+      69,
+      "f3596417edc74f64bb19425dfdbb6f99e47588e0d2da71f060e488e687036afd",
+      41
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      114,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      114
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capture_order.py",
+      "F401",
+      "[*] `qtt.UnsupportedGraph` imported but unused",
+      36,
+      31,
+      "3a6c6af7f77ba87e24e0c3739a559551b6f2bbfab65afaa70bcf3fb70a40a0f5",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capture_order.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      32,
+      1,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capture_order.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      32,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capture_order.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      33,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      33
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capture_order.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      35,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      35
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capture_order.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      36,
+      87,
+      "3a6c6af7f77ba87e24e0c3739a559551b6f2bbfab65afaa70bcf3fb70a40a0f5",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_capture_order.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      138,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      138
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      22,
+      1,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      22
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "RUF059",
+      "Unpacked variable `sr_g` is never used",
+      43,
+      19,
+      "e171f52e33fc7b3fe6baf22aea3d2da1bd2eac304befccb40b61452dd915e7fc",
+      43
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "RUF059",
+      "Unpacked variable `sr_o` is never used",
+      45,
+      19,
+      "e2df261dd6ba0daf72ed4863fec41ba8d55f7424a8c6615bfb79688a359e5b0e",
+      45
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      22,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      22
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      23,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      23
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      25,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      25
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      26,
+      24,
+      "821626162d2d80d8ad6dc61368aaa0186d3e3d41605b9bef73ab2bed4ae19d0a",
+      26
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      27,
+      26,
+      "655094e4b3ce94ac170f84471410d411db549a9f507b59e8d23e51bc95c02994",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      28,
+      69,
+      "f3596417edc74f64bb19425dfdbb6f99e47588e0d2da71f060e488e687036afd",
+      28
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      63,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      63
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      26,
+      1,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      26
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      26,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      26
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      27,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      29,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      29
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      30,
+      24,
+      "821626162d2d80d8ad6dc61368aaa0186d3e3d41605b9bef73ab2bed4ae19d0a",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      31,
+      26,
+      "655094e4b3ce94ac170f84471410d411db549a9f507b59e8d23e51bc95c02994",
+      31
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      32,
+      69,
+      "f3596417edc74f64bb19425dfdbb6f99e47588e0d2da71f060e488e687036afd",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      71,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      71
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "F401",
+      "[*] `torch` imported but unused",
+      27,
+      8,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      27,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      38,
+      16,
+      "524ff80b6f9bb22812978622b3b0efaebdab4f6429bf02f2366fcb13e1d526de",
+      38
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF059",
+      "Unpacked variable `c_g` is never used",
+      52,
+      25,
+      "9ad3546316629468b501ec66dc976ceec559b5f639109bd454e2fe49b0849786",
+      52
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF059",
+      "Unpacked variable `c_o` is never used",
+      53,
+      25,
+      "5584687d1d57f1508c5eb869a2acd5867162b0a31427063a24fb96f149d08e0b",
+      53
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF059",
+      "Unpacked variable `sr_g` is never used",
+      52,
+      19,
+      "9ad3546316629468b501ec66dc976ceec559b5f639109bd454e2fe49b0849786",
+      52
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF059",
+      "Unpacked variable `sr_o` is never used",
+      53,
+      19,
+      "5584687d1d57f1508c5eb869a2acd5867162b0a31427063a24fb96f149d08e0b",
+      53
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF059",
+      "Unpacked variable `wav_g` is never used",
+      52,
+      12,
+      "9ad3546316629468b501ec66dc976ceec559b5f639109bd454e2fe49b0849786",
+      52
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF059",
+      "Unpacked variable `wav_o` is never used",
+      53,
+      12,
+      "5584687d1d57f1508c5eb869a2acd5867162b0a31427063a24fb96f149d08e0b",
+      53
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      27,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      27
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      29,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      29
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      30,
+      24,
+      "821626162d2d80d8ad6dc61368aaa0186d3e3d41605b9bef73ab2bed4ae19d0a",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      31,
+      26,
+      "655094e4b3ce94ac170f84471410d411db549a9f507b59e8d23e51bc95c02994",
+      31
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      32,
+      69,
+      "f3596417edc74f64bb19425dfdbb6f99e47588e0d2da71f060e488e687036afd",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      42,
+      69,
+      "b9b5b26048d2971e9b1df35e44db405c0120e0e602d4632b58bbc72aee2f27e9",
+      42
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      58,
+      23,
+      "05b796aeda953d373b4933ba95362e5a3c51f0aeb6697cc06ef0cc8e93858bcb",
+      58
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      80,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      80
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_rng_stream.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      30,
+      1,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_rng_stream.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      30,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      30
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_rng_stream.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      32,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_rng_stream.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      33,
+      69,
+      "f3596417edc74f64bb19425dfdbb6f99e47588e0d2da71f060e488e687036afd",
+      33
+    ],
+    [
+      "research/QTT-GRAPH-1.1-S/scripts/verify_rng_stream.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      114,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      114
+    ],
+    [
+      "research/QTT-GRAPH-1.1/evidence_gov.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      276,
+      23,
+      "ec61ce04159454e254ceae5b9928ed208ccdc2f6692172b473b4691f46765f45",
+      276
+    ],
+    [
+      "research/QTT-GRAPH-1.1/evidence_gov.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      387,
+      5,
+      "b4c75ed3152580dcf35beb70c02372928ee2182bf89b91ddf3ad393789acf0ca",
+      387
+    ],
+    [
+      "research/QTT-GRAPH-1.1/evidence_gov.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      404,
+      32,
+      "38bdca0332336f3c800862fe6016a29f7fa732b4e8e5139594b64698f31b3bdb",
+      404
+    ],
+    [
+      "research/QTT-GRAPH-1.1/evidence_gov.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      407,
+      63,
+      "a83b1480407b5c4f86d3ad96965e8bdee95e1c7c88c9920653cb470b32f8fb3a",
+      407
+    ],
+    [
+      "research/QTT-GRAPH-1.1/evidence_gov.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      411,
+      23,
+      "010d22ae1780e3a7966fce43607bf81f77447d1309d9018d95befd376032a1de",
+      411
+    ],
+    [
+      "research/QTT-GRAPH-1.1/evidence_gov.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      413,
+      22,
+      "6274f66ee4f307ee28526683188ea7ec810eb7038515aaa2f5f655ffbc62916e",
+      413
+    ],
+    [
+      "research/QTT-GRAPH-1.1/evidence_gov.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      445,
+      19,
+      "fb811d0e3d9642cce8fb374568f4334e165a2bb99737f98fd30a18f446b35e7c",
+      445
+    ],
+    [
+      "research/QTT-GRAPH-1.1/evidence_gov.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      447,
+      18,
+      "5aaa1f04bc351d3b2a31d2bdaaec99ce83ba1a94867ca49ffcf4f29ddaa32970",
+      447
+    ],
+    [
+      "research/QTT-GRAPH-1.1/recompute_stats.py",
+      "F841",
+      "Local variable `bw` is assigned to but never used",
+      109,
+      13,
+      "f7c54d481be7df11d05301150b3b80b14847b5f80f93b04ab2c3b05fa51b05dd",
+      109
+    ],
+    [
+      "research/QTT-GRAPH-1.1/recompute_stats.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      53,
+      21,
+      "35db0625cfc9b5c172c360a0016800bb8f7ca886e58dc83209188cbcfd75aee2",
+      53
+    ],
+    [
+      "research/QTT-GRAPH-1.1/recompute_stats.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      138,
+      23,
+      "05b796aeda953d373b4933ba95362e5a3c51f0aeb6697cc06ef0cc8e93858bcb",
+      138
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/publish_1_1.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      41,
+      13,
+      "6ca6586cd09022309859b9bcc35999aca0988d440e1cd0c56dd6c15761f2cdcd",
+      41
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/publish_1_1.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      121,
+      12,
+      "1f38dc16b05efd9269af9db0ee2ad906689a681bf22fd0a73ca4022dc9587121",
+      121
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "F401",
+      "[*] `hashlib` imported but unused",
+      192,
+      12,
+      "5c39dab5f17aeb137cab1d41ad1a50d531a3ba1827e70716c6dec951d3d084b9",
+      192
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "F841",
+      "Local variable `sig` is assigned to but never used",
+      115,
+      13,
+      "18dc6a010150baf1000c733a722a359ca4a891ced386b4681ef535faf42ae7e6",
+      115
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      32,
+      1,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      198,
+      17,
+      "25ba6c921a8180a5aa2e4a1ff4e84675201ee9daf0adcfded7db8db0a746a672",
+      198
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "PLW1510",
+      "`subprocess.run` without explicit `check` argument",
+      206,
+      9,
+      "5454f639ca15f89e9bf4358b8513f089a5d18aa2b4126337fbd201fa5897622b",
+      206
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      32,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      32
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      33,
+      25,
+      "074757a9402ab14f129b4c87b7268f0b06842cbab4bf18fb5919c37ee0844de2",
+      33
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      34,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      34
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      36,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      37,
+      39,
+      "2f8964e05f8c304567d66c323618709ab446b72c56ba167956eb1cd98196fd55",
+      37
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      38,
+      55,
+      "f628a0d702ec4a9ac47aea18e69b9d6863a5773719d5b8a859ecd9c605cde3bf",
+      38
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/stability_suite.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      51,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      51
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      37,
+      1,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      37
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      37,
+      21,
+      "b7e6de09f096b966b14307ee17d57a280e24e4bec2d2bcfc1214cd269cb8bdb3",
+      37
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      38,
+      15,
+      "7db31b60c0dc4624259d285336dcf15a54ad86dc8d758f8a82e8b45ab7230729",
+      38
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      40,
+      36,
+      "542590bb2e168ae52b999c30671084029f82712bb83ab6b5de0d3828764cc261",
+      40
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      41,
+      87,
+      "3a6c6af7f77ba87e24e0c3739a559551b6f2bbfab65afaa70bcf3fb70a40a0f5",
+      41
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      42,
+      39,
+      "2f8964e05f8c304567d66c323618709ab446b72c56ba167956eb1cd98196fd55",
+      42
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      173,
+      20,
+      "3441b87d964549ea617ba5424e6107451b3841d26bb181410b64d101235bf571",
+      173
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts_eval/objective_eval.py",
+      "I001",
+      "[*] Import block is un-sorted or un-formatted",
+      96,
+      5,
+      "fd3bad252b3ad31b4f11fb495be653449d03d9f599014cb52e31cdea7012f176",
+      96
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts_eval/objective_eval.py",
+      "PERF102",
+      "When using only the keys of a dict use the `keys()` method",
+      136,
+      30,
+      "f1921601e778702919734d54efb139d0cce8c8b789e1d50d98b8467725c345f4",
+      136
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts_eval/objective_eval.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      36,
+      20,
+      "1057375b764cfbd9e033523e0a9bc11f33a8e216647bab25f6530928403fd1e4",
+      36
+    ],
+    [
+      "research/QTT-GRAPH-1.1/scripts_eval/objective_eval.py",
+      "SIM115",
+      "Use a context manager for opening files",
+      157,
+      20,
+      "52980509dd3ed3dd7a96e9d501aa9dfdf3b7ea5d13a5e1dcbd59231c10af6ee0",
+      157
+    ],
+    [
+      "research/QTT-GRAPH-1.1/tests/test_select_gate.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      21,
+      25,
+      "f6351279b36e9fcf6b32ba9104fd0297c47f528630f97eea4354a2a4d626df63",
+      21
+    ],
+    [
+      "research/QTT-GRAPH-1.1/tests/test_select_gate.py",
+      "RUF100",
+      "[*] Unused `noqa` directive (non-enabled: `E402`)",
+      22,
+      89,
+      "fed9d2a59909377e6168d3ba4773629e15b065cc76710e512fcd277a27d23847",
+      22
+    ],
+    [
+      "scripts/vllm_streaming_probe.py",
+      "SIM102",
+      "Use a single `if` statement instead of nested `if` statements",
+      76,
+      5,
+      "efb1e26942758880c0af223bfe7c92ace40f038bf31b00b505eaebae28a386b7",
+      76
+    ]
+  ]
+}

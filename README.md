@@ -95,13 +95,17 @@ The six-tab bilingual demo also includes history, codec roundtrips and reusable 
 
 Source: [formal report](research/QTT-GRAPH-1.1-S/FINAL_REPORT.md) · [statistical methodology](research/QTT-GRAPH-1.1-S/FORMAL_HEAD_TO_HEAD_REPORT.md) · [reproduce](research/QTT-GRAPH-1.1-S/REPRODUCE.md).
 
-Windows 11, RX 7900 XTX (gfx1100, 24 GB), torch 2.12.0+rocm7.14.1, qwen-tts 0.1.1, BF16, batch 1, frozen model snapshots and sampling configuration. B1 is the runnable official **SDPA MATH** path, not default fused SDPA (which failed on this tested configuration). Times are warm-pair medians; speedups are paired medians, not ratios of displayed medians. Five independent processes, three seeds, four scenarios; Base technical has 10 warm pairs out of 15 records.
+Windows 11, RX 7900 XTX (gfx1100, 24 GB), torch 2.12.0+rocm7.14.1, qwen-tts 0.1.1, BF16, batch 1, frozen model snapshots and sampling configuration. B1 is the runnable official **SDPA MATH** path, not default fused SDPA (which failed on this tested configuration). Times are warm-pair medians; speedups are paired medians, not ratios of displayed medians. Five independent processes per model (ten total), three seeds per scenario, four scenarios; Base technical has 10 warm pairs out of 15 records.
 
 The full-graph path is not bit-exact on the tested extra-long workload. A separate predictor-only graph test generated the same 2,470 frames in 148.91 s versus 304.80 s (2.047×, single long-form comparison). The runtime capacity guard is not a proof of bit-exactness for all inputs.
 
-### Radeon 8060S — additional research under review
+### Radeon 8060S — merged research evidence
 
-[PR #8](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/8) reports a **1.8379×** VoiceDesign geometric mean speedup with predictor-only graph and 60/60 bit-exact pairs across VoiceDesign and Base ICL, relative to its own B1 SDPA MATH baseline. Default fused SDPA can run on that configuration but produces different outputs; the result does not establish a speedup over it. The corrected full-graph experiment has a separate baseline. Ordinary auto selection remains official on gfx1151.
+[PR #8](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/8) reports a **1.8379×** VoiceDesign geometric mean speedup with predictor-only graph and 60/60 bit-exact pairs across VoiceDesign and Base ICL, relative to its own B1 SDPA MATH baseline. Default fused SDPA can run on that configuration but produces different outputs; the result does not establish a speedup over it. The corrected full-graph experiment reports **1.4536×** across its VoiceDesign primary scenarios, with another 60/60 exact pairs and a separate B1 timing matrix. Do not rank absolute F2/F4 speeds from those ratios. Ordinary auto selection remains official on gfx1151. See the [merged research report](research/QTT-GRAPH-1.2-APU/FINAL_REPORT_CN.md).
+
+### Radeon 860M — representative transfer evidence
+
+[Existing F2 observations](https://github.com/AIwork4me/Qwen3-TTS-ROCm/blob/6c3820fade7e43294b5af5625469a36f2a86eec3/research/QTT-GRAPH-1.1/evidence/gfx1152-f2/README.md) show 9.64→8.27 s for VoiceDesign, 8.54→7.54 s for Base ICL and 65.88→56.14 s for F01 A. Each is a representative single pair with matching recorded codec, native PCM and final GPU RNG hashes. These are method-transfer examples, not a formal multi-process qualification or production admission. The separate custom-kernel/MIOpen F4 v2 experiment has mismatches and does not establish a pure HIP Graph lossless result.
 
 ### What the acceleration changes
 
@@ -116,7 +120,8 @@ For Linux standard inference benchmarks, see [benchmark methodology](docs/benchm
 | Linux | Radeon Pro W7900D / gfx1100 | Standard inference: [v0.3 fresh-checkout validation](evidence/gfx1100-v0.3/) |
 | Linux | Radeon 8060S / gfx1151 | Standard inference: [historical reference validation](evidence/README.md) |
 | Windows Native | RX 7900 XTX / gfx1100 | [Merged, scoped graph research](research/QTT-GRAPH-1.1-S/FINAL_REPORT.md) |
-| Windows Native | Radeon 8060S / gfx1151 | [Graph qualification under review](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/8) |
+| Windows Native | Radeon 8060S / gfx1151 | [Merged research evidence](research/QTT-GRAPH-1.2-APU/FINAL_REPORT_CN.md) |
+| Windows Native | Radeon 860M / gfx1152 | [Representative F2 evidence](https://github.com/AIwork4me/Qwen3-TTS-ROCm/blob/6c3820fade7e43294b5af5625469a36f2a86eec3/research/QTT-GRAPH-1.1/evidence/gfx1152-f2/README.md); no production admission |
 | Other GPUs / WSL | Other configurations | Community validation welcome; no inherited graph qualification |
 
 ## Documentation
