@@ -1,5 +1,5 @@
 {
- "file_count": 288,
+ "file_count": 289,
  "files": {
   ".gitignore": {
    "bytes": 100,
@@ -1117,11 +1117,11 @@
    "sha256": "d1cc2680f1b4a1f6f6835a6ae777d05c24e3b9dd459ae495cc1aebac9b5b9082"
   },
   "reports/SHA256SUMS": {
-   "bytes": 28552,
+   "bytes": 28038,
    "excluded": true
   },
   "reports/SHA256_INVENTORY.json": {
-   "bytes": 52203,
+   "bytes": 52507,
    "excluded": true
   },
   "scripts/__pycache__/r3_ablate.cpython-312.pyc": {
@@ -1179,6 +1179,11 @@
    "bytes": 786,
    "mtime": "2026-12-14T16:47:52",
    "sha256": "0e7895078543d8eba9e7b00d30846c2994395f44f646f4c8ba7ad6563c225dfd"
+  },
+  "scripts/_final_push.py": {
+   "bytes": 3543,
+   "mtime": "2026-12-14T17:09:48",
+   "sha256": "d5c375f064af6c68c8487031bfd4de819bea216dd05174a59a6f633b0320eef0"
   },
   "scripts/_fix_delivery_path.py": {
    "bytes": 2116,
@@ -1406,9 +1411,9 @@
    "sha256": "d4d006d63c88446c6184ae595b236269d5ba134839e445bdf3ea5a594d7fd725"
   },
   "scripts/r3_verify_remote.py": {
-   "bytes": 1439,
-   "mtime": "2026-12-14T17:09:17",
-   "sha256": "d07180cfc2830e1a5bd5a41a8ae1bc29d7aac6d48817ede2c3372b58f77b0c61"
+   "bytes": 1260,
+   "mtime": "2026-12-14T17:09:40",
+   "sha256": "06f2c147c5d2955274ac29a92f97cb4e0c927a17e475240636458fe2f09e45c7"
   },
   "scripts/rgp_capture_controller.py": {
    "bytes": 13329,
@@ -1430,9 +1435,9 @@
    "sha256": "bcad2c7ccde5b18f5fce502c0dee6adafb9ac0ca69504d65ce9ad9c93ff96a25"
   }
  },
- "generated_at": "2026-12-14T17:09:27",
+ "generated_at": "2026-12-14T17:09:57",
  "label": "QTT-GRAPH-1.2",
  "root": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.2",
  "schema": "qtt-graph-1.2/manifest/1.0",
- "total_bytes": 372246577
+ "total_bytes": 372249731
 }
