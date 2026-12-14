@@ -64,7 +64,34 @@ files = load("evidence/local_manifest.json")["files"]
 index = {r["file"]: r["sha256"] for r in files}
 for s in sources:
     check(index["source/" + s] == s, s)
+for item in load("education/FIGURE_MANIFEST.json"):
+    for ext in ("png", "svg"):
+        p = root / "education" / "figures" / (item["stem"] + "." + ext)
+        check(digest(p) == item[ext + "_sha256"], p)
 if args.raw:
+    import numpy as np
+    from collections import defaultdict
+
+    raw_pairs = defaultdict(list)
+    for line in ledger:
+        row = json.loads(line)
+        if row["role"] in ("FORMAL_BENCHMARK", "LONG"):
+            raw_pairs[row["source"], row["scenario"], row["seed"]].append(row)
+    check(len(raw_pairs) == 121, "raw pairs")
+    for pair in raw_pairs.values():
+        x, y = sorted(pair, key=lambda r: r["backend"])
+        check(x["backend"] == "B1" and y["backend"] in ("F2", "F4"), x["id"])
+        with (
+            np.load(args.raw / (x["id"] + ".npz")) as left,
+            np.load(args.raw / (y["id"] + ".npz")) as right,
+        ):
+            for k in ("tokens", "pcm"):
+                u, v = left[k], right[k]
+                check(u.shape == v.shape and u.dtype == v.dtype and u.tobytes() == v.tobytes(), x["id"])
+                check(
+                    hashlib.sha256(u.tobytes()).hexdigest() == x[k]["sha256"] == y[k]["sha256"], y["id"]
+                )
+    print(len(raw_pairs), "native array pairs OK, including long")
     for rel, sha in index.items():
         check(digest(args.raw / rel) == sha, rel)
     print(len(files), "local hashes OK")

@@ -3456,5 +3456,97 @@
         "duration_ms": 7.12675
       }
     ]
+  },
+  "static_path_control": {
+    "evidence_id": "APU-17",
+    "source_file": "benchmark/static.csv",
+    "measurement_scope": "F0 vs width-aware F1, one pair. B1 is a warmup reference",
+    "unit": "seconds, ratios",
+    "platform": "gfx1151",
+    "measured_or_illustrative": "measured",
+    "value": [
+      {
+        "scene": "vd_short",
+        "B1_s": 46.309,
+        "F0_s": 43.12,
+        "F1_s": 36.909,
+        "F0_F1": 1.168
+      },
+      {
+        "scene": "vd_tech",
+        "B1_s": 47.765,
+        "F0_s": 44.675,
+        "F1_s": 38.353,
+        "F0_F1": 1.165
+      },
+      {
+        "scene": "base_short",
+        "B1_s": 49.09,
+        "F0_s": 43.117,
+        "F1_s": 37.276,
+        "F0_F1": 1.157
+      },
+      {
+        "scene": "base_tech",
+        "B1_s": 110.821,
+        "F0_s": 77.584,
+        "F1_s": 87.616,
+        "F0_F1": 0.886
+      }
+    ]
+  },
+  "matched_graph_control": {
+    "evidence_id": "APU-18",
+    "source_file": "benchmark/matched.csv",
+    "measurement_scope": "B1, width-aware F1, F2 and width-aware F4, one per scene",
+    "unit": "seconds, ratios",
+    "platform": "gfx1151",
+    "measured_or_illustrative": "measured",
+    "value": [
+      {
+        "scene": "vd_short",
+        "B1_s": 44.656,
+        "F1_s": 36.524,
+        "F2_s": 20.503,
+        "F4_s": 17.213,
+        "B1_F1": 1.223,
+        "F1_F4": 2.122,
+        "F2_F4": 1.191,
+        "B1_F4": 2.594
+      },
+      {
+        "scene": "vd_tech",
+        "B1_s": 43.3,
+        "F1_s": 37.683,
+        "F2_s": 20.946,
+        "F4_s": 20.663,
+        "B1_F1": 1.149,
+        "F1_F4": 1.824,
+        "F2_F4": 1.014,
+        "B1_F4": 2.096
+      },
+      {
+        "scene": "base_short",
+        "B1_s": 43.198,
+        "F1_s": 35.911,
+        "F2_s": 20.319,
+        "F4_s": 17.044,
+        "B1_F1": 1.203,
+        "F1_F4": 2.107,
+        "F2_F4": 1.192,
+        "B1_F4": 2.534
+      },
+      {
+        "scene": "base_tech",
+        "B1_s": 99.789,
+        "F1_s": 87.175,
+        "F2_s": 49.156,
+        "F4_s": 44.663,
+        "B1_F1": 1.145,
+        "F1_F4": 1.952,
+        "F2_F4": 1.101,
+        "B1_F4": 2.234
+      }
+    ]
   }
 }

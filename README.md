@@ -4,6 +4,8 @@
 
 # Qwen3-TTS on AMD ROCm
 
+[Radeon 8060S bit-exact study](research/QTT-GRAPH-1.2-APU/FINAL_REPORT_CN.md) · Two 60-pair Windows gfx1151 comparisons of F2 and width-aware F4 against native MATH. Research use is opt-in.
+
 **Official Qwen3-TTS. AMD Radeon. Zero upstream patches.**
 
 > ### North Star

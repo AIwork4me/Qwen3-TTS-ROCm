@@ -165,7 +165,7 @@ def formal(group="formal"):
             assert 0 <= seed - SCENES[s] < 3 and len(pair) == 2
             assert s.startswith("vd" if d["model"] == "voice-design" else "base")
             x, y = sorted(pair, key=lambda r: r["backend"])
-            assert x["backend"] == "B1" and y["backend"] in ("F2", "F4")
+            assert x["backend"] == "B1" and y["backend"] == ("F2" if group == "formal" else "F4")
             assert inputs.setdefault((s, seed), x["input_sha256"]) == x["input_sha256"]
             rt = y["runtime"]
             ok = same(x, y)
@@ -227,7 +227,52 @@ def formal(group="formal"):
         table(B / (group + "_summary.csv"), list(result.values()))
 
 
+def controls():
+    """Separate natural-EOS comparisons. Never pool these with formal pairs."""
+    for suffix, order, role in [
+        ("static", ("B1", "F0", "F1"), "CACHE_CONTROL"),
+        ("matched", ("B1", "F1", "F2", "F4"), "MATCHED_ABLATION"),
+    ]:
+        rows = []
+        for scene, seed in SCENES.items():
+            doc = read(A / "evidence" / (scene.split("_")[0] + suffix + ".json"))
+            assert doc["done"] and not doc["status"]
+            recs = [
+                r
+                for r in doc["records"]
+                if r["scenario"] == scene
+                and r["seed"] == seed
+                and (r["role"] == role or (suffix == "static" and r["role"] == "WARMUP"))
+            ]
+            arms = {r["backend"]: r for r in recs}
+            assert len(recs) == len(order) and set(arms) == set(order)
+            for key, r in arms.items():
+                rt = r["runtime"]
+                assert (
+                    same(arms["B1"], r)
+                    and not rt.get("fallbacks")
+                    and not rt.get("captured_this_run_ms")
+                )
+                assert rt.get("replays", 0) == (r["frames"] if key in ("F2", "F4") else 0)
+                if key == "F1":
+                    assert rt["eager_frames"] == r["frames"]
+                if key == "F0":
+                    assert rt["lean_frames"] == r["frames"]
+            times = {key: arms[key]["wall_s"] for key in order}
+            row = {"scene": scene, **{key + "_s": round(t, 3) for key, t in times.items()}}
+            contrasts = (
+                [("F0", "F1")]
+                if suffix == "static"
+                else [("B1", "F1"), ("F1", "F4"), ("F2", "F4"), ("B1", "F4")]
+            )
+            for x, y in contrasts:
+                row[x + "_" + y] = round(times[x] / times[y], 3)
+            rows.append(row)
+        table(B / (suffix + ".csv"), rows)
+
+
 if __name__ == "__main__":
+    controls()
     ablation()
     formal()
     formal("narrow")

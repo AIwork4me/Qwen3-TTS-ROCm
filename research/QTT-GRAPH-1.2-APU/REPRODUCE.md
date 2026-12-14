@@ -31,15 +31,18 @@ Start-Process dxdiag.exe -ArgumentList "/whql:off /t `"$env:QTT_DATA\dx.txt`"" -
 & $py "$a/scripts/bands.py"
 & $py "$a/scripts/sequence.py" narrow
 & $py "$a/scripts/check_qualified.py" stream
+& $py "$a/scripts/narrow_checks.py"
+& $py "$a/scripts/supplement.py" default
 foreach ($kind in 'vd','base') {
     & $py "$a/scripts/phases.py" $kind
     & $py "$a/scripts/check_qualified.py" $kind
     & $py "$a/scripts/matched.py" $kind
+    & $py "$a/scripts/supplement.py" $kind
 }
 & $py research/QTT-GRAPH-1.1/tests/test_select_gate.py
 ```
 
-每个正式进程由 sequence.py 单独启动。baseline 先用 B2 生成工程参考，再测 Base。B3/B4 是强制单后端诊断，失败记录保留。profile 的真实 Trace 需要 gzip 压缩为 *.trace.json.gz 后归档。verify 用独立输出位置运行 T1–T9。不要将 B3/B4 失败、固定上限、同进程消融或带探针请求计入正式矩阵。formal 为 F2，narrow 为限定分桶 F4。复验出现差异时停止对应资格推断，保留失败样本。生成新证据需在单独副本中运行 archive.py → compare.py → charts.py → animation.py，核查新输出、隐私及报告后再封存。archive.py 会复制指定目录的日志与 JSON，仅对纯实验目录使用。
+每个正式进程由 sequence.py 单独启动。baseline 先用 B2 生成工程参考，再测 Base。B3/B4 是强制单后端诊断，失败记录保留。profile 的真实 Trace 由 measure.py 同步生成 gzip 副本。verify 用独立输出位置运行 T1–T9。不要将 B3/B4 失败、固定上限、同进程消融或带探针请求计入正式矩阵。formal 为 F2，narrow 为限定分桶 F4。复验出现差异时停止对应资格推断，保留失败样本。生成新证据需在单独副本中运行 archive.py → rebuild.py → compare.py → charts.py → animation.py，核查新输出、隐私及报告后再封存。archive.py 会复制指定目录的日志与 JSON，仅对纯实验目录使用。
 
 ## 研究入口和溯源
 
@@ -48,3 +51,9 @@ foreach ($kind in 'vd','base') {
 PR #6 封存 cf1dfb2f6d16b2d4ffeb875fe140bf9d532a9949，合入 main 后基线 a735a3b694c43640d3587aa1ac55ee4674da2cce，Git tree 同为 f94b68fc36b4a6f0657ec281f9042a307d58064c。合并前的诊断提交保存在原机 pre-main.bundle。正式 F2 使用 52e1793，修正 F4 使用 31618cf。每个进程 JSON 的 sources、weights、commit、status 和 utc 是运行时记录。最终整理脚本的提交不回填到原始实验。
 
 [实验账本](EXPERIMENT_LEDGER.jsonl) 按 UTC 索引 Study 请求，source 指向含原始元数据的 JSON。独立的固定轨迹、宽度扫描、系统查询和加载器断言分别见 evidence/verify_sdpa_math.json、width.json、bands.json、environment.json 和 logs/。原机 C:\Users\rocm\QTT-data12 的原始数组、WAV、Trace、日志、源码快照和工程参考按 [清单](evidence/local_manifest.json) 核对。使用 `& $py "$a/scripts/seal.py" --raw "$HOME/QTT-data12"`。本地 manifest 仅记录文件名、长度与 SHA256。工程参考、完整 dxdiag、模型和大批音频留在本机。
+
+## 早期诊断快照
+
+最早的诊断在工作树存在未提交文件时执行，记录了当时源码 SHA256。归档时补回四个未自动留存的字节快照。select.py 对应 75fe19e 的 CRLF 版，run.py 与 verify.py 对应 5c66a9d 与 6a05965 的末行 CRLF 版，environment.py 对应 948edab 中 powercfg 解码仍使用 gbk 的版本。全部匹配原记录 SHA256。后续正式工作进程均在干净提交上自动保存源码字节。
+
+补充无图对照和默认长文使用 6f32477，修正固定轨迹和锁定指纹的加载测试使用 523a34c。直接运行额外脚本时可使用 PowerShell 重定向保存 stdout 与 stderr。各阶段的附加探针和失败回放不影响正式样本。

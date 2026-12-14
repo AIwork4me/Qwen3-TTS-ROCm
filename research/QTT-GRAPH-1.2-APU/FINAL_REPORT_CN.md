@@ -13,7 +13,7 @@
 | base_short | F4 | 24.515 | 18.129 | 1.3542 | 1.3522 | 0.755 / 0.991 | 15/15 | 15 |
 | base_tech | F4 | 55.925 | 42.643 | 1.3671 | 1.3115 | 0.725 / 0.947 | 15/15 | 15 |
 
-逐位门禁覆盖生成码、完整解码器输入、原生 PCM、采样率、帧数、EOS 和回退。两张表分别按各自配对 B1 计时。实时倍率为音频秒数除以生成秒数。F4 短句接近实时，不能保证实时。
+逐位门禁覆盖生成码、完整解码器输入、原生 PCM、采样率、帧数、EOS 和回退。两轮分别按各自配对 B1 计时。实时倍率为音频秒数除以生成秒数。F4 短句接近实时，不能保证实时。
 
 ## 同进程补充对照
 
@@ -32,3 +32,7 @@
 - [精度](BIT_EXACT_QUALIFICATION.md) 与 [实现](GFX1151_IMPLEMENTATION_CHANGES.md)。F2 仅对精确研究指纹开放，F4 为研究配置。未扩大产品 auto。
 - [机制](PROFILING_AND_MECHANISM_REPORT.md)、[长文](LONG_FORM_REPORT.md)、[跨架构](CROSS_ARCHITECTURE_REPORT.md)。Host Trace 真实，GPU Kernel 活动不可见。
 - [教学包](education/README.md)、[复现](REPRODUCE.md)、[逐项验收](ACCEPTANCE_MATRIX.md)。未制作视频、未听审、未更改模型或 Kernel。
+
+## 额外对照
+
+默认官方 B0 在本机可以运行。短句与技术段的 VoiceDesign 单点为 32.245 和 27.669 秒，Base 为 32.632 和 67.589 秒，长文为 352.968 秒。其输入相同但输出与 MATH 不同，详见 [官方路径](OFFICIAL_PYTORCH_BASELINE.md)。独立 [无图对照](benchmark/static.csv) 中 F0/F1 依次为 1.168、1.165、1.157、0.886 倍。保留 Base 技术段的负收益。

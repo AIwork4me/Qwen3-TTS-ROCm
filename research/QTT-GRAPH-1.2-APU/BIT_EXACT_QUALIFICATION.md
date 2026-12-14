@@ -16,3 +16,9 @@
 | 自然 EOS | 两次独立正式矩阵见 [逐进程账本](FORMAL_PERFORMANCE_REPORT.md)，长文另计 |
 
 [真实示例](education/data/proof.json) 中 3392 个 token、407040 个 PCM 样本，B1、F2、修正版 F4 逐位相同。原始 F4 在共同帧内 3199 个 token 不同，另多出 80 个，首差零基 [1,3]。[所有分叉的计数](evidence/ablation_differences.json) 只在共同区间计差，未配对尾部单列。没有听审、代理音质指标或跨设备声纹结论。
+
+## 修正前后的补充验证
+
+原始 F4 在 [fresh 与 no-reseed](evidence/fallback.json) 两项中失败，首差分别为零基 [2,3]、[0,0]。这两条没有触发拒绝，与同一文件中通过的两种拒绝回退分开判定。原始 F1、F3、F4 在六种定长采样中各仅 1/6 一致。F5 的短轨迹调度至 F2。
+
+[修正后的 T7](evidence/corrected_trajectory.json) 在 384 桶复用相同的官方条件与强制码轨迹。单步和融合两种路径各 31/31 帧 logits 逐位一致，所有强制码相同，步骤 0、14、29 的有效 KV 字节一致。[修正 F4 的六组采样](evidence/corrected_sampling.json) 复用 [原始 B1](evidence/sampling.json) 的六条参考，输入、输出、末码、有效长度、重放数和 RNG 均通过检查，覆盖 A→B→A、另一条描述与温度变化。定长 48 上限的结果只用于诊断。

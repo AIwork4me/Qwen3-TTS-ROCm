@@ -8,3 +8,5 @@
 4. [研究入口](scripts/qualified.py) 仅在本机精确 Windows、Python、驱动、HIP、PyTorch、依赖、模型文件集合和哈希匹配时安装 F2。采用官方 MATH 上下文，退出时恢复。F4 只在明确的复验脚本中使用。普通 auto 仍选官方。见 [VoiceDesign](evidence/logs/loader-vd.log) 与 [Base](evidence/logs/loader-base.log)。没有在本机重新执行 gfx1100。
 
 原始证据不因修正而改判。研究入口用于本次单条默认采样，串行调用。上游并发、额外模型、批处理、任意驱动及其他语言不在资格范围。
+
+锁定研究入口读取的环境 JSON 的 SHA256，并要求当前设备为 0。在其他机器重新生成环境清单不会自动授予资格。最后一轮 [VoiceDesign](evidence/logs/pinned-vd.log) 与 [Base](evidence/logs/pinned-base.log) 均在真实请求中复验，含 Linux 与驱动不符的拒绝断言。运行方式见 [复现指南](REPRODUCE.md)。

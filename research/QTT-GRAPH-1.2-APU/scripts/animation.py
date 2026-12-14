@@ -204,4 +204,13 @@ add(
         for r in spans
     ],
 )
+for label, control, scope in [
+    ("static_path_control", "static", "F0 vs width-aware F1, one pair. B1 is a warmup reference"),
+    ("matched_graph_control", "matched", "B1, width-aware F1, F2 and width-aware F4, one per scene"),
+]:
+    with (B / (control + ".csv")).open() as f:
+        values = [
+            {k: v if k == "scene" else float(v) for k, v in row.items()} for row in csv.DictReader(f)
+        ]
+    add(label, "benchmark/" + control + ".csv", scope, "seconds, ratios", values)
 write(U / "animation_data.json", fields)
