@@ -27,17 +27,37 @@ def choose(kind):
     raise RuntimeError("No eligible graph")
 
 
-def main(kind, q):
+def narrow_runtime(tts):
+    """Supplemental F4 candidate only. Do not skip a width boundary at prefill."""
+    return GraphRuntime(
+        tts, "full_graph", buckets=(256, 384, 512, 1024), initial_frames=1, exact_max_cap=1024
+    )
+
+
+def main(kind, q, narrow=False):
     b, abl = choose(kind)
-    a = Study(f"formal-{kind}-{q}", kind)
+    if narrow:
+        b = "F4"
+        checks = json.loads((D / (kind + "bands.json")).read_bytes())
+        assert checks["done"] and len(checks["records"]) == 2
+        for candidate in checks["records"]:
+            ref = next(
+                r
+                for r in abl["records"]
+                if r["scenario"] == candidate["scenario"]
+                and r["backend"] == "B1"
+                and r["role"] == "ABLATION"
+            )
+            assert exact(ref, candidate) and not candidate["runtime"]["fallbacks"]
+    a = Study(("narrow-" if narrow else "formal-") + f"{kind}-{q}", kind)
     for k in ("weights", "generation", "reference"):
         assert a.data.get(k) == abl.get(k)
-    rt = GraphRuntime(a.tts, names[b])
+    rt = narrow_runtime(a.tts) if narrow else GraphRuntime(a.tts, names[b])
     a.one(a.scenes[0], "B1", "SMOKE", seed=777, limit=48)
     # Exercise the same bucket ladder, including both workloads. Force only the
     # warmup's minimum bucket via the runtime hint, then restore default policy.
     for i, sc in enumerate(a.scenes):
-        rt.hint_frames = None if i == 0 or b == "F2" else 400
+        rt.hint_frames = None if narrow or i == 0 or b == "F2" else 400
         prime = a.one(sc, b, "COLD_REQUEST", rt, 777)
         if not prime["runtime"]["captured_this_run_ms"]:
             prime["role"] = "WARMUP"
@@ -51,6 +71,8 @@ def main(kind, q):
             if r["backend"] == b
             for k in r["runtime"]["captured_this_run_ms"]
         }
+        if narrow:
+            required = {384, 512} if kind == "vd" else {256, 384, 512, 1024}
         for cap in sorted(required - caps):
             rt._runner(cap, next(iter(rt._pred.values())))
         a.data["primed"] = rt.stats["capture_ms"].copy()
@@ -70,5 +92,5 @@ def main(kind, q):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]))
+    main(sys.argv[1], int(sys.argv[2]), "--narrow" in sys.argv)
     h.hard_exit(0)

@@ -31,3 +31,11 @@ After the stock cap512 failure, the pre-planned growth stream 301 was exact with
 384 → 512. Test (256,384,512,1024), initial_frames=1, separately on every
 ablation reference and synthetic valid lengths 201–1024. This is a diagnostic.
 No change to the original F1/F3/F4/F5 rows, F2 confirmation, defaults or auto gate.
+
+## Secondary confirmation, frozen after pilot and before new processes
+All four width-aware F4 pilots matched their B1 references. Keep initial F4 failures
+and F2 primary matrix unchanged. Independently compare B1 with F4 at initial_frames=1,
+buckets=(256,384,512,1024), exact_max_cap=1024. Repeat the original 5×2×3 design,
+ordering, seeds and rules. Warm both full workloads and required buckets. Abort that
+model after a process exhibiting any mismatch, retain failed pairs. Tag narrow-*,
+analyze separately. This tests an implementation change, with no ranking or score target.

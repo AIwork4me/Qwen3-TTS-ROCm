@@ -59,3 +59,13 @@ if __name__ == "__main__":
             for q in range(5):
                 if not worker(f"formal-{kind}-{q}", "formal", kind, str(q)):
                     break
+    if "narrow" in stages:
+        for kind in ("vd", "base"):
+            for q in range(5):
+                tag = f"narrow-{kind}-{q}"
+                if not worker(tag, "formal", kind, str(q), "--narrow"):
+                    break
+                doc = json.loads((D / (tag + ".json")).read_bytes())
+                if "DIVERGENCE" in (D / (tag + ".log")).read_text(encoding="utf8", errors="ignore"):
+                    print("narrow F4 failed; stop this model", flush=True)
+                    break
