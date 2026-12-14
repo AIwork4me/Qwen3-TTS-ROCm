@@ -16,3 +16,12 @@ Report median paired ratio, ratio of medians, p95, per-pair realtime and process
 percentile bootstrap 4000 seed 1 (resample whole processes). VD geometric mean of scene
 paired medians. Long is separate single B1/F2 pair. No CI for n=1.
 T1–9 / forced lengths, RNG, fallback and instrumented traces never enter formal results.
+
+## Pre-formal lineage update
+PR 6 was merged during diagnostics. cf1dfb2f6d16b2d4ffeb875fe140bf9d532a9949
+and main a735a3b694c43640d3587aa1ac55ee4674da2cce share Git tree
+f94b68fc36b4a6f0657ec281f9042a307d58064c. Pre-main diagnostic commits are retained
+in the local pre-main.bundle. Rebased the unpublished series before formal, no file
+differences. Both models failed F4 in both ablation cells; F2 passed all four.
+Use F2. Per the sealed taxonomy, also report secondary pair resampling (4000, seed 0)
+apart from primary process-cluster resampling (4000, seed 1), NumPy default_rng.

@@ -1,9 +1,9 @@
-"""Offline summary from git-tracked JSON; Python 3.11+, standard library only."""
+"""Offline summary from git-tracked JSON; Python 3.11+, NumPy."""
 
 import csv
 import hashlib
 import json
-import random
+import numpy as np
 import statistics as stats
 from collections import defaultdict
 from pathlib import Path
@@ -45,11 +45,14 @@ def percentile(values, q):
     return v[i] + (v[min(i + 1, len(v) - 1)] - v[i]) * (pos - i)
 
 
-def ci95(groups):
+def ci95(groups, seed):
     if len(groups) < 2:
         return None
-    rng = random.Random(1)
-    draws = [median(x for g in rng.choices(groups, k=len(groups)) for x in g) for _ in range(4000)]
+    rng = np.random.default_rng(seed)
+    draws = [
+        median(x for i in rng.choice(len(groups), len(groups), replace=True) for x in groups[i])
+        for _ in range(4000)
+    ]
     return [percentile(draws, q) for q in (0.025, 0.975)]
 
 
@@ -209,7 +212,8 @@ def formal():
                 out[k] = median(r[k] for r in rows)
                 out[k + "_p95"] = percentile([r[k] for r in rows], 0.95)
             out["ratio_medians"] = out["B1"] / out["G"]
-            out["CI95"] = ci95(list(groups.values()))
+            out["cluster_CI95"] = ci95(list(groups.values()), 1)
+            out["pair_CI95"] = ci95([[r["speedup"]] for r in rows], 0)
             out["process_medians"] = {k: median(v) for k, v in groups.items()}
         result[s] = out
     gm = (
