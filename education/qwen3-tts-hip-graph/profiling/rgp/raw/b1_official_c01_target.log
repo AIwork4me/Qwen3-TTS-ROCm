@@ -1,0 +1,18 @@
+[2026-12-14T13:37:56.903] BEGIN backend=official t_arm=1797226909.7 (in 233s)
+[2026-12-14T13:38:01.598] MODEL_LOADED load_s=4.7
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provided ptr: 000000041C140000 size: 30600192
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provided ptr: 000000041C140000 size: 30655488
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provided ptr: 0000000426DF0000 size: 57865728
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provided ptr: 0000000426DF0000 size: 57893376
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provided ptr: 00000004347F0000 size: 112098048
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provided ptr: 000000042A5F0000 size: 112111872
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provided ptr: 00000004453F0000 size: 167495168
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provided ptr: 00000004453F0000 size: 167502080
+[2026-12-14T13:38:37.043] GEN_DONE warmup wall=35.441s frames=227 codes_ok=False pcm_ok=False eos=0 replays=NA fallbacks=0
+[2026-12-14T13:38:37.043] DECODE_PHASE warmup start_offset=3.54s span=31.90s
+[2026-12-14T13:38:37.043] SCHEDULE gen2 at t+185.9s (frame30 ¡Ö T_arm+1.0, busy-wait 185.9s)
+[2026-12-14T13:41:43.120] GEN2_START (profiled generation)
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[2026-12-14T13:42:10.382] GEN_DONE profiled wall=27.259s frames=227 codes_ok=False pcm_ok=False eos=0 replays=NA fallbacks=0
+[2026-12-14T13:42:10.441] DONE bit_exact=False -> C:/Users/Rocm/Desktop/Qwen-TTS/Qwen3-TTS-ROCm/research/QTT-GRAPH-1.1-RGP/logs/b1_official_c01_record.json
