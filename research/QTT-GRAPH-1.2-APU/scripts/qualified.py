@@ -21,9 +21,17 @@ def matches(alias):
         sys.platform != "win32"
         or alias not in ("voice-design", "base")
         or not torch.cuda.is_available()
+        or torch.cuda.current_device() != 0
     ):
         return False
-    env = json.loads((study / "evidence/environment.json").read_bytes())
+    # A fresh measurement on a different host must never grant itself qualification.
+    data = (study / "evidence/environment.json").read_bytes()
+    if (
+        hashlib.sha256(data).hexdigest()
+        != "c107bc72dac5e7054ed78378fc3a79f45ef669633373d7f3abf7a0edc43b1593"
+    ):
+        return False
+    env = json.loads(data)
     p = torch.cuda.get_device_properties(0)
     if (platform.platform(), platform.python_version(), p.name, p.gcnArchName, torch.version.hip) != (
         env["os"],
