@@ -1,4 +1,4 @@
-"""Exercise the actual Studio engine, including a deliberate bad predictor replay."""
+"""Exercise the actual Studio engine, including a deliberate graph mismatch."""
 
 import argparse
 import json
@@ -26,13 +26,72 @@ def bad_replay(self, x):
 original = qtt.PredictorRunner.replay
 
 
+def injection(full):
+    if not full:
+        return patch.object(qtt.PredictorRunner, "replay", bad_replay)
+    from qtt_runtime.checked_860m import ReplayCheck
+
+    reference = ReplayCheck.reference
+
+    def drift(self):
+        expected = reference(self)
+        expected.logits[..., 0] += 10
+        torch.rand(1)
+        torch.rand(1, device="cuda")
+        return expected
+
+    return patch.object(ReplayCheck, "reference", drift)
+
+
+def base_prefix(session):
+    """Check a long Base prompt on grouped attention, stopping at the codec boundary."""
+    from check_860m_growth import sample
+    from transformers.generation.utils import GenerationMixin
+
+    tts = session.model
+    talker = tts.model.talker
+    lengths = []
+
+    def call():
+        return tts.generate_voice_clone(
+            text=(probe.NEXT + probe.TEXT) * 16,
+            voice_clone_prompt=session.prompt,
+            language="Auto",
+            non_streaming_mode=True,
+            max_new_tokens=17,
+        )
+
+    def official(**kw):
+        lengths.append(kw["inputs_embeds"].shape[1])
+        return GenerationMixin.generate(talker, **kw)
+
+    with patch.object(talker, "generate", official):
+        expected = sample(tts, call)
+    s = session.selection.stats
+    before = s["replays"], s["frame_checks"]
+    actual = sample(tts, call)
+    row = {
+        "phase": "long_icl_prefix",
+        "input_tokens": lengths[0],
+        "replays": s["replays"] - before[0],
+        "checks": s["frame_checks"] - before[1],
+        "fallbacks": s["fallbacks"],
+        "codec_including_reference": actual[0],
+        "match_codes_cpu_gpu_rng": actual == expected,
+    }
+    if lengths[0] < 127 or row["replays"] != 16 or not row["checks"] or s["fallbacks"] or actual != expected:
+        raise RuntimeError(row)
+    return row
+
+
 def casting(args):
-    """A is paired in bench_860m_f2. Compare B and C in one fresh worker batch."""
+    """Exercise B/C on F2 or A/B/C/A on F4 including a warm repeat."""
     from studio import domain, engine
 
-    refs = json.loads(args.control.read_text())["rows"][1:]
-    if [r["seed"] for r in refs] != [3185854026, 3185854027]:
+    refs = json.loads(args.control.read_text())["rows"]
+    if [r["seed"] for r in refs] != [3185854025, 3185854026, 3185854027]:
         raise ValueError("Expected the F01 casting controls")
+    refs = refs + refs[:1] if args.f4 else refs[1:]
     folder = engine.ROOT / "job"
     folder.mkdir()
     item = engine.spec(engine.EXAMPLE["text"], engine.DICT)
@@ -59,7 +118,8 @@ def casting(args):
         }
         if (
             row != ref
-            or q["actual"] != "pred_graph"
+            or q["actual"] != ("full_graph" if args.f4 else "pred_graph")
+            or q["profile"] != ("860m-f4-v1" if args.f4 else "860m-f2-v1")
             or q["frame_checks"] != 1
             or q["replays"] != trace["generated_tokens"] - 1
             or q["fallbacks"]
@@ -69,6 +129,8 @@ def casting(args):
             raise RuntimeError((row, q))
         row.update(
             backend=q["actual"],
+            profile=q["profile"],
+            fallbacks=q["fallbacks"],
             replays=q["replays"],
             checks=q["frame_checks"],
             generation_s=record["elapsed"],
@@ -101,10 +163,13 @@ def run(args):
         if r["backend"] == "official" and r["seed"] == item["seed"]
     )
     rows = []
+    expected_backend = "full_graph" if args.f4 else "pred_graph"
+    reason = "F4 step or RNG mismatch" if args.f4 else "first frame or RNG mismatch"
+    disabled = "F4 disabled" if args.f4 else "disabled after mismatch"
     with engine.engine_session(kind, ref) as session:
         for phase in ["normal"] if is_base else ["normal", "inject", "after"]:
             inject = phase == "inject"
-            with patch.object(qtt.PredictorRunner, "replay", bad_replay) if inject else nullcontext():
+            with injection(args.f4) if inject else nullcontext():
                 record = session.generate(item)
             samples, rate = sf.read(engine.verify(record), dtype="float32")
             trace = record["trace"]
@@ -112,6 +177,7 @@ def run(args):
             row = {
                 "phase": phase,
                 "actual": q["actual"],
+                "profile": q["profile"],
                 "replays": q["replays"],
                 "checks": q["frame_checks"],
                 "fallbacks": q["fallbacks"],
@@ -126,16 +192,16 @@ def run(args):
                 any(row[k] != control[k] for k in ("rate", "pcm_f32_sha256", "rng"))
                 or (rows and rows[0]["cpu_rng"] != row["cpu_rng"])
                 or not row["eos"]
-                or q["actual"] != ("pred_graph" if normal else "official")
-                or q["replays"] != (control["frames"] if normal else int(inject))
+                or q["actual"] != (expected_backend if normal else "official")
+                or q["profile"] != ("860m-f4-v1" if args.f4 else "860m-f2-v1")
+                or q["replays"] != (control["frames"] if normal else int(inject and not args.f4))
                 or q["frame_checks"] != int(normal)
-                or q["fallbacks"]
-                != (
-                    [] if normal else ["first frame or RNG mismatch" if inject else "disabled after mismatch"]
-                )
+                or q["fallbacks"] != ([] if normal else [reason if inject else disabled])
             ):
                 raise RuntimeError(row)
             rows.append(row)
+        if is_base and args.f4:
+            rows.append(base_prefix(session))
     args.out.write_text(json.dumps({"case": args.case, "rows": rows}, indent=2) + "\n", "utf-8")
     print("PASS", kind, flush=True)
 
@@ -144,6 +210,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", choices=["design", "base", "casting"])
     parser.add_argument("--reference", type=Path)
+    parser.add_argument("--f4", action="store_true", help="expect the guarded 860M F4 extension")
     parser.add_argument("--control", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     options = parser.parse_args()

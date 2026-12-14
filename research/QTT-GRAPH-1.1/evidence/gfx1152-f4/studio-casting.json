@@ -1,0 +1,57 @@
+{
+  "case": "casting",
+  "rows": [
+    {
+      "seed": 3185854025,
+      "rate": 24000,
+      "samples": 347520,
+      "pcm_f32_sha256": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+      "backend": "full_graph",
+      "profile": "860m-f4-v1",
+      "fallbacks": [],
+      "replays": 181,
+      "checks": 1,
+      "generation_s": 59.64868129999377,
+      "eos": true
+    },
+    {
+      "seed": 3185854026,
+      "rate": 24000,
+      "samples": 391680,
+      "pcm_f32_sha256": "d68f218b57ac4f4f2a2fa126f82decd57d22ae739e4d157d9d3262bea0a3ded9",
+      "backend": "full_graph",
+      "profile": "860m-f4-v1",
+      "fallbacks": [],
+      "replays": 204,
+      "checks": 1,
+      "generation_s": 48.64809059997788,
+      "eos": true
+    },
+    {
+      "seed": 3185854027,
+      "rate": 24000,
+      "samples": 374400,
+      "pcm_f32_sha256": "e3d6fff81d97fa6b298869f0fd2c69c06ebe4eb5e6f4cc9a79d21b4cf382c6e5",
+      "backend": "full_graph",
+      "profile": "860m-f4-v1",
+      "fallbacks": [],
+      "replays": 195,
+      "checks": 1,
+      "generation_s": 42.60548019997077,
+      "eos": true
+    },
+    {
+      "seed": 3185854025,
+      "rate": 24000,
+      "samples": 347520,
+      "pcm_f32_sha256": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+      "backend": "full_graph",
+      "profile": "860m-f4-v1",
+      "fallbacks": [],
+      "replays": 181,
+      "checks": 1,
+      "generation_s": 26.865303099970333,
+      "eos": true
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Radeon 860M · predictor-only replay in Voice Design Studio
 
+**Follow-up** · The [checked F4 experiments](../gfx1152-f4/README.md) isolate the static attention divergence and test a separate, locally compiled HIP kernel. The measurements here describe the original F2 profile.
+
 2026-12-14 · Windows 11 · gfx1152 · driver 32.0.22032.14003 · Python 3.12.13 · ROCm 10.2.0 · torch 2.14.0+rocm10.2.0 · HIP 7.17.26434 · transformers 4.57.3 · qwen-tts 0.1.1. See the [original device checks](../gfx1152-studio/device.json).
 
 The [optional 860M extension](../../../../runtime/qtt_runtime/gfx1152.py) reuses the [pinned 1.1.0 predictor graph](https://github.com/AIwork4me/Qwen3-TTS-ROCm/blob/72308a7df23c473a330c1d74983645b285367f77/runtime/qtt_runtime/core.py) for the 15 sub-codebooks per frame. The official outer loop, dynamic KV cache, BF16, SDPA, sampling settings and speech decoder remain in place. This is a narrow opt-in for the two pinned 1.7B snapshots, one sample at a time, in a serial Studio worker. The global platform list and the full-graph selector are unchanged.

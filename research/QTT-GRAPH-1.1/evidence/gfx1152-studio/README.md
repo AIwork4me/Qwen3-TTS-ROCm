@@ -1,6 +1,6 @@
 # Radeon 860M · Windows 11 · Studio GPU checks
 
-**Follow-up** · The [separate predictor-only evaluation](../gfx1152-f2/README.md) keeps the official outer generation loop. The full-graph findings below still apply.
+**Follow-up** · The [predictor-only evaluation](../gfx1152-f2/README.md) keeps the official outer generation loop. A [separate F4 overlay](../gfx1152-f4/README.md) changes the attention layout and projections. The full-graph findings below apply to the unmodified 1.1.0 graph.
 
 2026-12-14 · gfx1152 · driver 32.0.22032.14003 · Python 3.12.13 · ROCm 10.2.0 · torch 2.14.0+rocm10.2.0 · HIP 7.17.26434 · transformers 4.57.3 · qwen-tts 0.1.1.
 

@@ -1,0 +1,69 @@
+{
+  "case": "design",
+  "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "rows": [
+    {
+      "seed": 101,
+      "codec_sha256": "6dde1d9c11b2ad1a2604cf24cb47ef0e06225ca4d12fc5face7a8a8ef3052995",
+      "frames": 28,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "samples": 53760,
+      "rate": 24000,
+      "audio_s": 2.24,
+      "generation_s": 34.85356389998924,
+      "rtf": 15.559626741066623,
+      "peak_allocated_bytes": 4398467072,
+      "backend": "aligned",
+      "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+      "replays": 28,
+      "fallbacks": [],
+      "capture_ms": {
+        "127": 3496.0
+      },
+      "grows": 0,
+      "exact": true
+    },
+    {
+      "seed": 991,
+      "codec_sha256": "e04c6e6af558ca60395aa13557abb68fd139fdabc9abf4fdf278f65cf742ee4b",
+      "frames": 27,
+      "pcm_f32_sha256": "df20653813a2398481d11c7a89ff8ea3babc6758f901847345e9560aa6b3ac92",
+      "samples": 51840,
+      "rate": 24000,
+      "audio_s": 2.16,
+      "generation_s": 9.417185200029053,
+      "rtf": 4.359807962976413,
+      "peak_allocated_bytes": 4395997184,
+      "backend": "aligned",
+      "rng": "af1e5e000a1c05da0556f81bd4cb1bdee711c277a7de56bf897de8c1e14c3a13",
+      "replays": 27,
+      "fallbacks": [],
+      "capture_ms": {
+        "127": 3496.0
+      },
+      "grows": 0,
+      "exact": true
+    },
+    {
+      "seed": 101,
+      "codec_sha256": "6dde1d9c11b2ad1a2604cf24cb47ef0e06225ca4d12fc5face7a8a8ef3052995",
+      "frames": 28,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "samples": 53760,
+      "rate": 24000,
+      "audio_s": 2.24,
+      "generation_s": 8.284403700032271,
+      "rtf": 3.698394508942978,
+      "peak_allocated_bytes": 4398467072,
+      "backend": "aligned",
+      "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+      "replays": 28,
+      "fallbacks": [],
+      "capture_ms": {
+        "127": 3496.0
+      },
+      "grows": 0,
+      "exact": true
+    }
+  ]
+}
