@@ -1,0 +1,22 @@
+{
+ "schema": "qtt-pub/pcm-difference/1.0",
+ "sample_count": 416640,
+ "dtype": "float32",
+ "nonzero_difference_samples": 0,
+ "max_abs_difference": 0.0,
+ "mean_abs_difference": 0.0,
+ "tokens_shape": [
+  217,
+  16
+ ],
+ "tokens_dtype": "int64",
+ "token_mismatch_count": 0,
+ "official_pcm_sha256": "2fc4882cc65e35f7608f9e286dfcd995112788c2bb9bc2eaacef2e7b6341cf11",
+ "graph_pcm_sha256": "2fc4882cc65e35f7608f9e286dfcd995112788c2bb9bc2eaacef2e7b6341cf11",
+ "official_tokens_sha256": "6fd0ec7c2fc9321d4daefdb06a1b4a3aec4a13a53a0c317493e64b337c80e680",
+ "graph_tokens_sha256": "6fd0ec7c2fc9321d4daefdb06a1b4a3aec4a13a53a0c317493e64b337c80e680",
+ "official_wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0",
+ "graph_wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0",
+ "wav_files_bit_identical": true,
+ "verdict": "BIT_EXACT"
+}

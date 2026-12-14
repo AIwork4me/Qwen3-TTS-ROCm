@@ -1,0 +1,113 @@
+{
+ "schema": "qtt-pub/demo-generation/1.0",
+ "demo_audio_source": "fresh run on 2026-12-14 (export_arrays.py), hash-verified against formal q0 records below",
+ "input": {
+  "text_key": "casting_short_vd",
+  "voice_description": "F01 V4.0",
+  "seed": 101,
+  "dictionary": "V1.8.0"
+ },
+ "formal_records_q0": [
+  {
+   "backend": "official",
+   "seed": 101,
+   "wall_s": 25.434,
+   "audio_s": 17.36,
+   "frames": 217,
+   "sr": 24000,
+   "codes_shape": [
+    217,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.4651,
+   "realtime_speed": 0.6826,
+   "ms_per_frame": 117.21,
+   "frames_per_s": 8.53,
+   "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+   "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+   "pcm_peak": 0.6289,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 4815.9,
+    "reserved_mb": 4966.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": null,
+   "scenario": "vd_short",
+   "rep": 0,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/q0/vd_short_official_rep0_seed101.wav",
+   "wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0"
+  },
+  {
+   "backend": "full_graph",
+   "seed": 101,
+   "wall_s": 8.756,
+   "audio_s": 17.36,
+   "frames": 217,
+   "sr": 24000,
+   "codes_shape": [
+    217,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 0.5044,
+   "realtime_speed": 1.9826,
+   "ms_per_frame": 40.35,
+   "frames_per_s": 24.78,
+   "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+   "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+   "pcm_peak": 0.6289,
+   "eos_in_codes": 0,
+   "last_cb0": 1961,
+   "peak_vram": {
+    "allocated_mb": 4815.6,
+    "reserved_mb": 4948.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 217,
+    "graph_frames": 217,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   },
+   "scenario": "vd_short",
+   "rep": 0,
+   "text_key": "casting_short_vd",
+   "text_chars": 108,
+   "wav": "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/q0/vd_short_full_graph_rep0_seed101.wav",
+   "wav_sha256": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0"
+  }
+ ],
+ "fresh_run": {
+  "official_wall_s": 16.852,
+  "graph_wall_s": 8.653,
+  "paired_speedup_this_session": 1.9475,
+  "official_realtime_speed": 1.0301,
+  "graph_realtime_speed": 2.0062,
+  "note": "single-session illustrative timing, NOT the formal 2.9536x statistic"
+ },
+ "formal_check": {
+  "official_codes_matches_formal_q0": true,
+  "official_pcm_matches_formal_q0": true,
+  "graph_codes_matches_formal_q0": true,
+  "graph_pcm_matches_formal_q0": true
+ },
+ "historical_wav_verification": {
+  "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/q0/vd_short_official_rep0_seed101.wav": {
+   "sha256_match": true
+  },
+  "artifacts/QTT-GRAPH-1.0/h2h/voice-design/sdpa_math/q0/vd_short_full_graph_rep0_seed101.wav": {
+   "sha256_match": true
+  }
+ }
+}

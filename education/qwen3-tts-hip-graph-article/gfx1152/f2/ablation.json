@@ -1,0 +1,68 @@
+[
+  {
+    "path": "official",
+    "seed": 101,
+    "frames": 28,
+    "codes": "6dde1d9c11b2ad1a2604cf24cb47ef0e06225ca4d12fc5face7a8a8ef3052995",
+    "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+    "same_rng": true,
+    "same_codes": true,
+    "first_diff": null
+  },
+  {
+    "path": "pred_graph",
+    "seed": 101,
+    "frames": 28,
+    "codes": "6dde1d9c11b2ad1a2604cf24cb47ef0e06225ca4d12fc5face7a8a8ef3052995",
+    "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+    "same_rng": true,
+    "same_codes": true,
+    "first_diff": null
+  },
+  {
+    "path": "full_graph",
+    "seed": 101,
+    "frames": 27,
+    "codes": "ed98aa45c0419b991242213113a0f13b0e47c189f8dbfd329af0796140cdf328",
+    "rng": "27c052a73a37434199121d75e386b3c2598ac4ea4d8fe272e3d4ce48913fbdeb",
+    "same_rng": false,
+    "same_codes": false,
+    "first_diff": [
+      21,
+      12
+    ]
+  },
+  {
+    "path": "static_eager",
+    "seed": 101,
+    "frames": 27,
+    "codes": "ed98aa45c0419b991242213113a0f13b0e47c189f8dbfd329af0796140cdf328",
+    "rng": "27c052a73a37434199121d75e386b3c2598ac4ea4d8fe272e3d4ce48913fbdeb",
+    "same_rng": false,
+    "same_codes": false,
+    "first_diff": [
+      21,
+      12
+    ]
+  },
+  {
+    "path": "official",
+    "seed": 991,
+    "frames": 27,
+    "codes": "e04c6e6af558ca60395aa13557abb68fd139fdabc9abf4fdf278f65cf742ee4b",
+    "rng": "af1e5e000a1c05da0556f81bd4cb1bdee711c277a7de56bf897de8c1e14c3a13",
+    "same_rng": true,
+    "same_codes": true,
+    "first_diff": null
+  },
+  {
+    "path": "pred_graph",
+    "seed": 991,
+    "frames": 27,
+    "codes": "e04c6e6af558ca60395aa13557abb68fd139fdabc9abf4fdf278f65cf742ee4b",
+    "rng": "af1e5e000a1c05da0556f81bd4cb1bdee711c277a7de56bf897de8c1e14c3a13",
+    "same_rng": true,
+    "same_codes": true,
+    "first_diff": null
+  }
+]

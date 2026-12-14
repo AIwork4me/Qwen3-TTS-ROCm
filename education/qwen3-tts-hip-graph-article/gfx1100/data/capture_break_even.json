@@ -1,0 +1,25 @@
+{
+ "schema": "qtt-pub/capture-break-even/1.0",
+ "microbench_capture_ms_cap512": 376.7,
+ "formal_capture_ms_cap512_per_process": [
+  343.2,
+  336.4,
+  357.3,
+  421.1,
+  335.8
+ ],
+ "formal_capture_range_ms": [
+  335.8,
+  421.1
+ ],
+ "per_frame_saved_ms_vd_ablation": 81.54,
+ "b1_ms_per_frame": 121.47,
+ "f4_ms_per_frame": 39.93,
+ "break_even_frames_microbench": 4.6,
+ "break_even_frames_formal_range": [
+  4.1,
+  5.2
+ ],
+ "formula": "break_even_frames = capture_cost / per_frame_time_saved (same-experiment numbers)",
+ "amortisation_note": "captures land inside the 48-frame warmup in formal runs and are excluded from formal warm statistics; base_tech cold records are reported separately"
+}

@@ -1,0 +1,1371 @@
+{
+  "solver": 137,
+  "dll_sha256": "2a3a026c088a873738b6ebfa8524b2f01b463331bde5f90e6e7f02c2e5fa6859",
+  "runtime_sha256": "436ea322ee18cf76051f4f5653891cec244bc6e49ec4919b6c2d76bd90085af8",
+  "nonwarmup_F4_without_graph_fallback": 106,
+  "count_disagreements": [],
+  "partial_or_disagreeing_calls": [
+    {
+      "id": [
+        "base_micro-203-F4",
+        "cold",
+        "base_micro",
+        203
+      ],
+      "chunks": [
+        300,
+        30
+      ],
+      "predicted": 14,
+      "observed": 14
+    },
+    {
+      "id": [
+        "base_micro-203-F4",
+        "repeat",
+        "base_micro",
+        203
+      ],
+      "chunks": [
+        300,
+        30
+      ],
+      "predicted": 14,
+      "observed": 14
+    }
+  ],
+  "by_decoded_chunk_length": {
+    "30": [
+      {
+        "channels": 768,
+        "width": 960,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 11234304,
+        "im2col": 10321920,
+        "eligible": false
+      },
+      {
+        "channels": 768,
+        "width": 960,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 11289600,
+        "im2col": 10321920,
+        "eligible": false
+      },
+      {
+        "channels": 384,
+        "width": 4800,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 9451008,
+        "im2col": 25804800,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 4800,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 9478656,
+        "im2col": 25804800,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 19200,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 15268608,
+        "im2col": 51609600,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 19200,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 15282432,
+        "im2col": 51609600,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 57600,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 22251008,
+        "im2col": 77414400,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 57600,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 22257920,
+        "im2col": 77414400,
+        "eligible": true
+      }
+    ],
+    "60": [
+      {
+        "channels": 768,
+        "width": 1920,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 14183424,
+        "im2col": 20643840,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 1920,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 14238720,
+        "im2col": 20643840,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 9600,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 16823808,
+        "im2col": 51609600,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 9600,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 16851456,
+        "im2col": 51609600,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 38400,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 30014208,
+        "im2col": 103219200,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 38400,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 30028032,
+        "im2col": 103219200,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 115200,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 44369408,
+        "im2col": 154828800,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 115200,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 44376320,
+        "im2col": 154828800,
+        "eligible": true
+      }
+    ],
+    "64": [
+      {
+        "channels": 768,
+        "width": 2048,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 14576640,
+        "im2col": 22020096,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 2048,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 14631936,
+        "im2col": 22020096,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 10240,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 17806848,
+        "im2col": 55050240,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 10240,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 17834496,
+        "im2col": 55050240,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 40960,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 31980288,
+        "im2col": 110100480,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 40960,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 31994112,
+        "im2col": 110100480,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 122880,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 47318528,
+        "im2col": 165150720,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 122880,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 47325440,
+        "im2col": 165150720,
+        "eligible": true
+      }
+    ],
+    "74": [
+      {
+        "channels": 768,
+        "width": 2368,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 15559680,
+        "im2col": 25460736,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 2368,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 15614976,
+        "im2col": 25460736,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 11840,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 20264448,
+        "im2col": 63651840,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 11840,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 20292096,
+        "im2col": 63651840,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 47360,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 36895488,
+        "im2col": 127303680,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 47360,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 36909312,
+        "im2col": 127303680,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 142080,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 54691328,
+        "im2col": 190955520,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 142080,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 54698240,
+        "im2col": 190955520,
+        "eligible": true
+      }
+    ],
+    "158": [
+      {
+        "channels": 768,
+        "width": 5056,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 23817216,
+        "im2col": 54362112,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 5056,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 23872512,
+        "im2col": 54362112,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 25280,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 40908288,
+        "im2col": 135905280,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 25280,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 40935936,
+        "im2col": 135905280,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 101120,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 78183168,
+        "im2col": 271810560,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 101120,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 78196992,
+        "im2col": 271810560,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 303360,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 116622848,
+        "im2col": 407715840,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 303360,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 116629760,
+        "im2col": 407715840,
+        "eligible": true
+      }
+    ],
+    "187": [
+      {
+        "channels": 768,
+        "width": 5984,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 26668032,
+        "im2col": 64339968,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 5984,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 26723328,
+        "im2col": 64339968,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 29920,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 48035328,
+        "im2col": 160849920,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 29920,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 48062976,
+        "im2col": 160849920,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 119680,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 92437248,
+        "im2col": 321699840,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 119680,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 92451072,
+        "im2col": 321699840,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 359040,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 138003968,
+        "im2col": 482549760,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 359040,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 138010880,
+        "im2col": 482549760,
+        "eligible": true
+      }
+    ],
+    "191": [
+      {
+        "channels": 768,
+        "width": 6112,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 27061248,
+        "im2col": 65716224,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 6112,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 27116544,
+        "im2col": 65716224,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 30560,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 49018368,
+        "im2col": 164290560,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 30560,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 49046016,
+        "im2col": 164290560,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 122240,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 94403328,
+        "im2col": 328581120,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 122240,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 94417152,
+        "im2col": 328581120,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 366720,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 140953088,
+        "im2col": 492871680,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 366720,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 140960000,
+        "im2col": 492871680,
+        "eligible": true
+      }
+    ],
+    "197": [
+      {
+        "channels": 768,
+        "width": 6304,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 27651072,
+        "im2col": 67780608,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 6304,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 27706368,
+        "im2col": 67780608,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 31520,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 50492928,
+        "im2col": 169451520,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 31520,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 50520576,
+        "im2col": 169451520,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 126080,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 97352448,
+        "im2col": 338903040,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 126080,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 97366272,
+        "im2col": 338903040,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 378240,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 145376768,
+        "im2col": 508354560,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 378240,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 145383680,
+        "im2col": 508354560,
+        "eligible": true
+      }
+    ],
+    "206": [
+      {
+        "channels": 768,
+        "width": 6592,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 28535808,
+        "im2col": 70877184,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 6592,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 28591104,
+        "im2col": 70877184,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 32960,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 52704768,
+        "im2col": 177192960,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 32960,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 52732416,
+        "im2col": 177192960,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 131840,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 101776128,
+        "im2col": 354385920,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 131840,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 101789952,
+        "im2col": 354385920,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 395520,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 152012288,
+        "im2col": 531578880,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 395520,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 152019200,
+        "im2col": 531578880,
+        "eligible": true
+      }
+    ],
+    "217": [
+      {
+        "channels": 768,
+        "width": 6944,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 29617152,
+        "im2col": 74661888,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 6944,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 29672448,
+        "im2col": 74661888,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 34720,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 55408128,
+        "im2col": 186654720,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 34720,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 55435776,
+        "im2col": 186654720,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 138880,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 107182848,
+        "im2col": 373309440,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 138880,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 107196672,
+        "im2col": 373309440,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 416640,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 160122368,
+        "im2col": 559964160,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 416640,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 160129280,
+        "im2col": 559964160,
+        "eligible": true
+      }
+    ],
+    "218": [
+      {
+        "channels": 768,
+        "width": 6976,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 29715456,
+        "im2col": 75005952,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 6976,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 29770752,
+        "im2col": 75005952,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 34880,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 55653888,
+        "im2col": 187514880,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 34880,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 55681536,
+        "im2col": 187514880,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 139520,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 107674368,
+        "im2col": 375029760,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 139520,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 107688192,
+        "im2col": 375029760,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 418560,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 160859648,
+        "im2col": 562544640,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 418560,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 160866560,
+        "im2col": 562544640,
+        "eligible": true
+      }
+    ],
+    "228": [
+      {
+        "channels": 768,
+        "width": 7296,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 30698496,
+        "im2col": 78446592,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 7296,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 30753792,
+        "im2col": 78446592,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 36480,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 58111488,
+        "im2col": 196116480,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 36480,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 58139136,
+        "im2col": 196116480,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 145920,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 112589568,
+        "im2col": 392232960,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 145920,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 112603392,
+        "im2col": 392232960,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 437760,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 168232448,
+        "im2col": 588349440,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 437760,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 168239360,
+        "im2col": 588349440,
+        "eligible": true
+      }
+    ],
+    "229": [
+      {
+        "channels": 768,
+        "width": 7328,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 30796800,
+        "im2col": 78790656,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 7328,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 30852096,
+        "im2col": 78790656,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 36640,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 58357248,
+        "im2col": 196976640,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 36640,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 58384896,
+        "im2col": 196976640,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 146560,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 113081088,
+        "im2col": 393953280,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 146560,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 113094912,
+        "im2col": 393953280,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 439680,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 168969728,
+        "im2col": 590929920,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 439680,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 168976640,
+        "im2col": 590929920,
+        "eligible": true
+      }
+    ],
+    "231": [
+      {
+        "channels": 768,
+        "width": 7392,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 30993408,
+        "im2col": 79478784,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 7392,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 31048704,
+        "im2col": 79478784,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 36960,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 58848768,
+        "im2col": 198696960,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 36960,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 58876416,
+        "im2col": 198696960,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 147840,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 114064128,
+        "im2col": 397393920,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 147840,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 114077952,
+        "im2col": 397393920,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 443520,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 170444288,
+        "im2col": 596090880,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 443520,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 170451200,
+        "im2col": 596090880,
+        "eligible": true
+      }
+    ],
+    "253": [
+      {
+        "channels": 768,
+        "width": 8096,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 33156096,
+        "im2col": 87048192,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 8096,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 33211392,
+        "im2col": 87048192,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 40480,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 64255488,
+        "im2col": 217620480,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 40480,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 64283136,
+        "im2col": 217620480,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 161920,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 124877568,
+        "im2col": 435240960,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 161920,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 124891392,
+        "im2col": 435240960,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 485760,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 186664448,
+        "im2col": 652861440,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 485760,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 186671360,
+        "im2col": 652861440,
+        "eligible": true
+      }
+    ],
+    "295": [
+      {
+        "channels": 768,
+        "width": 9440,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 37284864,
+        "im2col": 101498880,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 9440,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 37340160,
+        "im2col": 101498880,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 47200,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 74577408,
+        "im2col": 253747200,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 47200,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 74605056,
+        "im2col": 253747200,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 188800,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 145521408,
+        "im2col": 507494400,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 188800,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 145535232,
+        "im2col": 507494400,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 566400,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 217630208,
+        "im2col": 761241600,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 566400,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 217637120,
+        "im2col": 761241600,
+        "eligible": true
+      }
+    ],
+    "300": [
+      {
+        "channels": 768,
+        "width": 9600,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 37776384,
+        "im2col": 103219200,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 9600,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 37831680,
+        "im2col": 103219200,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 48000,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 75806208,
+        "im2col": 258048000,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 48000,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 75833856,
+        "im2col": 258048000,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 192000,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 147979008,
+        "im2col": 516096000,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 192000,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 147992832,
+        "im2col": 516096000,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 576000,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 221316608,
+        "im2col": 774144000,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 576000,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 221323520,
+        "im2col": 774144000,
+        "eligible": true
+      }
+    ],
+    "325": [
+      {
+        "channels": 768,
+        "width": 10400,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 40233984,
+        "im2col": 111820800,
+        "eligible": true
+      },
+      {
+        "channels": 768,
+        "width": 10400,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 40289280,
+        "im2col": 111820800,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 52000,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 81950208,
+        "im2col": 279552000,
+        "eligible": true
+      },
+      {
+        "channels": 384,
+        "width": 52000,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 81977856,
+        "im2col": 279552000,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 208000,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 160267008,
+        "im2col": 559104000,
+        "eligible": true
+      },
+      {
+        "channels": 192,
+        "width": 208000,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 160280832,
+        "im2col": 559104000,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 624000,
+        "dilation": 3,
+        "status": 0,
+        "workspace": 239748608,
+        "im2col": 838656000,
+        "eligible": true
+      },
+      {
+        "channels": 96,
+        "width": 624000,
+        "dilation": 9,
+        "status": 0,
+        "workspace": 239755520,
+        "im2col": 838656000,
+        "eligible": true
+      }
+    ]
+  }
+}
