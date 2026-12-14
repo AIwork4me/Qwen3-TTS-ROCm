@@ -1,7 +1,8 @@
 """Prepare evidence-linked scene data. All paths are relative to the APU study."""
 
-from rebuild import A, B, read, write, table, same
 import csv
+
+from rebuild import A, B, read, same, table, write
 
 U = A / "education"
 D = U / "data"
@@ -38,12 +39,12 @@ add(
     "education/data/proof.json",
     s,
     "samples, Hz, milliseconds",
-    dict(
-        samples=frame["pcm"]["shape"][0] // frame["frames"],
-        rate=frame["sr"],
-        duration_ms=frame["pcm"]["shape"][0] * 1000 / frame["frames"] / frame["sr"],
-        groups=frame["tokens"]["shape"][1],
-    ),
+    {
+        "samples": frame["pcm"]["shape"][0] // frame["frames"],
+        "rate": frame["sr"],
+        "duration_ms": frame["pcm"]["shape"][0] * 1000 / frame["frames"] / frame["sr"],
+        "groups": frame["tokens"]["shape"][1],
+    },
 )
 add(
     "official_execution_steps",
@@ -67,7 +68,7 @@ add(
     s + ", profiled frame 3",
     "ms",
     [
-        dict(group=i + 1, start_ms=float(r["start_ms"]), duration_ms=float(r["duration_ms"]))
+        {"group": i + 1, "start_ms": float(r["start_ms"]), "duration_ms": float(r["duration_ms"])}
         for i, r in enumerate(
             x for x in spans if x["label"] == "APU/pred_step" and x["backend"] == "B1"
         )
@@ -93,14 +94,14 @@ add(
     core,
     "PredictorRunner / GraphRuntime._loop",
     "ordered stages",
-    dict(
-        F2=["copy predictor input", "replay 15 steps", "official dynamic-cache talker"],
-        F4=[
+    {
+        "F2": ["copy predictor input", "replay 15 steps", "official dynamic-cache talker"],
+        "F4": [
             "update token and position",
             "replay predictor + static talker",
             "draw next token outside graph",
         ],
-    ),
+    },
     "illustrative",
 )
 add(
@@ -144,16 +145,16 @@ add(
     "evidence/vdlong.json",
     "VoiceDesign seed 104 single cold pair",
     "s, frames, tokens, ratio",
-    dict(
-        B1=x["wall_s"],
-        F2=y["wall_s"],
-        frames=x["frames"],
-        audio_s=x["audio_s"],
-        kv=x["kv"],
-        configured_max=x["cap"],
-        speedup=x["wall_s"] / y["wall_s"],
-        exact=same(x, y),
-    ),
+    {
+        "B1": x["wall_s"],
+        "F2": y["wall_s"],
+        "frames": x["frames"],
+        "audio_s": x["audio_s"],
+        "kv": x["kv"],
+        "configured_max": x["cap"],
+        "speedup": x["wall_s"] / y["wall_s"],
+        "exact": same(x, y),
+    },
 )
 cold = []
 for group in ("formal", "narrow"):
@@ -162,16 +163,16 @@ for group in ("formal", "narrow"):
         for r in doc["records"]:
             if r["role"] in ("COLD_REQUEST", "WARMUP", "FORMAL_BENCHMARK") and r["backend"] != "B1":
                 cold.append(
-                    dict(
-                        id=r["id"],
-                        model=doc["model"],
-                        arm=r["backend"],
-                        role=r["role"],
-                        seconds=r["wall_s"],
-                        capture_ms=sum(r["runtime"]["captured_this_run_ms"].values()),
-                        frames=r["frames"],
-                        pool_MiB=r["process_pool_MiB"],
-                    )
+                    {
+                        "id": r["id"],
+                        "model": doc["model"],
+                        "arm": r["backend"],
+                        "role": r["role"],
+                        "seconds": r["wall_s"],
+                        "capture_ms": sum(r["runtime"]["captured_this_run_ms"].values()),
+                        "frames": r["frames"],
+                        "pool_MiB": r["process_pool_MiB"],
+                    }
                 )
 table(D / "cold_warm.csv", cold)
 add(
@@ -195,12 +196,12 @@ add(
     "CPU record_function boundaries only; frame 3",
     "ms",
     [
-        dict(
-            backend=r["backend"],
-            label=r["label"],
-            start_ms=float(r["start_ms"]),
-            duration_ms=float(r["duration_ms"]),
-        )
+        {
+            "backend": r["backend"],
+            "label": r["label"],
+            "start_ms": float(r["start_ms"]),
+            "duration_ms": float(r["duration_ms"]),
+        }
         for r in spans
     ],
 )

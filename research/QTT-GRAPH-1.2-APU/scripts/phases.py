@@ -2,7 +2,8 @@
 
 import functools
 import sys
-from run import Study, h, clock, sync
+
+from run import Study, clock, h, sync
 
 kind = sys.argv[1]
 a = Study(kind + "phases", kind)
@@ -34,12 +35,12 @@ instrument(codec, "decode", "codec")
 for s in a.scenes + (["vd_long"] if kind == "vd" else []):
     marks.clear()
     r = a.one(s, "B1", "PROFILE", seed=h.SCEN[s][2], limit=4096 if s == "vd_long" else None)
-    r["phases_s"] = dict(
-        prefill=marks["prefill"],
-        decode=marks["generation"] - marks["prefill"],
-        codec=marks["codec"],
-        other=r["wall_s"] - marks["generation"] - marks["codec"],
-    )
+    r["phases_s"] = {
+        "prefill": marks["prefill"],
+        "decode": marks["generation"] - marks["prefill"],
+        "codec": marks["codec"],
+        "other": r["wall_s"] - marks["generation"] - marks["codec"],
+    }
     a.save()
 a.data["done"] = True
 a.save()

@@ -1,8 +1,9 @@
 """Direct no-graph control and default official long-form diagnostic. No formal samples."""
 
 import sys
-from run import Study, GraphRuntime, names, h
+
 from formal import exact
+from run import GraphRuntime, Study, h, names
 
 mode = sys.argv[1]
 if mode == "default":

@@ -1,8 +1,9 @@
 """Check the corrected width on the same trajectory and sampling cases as stock F4."""
 
 import sys
-from run import Study, D, setup, h, json
+
 from formal import narrow_runtime
+from run import D, Study, h, json, setup
 
 
 def check():
@@ -64,7 +65,7 @@ def check():
             )
         )
         match &= not row["runtime"]["fallbacks"] and row["runtime"]["replays"] == row["frames"]
-        a.data["comparisons"].append(dict(id=row["id"], ref=ref["id"], equal=match))
+        a.data["comparisons"].append({"id": row["id"], "ref": ref["id"], "equal": match})
         ok &= match
     print("corrected", ok, a.data["comparisons"], flush=True)
     a.data["done"] = True

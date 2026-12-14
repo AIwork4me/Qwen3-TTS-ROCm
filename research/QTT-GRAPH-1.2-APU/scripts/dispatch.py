@@ -3,10 +3,14 @@
 import functools
 import sys
 import traceback
-from run import Study, D, h, torch, json, setup, sync
-from qtt import capture_graph
+
+from run import D, Study, h, json, setup, sync, torch
+
+# isort: split
+# run adds the sibling study to sys.path before qtt is imported.
 import torch.nn.functional as F
-from torch.profiler import profile, ProfilerActivity
+from qtt import capture_graph
+from torch.profiler import ProfilerActivity, profile
 
 b = sys.argv[1]
 setup(b)
@@ -17,7 +21,7 @@ sdpa = F.scaled_dot_product_attention
 
 
 def probe(label, func):
-    row = dict(key=label)
+    row = {"key": label}
     rows.append(row)
     try:
         with profile(activities=[ProfilerActivity.CPU]) as prof:
@@ -35,7 +39,7 @@ def probe(label, func):
         g.replay()
         sync()
         row["replay_equal"] = torch.equal(output.view(torch.uint8), x.view(torch.uint8))
-    except Exception:
+    except (RuntimeError, ValueError, NotImplementedError):
         row["error"] = traceback.format_exc()
         traceback.print_exc()
     print(row, flush=True)
@@ -51,7 +55,7 @@ for dt in (torch.bfloat16, torch.float16):
             bias[:, :, :, 200:] = torch.finfo(dt).min
         probe(
             f"{dt}-{n}-{m}-mask={mask}",
-            lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            functools.partial(sdpa, q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
         )
 
 a = Study("dispatch" + b, "vd", b)
@@ -77,7 +81,7 @@ tokenizer.decode = codec
 F.scaled_dot_product_attention = track
 try:
     a.one("vd_short", b, "SMOKE", seed=101, limit=3)
-except Exception:
+except (RuntimeError, ValueError, NotImplementedError):
     traceback.print_exc()
 finally:
     F.scaled_dot_product_attention = sdpa

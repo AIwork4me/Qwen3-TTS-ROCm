@@ -3,10 +3,11 @@
 import csv
 import hashlib
 import json
-import numpy as np
 import statistics as stats
 from collections import defaultdict
 from pathlib import Path
+
+import numpy as np
 
 A = Path(__file__).resolve().parents[1]
 B = A / "benchmark"
@@ -141,15 +142,15 @@ def formal(group="formal"):
         ids.add(d["tag"])
         assert d["done"] and not d["status"]
         docs.append(
-            dict(
-                tag=d["tag"],
-                commit=d["commit"],
-                utc=d["utc"],
-                pid=d["pid"],
-                load_s=d["load_s"],
-                ref_s=d.get("reference_encode_s"),
-                sha256=sha(file),
-            )
+            {
+                "tag": d["tag"],
+                "commit": d["commit"],
+                "utc": d["utc"],
+                "pid": d["pid"],
+                "load_s": d["load_s"],
+                "ref_s": d.get("reference_encode_s"),
+                "sha256": sha(file),
+            }
         )
         sig = [
             d.get(k) for k in ("torch", "hip", "sources", "generation", "weights", "reference", "attn")
@@ -173,24 +174,24 @@ def formal(group="formal"):
             valid = ok and not rt["fallbacks"] and rt["replays"] == y["frames"]
             cold = bool(rt["captured_this_run_ms"])
             records[s].append(
-                dict(
-                    tag=d["tag"],
-                    seed=seed,
-                    first=pair[0]["backend"],
-                    exact=ok,
-                    cold=cold,
-                    admitted=valid and not cold,
-                    graph=y["backend"],
-                    B1=x["wall_s"],
-                    G=y["wall_s"],
-                    speedup=x["wall_s"] / y["wall_s"],
-                    realtime=y["audio_s"] / y["wall_s"],
-                    official_rt=x["audio_s"] / x["wall_s"],
-                    allocated_MiB=y["allocated_MiB"],
-                    pool_MiB=y["process_pool_MiB"],
-                    frames=y["frames"],
-                    kv=y["kv"],
-                )
+                {
+                    "tag": d["tag"],
+                    "seed": seed,
+                    "first": pair[0]["backend"],
+                    "exact": ok,
+                    "cold": cold,
+                    "admitted": valid and not cold,
+                    "graph": y["backend"],
+                    "B1": x["wall_s"],
+                    "G": y["wall_s"],
+                    "speedup": x["wall_s"] / y["wall_s"],
+                    "realtime": y["audio_s"] / y["wall_s"],
+                    "official_rt": x["audio_s"] / x["wall_s"],
+                    "allocated_MiB": y["allocated_MiB"],
+                    "pool_MiB": y["process_pool_MiB"],
+                    "frames": y["frames"],
+                    "kv": y["kv"],
+                }
             )
     result = {}
     for s, allrows in records.items():
@@ -199,14 +200,14 @@ def formal(group="formal"):
         for r in rows:
             groups[r["tag"]].append(r["speedup"])
         assert len({r["graph"] for r in allrows}) == 1
-        out = dict(
-            scenario=s,
-            backend=allrows[0]["graph"],
-            n=len(allrows),
-            warm=len(rows),
-            exact=sum(r["exact"] for r in allrows),
-            cold=sum(r["cold"] for r in allrows),
-        )
+        out = {
+            "scenario": s,
+            "backend": allrows[0]["graph"],
+            "n": len(allrows),
+            "warm": len(rows),
+            "exact": sum(r["exact"] for r in allrows),
+            "cold": sum(r["cold"] for r in allrows),
+        }
         if rows:
             for k in ("B1", "G", "speedup", "realtime", "official_rt", "allocated_MiB", "pool_MiB"):
                 out[k] = median(r[k] for r in rows)
@@ -221,8 +222,8 @@ def formal(group="formal"):
         if all(result.get(s, {}).get("warm") for s in ("vd_short", "vd_tech"))
         else None
     )
-    write(B / (group + "_summary.json"), dict(scenes=result, vd_geomean=gm))
-    write(B / (group + "_manifest.json"), dict(processes=docs, pairs=records))
+    write(B / (group + "_summary.json"), {"scenes": result, "vd_geomean": gm})
+    write(B / (group + "_manifest.json"), {"processes": docs, "pairs": records})
     if result:
         table(B / (group + "_summary.csv"), list(result.values()))
 

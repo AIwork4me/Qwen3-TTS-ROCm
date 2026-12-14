@@ -69,8 +69,9 @@ for item in load("education/FIGURE_MANIFEST.json"):
         p = root / "education" / "figures" / (item["stem"] + "." + ext)
         check(digest(p) == item[ext + "_sha256"], p)
 if args.raw:
-    import numpy as np
     from collections import defaultdict
+
+    import numpy as np
 
     raw_pairs = defaultdict(list)
     for line in ledger:
@@ -97,11 +98,9 @@ if args.raw:
     print(len(files), "local hashes OK")
 dest = root / "SHA256SUMS"
 paths = sorted(
-    (
-        p.relative_to(root).as_posix()
-        for p in root.rglob("*")
-        if p.is_file() and p != dest and "__pycache__" not in p.parts and p.suffix != ".pyc"
-    )
+    p.relative_to(root).as_posix()
+    for p in root.rglob("*")
+    if p.is_file() and p != dest and "__pycache__" not in p.parts and p.suffix != ".pyc"
 )
 data = "".join(f"{digest(root / rel)}  {rel}\n" for rel in paths).encode()
 if args.write:

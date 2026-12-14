@@ -5,9 +5,13 @@ import gzip
 import json
 import sys
 from contextlib import contextmanager
-from run import D, Study, GraphRuntime, names, torch, clock, sync, h
-from torch.profiler import profile, ProfilerActivity, record_function
-from qtt import TalkerStepRunner, PredictorRunner
+
+from run import D, GraphRuntime, Study, clock, h, names, sync, torch
+from torch.profiler import ProfilerActivity, profile, record_function
+
+# isort: split
+# run adds the sibling study to sys.path before qtt is imported.
+from qtt import PredictorRunner, TalkerStepRunner
 
 b = sys.argv[1]
 a = Study("prof" + b, "vd")
@@ -61,7 +65,11 @@ def span(label):
             with gzip.open(str(file) + ".gz", "wb") as g:
                 g.write(file.read_bytes())
             ops = {
-                k.key: dict(count=k.count, self_us=k.self_cpu_time_total, inclusive_us=k.cpu_time_total)
+                k.key: {
+                    "count": k.count,
+                    "self_us": k.self_cpu_time_total,
+                    "inclusive_us": k.cpu_time_total,
+                }
                 for k in prof.key_averages()
             }
             (D / (b + "-operators.json")).write_text(json.dumps(ops, indent=1))

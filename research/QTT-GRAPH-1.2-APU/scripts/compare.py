@@ -1,7 +1,7 @@
 """Byte-level audit. Counts are over common support. Length differences are separate."""
 
 import numpy as np
-from rebuild import A, B, read, table, write, same, sha
+from rebuild import A, B, read, same, sha, table, write
 
 U = A / "education"
 D = U / "data"
@@ -14,13 +14,13 @@ def compare(x, y):
         n = min(len(a), len(b))
         d = a[:n].view("u" + str(a.dtype.itemsize)) != b[:n].view("u" + str(b.dtype.itemsize))
         idx = np.unravel_index(d.argmax(), d.shape) if d.any() else None
-        return dict(
-            common_elements=d.size,
-            unequal=int(d.sum()),
-            unpaired=abs(a.size - b.size),
-            first=list(map(int, idx)) if idx is not None else None,
-            max_abs=float(np.abs(a[:n].astype("float64") - b[:n]).max()),
-        )
+        return {
+            "common_elements": d.size,
+            "unequal": int(d.sum()),
+            "unpaired": abs(a.size - b.size),
+            "first": list(map(int, idx)) if idx is not None else None,
+            "max_abs": float(np.abs(a[:n].astype("float64") - b[:n]).max()),
+        }
 
     return {k: diff(k) for k in ("tokens", "pcm")}
 
@@ -67,14 +67,14 @@ def proof():
     waveform = []
     for i, chunk in enumerate(np.array_split(np.arange(len(ref)), 512)):
         waveform.append(
-            dict(
-                t_s=float(chunk[0]) / records["B1"]["sr"],
-                b1_min=float(ref[chunk].min()),
-                b1_max=float(ref[chunk].max()),
-                f2_min=float(graph[chunk].min()),
-                f2_max=float(graph[chunk].max()),
-                max_error=float(abs(ref[chunk] - graph[chunk]).max()),
-            )
+            {
+                "t_s": float(chunk[0]) / records["B1"]["sr"],
+                "b1_min": float(ref[chunk].min()),
+                "b1_max": float(ref[chunk].max()),
+                "f2_min": float(graph[chunk].min()),
+                "f2_max": float(graph[chunk].max()),
+                "max_error": float(abs(ref[chunk] - graph[chunk]).max()),
+            }
         )
     table(D / "waveform.csv", waveform)
     table(

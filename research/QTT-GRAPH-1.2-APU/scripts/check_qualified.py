@@ -2,9 +2,10 @@
 
 import sys
 from unittest.mock import patch
-from run import D, Study, h, torch, json, np, describe, text, b0
+
+from formal import exact, narrow_runtime
 from qualified import matches, research_model
-from formal import narrow_runtime, exact
+from run import D, Study, b0, describe, h, json, np, text, torch
 
 
 def check(kind):
@@ -33,20 +34,22 @@ def check(kind):
         st.decode = observe
         if kind == "vd":
             fn = model.generate_voice_design
-            kw = dict(instruct=b0.ASSETS["voice_description_v4_0"])
+            kw = {"instruct": b0.ASSETS["voice_description_v4_0"]}
         else:
             fn = model.generate_voice_clone
-            kw = dict(
-                voice_clone_prompt=model.create_voice_clone_prompt(
+            kw = {
+                "voice_clone_prompt": model.create_voice_clone_prompt(
                     ref_audio=str(D / "ref.wav"), ref_text=text("vd_short")
                 )
-            )
+            }
         torch.manual_seed(seed)
         wavs, sr = fn(text=text(kind + "_short"), language="auto", **kw)
         st.decode = orig
-        actual = dict(
-            sr=sr, decoder_input=describe(bucket[0].cpu().numpy()), pcm=describe(np.asarray(wavs[0]))
-        )
+        actual = {
+            "sr": sr,
+            "decoder_input": describe(bucket[0].cpu().numpy()),
+            "pcm": describe(np.asarray(wavs[0])),
+        }
         assert all(v == ref[k] for k, v in actual.items())
         assert rt.stats["replays"] == ref["frames"] and not rt.stats["fallbacks"]
     assert torch.backends.cuda.flash_sdp_enabled() == before

@@ -1,11 +1,11 @@
 """Run sequentially to avoid timing concurrent jobs on the same GPU."""
 
 import datetime
+import json
 import os
-from pathlib import Path
 import subprocess
 import sys
-import json
+from pathlib import Path
 
 D = Path(os.environ.get("QTT_DATA", Path.home() / "QTT-data12"))
 D.mkdir(exist_ok=True)

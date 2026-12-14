@@ -1,14 +1,15 @@
 """Read HIP attribute numbers from the installed Windows SDK header."""
 
 import ctypes
-from importlib.metadata import version
 import json
 import platform
 import re
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
-from run import D, ROOT, sha, stamp, torch, hashlib
+
+from run import ROOT, D, hashlib, sha, stamp, torch
 
 sdk = Path(sys.prefix) / "Lib/site-packages/_rocm_sdk_core"
 header = (sdk / "include/hip/hip_runtime_api.h").read_text(encoding="utf8")
@@ -45,18 +46,18 @@ for k in (
 runtime = ctypes.c_int()
 assert lib.hipRuntimeGetVersion(ctypes.byref(runtime)) == 0
 dx = (D / "dx.txt").read_text(encoding="utf8", errors="replace")
-out = dict(
-    utc=stamp(),
-    python=platform.python_version(),
-    os=platform.platform(),
-    gpu=p.name,
-    arch=p.gcnArchName,
-    torch_memory=p.total_memory,
-    hip=torch.version.hip,
-    hip_runtime=runtime.value,
-    hip_attributes=attrs,
-    sdk_header=sha(header.encode()),
-    dxdiag=[
+out = {
+    "utc": stamp(),
+    "python": platform.python_version(),
+    "os": platform.platform(),
+    "gpu": p.name,
+    "arch": p.gcnArchName,
+    "torch_memory": p.total_memory,
+    "hip": torch.version.hip,
+    "hip_runtime": runtime.value,
+    "hip_attributes": attrs,
+    "sdk_header": sha(header.encode()),
+    "dxdiag": [
         s.strip()
         for s in dx.splitlines()
         if re.match(
@@ -64,10 +65,10 @@ out = dict(
             s,
         )
     ][:8],
-    power=subprocess.check_output(["powercfg", "/getactivescheme"])
+    "power": subprocess.check_output(["powercfg", "/getactivescheme"])
     .decode("utf8", errors="replace")
     .strip(),
-    versions={
+    "versions": {
         x: version(x)
         for x in (
             "torch",
@@ -80,17 +81,17 @@ out = dict(
             "numpy",
         )
     },
-    models={},
-    profiler=str(torch.profiler.supported_activities()),
-)
+    "models": {},
+    "profiler": str(torch.profiler.supported_activities()),
+}
 for path in ROOT.glob("models/*"):
-    out["models"][path.name] = dict(
-        local_revision=path.resolve().name,
-        files={
+    out["models"][path.name] = {
+        "local_revision": path.resolve().name,
+        "files": {
             f.relative_to(path).as_posix(): hashlib.file_digest(f.open("rb"), "sha256").hexdigest()
             for f in path.rglob("*")
             if f.is_file() and f.suffix in (".json", ".safetensors", ".txt")
         },
-    )
+    }
 (D / "environment.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf8")
 print(out["hip_attributes"], out["dxdiag"], out["profiler"])

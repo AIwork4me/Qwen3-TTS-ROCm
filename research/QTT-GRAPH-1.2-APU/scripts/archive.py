@@ -1,12 +1,13 @@
 """Copy non-private evidence and verify every persisted native array and WAV."""
 
+import json
 import os
 import shutil
-import json
 from pathlib import Path
+
 import numpy as np
 import soundfile as sf
-from rebuild import A, B, read, write, sha, hashlib, ablation, formal
+from rebuild import A, B, ablation, formal, hashlib, read, sha, write
 
 D = Path(os.environ.get("QTT_DATA", Path.home() / "QTT-data12"))
 E = A / "evidence"
@@ -27,8 +28,10 @@ for directory in (
 manifest = []
 for f in sorted([*D.iterdir(), *(D / "source").iterdir()]):
     if f.is_file():
-        manifest.append(dict(file=f.relative_to(D).as_posix(), bytes=f.stat().st_size, sha256=sha(f)))
-write(E / "local_manifest.json", dict(path=str(D), files=manifest))
+        manifest.append(
+            {"file": f.relative_to(D).as_posix(), "bytes": f.stat().st_size, "sha256": sha(f)}
+        )
+write(E / "local_manifest.json", {"path": str(D), "files": manifest})
 for f in D.glob("*.log"):
     shutil.copyfile(f, E / "logs" / f.name)
 models = {}
@@ -37,9 +40,11 @@ for p in Path("models").glob("*/config.json"):
     extract = lambda c: {
         k: c[k] for k in ("num_code_groups", "num_attention_heads", "num_hidden_layers", "head_dim")
     }
-    models[p.parent.name] = dict(
-        talker=extract(cfg), predictor=extract(cfg["code_predictor_config"]), config_sha256=sha(p)
-    )
+    models[p.parent.name] = {
+        "talker": extract(cfg),
+        "predictor": extract(cfg["code_predictor_config"]),
+        "config_sha256": sha(p),
+    }
 write(E / "model_structure.json", models)
 docs = []
 ledger = []
@@ -75,12 +80,12 @@ for f in sorted(D.glob("*.json")):
                     "runtime",
                 )
             }
-            | dict(
-                commit=d["commit"],
-                source="benchmark/ablation_raw.json"
+            | {
+                "commit": d["commit"],
+                "source": "benchmark/ablation_raw.json"
                 if f.stem.endswith("ablation")
                 else (dest / f.name).relative_to(A).as_posix(),
-            )
+            }
         )
         if r["role"] == "SMOKE":
             continue
@@ -88,11 +93,11 @@ for f in sorted(D.glob("*.json")):
         with np.load(path.with_suffix(".npz")) as arrays:
             for k in ("pcm", "tokens"):
                 arr = arrays[k]
-                assert r[k] == dict(
-                    dtype=str(arr.dtype),
-                    shape=list(arr.shape),
-                    sha256=hashlib.sha256(arr.tobytes()).hexdigest(),
-                ), path
+                assert r[k] == {
+                    "dtype": str(arr.dtype),
+                    "shape": list(arr.shape),
+                    "sha256": hashlib.sha256(arr.tobytes()).hexdigest(),
+                }, path
             wav, sr = sf.read(path, dtype="float32")
             assert (
                 sr == r["sr"]

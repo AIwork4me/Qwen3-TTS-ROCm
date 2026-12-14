@@ -2,7 +2,8 @@
 
 import json
 import sys
-from run import Study, D, GraphRuntime, names, h
+
+from run import D, GraphRuntime, Study, h, names
 
 KEYS = ("input_sha256", "tokens", "pcm", "decoder_input", "sr", "frames", "last", "kv", "cap")
 

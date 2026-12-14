@@ -1,7 +1,7 @@
 """Supplemental width diagnosis. Never used to select formal seeds or rerank backends."""
 
-from run import D, Study, GraphRuntime, h, torch, setup, json
 from formal import exact
+from run import D, GraphRuntime, Study, h, json, setup, torch
 from torch.nn.functional import scaled_dot_product_attention as sdpa
 
 

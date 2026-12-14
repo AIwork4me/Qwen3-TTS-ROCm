@@ -1,8 +1,9 @@
 """Reuse the T1–9 probes and test sampling, order, L2 and RNG with native PCM and observed EOS."""
 
 import sys
-from run import Study, D, GraphRuntime, names, h, setup, np
+
 from formal import exact
+from run import D, GraphRuntime, Study, h, names, np, setup
 
 
 def verify():
@@ -33,7 +34,7 @@ def verify():
         )
         if bool(z.get("fallbacks")) != fallback or x["rng"] != y["rng"]:
             ok = False
-        tests[tag] = dict(ok=ok, ids=[x["id"], y["id"]])
+        tests[tag] = {"ok": ok, "ids": [x["id"], y["id"]]}
         if not ok:
             c, d = [np.load(D / (r["id"] + ".npz"))["tokens"] for r in (x, y)]
             n = min(len(c), len(d))
@@ -96,12 +97,12 @@ def verify():
         from verify_sampling import VOICE2
 
         cases = [
-            dict(),
-            dict(sc=t, seed=302),
-            dict(),
-            dict(desc=VOICE2),
-            dict(params={"temperature": 0.7}),
-            dict(params={"subtalker_temperature": 0.7}),
+            {},
+            {"sc": t, "seed": 302},
+            {},
+            {"desc": VOICE2},
+            {"params": {"temperature": 0.7}},
+            {"params": {"subtalker_temperature": 0.7}},
         ]
         refs = [gen(limit=48, **case) for case in cases]
         for b in names:

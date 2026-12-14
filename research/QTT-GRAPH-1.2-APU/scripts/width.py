@@ -1,7 +1,10 @@
 """Hold real B1 decode QKV fixed. Vary only representation/width, then capture."""
 
 import torch.nn.functional as F
-from run import Study, h, torch, sync
+from run import Study, h, sync, torch
+
+# isort: split
+# run adds the sibling study to sys.path before qtt is imported.
 from qtt import capture_graph
 
 a = Study("width", "vd")
@@ -33,7 +36,7 @@ with torch.inference_mode():
             if bias is not None:
                 bias[..., 269:] = torch.finfo(q.dtype).min
 
-            def calc():
+            def calc(q=q, kk=kk, vv=vv, kw=kw, bias=bias):
                 return sdpa(q, kk, vv, **dict(kw, enable_gqa=False, attn_mask=bias))
 
             z = calc()
@@ -43,7 +46,7 @@ with torch.inference_mode():
             }
             if n in (269, 512):
                 box = []
-                graph = capture_graph(lambda: box.append(calc()), reset=box.clear)
+                graph = capture_graph(lambda box=box, calc=calc: box.append(calc()), reset=box.clear)
                 graph.replay()
                 sync()
                 item["graph_equal_eager"] = torch.equal(box[-1].view(torch.int16), z.view(torch.int16))

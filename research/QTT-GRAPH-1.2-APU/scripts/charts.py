@@ -1,13 +1,14 @@
 """Editable bilingual teaching figures from archived observations. No GPU required."""
 
-from html import escape
-from statistics import median
 import csv
 import gzip
 import json
+from html import escape
+from statistics import median
+
 import numpy as np
 from playwright.sync_api import sync_playwright
-from rebuild import A, B, read, write, table, sha
+from rebuild import A, B, read, sha, table, write
 
 E = A / "evidence"
 U = A / "education"
@@ -32,21 +33,26 @@ for b, p in profiles.items():
     t = json.loads(gzip.decompress((U / "traces" / (b + ".trace.json.gz")).read_bytes()))
     t0 = min(row["ts"] for row in t)
     spans.extend(
-        dict(backend=b, label=e["name"], start_ms=(e["ts"] - t0) / 1000, duration_ms=e["dur"] / 1000)
+        {
+            "backend": b,
+            "label": e["name"],
+            "start_ms": (e["ts"] - t0) / 1000,
+            "duration_ms": e["dur"] / 1000,
+        }
         for e in t
         if e["name"].startswith("APU/")
     )
     profiles_rows.append(
-        dict(
-            backend=b,
-            scope=outer,
-            aten=sum(v["count"] for k, v in keys.items() if k.startswith("aten::")),
-            item=keys.get("aten::item", {}).get("count", 0),
-            mm=keys.get("aten::mm", {}).get("count", 0),
-            sdpa=keys.get("aten::scaled_dot_product_attention", {}).get("count", 0),
-            mean_host_ms=sum(e["host_ms"] for e in rows) / len(rows),
-            mean_stream_ms=sum(e["stream_ms"] for e in rows) / len(rows),
-        )
+        {
+            "backend": b,
+            "scope": outer,
+            "aten": sum(v["count"] for k, v in keys.items() if k.startswith("aten::")),
+            "item": keys.get("aten::item", {}).get("count", 0),
+            "mm": keys.get("aten::mm", {}).get("count", 0),
+            "sdpa": keys.get("aten::scaled_dot_product_attention", {}).get("count", 0),
+            "mean_host_ms": sum(e["host_ms"] for e in rows) / len(rows),
+            "mean_stream_ms": sum(e["stream_ms"] for e in rows) / len(rows),
+        }
     )
 table(D / "trace_spans.csv", spans)
 table(D / "profile.csv", profiles_rows)
@@ -63,30 +69,30 @@ for s, r in formal["scenes"].items():
     o = historical["C8_per_scenario"][s]
     cross.extend(
         [
-            dict(
-                scenario=s,
-                gpu="7900 XTX",
-                graph="F4",
-                B1=o["median_B1_s"],
-                G=o["median_F4_s"],
-                speedup=o["median_paired_speedup"],
-                realtime=o["realtime_speed_median"],
-                n=o["n_warm"],
-                allocated_MiB=median(xtx[s]),
-                exact=o["all_warm_pairs_bit_exact"],
-            ),
-            dict(
-                scenario=s,
-                gpu="8060S",
-                graph=r["backend"],
-                B1=r["B1"],
-                G=r["G"],
-                speedup=r["speedup"],
-                realtime=r["realtime"],
-                n=r["warm"],
-                allocated_MiB=r["allocated_MiB"],
-                exact=r["exact"] == r["n"],
-            ),
+            {
+                "scenario": s,
+                "gpu": "7900 XTX",
+                "graph": "F4",
+                "B1": o["median_B1_s"],
+                "G": o["median_F4_s"],
+                "speedup": o["median_paired_speedup"],
+                "realtime": o["realtime_speed_median"],
+                "n": o["n_warm"],
+                "allocated_MiB": median(xtx[s]),
+                "exact": o["all_warm_pairs_bit_exact"],
+            },
+            {
+                "scenario": s,
+                "gpu": "8060S",
+                "graph": r["backend"],
+                "B1": r["B1"],
+                "G": r["G"],
+                "speedup": r["speedup"],
+                "realtime": r["realtime"],
+                "n": r["warm"],
+                "allocated_MiB": r["allocated_MiB"],
+                "exact": r["exact"] == r["n"],
+            },
         ]
     )
 if cross:
@@ -94,24 +100,24 @@ if cross:
 ladder = []
 for b, name in zip(
     ("B1", "F0", "F1", "F2", "F3", "F4", "F5"),
-    "official lean_eager static_eager pred_graph talker_graph full_graph hybrid".split(),
+    ["official", "lean_eager", "static_eager", "pred_graph", "talker_graph", "full_graph", "hybrid"],
 ):
     r = short[b]
     o = old_abl["vd_short/" + name]
     ladder.append(
-        dict(
-            backend=b,
-            apu_ms=r["ms_frame"],
-            apu_speed=r["speedup"],
-            xtx_ms=o["ms_per_frame_median"],
-            xtx_speed=o["speedup_vs_B1_same_seed_median"],
-        )
+        {
+            "backend": b,
+            "apu_ms": r["ms_frame"],
+            "apu_speed": r["speedup"],
+            "xtx_ms": o["ms_per_frame_median"],
+            "xtx_speed": o["speedup_vs_B1_same_seed_median"],
+        }
     )
 table(D / "ladder.csv", ladder)
 c = short["F2"]["prime_capture_ms"]
 gain = short["B1"]["ms_frame"] - short["F2"]["ms_frame"]
 nstar = c / gain
-curve = [dict(frames=i, estimated_ms=i * gain - c) for i in range(21)]
+curve = [{"frames": i, "estimated_ms": i * gain - c} for i in range(21)]
 table(D / "capture_model.csv", curve)
 wave = list(csv.DictReader((D / "waveform.csv").open()))
 labels = [
@@ -156,12 +162,12 @@ for portrait in (False, True):
                 f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><title>{title}</title>'
             ]
 
-            def rect(x, y, w, h, color, r=0, opacity=1):
+            def rect(x, y, w, h, color, r=0, opacity=1, out=out):
                 out.append(
                     f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r}" fill="{color}" opacity="{opacity}"/>'
                 )
 
-            def txt(x, y, t, size=38, color=ink, weight=500, anchor="start", mono=False):
+            def txt(x, y, t, size=38, color=ink, weight=500, anchor="start", mono=False, out=out):
                 family = "Consolas, Microsoft YaHei" if mono else "Segoe UI, Microsoft YaHei"
                 out.append(
                     f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(t))}</text>'
@@ -170,13 +176,13 @@ for portrait in (False, True):
             m = 70 if portrait else 96
             L = W - 2 * m
 
-            def at(f):
+            def at(f, portrait=portrait):
                 return (420 + f * 1200) if portrait else (295 + f * 550)
 
-            def rule(f):
+            def rule(f, m=m, L=L, line=line, rect=rect, at=at):
                 rect(m, at(f), L, 2, line)
 
-            def note(t):
+            def note(t, m=m, H=H, portrait=portrait, ink=ink, txt=txt):
                 txt(m, H - 142, t, 32 if portrait else 36, ink, 600)
 
             rect(0, 0, W, H, bg)
@@ -398,7 +404,15 @@ for portrait in (False, True):
             file = F / (key + ".svg")
             file.write_text("\n".join(out), encoding="utf8", newline="\n")
             manifest.append(
-                dict(id=idx, title=title, scope=scope, source=src, stem=key, width=W, height=H)
+                {
+                    "id": idx,
+                    "title": title,
+                    "scope": scope,
+                    "source": src,
+                    "stem": key,
+                    "width": W,
+                    "height": H,
+                }
             )
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
@@ -407,7 +421,7 @@ with sync_playwright() as pw:
     page = browser.new_page(device_scale_factor=1.5)
     for fig in manifest:
         f = F / (fig["stem"] + ".svg")
-        page.set_viewport_size(dict(width=fig["width"], height=fig["height"]))
+        page.set_viewport_size({"width": fig["width"], "height": fig["height"]})
         page.goto(f.as_uri())
         issues = page.evaluate("""() => {
             const a=[...document.querySelectorAll("text")].map(x=>[x.textContent,x.getBoundingClientRect()]);

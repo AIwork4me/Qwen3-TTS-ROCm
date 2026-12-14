@@ -1,8 +1,9 @@
 """One supplementary same-process contrast after the static width correction."""
 
 import sys
-from run import Study, GraphRuntime, names, h
+
 from formal import exact
+from run import GraphRuntime, Study, h, names
 
 kind = sys.argv[1]
 a = Study(kind + "matched", kind)

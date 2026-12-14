@@ -4,25 +4,25 @@ import datetime as dt
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 ROOT = Path.cwd()
 OLD = ROOT / "research/QTT-GRAPH-1.0"
 D = Path(os.environ.get("QTT_DATA", Path.home() / "QTT-data12"))
 sys.path[:0] = list(map(str, (ROOT / "src", OLD, OLD / "scripts")))
 import bench_h2h as h
-from bench_h2h import b0, loader, torch, np, sf, GraphRuntime
+from bench_h2h import GraphRuntime, b0, loader, np, sf, torch
 from torch.backends import cuda
 
 clock = time.perf_counter
 sync = torch.cuda.synchronize
 names = dict(
     zip(
-        "F0 F1 F2 F3 F4 F5".split(),
-        "lean_eager static_eager pred_graph talker_graph full_graph hybrid".split(),
+        ["F0", "F1", "F2", "F3", "F4", "F5"],
+        ["lean_eager", "static_eager", "pred_graph", "talker_graph", "full_graph", "hybrid"],
     )
 )
 
@@ -40,7 +40,7 @@ def git(*args):
 
 
 def describe(x):
-    return dict(shape=list(x.shape), dtype=str(x.dtype), sha256=sha(x.tobytes()))
+    return {"shape": list(x.shape), "dtype": str(x.dtype), "sha256": sha(x.tobytes())}
 
 
 def text(s):
@@ -74,23 +74,23 @@ def metadata(tag, model):
         target = snapshot / sha(data)
         if not target.exists():
             target.write_bytes(data)
-    return dict(
-        tag=tag,
-        utc=stamp(),
-        pid=os.getpid(),
-        commit=git("rev-parse", "HEAD"),
-        status=git("status", "--porcelain"),
-        torch=torch.__version__,
-        hip=torch.version.hip,
-        sources={str(p.resolve().relative_to(ROOT).as_posix()): sha(p.read_bytes()) for p in files},
-        weights={
+    return {
+        "tag": tag,
+        "utc": stamp(),
+        "pid": os.getpid(),
+        "commit": git("rev-parse", "HEAD"),
+        "status": git("status", "--porcelain"),
+        "torch": torch.__version__,
+        "hip": torch.version.hip,
+        "sources": {str(p.resolve().relative_to(ROOT).as_posix()): sha(p.read_bytes()) for p in files},
+        "weights": {
             p.relative_to(path).as_posix(): hashlib.file_digest(p.open("rb"), "sha256").hexdigest()
             for p in path.rglob("*.safetensors")
         },
-        model=model,
-        generation=json.loads((path / "generation_config.json").read_bytes()),
-        records=[],
-    )
+        "model": model,
+        "generation": json.loads((path / "generation_config.json").read_bytes()),
+        "records": [],
+    }
 
 
 class Study:
@@ -192,35 +192,35 @@ class Study:
             for x in torch.cuda.memory_snapshot()
             if tuple(x.get("segment_pool_id", (0, 0))) != (0, 0)
         )
-        row = dict(
-            id=stem,
-            utc=utc,
-            scenario=s,
-            backend=b,
-            role=role,
-            seed=seed,
-            wall_s=wall,
-            input_sha256=sha(json.dumps(config, sort_keys=True).encode()),
-            frames=n,
-            decoder_input=describe(codes),
-            tokens=describe(raw),
-            pcm=describe(pcm),
-            sr=sr,
-            audio_s=len(pcm) / sr,
-            ms_frame=wall * 1000 / n,
-            realtime=len(pcm) / sr / wall,
-            rtf=wall * sr / len(pcm),
-            last=eos,
-            natural=eos == tk.config.codec_eos_token_id,
-            cap=box["cap"],
-            l0=box["l0"],
-            kv=box["l0"] + n,
-            rng=rng,
-            runtime=delta,
-            allocated_MiB=peak[0],
-            reserved_MiB=peak[1],
-            process_pool_MiB=pool / 2**20,
-        )
+        row = {
+            "id": stem,
+            "utc": utc,
+            "scenario": s,
+            "backend": b,
+            "role": role,
+            "seed": seed,
+            "wall_s": wall,
+            "input_sha256": sha(json.dumps(config, sort_keys=True).encode()),
+            "frames": n,
+            "decoder_input": describe(codes),
+            "tokens": describe(raw),
+            "pcm": describe(pcm),
+            "sr": sr,
+            "audio_s": len(pcm) / sr,
+            "ms_frame": wall * 1000 / n,
+            "realtime": len(pcm) / sr / wall,
+            "rtf": wall * sr / len(pcm),
+            "last": eos,
+            "natural": eos == tk.config.codec_eos_token_id,
+            "cap": box["cap"],
+            "l0": box["l0"],
+            "kv": box["l0"] + n,
+            "rng": rng,
+            "runtime": delta,
+            "allocated_MiB": peak[0],
+            "reserved_MiB": peak[1],
+            "process_pool_MiB": pool / 2**20,
+        }
         if role != "SMOKE":
             np.savez(D / (stem + ".npz"), pcm=pcm, tokens=raw)
             sf.write(D / (stem + ".wav"), pcm, sr, subtype="FLOAT")
