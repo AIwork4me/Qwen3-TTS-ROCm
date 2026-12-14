@@ -1,5 +1,7 @@
 # Radeon 860M · Windows 11 · Studio GPU checks
 
+**Follow-up** · The [separate predictor-only evaluation](../gfx1152-f2/README.md) keeps the official outer generation loop. The full-graph findings below still apply.
+
 2026-12-14 · gfx1152 · driver 32.0.22032.14003 · Python 3.12.13 · ROCm 10.2.0 · torch 2.14.0+rocm10.2.0 · HIP 7.17.26434 · transformers 4.57.3 · qwen-tts 0.1.1.
 
 **Keep the official BF16 / SDPA GPU backend on this stack.** The [1.1.0 selector](https://github.com/AIwork4me/Qwen3-TTS-ROCm/tree/72308a7df23c473a330c1d74983645b285367f77/runtime) chose `official`. The [fingerprint](device.json) differs from the qualified environment in gfx, torch and HIP. This is a bounded compatibility check. It does not qualify a platform, change the selector, estimate a speedup or certify perceived quality.
