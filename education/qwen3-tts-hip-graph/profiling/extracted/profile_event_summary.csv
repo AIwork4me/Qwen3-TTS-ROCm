@@ -1,0 +1,5 @@
+backend,window_frames,n_frames_annotated,events_total,aten_op_events,aten_ops_per_frame_median,gpu_launch_flow_events,gpu_launch_records_per_frame_median,graph_replay_events,replays_per_frame_median
+official,"[30, 39]",10,593293,301150,30115.0,292033,29140.0,0,0.0
+static_eager,"[30, 39]",10,584215,294530,29453.0,289575,28962.0,0,0.0
+pred_graph,"[30, 39]",10,170792,86330,8633.0,84442,8421.0,20,2.0
+full_graph,"[30, 39]",10,4514,2270,227.0,2224,223.0,20,2.0

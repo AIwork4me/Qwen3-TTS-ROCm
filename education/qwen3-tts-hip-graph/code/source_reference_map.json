@@ -1,0 +1,30 @@
+{
+ "schema": "qtt-pub/source-reference-map/1.0",
+ "source_commit": "a735a3b694c43640d3587aa1ac55ee4674da2cce (remote main, PR #6 merged); local content-equivalent 8b53e17",
+ "primary_file": "research/QTT-GRAPH-1.0/qtt/core.py",
+ "production_entry": "runtime/qtt_runtime/__init__.py + runtime/qtt_runtime/select.py",
+ "snippets": [
+  {"id": "S1", "topic": "StaticCache preallocation + static buffers", "file": "research/QTT-GRAPH-1.0/qtt/core.py", "lines": "295-332", "also": ["308-313"]},
+  {"id": "S2", "topic": "device-side 4D additive mask", "file": "research/QTT-GRAPH-1.0/qtt/core.py", "lines": "353", "also": ["385", "147-154", "13-17 (H2D problem in module docstring)"]},
+  {"id": "S3", "topic": "official 15-step predictor loop unrolled (graph-safe sampling)", "file": "research/QTT-GRAPH-1.0/qtt/core.py", "lines": "216-245", "also": ["160-164 (graph-safe processor whitelist)"]},
+  {"id": "S4", "topic": "graph capture with side-stream warmup + fork_rng", "file": "research/QTT-GRAPH-1.0/qtt/core.py", "lines": "108-132"},
+  {"id": "S5", "topic": "per-frame replay / F1 eager control / bucket growth", "file": "research/QTT-GRAPH-1.0/qtt/core.py", "lines": "731-758"},
+  {"id": "S6", "topic": "runtime install/remove (instance-level interception, OPEN-1 guard)", "file": "research/QTT-GRAPH-1.0/qtt/core.py", "lines": "560-600", "also": ["563-570"]},
+  {"id": "S7", "topic": "capacity buckets + growth policy", "file": "research/QTT-GRAPH-1.0/qtt/core.py", "lines": "779-813"},
+  {"id": "S8", "topic": "production graph_backend (verified-platform gating, auto selection)", "file": "runtime/qtt_runtime/select.py", "lines": "68-127"},
+  {"id": "S9", "topic": "hard_exit (Windows teardown discipline)", "file": "runtime/qtt_runtime/__init__.py", "lines": "35-44"}
+ ],
+ "demo_scripts": {
+  "hip_graph_teaching": "education/qwen3-tts-hip-graph/code/minimal_hip_graph_demo.py (verified run: eager 2.446 ms vs graph 1.503 ms per iteration, 1.63x, RX 7900 XTX)",
+  "production_api": "education/qwen3-tts-hip-graph/code/qwen3_tts_graph_demo.py (verified run: selected rocm_graph, verified platform gfx1100)",
+  "official_baseline": "education/qwen3-tts-hip-graph/code/official_inference_example.py",
+  "graph_baseline": "education/qwen3-tts-hip-graph/code/hip_graph_inference_example.py"
+ },
+ "evidence_scripts": {
+  "formal_bench": "research/QTT-GRAPH-1.0/scripts/bench_h2h.py",
+  "profiling": "education/qwen3-tts-hip-graph/scripts/collect_profiling.py (+ collect_profiling_workload.py)",
+  "trace_extraction": "education/qwen3-tts-hip-graph/scripts/analyze_traces.py",
+  "arrays": "education/qwen3-tts-hip-graph/scripts/export_arrays.py",
+  "comparison": "education/qwen3-tts-hip-graph/scripts/compare_bit_exact.py"
+ }
+}

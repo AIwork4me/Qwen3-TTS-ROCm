@@ -1,0 +1,45 @@
+{
+ "schema": "qtt-pub/model-structure/1.0",
+ "model_id": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "architectures": [
+  "Qwen3TTSForConditionalGeneration"
+ ],
+ "talker": {
+  "hidden_size": 2048,
+  "num_hidden_layers": 28,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "intermediate_size": 6144,
+  "vocab_size": 3072,
+  "num_code_groups": 16,
+  "hidden_act": "silu",
+  "text_hidden_size": 2048,
+  "text_vocab_size": 151936,
+  "codec_eos_token_id": 2150,
+  "codec_bos_id": 2149,
+  "codec_pad_id": 2148
+ },
+ "code_predictor": {
+  "hidden_size": 1024,
+  "num_hidden_layers": 5,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "intermediate_size": 3072,
+  "vocab_size": 2048,
+  "num_code_groups": 16
+ },
+ "speech_tokenizer": {
+  "model_type": "qwen3_tts_tokenizer_12hz",
+  "frame_rate_hz": 12.5,
+  "sample_rate_hz": 24000,
+  "samples_per_frame": 1920,
+  "note": "Qwen3TTSTokenizerV2Model; decode = codec tokens -> waveform"
+ },
+ "conditioning": {
+  "voice_design": "voice description (natural language) encoded by the talker text path (F01 V4.0 description) + optional pronunciation dictionary",
+  "base_icl": "voice clone prompt (reference wav + transcript) encoded once per request"
+ },
+ "source_commit": "a735a3b (remote main); config.json from local snapshot 1fb7c3d2..."
+}

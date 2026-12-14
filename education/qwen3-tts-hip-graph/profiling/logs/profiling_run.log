@@ -1,0 +1,23 @@
+formal reference hashes: {"official": {"codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d", "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f", "frames": 217}, "full_graph": {"codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d", "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f", "frames": 217}}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 00000003FA180000 size: 12905472
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 00000003FA180000 size: 12960768
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 00000003FB207200 size: 13628928
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 00000003FB210200 size: 13656576
+[...truncated: full raw log preserved in session archives; below: milestone lines...]
+formal reference hashes: {"official": {"codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d", "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f", "frames": 217}, "full_graph": {"codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d", "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f", "frames": 217}}
+[warmup] static_eager capture_ms={}
+[warmup] pred_graph capture_ms={'predictor_graph_ms': 224.2}
+[warmup] full_graph capture_ms={'talker_step_cap512_official': 282.4}
+[phases] {"backend": "official", "wall_s": 26.625, "frames": 217, "bitexact_vs_formal": {"codes_sha256": true, "pcm_sha256": true}, "phase_ms": {"prefill": 32.81, "decode_loop": 26592.51}, "stable_frame_ms_median": 121.19, "replays_observed": 0}
+[phases] {"backend": "static_eager", "wall_s": 22.468, "frames": 217, "bitexact_vs_formal": {"codes_sha256": true, "pcm_sha256": true}, "phase_ms": {"prefill": 36.58, "decode_loop": 22431.62}, "stable_frame_ms_median": 103.17, "replays_observed": 0}
+[phases] {"backend": "pred_graph", "wall_s": 12.097, "frames": 217, "bitexact_vs_formal": {"codes_sha256": true, "pcm_sha256": true}, "phase_ms": {"prefill": 36.95, "decode_loop": 12059.87}, "stable_frame_ms_median": 55.05, "replays_observed": 217}
+[phases] {"backend": "full_graph", "wall_s": 8.709, "frames": 217, "bitexact_vs_formal": {"codes_sha256": true, "pcm_sha256": true}, "phase_ms": {"prefill": 34.42, "decode_loop": 8674.4}, "stable_frame_ms_median": 39.13, "replays_observed": 217}
+[trace] official: 4.7 MB gz codes_exact=True
+[trace] static_eager: 4.5 MB gz codes_exact=False
+[trace] pred_graph: 1.3 MB gz codes_exact=False
+[trace] full_graph: 0.0 MB gz codes_exact=True
+[W1214 09:25:28.000000000 profiler_kineto.cpp:1124] Failed to measure time between two CUDA events. B:\src\pytorch\torch\csrc\profiler\stubs\cuda.cpp:72: invalid resource handle
+[...further identical kineto CUDA-event warnings truncated...]
+[capture] 2.1 MB gz capture_ms={'talker_step_cap1024_official': 1481.8}
+written C:\Users\Rocm\Desktop\Qwen-TTS\QTT-PUB\education\qwen3-tts-hip-graph\profiling\profile_frame_breakdown.json

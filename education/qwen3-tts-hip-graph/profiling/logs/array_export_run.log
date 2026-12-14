@@ -1,0 +1,24 @@
+[load] 3.8s | text chars=108
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 74661888, provided ptr: 0000002733700000 size: 29617152
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 74661888, provided ptr: 0000002735500000 size: 29672448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 186654720, provided ptr: 0000002737300000 size: 55408128
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 186654720, provided ptr: 0000002737300000 size: 55435776
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 373309440, provided ptr: 0000002740F00000 size: 107182848
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 373309440, provided ptr: 0000002740F00000 size: 107196672
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 559964160, provided ptr: 0000002755F00000 size: 160122368
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 559964160, provided ptr: 0000002755F00000 size: 160129280
+[official] wall=16.852s frames=217 codes_sha=6fdf78311d57e67a pcm_sha=6c18ca46a05a1cf6
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[full_graph] wall=8.653s frames=217 codes_sha=6fdf78311d57e67a pcm_sha=6c18ca46a05a1cf6
+{
+ "codes_bit_identical": true,
+ "pcm_bit_identical": true,
+ "formal_check": {
+  "official_codes_matches_formal_q0": true,
+  "official_pcm_matches_formal_q0": true,
+  "graph_codes_matches_formal_q0": true,
+  "graph_pcm_matches_formal_q0": true
+ },
+ "session_speedup": 1.9475
+}

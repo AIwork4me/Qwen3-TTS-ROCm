@@ -1,0 +1,81 @@
+{
+ "schema": "qtt-pub/trace-taxonomy/1.1",
+ "traces": {
+  "official": {
+   "window_frames": [
+    30,
+    39
+   ],
+   "n_frames_annotated": 10,
+   "events_total": 593293,
+   "aten_op_events": 301150,
+   "aten_ops_per_frame_median": 30115.0,
+   "gpu_launch_flow_events": 292033,
+   "gpu_launch_records_per_frame_median": 29140.0,
+   "graph_replay_events": 0,
+   "replays_per_frame_median": 0.0,
+   "definitions": {
+    "aten_op_events": "host-side aten op calls recorded by the profiler (one X record each; includes host-only ops)",
+    "gpu_launch_flow_events": "per-op host->GPU launch linkage records (cat cpu_to_cuda, ph 's'); the closest thing to a host launch count this build exports; NOT a GPU kernel timeline (GPU kernel count remains an estimate)",
+    "profiler_overhead": "event counts valid; wall durations inflated (official window 7.3 s vs ~1.2 s uninstrumented)"
+   }
+  },
+  "static_eager": {
+   "window_frames": [
+    30,
+    39
+   ],
+   "n_frames_annotated": 10,
+   "events_total": 584215,
+   "aten_op_events": 294530,
+   "aten_ops_per_frame_median": 29453.0,
+   "gpu_launch_flow_events": 289575,
+   "gpu_launch_records_per_frame_median": 28962.0,
+   "graph_replay_events": 0,
+   "replays_per_frame_median": 0.0,
+   "definitions": {
+    "aten_op_events": "host-side aten op calls recorded by the profiler (one X record each; includes host-only ops)",
+    "gpu_launch_flow_events": "per-op host->GPU launch linkage records (cat cpu_to_cuda, ph 's'); the closest thing to a host launch count this build exports; NOT a GPU kernel timeline (GPU kernel count remains an estimate)",
+    "profiler_overhead": "event counts valid; wall durations inflated (official window 7.3 s vs ~1.2 s uninstrumented)"
+   }
+  },
+  "pred_graph": {
+   "window_frames": [
+    30,
+    39
+   ],
+   "n_frames_annotated": 10,
+   "events_total": 170792,
+   "aten_op_events": 86330,
+   "aten_ops_per_frame_median": 8633.0,
+   "gpu_launch_flow_events": 84442,
+   "gpu_launch_records_per_frame_median": 8421.0,
+   "graph_replay_events": 20,
+   "replays_per_frame_median": 2.0,
+   "definitions": {
+    "aten_op_events": "host-side aten op calls recorded by the profiler (one X record each; includes host-only ops)",
+    "gpu_launch_flow_events": "per-op host->GPU launch linkage records (cat cpu_to_cuda, ph 's'); the closest thing to a host launch count this build exports; NOT a GPU kernel timeline (GPU kernel count remains an estimate)",
+    "profiler_overhead": "event counts valid; wall durations inflated (official window 7.3 s vs ~1.2 s uninstrumented)"
+   }
+  },
+  "full_graph": {
+   "window_frames": [
+    30,
+    39
+   ],
+   "n_frames_annotated": 10,
+   "events_total": 4514,
+   "aten_op_events": 2270,
+   "aten_ops_per_frame_median": 227.0,
+   "gpu_launch_flow_events": 2224,
+   "gpu_launch_records_per_frame_median": 223.0,
+   "graph_replay_events": 20,
+   "replays_per_frame_median": 2.0,
+   "definitions": {
+    "aten_op_events": "host-side aten op calls recorded by the profiler (one X record each; includes host-only ops)",
+    "gpu_launch_flow_events": "per-op host->GPU launch linkage records (cat cpu_to_cuda, ph 's'); the closest thing to a host launch count this build exports; NOT a GPU kernel timeline (GPU kernel count remains an estimate)",
+    "profiler_overhead": "event counts valid; wall durations inflated (official window 7.3 s vs ~1.2 s uninstrumented)"
+   }
+  }
+ }
+}
