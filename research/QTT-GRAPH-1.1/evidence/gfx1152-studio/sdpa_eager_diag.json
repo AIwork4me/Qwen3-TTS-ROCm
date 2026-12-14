@@ -1,0 +1,1119 @@
+{
+ "ts": "2026-12-14T09:50:09",
+ "results": {
+  "math": {
+   "backend": "math",
+   "torch": "2.14.0+rocm10.2.0",
+   "hip": "7.17.26434",
+   "device": "AMD Radeon(TM) 860M Graphics",
+   "rows": {
+    "talker_prefill L=64 causal_nomask": {
+     "ok": true,
+     "sum": 33029.0
+    },
+    "talker_prefill L=64 additive_mask": {
+     "ok": true,
+     "sum": 33029.0
+    },
+    "talker_prefill L=64 bool_mask": {
+     "ok": true,
+     "sum": 33029.0
+    },
+    "talker_prefill L=64 leftpad_mask": {
+     "ok": true,
+     "sum": 32370.4
+    },
+    "talker_prefill L=512 causal_nomask": {
+     "ok": true,
+     "sum": 109177.6
+    },
+    "talker_prefill L=512 additive_mask": {
+     "ok": true,
+     "sum": 109177.6
+    },
+    "talker_prefill L=512 bool_mask": {
+     "ok": true,
+     "sum": 109177.6
+    },
+    "talker_prefill L=512 leftpad_mask": {
+     "ok": true,
+     "sum": 108744.1
+    },
+    "talker_decode N=17 nomask": {
+     "ok": true,
+     "sum": 594.3
+    },
+    "talker_decode N=17 float_mask_zero": {
+     "ok": true,
+     "sum": 594.3
+    },
+    "talker_decode N=17 float_mask_tailmin": {
+     "ok": true,
+     "sum": 609.0
+    },
+    "talker_decode N=17 bool_mask": {
+     "ok": true,
+     "sum": 594.3
+    },
+    "talker_decode N=100 nomask": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "talker_decode N=100 float_mask_zero": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "talker_decode N=100 float_mask_tailmin": {
+     "ok": true,
+     "sum": 251.7
+    },
+    "talker_decode N=100 bool_mask": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "talker_decode N=512 nomask": {
+     "ok": true,
+     "sum": 110.1
+    },
+    "talker_decode N=512 float_mask_zero": {
+     "ok": true,
+     "sum": 110.1
+    },
+    "talker_decode N=512 float_mask_tailmin": {
+     "ok": true,
+     "sum": 110.3
+    },
+    "talker_decode N=512 bool_mask": {
+     "ok": true,
+     "sum": 110.1
+    },
+    "talker_decode N=2048 nomask": {
+     "ok": true,
+     "sum": 59.9
+    },
+    "talker_decode N=2048 float_mask_zero": {
+     "ok": true,
+     "sum": 59.9
+    },
+    "talker_decode N=2048 float_mask_tailmin": {
+     "ok": true,
+     "sum": 59.9
+    },
+    "talker_decode N=2048 bool_mask": {
+     "ok": true,
+     "sum": 59.9
+    },
+    "predictor_prefill L=2 causal_nomask": {
+     "ok": true,
+     "sum": 2968.1
+    },
+    "predictor_prefill L=2 additive_mask": {
+     "ok": true,
+     "sum": 2968.1
+    },
+    "predictor_prefill L=16 causal_nomask": {
+     "ok": true,
+     "sum": 13746.2
+    },
+    "talker_prefill L=8 causal_nomask": {
+     "ok": true,
+     "sum": 8464.8
+    },
+    "talker_prefill L=16 causal_nomask": {
+     "ok": true,
+     "sum": 13746.2
+    },
+    "talker_prefill L=32 causal_nomask": {
+     "ok": true,
+     "sum": 21623.7
+    },
+    "talker_prefill L=48 causal_nomask": {
+     "ok": true,
+     "sum": 27893.3
+    },
+    "talker_prefill L=63 causal_nomask": {
+     "ok": true,
+     "sum": 32436.4
+    },
+    "talker_prefill L=65 causal_nomask": {
+     "ok": true,
+     "sum": 33769.6
+    },
+    "talker_prefill L=128 causal_nomask": {
+     "ok": true,
+     "sum": 49921.6
+    },
+    "prefill L=64 H=1 causal_nomask": {
+     "ok": true,
+     "sum": 2117.5
+    },
+    "prefill L=64 H=2 causal_nomask": {
+     "ok": true,
+     "sum": 4138.5
+    },
+    "prefill L=64 H=4 causal_nomask": {
+     "ok": true,
+     "sum": 8312.5
+    },
+    "prefill L=64 H=8 causal_nomask": {
+     "ok": true,
+     "sum": 16613.2
+    },
+    "talker_prefill L=64 causal_nomask fp16": {
+     "ok": true,
+     "sum": 33030.3
+    },
+    "talker_decode N=100 nomask fp16": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "prefill L=64 H=8 causal_nomask fp16": {
+     "ok": true,
+     "sum": 16613.6
+    },
+    "talker_prefill L=64 causal_nomask fp32": {
+     "ok": true,
+     "sum": 33030.2
+    },
+    "talker_decode N=100 nomask fp32": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "prefill L=64 H=8 causal_nomask fp32": {
+     "ok": true,
+     "sum": 16613.4
+    },
+    "talker_prefill L=64 noncausal_nomask": {
+     "ok": true,
+     "sum": 20354.3
+    }
+   }
+  },
+  "flash": {
+   "backend": "flash",
+   "torch": "2.14.0+rocm10.2.0",
+   "hip": "7.17.26434",
+   "device": "AMD Radeon(TM) 860M Graphics",
+   "rows": {
+    "talker_prefill L=64 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 leftpad_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 leftpad_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=2 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=2 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=8 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=32 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=48 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=63 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=65 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=128 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=1 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=2 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=4 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 causal_nomask fp16": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask fp16": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask fp16": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 causal_nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 noncausal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    }
+   }
+  },
+  "mem_eff": {
+   "backend": "mem_eff",
+   "torch": "2.14.0+rocm10.2.0",
+   "hip": "7.17.26434",
+   "device": "AMD Radeon(TM) 860M Graphics",
+   "rows": {
+    "talker_prefill L=64 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 leftpad_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=512 leftpad_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=17 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=512 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 float_mask_zero": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 float_mask_tailmin": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=2048 bool_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=2 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=2 additive_mask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "predictor_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=8 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=16 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=32 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=48 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=63 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=65 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=128 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=1 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=2 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=4 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 causal_nomask fp16": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask fp16": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask fp16": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 causal_nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_decode N=100 nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "prefill L=64 H=8 causal_nomask fp32": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "talker_prefill L=64 noncausal_nomask": {
+     "ok": false,
+     "err": "RuntimeError: No available kernel. Aborting execution."
+    }
+   }
+  },
+  "auto": {
+   "backend": "auto",
+   "torch": "2.14.0+rocm10.2.0",
+   "hip": "7.17.26434",
+   "device": "AMD Radeon(TM) 860M Graphics",
+   "rows": {
+    "talker_prefill L=64 causal_nomask": {
+     "ok": true,
+     "sum": 33029.0
+    },
+    "talker_prefill L=64 additive_mask": {
+     "ok": true,
+     "sum": 33029.0
+    },
+    "talker_prefill L=64 bool_mask": {
+     "ok": true,
+     "sum": 33029.0
+    },
+    "talker_prefill L=64 leftpad_mask": {
+     "ok": true,
+     "sum": 32370.4
+    },
+    "talker_prefill L=512 causal_nomask": {
+     "ok": true,
+     "sum": 109177.6
+    },
+    "talker_prefill L=512 additive_mask": {
+     "ok": true,
+     "sum": 109177.6
+    },
+    "talker_prefill L=512 bool_mask": {
+     "ok": true,
+     "sum": 109177.6
+    },
+    "talker_prefill L=512 leftpad_mask": {
+     "ok": true,
+     "sum": 108744.1
+    },
+    "talker_decode N=17 nomask": {
+     "ok": true,
+     "sum": 594.3
+    },
+    "talker_decode N=17 float_mask_zero": {
+     "ok": true,
+     "sum": 594.3
+    },
+    "talker_decode N=17 float_mask_tailmin": {
+     "ok": true,
+     "sum": 609.0
+    },
+    "talker_decode N=17 bool_mask": {
+     "ok": true,
+     "sum": 594.3
+    },
+    "talker_decode N=100 nomask": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "talker_decode N=100 float_mask_zero": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "talker_decode N=100 float_mask_tailmin": {
+     "ok": true,
+     "sum": 251.7
+    },
+    "talker_decode N=100 bool_mask": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "talker_decode N=512 nomask": {
+     "ok": true,
+     "sum": 110.1
+    },
+    "talker_decode N=512 float_mask_zero": {
+     "ok": true,
+     "sum": 110.1
+    },
+    "talker_decode N=512 float_mask_tailmin": {
+     "ok": true,
+     "sum": 110.3
+    },
+    "talker_decode N=512 bool_mask": {
+     "ok": true,
+     "sum": 110.1
+    },
+    "talker_decode N=2048 nomask": {
+     "ok": true,
+     "sum": 59.9
+    },
+    "talker_decode N=2048 float_mask_zero": {
+     "ok": true,
+     "sum": 59.9
+    },
+    "talker_decode N=2048 float_mask_tailmin": {
+     "ok": true,
+     "sum": 59.9
+    },
+    "talker_decode N=2048 bool_mask": {
+     "ok": true,
+     "sum": 59.9
+    },
+    "predictor_prefill L=2 causal_nomask": {
+     "ok": true,
+     "sum": 2968.1
+    },
+    "predictor_prefill L=2 additive_mask": {
+     "ok": true,
+     "sum": 2968.1
+    },
+    "predictor_prefill L=16 causal_nomask": {
+     "ok": true,
+     "sum": 13746.2
+    },
+    "talker_prefill L=8 causal_nomask": {
+     "ok": true,
+     "sum": 8464.8
+    },
+    "talker_prefill L=16 causal_nomask": {
+     "ok": true,
+     "sum": 13746.2
+    },
+    "talker_prefill L=32 causal_nomask": {
+     "ok": true,
+     "sum": 21623.7
+    },
+    "talker_prefill L=48 causal_nomask": {
+     "ok": true,
+     "sum": 27893.3
+    },
+    "talker_prefill L=63 causal_nomask": {
+     "ok": true,
+     "sum": 32436.4
+    },
+    "talker_prefill L=65 causal_nomask": {
+     "ok": true,
+     "sum": 33769.6
+    },
+    "talker_prefill L=128 causal_nomask": {
+     "ok": true,
+     "sum": 49921.6
+    },
+    "prefill L=64 H=1 causal_nomask": {
+     "ok": true,
+     "sum": 2117.5
+    },
+    "prefill L=64 H=2 causal_nomask": {
+     "ok": true,
+     "sum": 4138.5
+    },
+    "prefill L=64 H=4 causal_nomask": {
+     "ok": true,
+     "sum": 8312.5
+    },
+    "prefill L=64 H=8 causal_nomask": {
+     "ok": true,
+     "sum": 16613.2
+    },
+    "talker_prefill L=64 causal_nomask fp16": {
+     "ok": true,
+     "sum": 33030.3
+    },
+    "talker_decode N=100 nomask fp16": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "prefill L=64 H=8 causal_nomask fp16": {
+     "ok": true,
+     "sum": 16613.6
+    },
+    "talker_prefill L=64 causal_nomask fp32": {
+     "ok": true,
+     "sum": 33030.2
+    },
+    "talker_decode N=100 nomask fp32": {
+     "ok": true,
+     "sum": 251.4
+    },
+    "prefill L=64 H=8 causal_nomask fp32": {
+     "ok": true,
+     "sum": 16613.4
+    },
+    "talker_prefill L=64 noncausal_nomask": {
+     "ok": true,
+     "sum": 20354.3
+    }
+   }
+  }
+ },
+ "table": [
+  {
+   "case": "talker_prefill L=64 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=64 additive_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=64 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=64 leftpad_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=512 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=512 additive_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=512 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=512 leftpad_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=17 nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=17 float_mask_zero",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=17 float_mask_tailmin",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=17 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=100 nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=100 float_mask_zero",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=100 float_mask_tailmin",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=100 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=512 nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=512 float_mask_zero",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=512 float_mask_tailmin",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=512 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=2048 nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=2048 float_mask_zero",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=2048 float_mask_tailmin",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=2048 bool_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "predictor_prefill L=2 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "predictor_prefill L=2 additive_mask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "predictor_prefill L=16 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=8 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=16 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=32 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=48 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=63 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=65 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=128 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "prefill L=64 H=1 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "prefill L=64 H=2 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "prefill L=64 H=4 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "prefill L=64 H=8 causal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=64 causal_nomask fp16",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=100 nomask fp16",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "prefill L=64 H=8 causal_nomask fp16",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=64 causal_nomask fp32",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_decode N=100 nomask fp32",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "prefill L=64 H=8 causal_nomask fp32",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  },
+  {
+   "case": "talker_prefill L=64 noncausal_nomask",
+   "math": "ok",
+   "flash": "RuntimeError: No available kernel. Aborting exec",
+   "mem_eff": "RuntimeError: No available kernel. Aborting exec",
+   "auto": "ok",
+   "sum_eq_math[auto]": true
+  }
+ ]
+}

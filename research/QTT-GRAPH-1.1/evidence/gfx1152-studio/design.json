@@ -1,0 +1,79 @@
+{
+  "status": "failed",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "rocm": "10.2.0",
+  "runtime": "1.1.0",
+  "verification": {
+    "verified_platform": false,
+    "mismatch": {
+      "gfx": {
+        "verified": "gfx1100",
+        "here": "gfx1152"
+      },
+      "torch": {
+        "verified": "2.12.0+rocm7.14.1",
+        "here": "2.14.0+rocm10.2.0"
+      },
+      "hip": {
+        "verified": "7.14.60850",
+        "here": "7.17.26434"
+      }
+    },
+    "info": {
+      "gfx": "gfx1152",
+      "gpu": "AMD Radeon(TM) 860M Graphics",
+      "torch": "2.14.0+rocm10.2.0",
+      "hip": "7.17.26434",
+      "transformers": "4.57.3",
+      "qwen_tts": "0.1.1"
+    }
+  },
+  "memory_bytes": 13090390016,
+  "bf16": true,
+  "sdpa": true,
+  "long_positions": true,
+  "bool_positions": true,
+  "kind": "VoiceDesign",
+  "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "trials": [
+    {
+      "backend": "official",
+      "seed": 101,
+      "codec_sha256": "6dde1d9c11b2ad1a2604cf24cb47ef0e06225ca4d12fc5face7a8a8ef3052995",
+      "frames": 28,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "samples": 53760,
+      "rate": 24000,
+      "audio_s": 2.24,
+      "generation_s": 49.06607279996388,
+      "rtf": 21.904496785698157,
+      "peak_allocated_bytes": 4334085632
+    },
+    {
+      "seed": 101,
+      "codec_sha256": "ed98aa45c0419b991242213113a0f13b0e47c189f8dbfd329af0796140cdf328",
+      "frames": 27,
+      "pcm_f32_sha256": "f2fac8029df0872fae972847944661e9d6afe62d75b93fe5d1fbd45ff3eae679",
+      "samples": 51840,
+      "rate": 24000,
+      "audio_s": 2.16,
+      "generation_s": 17.147598200012,
+      "rtf": 7.938702870375924,
+      "peak_allocated_bytes": 4460969472,
+      "backend": "research_f4",
+      "run": 1,
+      "replays": 27,
+      "fallbacks": [],
+      "capture_ms": {
+        "talker_step_cap256_official": 840.2
+      },
+      "same_codes": false,
+      "same_pcm": false
+    }
+  ],
+  "binary_rope": false,
+  "auto": "official",
+  "reason": "UNVERIFIED platform gfx=gfx1152 (verified: gfx1100), torch=2.14.0+rocm10.2.0 (verified: 2.12.0+rocm7.14.1), hip=7.17.26434 (verified: 7.14.60850) -> official path (re-verify on this platform first, see gfx1151 guide)",
+  "error_type": "RuntimeError"
+}
