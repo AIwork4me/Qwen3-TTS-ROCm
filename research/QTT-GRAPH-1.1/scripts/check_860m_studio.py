@@ -119,7 +119,8 @@ def casting(args):
         if (
             row != ref
             or q["actual"] != ("full_graph" if args.f4 else "pred_graph")
-            or q["profile"] != ("860m-f4-v1" if args.f4 else "860m-f2-v1")
+            or q["profile"] != args.profile
+            or (args.v2 and q.get("immediate_convs") != 8)
             or q["frame_checks"] != 1
             or q["replays"] != trace["generated_tokens"] - 1
             or q["fallbacks"]
@@ -136,6 +137,8 @@ def casting(args):
             generation_s=record["elapsed"],
             eos=trace["eos"],
         )
+        if args.v2:
+            row["immediate_convs"] = q["immediate_convs"]
         rows.append(row)
     args.out.write_text(json.dumps({"case": "casting", "rows": rows}, indent=2) + "\n", "utf-8")
     print("PASS casting", flush=True)
@@ -157,20 +160,36 @@ def run(args):
         params=engine.defaults(kind) | {"language": "Auto", "non_streaming_mode": True},
         description=probe.STYLE,
     )
-    control = next(
-        r
-        for r in json.loads(args.control.read_text())["rows"]
-        if r["backend"] == "official" and r["seed"] == item["seed"]
-    )
+    controls = {
+        r["seed"]: r for r in json.loads(args.control.read_text())["rows"] if r["backend"] == "official"
+    }
     rows = []
     expected_backend = "full_graph" if args.f4 else "pred_graph"
     reason = "F4 step or RNG mismatch" if args.f4 else "first frame or RNG mismatch"
     disabled = "F4 disabled" if args.f4 else "disabled after mismatch"
     with engine.engine_session(kind, ref) as session:
-        for phase in ["normal"] if is_base else ["normal", "inject", "after"]:
+        phases = ["normal", "second_seed"] if args.v2 else ["normal"]
+        if not is_base:
+            phases.extend(["inject", "after"])
+        tok = session.model.model.speech_tokenizer
+        decode = tok.decode
+        hashes = []
+
+        def observe(*a, **kw):
+            batch = a[0] if a else kw["x"]
+            offset = len(session.prompt[0].ref_code) if is_base else 0
+            hashes.append(probe.digest(batch[0]["audio_codes"][offset:].cpu().numpy()))
+            return decode(*a, **kw)
+
+        for phase in phases:
             inject = phase == "inject"
-            with injection(args.f4) if inject else nullcontext():
-                record = session.generate(item)
+            seed = 991 if phase == "second_seed" else item["seed"]
+            control = controls[seed]
+            with (
+                injection(args.f4) if inject else nullcontext(),
+                patch.object(tok, "decode", observe) if args.v2 else nullcontext(),
+            ):
+                record = session.generate(item | {"seed": seed})
             samples, rate = sf.read(engine.verify(record), dtype="float32")
             trace = record["trace"]
             q = trace["qtt"]
@@ -187,18 +206,24 @@ def run(args):
                 "rng": probe.digest(torch.cuda.get_rng_state().numpy()),
                 "cpu_rng": probe.digest(torch.get_rng_state().numpy()),
             }
-            normal = phase == "normal"
+            normal = phase in ("normal", "second_seed")
             if (
                 any(row[k] != control[k] for k in ("rate", "pcm_f32_sha256", "rng"))
-                or (rows and rows[0]["cpu_rng"] != row["cpu_rng"])
+                or (not normal and rows[0]["cpu_rng"] != row["cpu_rng"])
                 or not row["eos"]
                 or q["actual"] != (expected_backend if normal else "official")
-                or q["profile"] != ("860m-f4-v1" if args.f4 else "860m-f2-v1")
+                or q["profile"] != args.profile
+                or (args.v2 and q.get("immediate_convs") not in (range(1, 9) if normal else [0]))
                 or q["replays"] != (control["frames"] if normal else int(inject and not args.f4))
                 or q["frame_checks"] != int(normal)
                 or q["fallbacks"] != ([] if normal else [reason if inject else disabled])
             ):
                 raise RuntimeError(row)
+            if args.v2:
+                row["immediate_convs"] = q["immediate_convs"]
+                row.update(seed=seed, codec_sha256=hashes[-1])
+                if row["codec_sha256"] != control["codec_sha256"]:
+                    raise RuntimeError("mismatched codec")
             rows.append(row)
         if is_base and args.f4:
             rows.append(base_prefix(session))
@@ -211,9 +236,12 @@ if __name__ == "__main__":
     parser.add_argument("case", choices=["design", "base", "casting"])
     parser.add_argument("--reference", type=Path)
     parser.add_argument("--f4", action="store_true", help="expect the guarded 860M F4 extension")
+    parser.add_argument("--v2", action="store_true", help="require fused F4 and immediate decoder calls")
     parser.add_argument("--control", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     options = parser.parse_args()
+    options.f4 = options.f4 or options.v2
+    options.profile = "860m-f4-v2" if options.v2 else "860m-f4-v1" if options.f4 else "860m-f2-v1"
     if options.case == "base" and not options.reference:
         parser.error("Base requires --reference pointing to probe-reference.wav")
     with TemporaryDirectory() as home:

@@ -69,6 +69,7 @@ def sample(tts, call):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--v2", action="store_true", help="test fused operations and the updated guard")
     args = ap.parse_args()
     rev = probe.REVS["VoiceDesign"]
     qtt.ensure_runnable_attention()
@@ -81,10 +82,16 @@ def main():
     calls = {k: build_prompt(tts, k) for k in (122, 250, 507)}
     refs = {k: sample(tts, call) for k, call in calls.items()}
     rows = []
-    with f4.backend(tts, rev) as sel:
+    backend = f4.backend
+    if args.v2:
+        from qtt_runtime.fused_860m import backend
+
+    with backend(tts, rev) as sel:
         if sel.backend != "full_graph":
             raise RuntimeError(sel.reason)
         s = sel.stats
+        if args.v2 and s.get("profile") != "860m-f4-v2":
+            raise RuntimeError("missing v2 profile")
 
         def test(n, phase):
             pre = [s["frame_checks"], s["grows"], s["replays"], len(s["fallbacks"])]
