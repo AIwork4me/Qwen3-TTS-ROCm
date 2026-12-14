@@ -65,6 +65,17 @@ Verified inside the real RGP GUI (v2.7.1.13) on this machine:
    kernel type; add 855 ≈ 2/iteration), i.e. **every kernel executed inside
    `hipGraphLaunch` replay is captured with full `at::native::…` identity** — plus
    `__amd_rocclr_copyBuffer` × 9 (the per-iteration input `copy_`).
+   **R2 correction (a) — probe graph size.** The probe graph is **≈700 kernel nodes per
+   replay**, not ≈7: `tiny_chain` runs 100 steps of 7 kernel launches each, so ≈7 is the
+   *kernels per step*, not the nodes per replay. This follows from the published counts
+   themselves: a 3000-dispatch window holds ≈428 copies of each of the 7 kernel types
+   ⇒ ≈428 chain steps ⇒ ≈4.3 replays ⇒ 700 nodes/replay. `large_graph_capture_probe.py`
+   in `r2/` measures node counts directly through `hipGraphGetNodes` on a real
+   `hipGraph_t`; see `LARGE_GRAPH_CAPTURE_ROOT_CAUSE_REPORT.md`.
+   **R2 correction (b) — scope.** Count-identity inside a *minimal probe* replay does NOT
+   establish that the full Qwen3-TTS F1 and F4 sequences are identical, and it does NOT
+   establish that the real F4 kernel count is unchanged. It establishes only that HIP
+   graph replay does not "compress away" dispatches *for this probe graph*.
 8. **No trace truncation** observed at 3000 dispatches / high SQTT buffer (RGP showed no
    truncation flag; profile durations 31.5 ms eager / 10.8 ms graph windows complete).
 
@@ -108,7 +119,8 @@ real Qwen3-TTS backends (see `GPU_PROFILING_REPORT.md`).
 **Dispatch-mode SQTT capture does not close its window over giant per-frame HIP graphs.**
 Repro (2026-12-14, suite 2026-10-02-1872, driver 32.0.32029.2010):
 
-- WORKS: probe graph (~7 nodes/replay, one replay per ~2.5 ms iteration),
+- WORKS: probe graph (**≈700 kernel nodes/replay** — see R2 correction (a); one replay per
+  ~2.5 ms iteration),
   `--rgp-capture-mode dispatch --rgp-auto-capture dispatch:1:3000 --rgp-render-op-count 3000`
   → window closes in ~4 s, 49 MB trace with per-kernel identity inside the replay.
 - FAILS: Qwen3-TTS `full_graph` backend (one graph per codec frame; ~7,000+ nodes/frame,
@@ -126,7 +138,17 @@ Repro (2026-12-14, suite 2026-10-02-1872, driver 32.0.32029.2010):
   probe graph trace proves graph-internal visibility, and the F4 runtime records prove
   the replay mechanics (see GPU_PROFILING_REPORT.md).
 
-Minimal repro program: any HIP graph with thousands of nodes replayed in a loop under
-the CLI dispatch-mode capture (vs. the working 7-node probe graph). This is a
-driver/tool window-closing limitation, not a capture-authorization or graph-visibility
-limitation.
+**R2 correction (c) — this limitation is NOT reproduced by graph size, and the "thousands
+of nodes" explanation below is withdrawn.** A dedicated model-independent reproducer
+(`r2/scripts/large_graph_capture_probe.py`, `large_graph_capture_probe.py`) captured
+dispatch windows on HIP graphs of **7, 128, 512, 1024, 2048, 4096, 8192, 16384 and 32768
+nodes** — including a 32768-node graph whose replay duration (≈50 ms) matches F4's
+per-frame time — with window/node ratios from 0.03 to 2.0, at SQTT `default`, `high` and
+`maximum`, with and without per-replay host synchronisation: **17/17 sessions captured, 0
+failures**. Node count is therefore not the trigger. See
+`LARGE_GRAPH_CAPTURE_ROOT_CAUSE_REPORT.md` for the reproduced trigger (capture-arm timing
+relative to the dispatch-producing phase of the target) and for the corrected status of
+the F4 trace.
+
+The F4 trace itself remains UNAVAILABLE in this pack, but for a different, demonstrated
+reason than "the graph is too large".

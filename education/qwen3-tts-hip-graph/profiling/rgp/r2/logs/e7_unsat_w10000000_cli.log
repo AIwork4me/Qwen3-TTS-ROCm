@@ -1,0 +1,43 @@
+RadeonDeveloperPanelCLI - Profiling (RGP) Mode
+========================================
+[DevDriver] Failed to query AMD driver service name - STATUS_INVALID_PARAMETER (0xc000000d)
+Capture API initialized successfully
+Profiling (RGP) feature enabled (auto-capture enabled)
+Waiting for GPU application to connect...
+Process filter: python
+Press Ctrl+C to exit.
+
+Auto-capture enabled, waiting for capture to complete...
+Connecting to process: C:\Users\Rocm\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe (PID: 14988)
+[INFO] [RGP Trace Source] (PID:14988) Client connected [2688 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Client reached init state [2688 HIP]
+[Status] Disconnected
+[INFO] [RGP Trace Source] (PID:14988) Initialized new client [2688 HIP]
+[Status] Ready for capture
+[INFO] [RGP Trace Source] (PID:14988) Client reached POSTDEVICEINIT state [2688 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Successfully updated config [2688 HIP]
+[Status] Waiting to begin capture
+  [>                                       ]   0%   Connecting to process: C:\Users\Rocm\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe (PID: 14988)
+[INFO] [RGP Trace Source] (PID:14988) Client connected [5303 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Client reached init state [5303 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Initialized new client [5303 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Client reached POSTDEVICEINIT state [5303 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Successfully updated config [5303 HIP]
+  [>                                       ]   0%   [INFO] [RGP Trace Source] (PID:14988) Successfully updated config [2688 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Successfully set clocks to peak [2688 HIP]
+  [>                                       ]   0%   [INFO] [RGP Trace Source] (PID:14988) Successfully requested trace [2688 HIP]
+                                                                                [Status] Capturing
+[INFO] [RGP Trace Source] (PID:14988) Successfully updated config [5303 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Successfully set clocks to peak [5303 HIP]
+  [>                                       ]   0%   [INFO] [RGP Trace Source] (PID:14988) Successfully requested trace [5303 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Client disconnected [2688 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Client disconnected [5303 HIP]
+[ERROR] [RGP Trace Source] (PID:14988) There was an error trying to collect a trace [2688 HIP]
+[ERROR] [RGP Trace Source] (PID:14988) There was an error trying to collect a trace [5303 HIP]
+[ERROR] [RGP Trace Source] (PID:14988) Failed to abort trace [2688 HIP]
+[ERROR] [RGP Trace Source] (PID:14988) Failed to abort trace [5303 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Successfully restored clocks [5303 HIP]
+                                                                                [INFO] [RGP Trace Source] (PID:14988) Finished disconnecting client [5303 HIP]
+[Status] Disconnected
+[INFO] [RGP Trace Source] (PID:14988) Successfully restored clocks [2688 HIP]
+[INFO] [RGP Trace Source] (PID:14988) Finished disconnecting client [2688 HIP]

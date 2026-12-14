@@ -1,91 +1,52 @@
-# Acceptance Matrix — QTT-GRAPH-1.1-RGP
+# Acceptance Matrix — QTT-GRAPH-1.1-RGP + R2
 
-Mission gates (RGP00–RGP07) with their outcomes. Evidence pointers are relative to this
-directory; "STRUCTURE-ONLY" = real RGP GPU evidence, workload content drifted after the
-12:42 TDR (see ENVIRONMENT.md §Deviations) — not formal bit-exact evidence.
+Evidence classes: **A** minimal probe (direct), **B** model STRUCTURE-ONLY,
+**C** sealed formal performance, **D** hardware evidence not obtained.
+"STRUCTURE-ONLY" = real RGP GPU evidence whose workload content drifted after the
+2026-12-14 driver timeout (see `ENVIRONMENT.md`, `REFERENCE_RECOVERY_REPORT.md`).
 
-## RGP00 Toolchain qualification — PASS
-
-| Gate | Outcome |
-|---|---|
-| All five executables present | PASS (`RGP_CAPABILITY_REPORT.md` table) |
-| Version + provenance + hash recorded | PASS (GPUOpen official zip, SHA256 `128fdebb…`) |
-| Existing driver reused | PASS (32.0.32029.2010 unchanged; no ROCm/PyTorch change) |
-| `--version`, `--system-info`, `--help=profiling` | PASS (logs in `logs/` via session logs) |
-| RDS behaviour | Documented: CLI must run WITHOUT RDS/GUI (router conflict) |
-| RX 7900 XTX recognized, Developer Mode path working | PASS (`Client connected [… HIP]`) |
-| Dispatch Capture supported | PASS (dispatch-mode captures succeeded) |
-| GPU event timing capability | PASS (100 MHz timestamp; µs timelines rendered) |
-
-## RGP01 Minimal probe — PASS
+## Round 1 gates (RGP00–RGP07)
 
 | Gate | Outcome |
 |---|---|
-| minimal_eager.rgp + minimal_hip_graph.rgp | PASS (`raw/minimal_eager_c02.rgp`, `raw/minimal_hip_graph_c02.rgp`) |
-| File parses / API=HIP / GPU=7900 XTX | PASS (RGP title bar + System information) |
-| Real GPU compute dispatch | PASS (per-kernel Event statistics) |
-| GPU Event Timing | PASS (per-event Start/End/Duration, µs) |
-| Wavefront activity | PASS (SE0–SE5 occupancy pane) |
-| Graph replay internals observable | PASS (identical per-kernel counts inside replay window) |
-| Truncation / missing events | none observed at 3000 ops/high SQTT |
+| RGP00 toolchain qualification | **PASS** — 5 executables, versions + zip SHA256, sealed driver reused, no admin |
+| RGP01 minimal probe | **PASS** — eager + HIP-graph dispatch timelines, per-kernel statistics, µs event timing, wavefront occupancy, replay internals visible |
+| RGP02 Qwen3-TTS backends | **PARTIAL** — B1/F1/F2 captured (class B); **F4 no trace** (class D) |
+| RGP03 hardware evidence | **DELIVERED within limits** — counts, identities, queue info, active/idle, occupancy (visual) |
+| RGP04 scientific correctness | **PARTIAL** — every session records codes/PCM/frames/EOS/replays/fallbacks; **no model session matches the frozen reference** |
+| RGP05 figures | **DELIVERED** — figs 30–36, all annotated with tool/hardware/window/class/limits |
+| RGP06 alternative path | **NOT NEEDED** — RGP itself worked; no ETW/GPUView fallback required |
+| RGP07 GitHub delivery | **PASS** — draft PR #9, raw traces as draft-release assets |
 
-## RGP02 Qwen3-TTS backends — PARTIAL (F4 unavailable, cause documented)
+## R2 gates
 
-| Backend | Sessions | .rgp | Verdict |
-|---|---|---|---|
-| F1 static_eager | c01 (+ 1 crashed warmup) | 263,388,137 B | CAPTURED (STRUCTURE-ONLY) |
-| B1 official | c01 | 255,313,616 B | CAPTURED (STRUCTURE-ONLY) |
-| F2 pred_graph | c01 | 252,680,264 B | CAPTURED (STRUCTURE-ONLY; predictor graph replays visible as 227 replays, 0 fallbacks) |
-| F4 full_graph | c02, c03 (+ c01/c07 crashed warmups) | none | UNAVAILABLE — dispatch windows never close on the giant per-frame graph; frame mode hangs the CLI (full repro chain in RGP_CAPABILITY_REPORT.md) |
-| Probe (eager+graph) | c01, c02 | 19.6 MB / 40.7 MB, 28.0 MB / 49.0 MB | CAPTURED (VALID) |
+| Gate | Outcome | Evidence |
+|---|---|---|
+| R2-00 safe environment recovery | **PASS** | assets + git bundle + SHA256 inventory in `_R2_BACKUP/20261214_141957`; normal restart at 14:13:34; no competing GPU job; TDR settings unset; no profiler attached to reference runs |
+| R2-01 frozen bit-exact reference | **FAIL (REFERENCE_NOT_RECOVERED)** | 8 runs / 4 backends × 2 independent processes + 3 diagnostics: **1 distinct codes hash, 227 frames, 0 EOS** (`REFERENCE_RECOVERY_REPORT.md`) |
+| R2-02 audit + correct RGP claims | **PASS** | 7 mandated corrections applied to this report, `CAPTURE_MANIFEST.json`, `PR_BODY.md`, `RGP_CAPABILITY_REPORT.md`, `GPU_PROFILING_REPORT.md`, figure captions; probe-node-count error corrected |
+| R2-03 large HIP graph reproducer | **PASS** | `large_graph_capture_probe.py` + `LARGE_GRAPH_CAPTURE_ROOT_CAUSE_REPORT.md`; 22 sessions, **graph size falsified**, **arm-timing trigger reproduced and quantified** |
+| R2-04 real Qwen3-TTS F4 timeline | **BLOCKED** | mission gates R2-04 on R2-01 recovery, which failed; F4 trace remains class D |
+| R2-05 formal F1/F4 hardware comparison | **BLOCKED** | requires R2-04 |
+| R2-06 AMD toolchain reproducer | **PASS (delivered, not filed)** | `AMD_RGP_TOOLCHAIN_ISSUE.md`; not submitted externally (no authorisation) |
+| R2-07 publication assets + GitHub closure | **PASS** | R2 pack + SHA256SUMS + PR #9 update |
 
-Per-backend independent-profile count: the mission asked for ≥3 valid profiles per
-backend; the TDR window and the giant-graph limitation reduced this to 1 captured
-trace each for B1/F1/F2 and 0 for F4, with all failures, their causes and the harness
-records of every attempt retained (`data/*_record.json`, `logs/`). Retrying after the
-pending environment repair (driver restart/reboot, admin) is the documented path to
-the full 3× matrix.
+## What R2 changed in the scientific record
 
-## RGP03 Hardware evidence — DELIVERED (within documented limits)
-
-| Evidence | Status |
+| Previous statement | R2 status |
 |---|---|
-| Dispatch counts per kernel type | PASS (UIA-extracted Overview tables) |
-| GPU event start/end/duration | PARTIAL (per-event in GUI; automation-reachable samples only) |
-| Pipeline/kernel identity + shader names | PASS (`at::native::…` names; `data/*event_rows*`) |
-| Queue / command buffer info | PASS ("Launched from Queue index 1"; System activity view) |
-| GPU active vs idle | PASS (verbatim idle %: 80.39 / 41.85 / 35.40) |
-| Wavefront occupancy | VISUAL PASS (screenshots); numeric export UNAVAILABLE in RGP 2.7 |
-| Clock behaviour | PASS (documented: capture forces peak clocks) |
-| Event-count taxonomy respected | PASS (RGP events ≠ GPU kernels ≠ API launches kept separate) |
-| ~7,700 kernels/frame | PARTIALLY CONFIRMED (~7,500/frame order from 0.8-frame window) |
+| "Dispatch capture cannot close a window over the giant per-frame graph" | **WITHDRAWN** — falsified: 32,768-node graphs (≈50 ms replays) capture normally |
+| "Graph size explains the F4 failure" | **REPLACED** — the capture armed at/after the end of a 9.15 s dispatch phase; measured arm = client-init + delay |
+| "Post-TDR MIOpen solver selection is the working hypothesis for the drift" | **WITHDRAWN** — restoring the MIOpen DB, disabling the cache, and removing hipRTC shims all change nothing; immediate find cannot run |
+| "Reboot will restore the reference" | **FALSIFIED** — the drift survives a normal restart |
+| "Probe graph ≈7 nodes/replay" | **CORRECTED** — ≈700 kernel nodes per replay |
+| "Probe count-identity ⇒ F1/F4 sequence equality" | **CORRECTED** — probe-only property; F4 unproven |
+| Sealed **2.9536×** | **UNCHANGED** (class C, not re-run) |
 
-## RGP04 Scientific correctness — DISCLOSED / PARTIAL
+## Outstanding work (explicitly not done)
 
-| Gate | Outcome |
-|---|---|
-| Codec tokens / PCM / frames / sr / EOS / replays / fallbacks recorded | PASS (every session's `*_record.json`) |
-| Bit-exact vs untouched reference | **NO for model sessions** — post-TDR drift (227 frames/no-EOS vs 217/EOS); disclosed everywhere; within-session warmup≡profiled bit-identical |
-| Profiling impact on clocks | DISCLOSED (peak-clock forcing at arm) |
-| Profiling impact on wall time | DISCLOSED (profiling wall values never replace sealed 2.9536×) |
-| Clean reference check tooling | PASS (`scripts/clean_reference_check.py`, `data/clean_reference_check_result.json`) |
-
-## RGP05 Figures — DELIVERED (7 figures)
-
-fig30/32 (B1+F1 event timing), fig31 (replay internals, probe), fig33 (dispatch counts),
-fig34 (wavefront occupancy), fig35 (active/idle), fig36 (CPU/GPU synthesis).
-All carry tool/hardware/driver/window/evidence-class/limitations annotations;
-`FIGURE_MANIFEST_RGP.json` is the machine-readable index.
-
-## RGP06 Alternative path — NOT NEEDED for capability; failure layers documented
-
-RGP itself worked (no ETW/GPUView fallback required). The F4 giant-graph capture
-failure is documented at repro-chain level inside RGP_CAPABILITY_REPORT.md for the
-AMD profiling tools team.
-
-## RGP07 GitHub delivery
-
-Branch `research/qtt-graph-1.1-rgp-profiling` off PR #7 head `010c472`
-(dependency branch, REST-published), raw .rgp files as release assets on
-`qtt-rgp-profiles-evidence` (draft) with `SHA256SUMS`, Draft PR only, PR #6/#7
-content untouched.
+1. Full cold power cycle, then re-run `r2_reference_check.py` — the only untried step that
+   re-initialises GPU device state a warm restart preserves.
+2. Re-capture F4 with a corrected arm alignment (now measured) — requires (1) first.
+3. GUI-vs-CLI capture comparison (dimension F of R2-03) — not tested.
+4. Numeric bit-level diff against a sealed reference tensor, if (1) fails.

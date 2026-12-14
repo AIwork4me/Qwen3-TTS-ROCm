@@ -3,48 +3,48 @@
   "id": "fig30_32",
   "file": "figures/fig30_32_b1_f1_event_timing.png",
   "caption_cn": "真实模型 eager 路径窗口的 Event timing 逐事件序列 (F1; B1/F2 视解析情况)。",
-  "evidence_class": "MEASURED_TRACE",
+  "evidence_class": "B (MODEL, STRUCTURE-ONLY)",
   "source": "screenshots/f1_c01_event_timing.png (+b1/f2 若可用)",
-  "limitations": "B1 trace RGP 解析超本机内存上限; 原始 .rgp 在 release 中保留。"
+  "limitations": "内容为漂移工作负载, 非冻结参考; B1 trace RGP 解析超本机内存上限, 原始 .rgp 在 release 中保留。"
  },
  {
   "id": "fig31",
   "file": "figures/fig31_graph_replay_event_timing.png",
-  "caption_cn": "HIP Graph replay 内部逐 kernel 的真实 Event timing (probe 图; 真实 F4 trace 因工具限制不可得, 已披露)。",
-  "evidence_class": "MEASURED_TRACE",
+  "caption_cn": "HIP Graph replay 内部逐 kernel 的真实 Event timing (最小探针图, ~700 kernel 节点/replay)。",
+  "evidence_class": "A (MINIMAL PROBE, DIRECT)",
   "source": "screenshots/graph_c02_event_timing.png",
-  "limitations": "真实模型 F4 逐事件 trace 不可得 (giant-graph 窗口关闭限制), 用 probe 图证明机制。"
+  "limitations": "真实模型 F4 逐事件 trace 仍不可得 (class D)。已更正: 原因不是图规模——R2 在 7…32768 节点图上 19/22 会话成功采集; 真实触发是采集臂相对 dispatch 阶段的时序 (见 LARGE_GRAPH_CAPTURE_ROOT_CAUSE_REPORT.md)。"
  },
  {
   "id": "fig33",
   "file": "figures/fig33_rgp_dispatch_counts.png",
-  "caption_cn": "相同计算 eager 与 Graph replay 的逐类 GPU kernel 计数一致(±3 边界差): replay 内部执行真实 dispatch。",
-  "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+  "caption_cn": "最小探针图上 eager 与 Graph replay 的逐类 GPU kernel 计数一致(±3 边界差): replay 内部执行真实 dispatch。",
+  "evidence_class": "A (MINIMAL PROBE, DIRECT)",
   "source": "raw/minimal_eager_c02.rgp, raw/minimal_hip_graph_c02.rgp (RGP Overview Event statistics)",
-  "limitations": ""
+  "limitations": "仅对探针图成立。不可据此推断真实 Qwen3-TTS F1/F4 序列一致, 也不可推断真实 F4 的 kernel 数量不变——F4 仍为 class D。"
  },
  {
   "id": "fig34",
   "file": "figures/fig34_rgp_wavefront_occupancy.png",
   "caption_cn": "真实 RGP Wavefront occupancy 界面: probe replay 与真实 F1 解码窗口均渲染 SE0–SE5 波前占用。",
-  "evidence_class": "MEASURED_TRACE",
+  "evidence_class": "A + B (probe + STRUCTURE-ONLY model)",
   "source": "screenshots/graph_c02_events_tab.png, screenshots/f1_c01_wavefront.png",
   "limitations": "数值化 occupancy 导出在 RGP 2.7 不可用 (无 File→Export), 以界面截图为证据。"
  },
  {
   "id": "fig35",
   "file": "figures/fig35_rgp_active_idle.png",
-  "caption_cn": "真实窗口 GPU busy/idle: replay 将 probe 空闲率 80.39%→41.85%; 真实模型 eager 解码窗口空闲 35.40%。",
-  "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+  "caption_cn": "GPU busy/idle 三个互相独立的测量: 探针 eager 80.39% → 探针 replay 41.85% (class A); 真实模型 F1 解码窗口 35.40% (class B)。",
+  "evidence_class": "A (80.39/41.85) + B (35.40)",
   "source": "Overview 数值: minimal_eager_c02 / minimal_hip_graph_c02 / f1_static_eager_c01",
-  "limitations": ""
+  "limitations": "三者不可串成一条序列: 前两个是同一探针图的采集窗口, 第三个是漂移工作负载的部分帧窗口。80.39→41.85 不代表真实模型。"
  },
  {
   "id": "fig36",
   "file": "figures/fig36_cpu_gpu_synthesis.png",
-  "caption_cn": "CPU(ATen 事件/帧, log 轴)与 GPU(同日配对 wall ms/帧)并列: F4 把每帧 ~30k 次 host 提交压缩为 1 次 replay。",
-  "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+  "caption_cn": "CPU(ATen 事件/帧, log 轴) 与 GPU(同日配对 wall ms/帧) 并列; F4 每帧约 30k 次 host 提交 → 1 次 replay (class C 封存结论)。",
+  "evidence_class": "C (SEALED) + 非正式配对",
   "source": "PR#7 data/trace_taxonomies.json + 本轮 b1/f1/f2/f4 harness records",
-  "limitations": ""
+  "limitations": "同日 wall 配对 (B1/F4 2.98x, F1/F4 2.571x) 为非正式、漂移内容、强制峰值时钟、且 F4 无 RGP trace; 不替代封存 2.9536x, 也不将全部收益归因于纯 host launch 开销。"
  }
 ]
