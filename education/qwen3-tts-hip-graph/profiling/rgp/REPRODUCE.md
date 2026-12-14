@@ -87,3 +87,58 @@ surface; everything else stays as raw .rgp + screenshots.)
 compares hashes against the frozen PR#7 reference (`6fdf7831…`/`6c18ca46…`, 217 frames).
 **A profiling session whose record does not match the reference hashes is not valid
 formal evidence** — it is labeled STRUCTURE-ONLY (see GPU_PROFILING_REPORT.md).
+
+## 5. R2 — reference recovery and the large-graph reproducer (2026-12-14)
+
+Everything below is admin-free and lives in `r2/`.
+
+### 5.1 Reference recovery check (one backend, one fresh process)
+
+```powershell
+# from the repository root; backend in official|static_eager|pred_graph|full_graph
+.\.venv\Scripts\python.exe research\QTT-GRAPH-1.1-RGP-R2\scripts\r2_reference_check.py ```
+```
+  --backend official --tag c01
+```
+
+Writes `logs/ref_<backend>_<tag>.json` with codes/PCM SHA256, frames, EOS, replays,
+fallbacks and the sampling configuration actually in force. Two independent processes per
+backend are the minimum evidence bar. Run `r2_run_reference.ps1` for the full 4×2 matrix.
+
+### 5.2 Node counts, queried (no profiler, no model)
+
+```powershell
+.\.venv\Scripts\python.exe research\QTT-GRAPH-1.1-RGP-R2\scripts\large_graph_capture_probe.py ```
+```
+  --nodes 8192 --silent 0.2 --settle 0.2 --iters 50 --out logs\cal_8192.json
+```
+
+The probe obtains a genuine `hipGraph_t` via `torch.cuda.CUDAGraph(keep_graph=True)` and
+reports `hipGraphGetNodes`/`hipGraphGetEdges` counts. Node **types** are reported
+UNAVAILABLE because `hipGraphNodeGetType` returns `hipErrorInvalidValue` on this HIP build.
+
+### 5.3 One capture session (watchdog + arm measurement)
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File research\QTT-GRAPH-1.1-RGP-R2\scripts\r2_capture.ps1 ```
+```
+  -Tag my_run -Nodes 8192 -Window 3000 -Sqtt high -Steady 25 -DelayMs 60000
+```
+
+Records verdict (CAPTURED / WINDOW_NOT_CLOSED / TARGET_FAILED), trace size + SHA256, probe
+replay count, and the **measured effective arm offset**. Note: the effective arm is
+`client_init + delay`, not `CLI_start + delay` — see
+`LARGE_GRAPH_CAPTURE_ROOT_CAUSE_REPORT.md` before scheduling a capture against a short
+dispatch phase.
+
+### 5.4 Full experiment matrix
+
+```powershell
+foreach ($p in 'E1','E2','E3','E4','E5','E7') { ```
+```
+  powershell -NoProfile -ExecutionPolicy Bypass -File research\QTT-GRAPH-1.1-RGP-R2\scripts\r2_sweep.ps1 -Phase $p }
+```
+
+Appends every session to `r2/logs/capture_matrix.jsonl`. `E7` contains the deliberate
+failures used as the arm-timing positive control — a non-engineer rerun will reproduce
+`WINDOW_NOT_CLOSED` there by design.
