@@ -1,0 +1,88 @@
+{
+ "schema": "qtt-pub/implementation-animation/1.0",
+ "purpose": "step-by-step implementation animation (DynamicCache->StaticCache, mask, predictor graph capture, fused full graph)",
+ "source_commit": "a735a3b (remote main, PR #6 merged)",
+ "scenes": [
+  {
+   "id": "dynamic_vs_static",
+   "figure": "fig11",
+   "source": "research/QTT-GRAPH-1.0/qtt/core.py:308-313",
+   "data": {
+    "dynamic": "grows per step",
+    "static": {
+     "buckets": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+     ],
+     "in_place": true
+    }
+   }
+  },
+  {
+   "id": "device_mask",
+   "figure": "fig12",
+   "source": "research/QTT-GRAPH-1.0/qtt/core.py:353",
+   "data": {
+    "allowed_value": 0.0,
+    "masked_value": "finfo(dtype).min",
+    "generation": "device-side comparison kp<=pos, no H2D"
+   }
+  },
+  {
+   "id": "predictor_capture",
+   "figure": "fig13",
+   "source": "research/QTT-GRAPH-1.0/qtt/core.py:216-245,108-132",
+   "data": {
+    "steps": 15,
+    "warmup_iters": 2,
+    "side_stream": true,
+    "fork_rng": true,
+    "static_buffers": [
+     "in_buf [1,2,2048]",
+     "out_buf [15]"
+    ]
+   }
+  },
+  {
+   "id": "full_graph_replay",
+   "figure": "fig14",
+   "source": "research/QTT-GRAPH-1.0/qtt/core.py:731-758",
+   "data": {
+    "per_frame_outside_graph": [
+     "outer sampling _draw",
+     "EOS stopping check",
+     "ctrl writes",
+     "bucket growth (rare)"
+    ],
+    "per_frame_inside_graph": [
+     "talker step",
+     "predictor 15 steps"
+    ],
+    "measured": {
+     "official_aten_operator_events_per_frame": 30115,
+     "f4_aten_operator_events_per_frame": 227,
+     "official_host_to_device_flow_events_per_frame": 29129,
+     "f4_replays_per_frame": 1,
+     "note": "flow events are kineto flow-start links, not HIP kernel launch API calls"
+    }
+   }
+  },
+  {
+   "id": "codec_frame",
+   "figure": "fig04",
+   "source": "data/codec_frame_execution.json",
+   "data": {
+    "forwards_per_frame": 16,
+    "predictor_steps": 15,
+    "talker_steps": 1,
+    "frames_per_s": 12.5,
+    "samples_per_frame": 1920,
+    "sr": 24000
+   }
+  }
+ ]
+}

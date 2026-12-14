@@ -1,0 +1,5 @@
+GPU: AMD Radeon RX 7900 XTX | torch 2.12.0+rocm7.14.1 | HIP 7.14.60850
+eager  :    2.349 ms/次   （约 300 个微操作逐个提交）
+graph  :    1.523 ms/次   （1 次 replay = 1 次 host 提交）
+加速   :  1.54x
+说明：单操作 GPU 计算微小时收益最大；若单操作本身计算量大（GPU-bound），收益会缩小。 Qwen3-TTS 每帧约数千个微秒级小算子，eager 的 host 提交开销正是瓶颈（见正文）。

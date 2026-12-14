@@ -1,0 +1,9 @@
+{
+ "schema": "qtt-pub/predictor-15-steps/1.0",
+ "n_steps": 15,
+ "why_15": "num_code_groups=16: the talker emits group 0; the code predictor generates groups 1..15 (config talker_config.num_code_groups)",
+ "official_call": "talker.code_predictor.generate(max_new_tokens=15, do_sample=..., temperature=..., top_p=..., top_k=...) (nested HF _sample loop)",
+ "graph_capture": "PredictorRunner.frame unrolls the official _sample sequence on the official modules (qtt/core.py:216-245); captured as ONE graph (PredictorRunner.build), replayed once per frame in F2, or fused into the single step graph in F4",
+ "sampling": "official TemperatureLogitsWarper + TopKLogitsWarper + multinomial, in-graph (RNG stream equivalence proven: qts02_rng_stream.json)",
+ "share_of_frame_time": "76-80% of official frame time (historical T9 microbench: predictor 91.6 ms vs official frame ~110-121 ms)"
+}
