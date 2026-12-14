@@ -52,6 +52,11 @@ class Results(unittest.TestCase):
         )
 
     def test_probes(self):
+        sdpa = read("sdpa")
+        self.assertEqual(sum(s["max"] - s["min"] + 1 for s in sdpa["synthetic"]), 1024)
+        self.assertEqual(sdpa["live"]["layers"] * sdpa["live"]["frames"], 280)
+        for part in [sdpa["live"], *sdpa["synthetic"]]:
+            self.assertEqual(part["diffs"]["fused_bf16"], 0)
         pairs = read("pairs")
         self.assertEqual(sum(r["diff"] for r in pairs), 263)
         self.assertTrue(all(min(r["trial_diff"]) > 0 for r in pairs))

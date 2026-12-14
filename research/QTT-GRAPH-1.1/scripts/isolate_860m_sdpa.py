@@ -17,7 +17,7 @@ from qwen_tts import Qwen3TTSModel
 from transformers.integrations.sdpa_attention import repeat_kv
 
 
-def compare(q, k, v, expected, cap):
+def compare(q, k, v, expected, cap, grouped_op=AlignedStep.aligned):
     n = k.shape[2]
 
     def math(key, value, mask):
@@ -43,9 +43,7 @@ def compare(q, k, v, expected, cap):
             0
         ].transpose(1, 2)
         r.grouped = True
-        grouped = AlignedStep.aligned(r, None, q, key, val, attention_mask=mask, scaling=128**-0.5)[
-            0
-        ].transpose(1, 2)
+        grouped = grouped_op(r, None, q, key, val, attention_mask=mask, scaling=128**-0.5)[0].transpose(1, 2)
     return torch.stack(
         [
             (u != w).sum()
@@ -66,12 +64,17 @@ def compare(q, k, v, expected, cap):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--v2", action="store_true", help="test fused key scaling and value packing")
     args = parser.parse_args()
     qtt.ensure_runnable_attention()
     if qtt.platform_info()["gfx"] != "gfx1152":
         raise RuntimeError("Expected gfx1152")
     keys = ["reconstruction", "scores", "softmax", "value_product_f32", "padded_bf16", "aligned_bf16"]
-    keys.append("grouped_bf16")
+    grouped_op = AlignedStep.aligned
+    if args.v2:
+        from qtt_runtime.fused_860m import aligned as grouped_op
+
+    keys.append("fused_bf16" if args.v2 else "grouped_bf16")
     report = {"synthetic": []}
     torch.manual_seed(121)
     q = torch.randn((1, 16, 1, 128), device="cuda", dtype=torch.bfloat16)
@@ -83,7 +86,7 @@ def main():
             kk = k[:, :, :n].contiguous()
             vv = v[:, :, :n].contiguous()
             ref = F.scaled_dot_product_attention(q, kk, vv, enable_gqa=True)
-            rows.append(compare(q, kk, vv, ref, cap))
+            rows.append(compare(q, kk, vv, ref, cap, grouped_op))
         report["synthetic"].append(
             {"min": lo, "max": cap, "diffs": dict(zip(keys, torch.stack(rows).sum(0).tolist(), strict=True))}
         )
@@ -119,7 +122,7 @@ def main():
             pass
     if len(live) != 280:
         raise RuntimeError("Expected 10 frames and 28 layers each")
-    rows = torch.stack([compare(*sample, 512) for sample in live]).cpu()
+    rows = torch.stack([compare(*sample, 512, grouped_op) for sample in live]).cpu()
     first = int(rows[:, 4].nonzero()[0].item())
     report["live"] = {
         "layers": 28,
@@ -133,9 +136,7 @@ def main():
     print(report["live"], flush=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n", "utf8")
     for item in [*report["synthetic"], report["live"]]:
-        if any(
-            item["diffs"][k] for k in ["reconstruction", "scores", "softmax", "aligned_bf16", "grouped_bf16"]
-        ):
+        if any(item["diffs"][k] for k in ["reconstruction", "scores", "softmax", "aligned_bf16", keys[-1]]):
             raise RuntimeError("Unexpected divergence")
 
 

@@ -1,0 +1,61 @@
+{
+  "case": "casting",
+  "rows": [
+    {
+      "seed": 3185854025,
+      "rate": 24000,
+      "samples": 347520,
+      "pcm_f32_sha256": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+      "backend": "full_graph",
+      "profile": "860m-f4-v2",
+      "fallbacks": [],
+      "replays": 181,
+      "checks": 1,
+      "generation_s": 38.13670299999649,
+      "eos": true,
+      "immediate_convs": 8
+    },
+    {
+      "seed": 3185854026,
+      "rate": 24000,
+      "samples": 391680,
+      "pcm_f32_sha256": "d68f218b57ac4f4f2a2fa126f82decd57d22ae739e4d157d9d3262bea0a3ded9",
+      "backend": "full_graph",
+      "profile": "860m-f4-v2",
+      "fallbacks": [],
+      "replays": 204,
+      "checks": 1,
+      "generation_s": 24.944394699996337,
+      "eos": true,
+      "immediate_convs": 8
+    },
+    {
+      "seed": 3185854027,
+      "rate": 24000,
+      "samples": 374400,
+      "pcm_f32_sha256": "e3d6fff81d97fa6b298869f0fd2c69c06ebe4eb5e6f4cc9a79d21b4cf382c6e5",
+      "backend": "full_graph",
+      "profile": "860m-f4-v2",
+      "fallbacks": [],
+      "replays": 195,
+      "checks": 1,
+      "generation_s": 23.28796909999801,
+      "eos": true,
+      "immediate_convs": 8
+    },
+    {
+      "seed": 3185854025,
+      "rate": 24000,
+      "samples": 347520,
+      "pcm_f32_sha256": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+      "backend": "full_graph",
+      "profile": "860m-f4-v2",
+      "fallbacks": [],
+      "replays": 181,
+      "checks": 1,
+      "generation_s": 22.120279299968388,
+      "eos": true,
+      "immediate_convs": 8
+    }
+  ]
+}

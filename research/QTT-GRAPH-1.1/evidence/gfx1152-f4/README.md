@@ -1,5 +1,7 @@
 # Radeon 860M · restoring exact F4 decoding and measuring BF16 projections
 
+**Follow-up** · The [v2 evaluation](../gfx1152-f4-v2/README.md) covers small operations, two-vector alternatives, waveform initialization and a new set of reversed-order comparisons. This page records v1.
+
 **2026-12-14 · Checked F4 reached 2.53× in one warm F01 A comparison.** The public generation call fell from 68.88 to 27.26 s. All four worker recordings matched the official PCM hashes. The first A in a fresh Studio job took 59.65 s. This result falls short of 3×. See the [paired measurements](#full-waveform-comparisons) and [worker checks](#guard-behavior-and-studio-checks).
 
 Windows 11 x64 · Ryzen AI 7 PRO 350 · Radeon 860M (gfx1152) · driver 32.0.22032.14003 · torch 2.14.0+rocm10.2.0 · HIP 7.17.26434 · Transformers 4.57.3 · qwen-tts 0.1.1. The two 1.7B Studio snapshots and the original official controls are listed with the [F2 results](../gfx1152-f2/README.md). Each control uses the same seed, reference, parameters and prompt as its candidate. This is a separate implementation from the [PyTorch-only 7900 XTX study](../../../QTT-GRAPH-1.1-S/FINAL_REPORT.md). The new speed path uses a custom HIP kernel compiled locally with HIPRTC.
