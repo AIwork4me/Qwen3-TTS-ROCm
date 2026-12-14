@@ -1,0 +1,13 @@
+run,samples,gpu_engine_sum_mean_pct,gpu_engine_sum_p95_pct,gpu_engine_sum_max_pct,busiest_engine_mean_pct,busiest_engine_max_pct
+full_graph_p1,62,76.73,93.56,93.77,76.52,93.61
+full_graph_p2,63,76.3,94.47,95.67,76.08,95.5
+full_graph_p3,62,76.69,93.68,96.17,76.48,95.99
+official_p1,129,38.28,43.06,46.08,38.08,45.86
+official_p2,126,39.08,43.65,46.58,38.91,46.37
+official_p3,127,38.84,43.02,46.35,38.66,45.84
+pred_graph_p1,74,64.43,76.74,78.66,64.22,78.52
+pred_graph_p2,73,63.91,76.62,77.15,63.71,76.98
+pred_graph_p3,73,64.29,78.28,79.13,64.09,78.98
+static_eager_p1,109,43.61,49.99,52.76,43.42,52.52
+static_eager_p2,110,43.08,49.52,51.39,42.9,51.17
+static_eager_p3,109,43.71,49.7,52.94,43.52,52.24

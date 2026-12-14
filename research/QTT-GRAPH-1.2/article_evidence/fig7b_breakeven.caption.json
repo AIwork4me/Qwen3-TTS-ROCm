@@ -1,0 +1,12 @@
+{
+ "figure": "fig7b_breakeven",
+ "caption": "Break-even of the F4 graph: the measured one-time capture cost (528.7 ms) divided by the measured per-frame saving (54.8 ms) gives ~9.7 frames, i.e. 0.78 s of audio at 12.5 Hz.",
+ "data_sources": [
+  "benchmarks/B1_F1_F2_F4_STATISTICS.json",
+  "attribution/CRITICAL_PATH.json"
+ ],
+ "experiment": "QTT-GRAPH-1.2-R3 / R3-07",
+ "hardware": "AMD Radeon RX 7900 XTX (gfx1100, 48 CU), driver 32.0.32029.2010",
+ "software": "Windows 11 10.0.26300 / HIP 7.14.60850 / PyTorch 2.12.0+rocm7.14.1 / transformers 4.57.3 / RGP 2.7.1.13",
+ "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign, vd_short, seed 101, 227 frames, no EOS"
+}

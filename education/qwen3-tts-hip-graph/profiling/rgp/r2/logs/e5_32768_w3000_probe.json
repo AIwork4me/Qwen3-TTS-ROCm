@@ -1,0 +1,48 @@
+{
+ "schema": "qtt-rgp-r2/large-graph-probe/1.0",
+ "started_at": "2026-12-14T14:48:49",
+ "pid": 3484,
+ "target_nodes": 32768,
+ "pattern": "chain",
+ "kind": "add",
+ "sync_every": 0,
+ "memcpy_every": 0,
+ "gpu": "AMD Radeon RX 7900 XTX",
+ "mp_count": 48,
+ "total_mem_gb": 23.98,
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "free_vram_gb_at_start": 23.84,
+ "capture_s": 0.629,
+ "handle_provenance": "torch.cuda.CUDAGraph.raw_cuda_graph",
+ "hip_query": {
+  "ok": true,
+  "hip_dll": "C:\\Windows\\System32\\amdhip64_7.dll",
+  "get_nodes_rc_first": 0,
+  "get_nodes_rc": 0,
+  "num_nodes": 32768,
+  "node_type_histogram": {
+   "unknown": 32768
+  },
+  "num_edges": 32767
+ },
+ "derived_nodes_per_replay": 32768,
+ "node_count_provenance": "QUERIED",
+ "replay_ms_samples": [
+  81.254,
+  43.23,
+  46.1,
+  42.535,
+  42.538
+ ],
+ "replay_ms_median": 43.23,
+ "phase_markers": {
+  "steady_begin": "2026-12-14T14:49:35.954",
+  "steady_end": "2026-12-14T14:50:01.034",
+  "settle_begin": "2026-12-14T14:50:16.034"
+ },
+ "replays": 496,
+ "steady_s": 25.069,
+ "replay_ms_measured": 50.5431,
+ "estimated_dispatches_in_steady": 16252928
+}

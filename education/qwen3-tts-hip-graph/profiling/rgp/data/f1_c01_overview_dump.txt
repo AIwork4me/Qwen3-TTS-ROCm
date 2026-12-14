@@ -1,0 +1,64 @@
+WINDOW: f1_static_eager_c01.rgp - HIP - Radeon GPU Profiler - V2.7.1.13
+ELEMENTS: 115
+ListItem	Profile summary
+ListItem	Barriers
+ListItem	Most expensive events
+ListItem	System information
+Text	System activity
+Text	Visualize command buffer submission and synchronization primitives.
+Button	Workload views
+Button	CPU submission markers
+Text	Submit time:
+Text	-
+Text	Submit duration:
+Text	-
+Text	Enqueue duration:
+Text	-
+Text	GPU duration:
+Text	-
+Text	0.000 ¦Ìs
+Text	The application is CPU bound.
+Text	50,934.229 ¦Ìs
+Text	Profile duration
+Text	GPU idle:
+Text	35.40%
+Text	Profiling overhead:
+Text	22.46 MB (0.45 GB/s of video memory)
+Button	Click here to view system information
+Text	Event statistics
+Text	Analyze a breakdown of events in your profile.
+Text	Events
+Header	Event
+Header	Count
+Header	Key
+DataItem	CmdBarrier
+DataItem	6,014
+DataItem	0
+DataItem	void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16tofloat32_copy_kernel_cuda
+DataItem	533
+DataItem	1
+DataItem	void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda
+DataItem	470
+DataItem	2
+DataItem	void at::native::elementwise_kernel_manual_unroll<128, 8, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>>
+DataItem	450
+DataItem	3
+DataItem	void at::native::
+DataItem	351
+DataItem	4
+DataItem	void at::native::vectorized_elementwise_kernel<4, void at::native::
+DataItem	304
+DataItem	5
+DataItem	void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>>
+DataItem	304
+DataItem	6
+DataItem	Other
+DataItem	3,588
+DataItem	7
+Tab	OVERVIEW
+TabItem	START
+TabItem	OVERVIEW
+TabItem	EVENTS
+TabItem	SETTINGS
+MenuItem	File
+MenuItem	Help

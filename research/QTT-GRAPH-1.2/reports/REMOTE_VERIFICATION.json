@@ -1,0 +1,28 @@
+{
+ "commit": "bbf91d898a0e4f4b51fd58cd92b7911458f1a864",
+ "remote_files": 268,
+ "verified_identical": 265,
+ "mismatch": 3,
+ "in_remote_not_local": [],
+ "local_not_in_commit": [
+  "capture/raw/b_mid_1.rgp",
+  "capture/raw/smoke1.rgp",
+  "environment/repo_allrefs.bundle",
+  "reports/GITHUB_DELIVERY_FINAL.json",
+  "reports/GITHUB_DELIVERY_PATHFIX.json",
+  "scripts/__pycache__/r3_ablate.cpython-312.pyc",
+  "scripts/__pycache__/r3_attribution.cpython-312.pyc",
+  "scripts/__pycache__/r3_bench.cpython-312.pyc",
+  "scripts/__pycache__/r3_capture_driver.cpython-312.pyc",
+  "scripts/__pycache__/r3_capture_target.cpython-312.pyc",
+  "scripts/__pycache__/r3_frame_timeline.cpython-312.pyc",
+  "scripts/__pycache__/r3_kernel_sequence.cpython-312.pyc",
+  "scripts/__pycache__/r3_structure.cpython-312.pyc",
+  "scripts/__pycache__/rgp_capture_controller.cpython-312.pyc",
+  "scripts/_fix_delivery_path.py",
+  "scripts/_tree_check.py",
+  "scripts/r3_deliver_api_final.py",
+  "scripts/r3_verify_remote.py",
+  "tests/__pycache__/test_r3_evidence.cpython-312-pytest-9.2.0.pyc"
+ ]
+}

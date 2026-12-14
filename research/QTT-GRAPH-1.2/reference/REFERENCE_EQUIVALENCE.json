@@ -1,0 +1,33 @@
+{
+ "schema": "qtt-graph-1.2/reference-equivalence/1.0",
+ "runs": 13,
+ "processes_per_backend": {
+  "official": 4,
+  "static_eager": 3,
+  "pred_graph": 3,
+  "full_graph": 3
+ },
+ "same_frame_count_all_runs": true,
+ "single_codes_sha256_all_runs": true,
+ "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+ "pcm_single_hash": true,
+ "eos_absent_everywhere": true,
+ "frames_equals_max_new_tokens_minus_1": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "per_backend_consistent": true,
+ "verdict_B1_F1_F2_F4_equivalent": true,
+ "note": "227 frames is NOT max_new_tokens-1 (2047); generation stopped by a stopping criterion other than an EOS in codes[:,0] - see FRAME_LEVEL_COMPARISON and the R3-01 report for the stop-condition analysis"
+}

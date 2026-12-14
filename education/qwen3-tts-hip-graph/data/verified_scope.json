@@ -1,0 +1,24 @@
+{
+ "schema": "qtt-pub/verified-scope/1.0",
+ "source_commit": "a735a3b694c43640d3587aa1ac55ee4674da2cce",
+ "hardware": "AMD Radeon RX 7900 XTX (gfx1100, 24 GB), Windows 11, driver 32.0.32029.2010",
+ "software": "torch 2.12.0+rocm7.14.1, HIP 7.14.60850, transformers 4.57.3, qwen-tts 0.1.1, BF16",
+ "models": [
+  "Qwen3-TTS-12Hz-1.7B-VoiceDesign (snapshot 1fb7c3d2...)",
+  "Qwen3-TTS-12Hz-1.7B-Base (snapshot 45feed57...)"
+ ],
+ "bit_exact_verified": [
+  "end-to-end natural EOS to effective KV ~900 (all 4 formal scenarios, 60/60 pairs)",
+  "fixed-length probe to KV=1952 (cap-2048 bucket, 1099/1099 frames)",
+  "F2 predictor-graph path at natural EOS to KV~3320 (long text, 2470/2470 frames)",
+  "safe fallback (RNG restored) beyond exact_max_cap=2048"
+ ],
+ "not_verified_or_excluded": [
+  "F4 graph path at KV~3300+ (non bit-exact, excluded)",
+  "GQA attention (rejected: non bit-exact + residual K/V state pollution)",
+  "greedy/beam/batch>1 (unverified; official path)",
+  "other GPUs (e.g. gfx1151 Radeon 8060S is delivered by a separate mission)",
+  "graph node counts on this ROCm stack (debug_dump fails)"
+ ],
+ "claim_discipline": "60/60 is bit-exactness on the tested samples, not a mathematical proof for all possible inputs"
+}

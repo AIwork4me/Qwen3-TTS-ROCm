@@ -1,0 +1,5 @@
+mode,level1_codes_sha256,level1_matches_reference,level2_aten_ops_per_frame,level2_total_op_calls_per_frame,level2_distinct_op_keys,level2_cpu_ms_per_frame,level3_graph_nodes_per_replay,level3_kernel_nodes,level3_node_type_histogram,level3_replay_ms_median,level3_dispatch_order,level3_kernel_timing
+B1,7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f,True,31367.0,31384.09,135,737.962,,,,,NOT_AVAILABLE,NOT_AVAILABLE
+F1,7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f,True,30722.82,30739.91,136,700.234,,,,,NOT_AVAILABLE,NOT_AVAILABLE
+F2,7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f,True,9885.0,9892.09,135,634.191,,,,,NOT_AVAILABLE,NOT_AVAILABLE
+F4,7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f,True,1496.82,1503.91,135,660.439,8308,8205,"{""kernel"": 8205, ""memcpy"": 103}",41.541,NOT_AVAILABLE,NOT_AVAILABLE

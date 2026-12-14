@@ -1,0 +1,12 @@
+{
+ "branch": "research/qtt-graph-1.1-rgp-profiling",
+ "previous": "55a5badf573405ef1541aba1a36f0e3b46910ddb",
+ "commit": "76e6f532bc3ac9048e4b2614ab39c7bb9db14eb6",
+ "files": [
+  "reports/ACCEPTANCE_MATRIX.md",
+  "reports/GITHUB_DELIVERY.json",
+  "reports/R3_10_ENGINEERING_CLOSURE.md",
+  "reports/SHA256SUMS",
+  "reports/SHA256_INVENTORY.json"
+ ]
+}

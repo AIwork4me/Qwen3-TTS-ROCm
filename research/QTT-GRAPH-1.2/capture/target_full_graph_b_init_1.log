@@ -1,0 +1,6 @@
+[2026-12-14T15:52:25.828] CLI_PROCESS_START backend=full_graph tag=b_init_1 pid=9756
+[2026-12-14T15:52:34.546] MODEL_LOADED load_s=4.4
+[2026-12-14T15:52:34.547] MODEL_READY ready_file=C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.2\capture\barrier\b_init_1.ready -> waiting for go_file='C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.2\\capture\\barrier\\b_init_1.go'
+[2026-12-14T15:52:35.161] GENERATION_START (barrier released)
+[2026-12-14T15:52:35.161] GENERATION_START
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.

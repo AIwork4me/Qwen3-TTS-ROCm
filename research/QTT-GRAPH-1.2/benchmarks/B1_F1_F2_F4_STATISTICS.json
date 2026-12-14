@@ -1,0 +1,366 @@
+{
+ "schema": "qtt-graph-1.2/benchmark-stats/1.0",
+ "experiment": "QTT-GRAPH-1.2-R3",
+ "timing_boundary": "torch.cuda.synchronize -> manual_seed(101) -> t0 -> generate() -> torch.cuda.synchronize -> t1 (identical for every mode)",
+ "rtf_definition": "generation_wall_s / audio_duration_s",
+ "n_note": "each sample is one independent generation in one independent cold process",
+ "per_mode": {
+  "B1": {
+   "n_generations": 15,
+   "n_processes": 3,
+   "wall_s": {
+    "median": 22.889,
+    "mean": 23.181,
+    "sd": 0.864,
+    "p95": 24.713,
+    "min": 22.402,
+    "max": 25.123,
+    "ci95": [
+     22.6485,
+     23.7143
+    ]
+   },
+   "ms_per_frame": {
+    "median": 100.83,
+    "mean": 102.12,
+    "sd": 3.806
+   },
+   "frames": [
+    227
+   ],
+   "audio_s": [
+    18.16
+   ],
+   "rtf_median": 1.2604,
+   "realtime_speed_median": 0.793,
+   "frames_per_s_median": 9.92,
+   "codes_sha256_set": [
+    "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f"
+   ],
+   "pcm_sha256_set": [
+    "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be"
+   ],
+   "eos_all_zero": true,
+   "peak_alloc_mb_median": 4597.3,
+   "per_process_wall_s": {
+    "p1": [
+     25.123,
+     23.571,
+     23.436,
+     22.546,
+     22.513
+    ],
+    "p2": [
+     24.429,
+     22.889,
+     22.458,
+     22.437,
+     22.402
+    ],
+    "p3": [
+     24.713,
+     22.89,
+     23.022,
+     22.717,
+     22.575
+    ]
+   }
+  },
+  "F1": {
+   "n_generations": 15,
+   "n_processes": 3,
+   "wall_s": {
+    "median": 19.819,
+    "mean": 19.807,
+    "sd": 0.584,
+    "p95": 20.638,
+    "min": 18.99,
+    "max": 21.113,
+    "ci95": [
+     19.369,
+     20.2452
+    ]
+   },
+   "ms_per_frame": {
+    "median": 87.31,
+    "mean": 87.256,
+    "sd": 2.573
+   },
+   "frames": [
+    227
+   ],
+   "audio_s": [
+    18.16
+   ],
+   "rtf_median": 1.0913,
+   "realtime_speed_median": 0.916,
+   "frames_per_s_median": 11.45,
+   "codes_sha256_set": [
+    "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f"
+   ],
+   "pcm_sha256_set": [
+    "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be"
+   ],
+   "eos_all_zero": true,
+   "peak_alloc_mb_median": 4687.5,
+   "per_process_wall_s": {
+    "p1": [
+     21.113,
+     19.52,
+     19.819,
+     19.032,
+     18.99
+    ],
+    "p2": [
+     20.638,
+     19.858,
+     19.763,
+     19.482,
+     19.862
+    ],
+    "p3": [
+     20.561,
+     19.119,
+     19.91,
+     20.028,
+     19.412
+    ]
+   }
+  },
+  "F2": {
+   "n_generations": 15,
+   "n_processes": 3,
+   "wall_s": {
+    "median": 12.355,
+    "mean": 12.648,
+    "sd": 0.651,
+    "p95": 13.867,
+    "min": 12.193,
+    "max": 14.123,
+    "ci95": [
+     12.1856,
+     13.1104
+    ]
+   },
+   "ms_per_frame": {
+    "median": 54.43,
+    "mean": 55.719,
+    "sd": 2.867
+   },
+   "frames": [
+    227
+   ],
+   "audio_s": [
+    18.16
+   ],
+   "rtf_median": 0.6803,
+   "realtime_speed_median": 1.47,
+   "frames_per_s_median": 18.37,
+   "codes_sha256_set": [
+    "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f"
+   ],
+   "pcm_sha256_set": [
+    "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be"
+   ],
+   "eos_all_zero": true,
+   "peak_alloc_mb_median": 4749.4,
+   "per_process_wall_s": {
+    "p1": [
+     14.123,
+     12.385,
+     12.391,
+     12.23,
+     12.241
+    ],
+    "p2": [
+     13.867,
+     12.435,
+     12.352,
+     12.272,
+     12.449
+    ],
+    "p3": [
+     13.818,
+     12.276,
+     12.355,
+     12.333,
+     12.193
+    ]
+   }
+  },
+  "F4": {
+   "n_generations": 15,
+   "n_processes": 3,
+   "wall_s": {
+    "median": 10.216,
+    "mean": 10.529,
+    "sd": 0.628,
+    "p95": 11.768,
+    "min": 10.191,
+    "max": 11.847,
+    "ci95": [
+     10.0747,
+     10.9835
+    ]
+   },
+   "ms_per_frame": {
+    "median": 45.0,
+    "mean": 46.383,
+    "sd": 2.768
+   },
+   "frames": [
+    227
+   ],
+   "audio_s": [
+    18.16
+   ],
+   "rtf_median": 0.5625,
+   "realtime_speed_median": 1.778,
+   "frames_per_s_median": 22.22,
+   "codes_sha256_set": [
+    "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f"
+   ],
+   "pcm_sha256_set": [
+    "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be"
+   ],
+   "eos_all_zero": true,
+   "peak_alloc_mb_median": 4839.8,
+   "per_process_wall_s": {
+    "p1": [
+     11.768,
+     10.192,
+     10.191,
+     10.202,
+     10.271
+    ],
+    "p2": [
+     11.847,
+     10.231,
+     10.207,
+     10.212,
+     10.216
+    ],
+    "p3": [
+     11.739,
+     10.201,
+     10.203,
+     10.226,
+     10.23
+    ]
+   }
+  }
+ },
+ "speedups": {
+  "F1_vs_B1": 1.1549,
+  "F2_vs_B1": {
+   "median_ratio": 1.8526,
+   "ratio_of_medians_note": "median(B1 wall) / median(mode wall)",
+   "ms_saved_per_frame": 46.4,
+   "total_s_saved_median": 10.534
+  },
+  "F4_vs_B1": 2.2405,
+  "F2_vs_F1": 1.6041,
+  "F4_vs_F2": 1.2094
+ },
+ "equivalence": {
+  "codes_sha256": [
+   "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f"
+  ],
+  "single_codes_hash_across_all_modes_and_processes": true,
+  "frames": [
+   227
+  ],
+  "all_eos_zero": true
+ },
+ "steady_state": {
+  "definition": "reps 1..4 only; rep 0 is the generation in which the HIP graphs are captured/instantiated for F2/F4",
+  "per_mode": {
+   "B1": {
+    "n": 12,
+    "median": 22.646,
+    "mean": 22.788,
+    "sd": 0.374,
+    "p95": 23.436,
+    "ci95": [
+     22.3824,
+     23.1936
+    ],
+    "ms_per_frame_median": 99.76
+   },
+   "F1": {
+    "n": 12,
+    "median": 19.642,
+    "mean": 19.566,
+    "sd": 0.348,
+    "p95": 19.91,
+    "ci95": [
+     19.1745,
+     19.958
+    ],
+    "ms_per_frame_median": 86.525
+   },
+   "F2": {
+    "n": 12,
+    "median": 12.343,
+    "mean": 12.326,
+    "sd": 0.079,
+    "p95": 12.435,
+    "ci95": [
+     12.1389,
+     12.5131
+    ],
+    "ms_per_frame_median": 54.37
+   },
+   "F4": {
+    "n": 12,
+    "median": 10.21,
+    "mean": 10.215,
+    "sd": 0.021,
+    "p95": 10.231,
+    "ci95": [
+     10.1184,
+     10.3119
+    ],
+    "ms_per_frame_median": 44.975
+   }
+  },
+  "speedups": {
+   "F1_vs_B1": 1.1529,
+   "F2_vs_B1": 1.8347,
+   "F4_vs_B1": 2.218,
+   "F2_vs_F1": 1.5913,
+   "F4_vs_F1": 1.9238,
+   "F4_vs_F2": 1.2089
+  }
+ },
+ "graph_capture_cost_ms": {
+  "F4": [
+   {
+    "talker_step_cap512_official": 528.7
+   },
+   {
+    "talker_step_cap512_official": 544.4
+   },
+   {
+    "talker_step_cap512_official": 528.2
+   }
+  ],
+  "F2": [
+   {
+    "predictor_graph_ms": 209.4
+   },
+   {
+    "predictor_graph_ms": 199.5
+   },
+   {
+    "predictor_graph_ms": 199.9
+   }
+  ]
+ },
+ "first_rep_penalty_s": {
+  "B1": 2.067,
+  "F1": 0.997,
+  "F2": 1.524,
+  "F4": 1.559
+ }
+}

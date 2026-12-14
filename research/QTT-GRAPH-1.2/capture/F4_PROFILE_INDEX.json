@@ -1,0 +1,168 @@
+{
+ "schema": "qtt-graph-1.2/profile-index/1.0",
+ "experiment": "QTT-GRAPH-1.2-R3",
+ "generated_at": "2026-12-14T16:07:58",
+ "reference_codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+ "profiles": [
+  {
+   "attempt": "smoke1",
+   "variant": "SMOKE",
+   "path": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.2\\capture\\raw\\smoke1.rgp",
+   "bytes": 115963871,
+   "sha256": "acd9b5ee08606404ba169ac507aff2ecbec63462acdeda019aa7b772c7b3e729",
+   "magic": "AMD_RDF ",
+   "backend": "full_graph",
+   "label": "F4",
+   "window_dispatches_requested": 200,
+   "sqtt_buffer": "default",
+   "target": {
+    "pid": 9260,
+    "frames": 7,
+    "codes_sha256": "e5b6657c17b46ef4fdf84acfddd9ae49436f859ba324bbe381379d57b9794d25",
+    "pcm_sha256": "5c1faafdf227143730445f4eb7de76f8a86eaf56b4335cdbebeabc88ac723a56",
+    "eos": 0,
+    "wall_s": 10.779,
+    "codes_match_reference": false,
+    "frames_host_marks": 7
+   },
+   "timing": {
+    "capture_requested_wall": 1797234153.0422964,
+    "arm_wall": 1797234153.3440075,
+    "arm_minus_request_ms": 301.7,
+    "generation_start_wall": 1797234153.346,
+    "generation_end_wall": 1797234164.126,
+    "arm_minus_gen_start_s": -0.002,
+    "arm_minus_gen_end_s": -10.782
+   },
+   "roi": {
+    "arm_relative_to_target_start_s": 2.193,
+    "first_frame_at_or_after_arm": 0,
+    "frame_marks_total": 7,
+    "note": "frame index from the host per-frame marks of the SAME run; the capture window covers the dispatches that follow the arm, so the ROI starts at this frame and lasts for window_dispatches_requested dispatches"
+   }
+  },
+  {
+   "attempt": "b_mid_1",
+   "variant": "B",
+   "path": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.2\\capture\\raw\\b_mid_1.rgp",
+   "bytes": 193028849,
+   "sha256": "88c8051d3da9161b6de054c91b1f4e95a2fe7481cb7bfe177c4458ec802cd0e2",
+   "magic": "AMD_RDF ",
+   "backend": "full_graph",
+   "label": "F4",
+   "window_dispatches_requested": 2000,
+   "sqtt_buffer": "high",
+   "target": {
+    "pid": 3348,
+    "frames": 227,
+    "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+    "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+    "eos": 0,
+    "wall_s": 18.983,
+    "codes_match_reference": true,
+    "frames_host_marks": 227
+   },
+   "timing": {
+    "capture_requested_wall": 1797234249.7823143,
+    "arm_wall": 1797234250.0841582,
+    "arm_minus_request_ms": 301.8,
+    "generation_start_wall": 1797234244.783,
+    "generation_end_wall": 1797234263.77,
+    "arm_minus_gen_start_s": 5.301,
+    "arm_minus_gen_end_s": -13.686
+   },
+   "roi": {
+    "arm_relative_to_target_start_s": 7.251,
+    "first_frame_at_or_after_arm": 131,
+    "frame_marks_total": 227,
+    "note": "frame index from the host per-frame marks of the SAME run; the capture window covers the dispatches that follow the arm, so the ROI starts at this frame and lasts for window_dispatches_requested dispatches"
+   }
+  }
+ ],
+ "attempts": [
+  {
+   "attempt": "smoke1",
+   "variant": "SMOKE",
+   "mode": "barrier",
+   "verdict": "CAPTURED",
+   "window": 200,
+   "sqtt": "default",
+   "trace_bytes": 115963871,
+   "trace_sha256": "acd9b5ee08606404ba169ac507aff2ecbec63462acdeda019aa7b772c7b3e729",
+   "result_code": null,
+   "cli_exit": 0
+  },
+  {
+   "attempt": "b_mid_1",
+   "variant": "B",
+   "mode": "barrier",
+   "verdict": "CAPTURED",
+   "window": 2000,
+   "sqtt": "high",
+   "trace_bytes": 193028849,
+   "trace_sha256": "88c8051d3da9161b6de054c91b1f4e95a2fe7481cb7bfe177c4458ec802cd0e2",
+   "result_code": null,
+   "cli_exit": 0
+  },
+  {
+   "attempt": "b_mid_2",
+   "variant": "B",
+   "mode": "barrier",
+   "verdict": "CLI_START_STALLED",
+   "window": 2000,
+   "sqtt": "high",
+   "trace_bytes": null,
+   "trace_sha256": null,
+   "result_code": null,
+   "cli_exit": null
+  },
+  {
+   "attempt": "b_mid_2",
+   "variant": "B",
+   "mode": "barrier",
+   "verdict": "CLI_START_STALLED",
+   "window": 2000,
+   "sqtt": "high",
+   "trace_bytes": null,
+   "trace_sha256": null,
+   "result_code": null,
+   "cli_exit": null
+  },
+  {
+   "attempt": "b_mid_2",
+   "variant": "B",
+   "mode": "barrier",
+   "verdict": "CLI_START_STALLED",
+   "window": 2000,
+   "sqtt": "high",
+   "trace_bytes": null,
+   "trace_sha256": null,
+   "result_code": null,
+   "cli_exit": null
+  },
+  {
+   "attempt": "b_late_1",
+   "variant": "B",
+   "mode": "barrier",
+   "verdict": "CLI_START_STALLED",
+   "window": 2000,
+   "sqtt": "high",
+   "trace_bytes": null,
+   "trace_sha256": null,
+   "result_code": null,
+   "cli_exit": null
+  },
+  {
+   "attempt": "b_mid_2",
+   "variant": "B",
+   "mode": "barrier",
+   "verdict": "CLI_START_STALLED",
+   "window": 2000,
+   "sqtt": "high",
+   "trace_bytes": null,
+   "trace_sha256": null,
+   "result_code": null,
+   "cli_exit": null
+  }
+ ]
+}

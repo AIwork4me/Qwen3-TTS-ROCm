@@ -1,0 +1,14 @@
+[2026-12-14T15:42:24.476] CLI_PROCESS_START backend=full_graph tag=smoke1 pid=9260
+[2026-12-14T15:42:33.032] MODEL_LOADED load_s=4.33
+[2026-12-14T15:42:33.032] MODEL_READY ready_file=C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.2\capture\barrier\smoke1.ready -> waiting for go_file='C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\research\\QTT-GRAPH-1.2\\capture\\barrier\\smoke1.go'
+[2026-12-14T15:42:33.346] GENERATION_START (barrier released)
+[2026-12-14T15:42:33.346] GENERATION_START
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 6021120, provided ptr: 00000003F2F00000 size: 3798528
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 6021120, provided ptr: 00000003F2F00000 size: 3826176
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 12042240, provided ptr: 0000000412480000 size: 3963648
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 12042240, provided ptr: 00000003F2F00000 size: 3977472
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 18063360, provided ptr: 00000004126F6000 size: 5293568
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 18063360, provided ptr: 00000004126F6000 size: 5300480
+[2026-12-14T15:42:44.126] GENERATION_END wall_s=10.779
+[2026-12-14T15:42:44.136] WROTE research\QTT-GRAPH-1.2\capture\target_full_graph_smoke1.json frames=7 codes=e5b6657c17b46ef4 frames_host=7

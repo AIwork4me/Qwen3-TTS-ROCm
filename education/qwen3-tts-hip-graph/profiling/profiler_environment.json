@@ -1,0 +1,70 @@
+{
+ "schema": "qtt-pub/profiler-capability",
+ "date": "2026-12-14T09:06:33",
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "cuda_build": null,
+ "gpu": "AMD Radeon RX 7900 XTX",
+ "cc": [
+  11,
+  0
+ ],
+ "tools_on_path": {
+  "rocprof": null,
+  "rocprofv2": null,
+  "rocprofv3": null,
+  "omniperf": null,
+  "omnitrace": null,
+  "hipTrace": null,
+  "rocm-smi": null,
+  "rocminfo": null,
+  "hipcc": null,
+  "perfetto": null
+ },
+ "torch_lib_dir": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\.venv\\Lib\\site-packages\\torch\\lib",
+ "hip_activity_libs_in_torch_lib": [],
+ "env_flags": {
+  "HIPRTC_COMPILE_OPTIONS_APPEND": "-IC:\\Users\\Rocm\\Desktop\\YOLO\\YOLO26_ROCm_Day1_Labs\\scripts\\miopen_shims"
+ },
+ "cuda_event": {
+  "torch_cuda_event_ok": true,
+  "event_elapsed_ms": 1.409
+ },
+ "perf_counter_ns_resolution": -200.0,
+ "torch_profiler": {
+  "profiler_import": true,
+  "n_events": 4,
+  "n_device_cuda_events": 0,
+  "device_cuda_sample_keys": [],
+  "top_rows": [
+   {
+    "key": "aten::matmul",
+    "cuda_time_us": 298,
+    "count": 1
+   },
+   {
+    "key": "aten::mm",
+    "cuda_time_us": 1,
+    "count": 1
+   },
+   {
+    "key": "aten::relu",
+    "cuda_time_us": 28940,
+    "count": 1
+   },
+   {
+    "key": "aten::clamp_min",
+    "cuda_time_us": 28888,
+    "count": 1
+   }
+  ],
+  "chrome_trace_cats": {
+   "?": 4,
+   "cpu_to_cuda": 4
+  },
+  "chrome_trace_n": 8,
+  "chrome_trace_top_level_type": "list",
+  "gpu_activity_categories": {},
+  "gpu_activity_supported": false
+ }
+}

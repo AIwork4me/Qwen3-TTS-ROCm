@@ -1,0 +1,1708 @@
+{
+ "schema": "qtt-pub/animation-data/1.0",
+ "purpose": "layered data for the technical explainer video (Talker/Predictor/CPU/GPU/kernel queue/capture/replay/caches/masks/tokens/PCM modules)",
+ "source_commit": "a735a3b (remote main, PR #6 merged)",
+ "actual_model_structure": {
+  "schema": "qtt-pub/model-structure/1.0",
+  "model_id": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "architectures": [
+   "Qwen3TTSForConditionalGeneration"
+  ],
+  "talker": {
+   "hidden_size": 2048,
+   "num_hidden_layers": 28,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "intermediate_size": 6144,
+   "vocab_size": 3072,
+   "num_code_groups": 16,
+   "hidden_act": "silu",
+   "text_hidden_size": 2048,
+   "text_vocab_size": 151936,
+   "codec_eos_token_id": 2150,
+   "codec_bos_id": 2149,
+   "codec_pad_id": 2148
+  },
+  "code_predictor": {
+   "hidden_size": 1024,
+   "num_hidden_layers": 5,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "intermediate_size": 3072,
+   "vocab_size": 2048,
+   "num_code_groups": 16
+  },
+  "speech_tokenizer": {
+   "model_type": "qwen3_tts_tokenizer_12hz",
+   "frame_rate_hz": 12.5,
+   "sample_rate_hz": 24000,
+   "samples_per_frame": 1920,
+   "note": "Qwen3TTSTokenizerV2Model; decode = codec tokens -> waveform"
+  },
+  "conditioning": {
+   "voice_design": "voice description (natural language) encoded by the talker text path (F01 V4.0 description) + optional pronunciation dictionary",
+   "base_icl": "voice clone prompt (reference wav + transcript) encoded once per request"
+  },
+  "source_commit": "a735a3b (remote main); config.json from local snapshot 1fb7c3d2..."
+ },
+ "codec_frame_execution": {
+  "schema": "qtt-pub/codec-frame-execution/1.0",
+  "one_codec_frame": {
+   "model_forwards": 16,
+   "talker_decode_steps": 1,
+   "predictor_steps": 15,
+   "evidence": "research/QTT-GRAPH-1.0/evidence/r3/verify_sdpa_math.json (T1/T9) + evidence/r1/trace/trace_sdpa_math.json (pred_steps_n vs talker_forwards_n)",
+   "pred_steps_in_trace": 75,
+   "talker_forwards_in_trace": 6,
+   "talker_decode_forwards": 5
+  },
+  "pipeline": [
+   "prompt prefill (talker over text conditioning)",
+   "per frame: talker step -> first codec token; predictor 15 steps -> remaining groups; frame tokens [16] appended to the codes matrix",
+   "EOS: codec_eos_token_id 2150 on group 0 (natural termination)",
+   "speech tokenizer decode: codes [frames,16] -> PCM 24 kHz"
+  ],
+  "sampling_positions": [
+   "talker: official logits processors + multinomial (per frame)",
+   "predictor: official nested generate, multinomial per step (15/frame)"
+  ],
+  "kv_cache": {
+   "official": "DynamicCache grown per step (talker) / fresh DynamicCache per frame nested generate (predictor)",
+   "graph_path": "StaticCache capacity buckets 256..8192, in-place updates, device-built 4D additive mask (qtt/core.py:308-313, 353)"
+  },
+  "frame_rates": {
+   "frames_per_s": 12.5,
+   "audio_per_frame_s": 0.08,
+   "model_forwards_per_s_eager_frame": 200.0
+  }
+ },
+ "predictor_15_steps": {
+  "schema": "qtt-pub/predictor-15-steps/1.0",
+  "n_steps": 15,
+  "why_15": "num_code_groups=16: the talker emits group 0; the code predictor generates groups 1..15 (config talker_config.num_code_groups)",
+  "official_call": "talker.code_predictor.generate(max_new_tokens=15, do_sample=..., temperature=..., top_p=..., top_k=...) (nested HF _sample loop)",
+  "graph_capture": "PredictorRunner.frame unrolls the official _sample sequence on the official modules (qtt/core.py:216-245); captured as ONE graph (PredictorRunner.build), replayed once per frame in F2, or fused into the single step graph in F4",
+  "sampling": "official TemperatureLogitsWarper + TopKLogitsWarper + multinomial, in-graph (RNG stream equivalence proven: qts02_rng_stream.json)",
+  "share_of_frame_time": "76-80% of official frame time (historical T9 microbench: predictor 91.6 ms vs official frame ~110-121 ms)"
+ },
+ "official_execution": {
+  "aten_operator_events_per_frame": {
+   "value": 30115,
+   "unit": "events/frame",
+   "evidence_id": "PUB04-TRACE-OFF",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "profiling/extracted/trace_taxonomies.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "stable decode window frames 30-39, complete windows only, profiled run (counts valid)",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "host_to_device_flow_events_per_frame": {
+   "value": 29129,
+   "unit": "events/frame",
+   "evidence_id": "PUB04-TRACE-OFF",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "profiling/extracted/trace_taxonomies.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "same window; kineto flow-start records, NOT HIP kernel launch API calls",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "estimated_kernels_per_frame_note": "7,700 kernels/frame is the historical R3 op-instance ESTIMATE; no GPU kernel timeline exists on this stack and CPU traces cannot verify the kernel count",
+  "estimated_kernels_per_frame": {
+   "value": 7700,
+   "unit": "kernels/frame (estimate)",
+   "evidence_id": "R3-KC",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "op-instance structure estimate, not directly measured on this stack (GPU kernel timeline unavailable)",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS"
+  },
+  "ms_per_frame": {
+   "value": 121.19,
+   "unit": "ms/frame",
+   "evidence_id": "PUB04-PHASES",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "profiling/profile_frame_breakdown.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "uninstrumented phases run, session 2026-12-14",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS"
+  }
+ },
+ "static_cache_layout": {
+  "buckets": [
+   256,
+   512,
+   1024,
+   2048,
+   4096,
+   8192
+  ],
+  "source": "research/QTT-GRAPH-1.0/qtt/core.py BUCKETS (52)",
+  "valid_region_note": "attention sees only [0, l0+frames); the rest of the bucket is masked",
+  "pool_memory": [
+   {
+    "cache_capacity": "512",
+    "pool_mb": {
+     "value": 976.0,
+     "unit": "MB",
+     "evidence_id": "R3-GC",
+     "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+     "source_commit": "a735a3b (remote main, PR #6 merged)",
+     "source_file": "research/QTT-GRAPH-1.0/evidence/r3/graph_cost.json",
+     "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+     "measurement_scope": "fused runner graph pool",
+     "evidence_class": "MEASURED_TRACE"
+    }
+   },
+   {
+    "cache_capacity": "1024",
+    "pool_mb": {
+     "value": 1708.7,
+     "unit": "MB",
+     "evidence_id": "R3-GC",
+     "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+     "source_commit": "a735a3b (remote main, PR #6 merged)",
+     "source_file": "research/QTT-GRAPH-1.0/evidence/r3/graph_cost.json",
+     "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+     "measurement_scope": "fused runner graph pool",
+     "evidence_class": "MEASURED_TRACE"
+    }
+   },
+   {
+    "cache_capacity": "2048",
+    "pool_mb": {
+     "value": 3174.0,
+     "unit": "MB",
+     "evidence_id": "R3-GC",
+     "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+     "source_commit": "a735a3b (remote main, PR #6 merged)",
+     "source_file": "research/QTT-GRAPH-1.0/evidence/r3/graph_cost.json",
+     "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+     "measurement_scope": "fused runner graph pool",
+     "evidence_class": "MEASURED_TRACE"
+    }
+   },
+   {
+    "cache_capacity": "4096",
+    "pool_mb": {
+     "value": 6104.8,
+     "unit": "MB",
+     "evidence_id": "R3-GC",
+     "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+     "source_commit": "a735a3b (remote main, PR #6 merged)",
+     "source_file": "research/QTT-GRAPH-1.0/evidence/r3/graph_cost.json",
+     "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+     "measurement_scope": "fused runner graph pool",
+     "evidence_class": "MEASURED_TRACE"
+    }
+   },
+   {
+    "cache_capacity": "8192",
+    "pool_mb": {
+     "value": 11966.3,
+     "unit": "MB",
+     "evidence_id": "R3-GC",
+     "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+     "source_commit": "a735a3b (remote main, PR #6 merged)",
+     "source_file": "research/QTT-GRAPH-1.0/evidence/r3/graph_cost.json",
+     "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+     "measurement_scope": "fused runner graph pool",
+     "evidence_class": "MEASURED_TRACE"
+    }
+   }
+  ],
+  "evidence_class": "MECHANISM_SCHEMATIC (layout) + MEASURED_TRACE (pool sizes)"
+ },
+ "device_mask": {
+  "formula": "mask = where(kp <= pos, 0, finfo.min).view(1,1,1,cap)",
+  "values": "0.0 allowed / finfo(dtype).min masked (identical values to official eager_mask)",
+  "source": "research/QTT-GRAPH-1.0/qtt/core.py:353",
+  "evidence_class": "MECHANISM_SCHEMATIC"
+ },
+ "graph_capture": {
+  "cap512_fused_capture_ms_microbench": {
+   "value": 376.7,
+   "unit": "ms",
+   "evidence_id": "R3-GC",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "research/QTT-GRAPH-1.0/evidence/r3/graph_cost.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "one-time capture, microbench",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "formal_capture_range_ms": {
+   "value": [
+    335.8,
+    421.1
+   ],
+   "unit": "ms/process",
+   "evidence_id": "QTS05-CCC",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "research/QTT-GRAPH-1.1-S/benchmark/formal_11S_summary.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "cold_capture_costs, 5 formal processes (warmup, excluded from warm stats)",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "this_session_cap1024_capture_ms": {
+   "value": 1481.8,
+   "unit": "ms",
+   "evidence_id": "PUB04-CAPTURE",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "profiling/profile_frame_breakdown.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "capture inside the profiled run; memory-loaded session, not comparable to single-runtime microbench",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "break_even_frames": {
+   "value": 4.6,
+   "unit": "frames",
+   "evidence_id": "PUB09-BE",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "data/capture_break_even.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "formula: capture cost / per-frame saving (both measured)",
+   "evidence_class": "THEORETICAL_PROJECTION"
+  },
+  "evidence_class": "MEASURED_TRACE + THEORETICAL_PROJECTION (break-even)"
+ },
+ "graph_replay": {
+  "replays_per_frame": {
+   "value": 1,
+   "unit": "replay/frame",
+   "evidence_id": "PUB04-TRACE-F4",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "profiling/extracted/trace_taxonomies.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "F4 full-graph trace, 10 stable frames",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "cpu_launch_ms_fused_cap512": {
+   "value": 4.116,
+   "unit": "ms",
+   "evidence_id": "R3-GC",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "research/QTT-GRAPH-1.0/evidence/r3/graph_cost.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "single replay CPU API duration",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "replay_wall_ms_fused_cap512": {
+   "value": 36.242,
+   "unit": "ms",
+   "evidence_id": "R3-GC",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "research/QTT-GRAPH-1.0/evidence/r3/graph_cost.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "replay wall time (includes GPU exec)",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "note": "CPU API duration is not GPU execution time; GPU kernel count unchanged by graphs"
+ },
+ "actual_profile_events": {
+  "official": {
+   "trace_events_total": 593293,
+   "aten_operator_event_count": 301150,
+   "host_to_device_flow_event_count": 292033,
+   "flow_start_count": 292033,
+   "unique_flow_count": 292033,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 10,
+   "graph_replay_annotation_count": 0,
+   "actual_graph_replay_count": 0,
+   "runtime_replay_counter_whole_generation": 0,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 30115,
+   "flow_events_per_frame_median": 29129,
+   "replays_per_frame_median": 0,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 30115,
+    "host_to_device_flow_events": 29647,
+    "actual_graph_replays": 0
+   }
+  },
+  "static_eager": {
+   "trace_events_total": 584215,
+   "aten_operator_event_count": 294530,
+   "host_to_device_flow_event_count": 289575,
+   "flow_start_count": 289575,
+   "unique_flow_count": 289575,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 10,
+   "graph_replay_annotation_count": 0,
+   "actual_graph_replay_count": 0,
+   "runtime_replay_counter_whole_generation": 0,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 29453,
+   "flow_events_per_frame_median": 28968,
+   "replays_per_frame_median": 0,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 29431,
+    "host_to_device_flow_events": 28882,
+    "actual_graph_replays": 0
+   }
+  },
+  "pred_graph": {
+   "trace_events_total": 170792,
+   "aten_operator_event_count": 86330,
+   "host_to_device_flow_event_count": 84442,
+   "flow_start_count": 84442,
+   "unique_flow_count": 84442,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 19,
+   "graph_replay_annotation_count": 20,
+   "actual_graph_replay_count": 10,
+   "runtime_replay_counter_whole_generation": 217,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 8633,
+   "flow_events_per_frame_median": 8415,
+   "replays_per_frame_median": 1,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 8618,
+    "host_to_device_flow_events": 8473,
+    "actual_graph_replays": 1
+   }
+  },
+  "full_graph": {
+   "trace_events_total": 4514,
+   "aten_operator_event_count": 2270,
+   "host_to_device_flow_event_count": 2224,
+   "flow_start_count": 2224,
+   "unique_flow_count": 2224,
+   "flow_ids_all_unique": true,
+   "flow_annotation_named": 20,
+   "graph_replay_annotation_count": 20,
+   "actual_graph_replay_count": 10,
+   "runtime_replay_counter_whole_generation": 217,
+   "replay_counter_consistent": true,
+   "aten_ops_per_frame_median": 227,
+   "flow_events_per_frame_median": 223,
+   "replays_per_frame_median": 1,
+   "frames_in_complete_windows": 9,
+   "last_frame_window": {
+    "frame": 39,
+    "window_end_determined": false,
+    "aten_operator_events": 227,
+    "host_to_device_flow_events": 224,
+    "actual_graph_replays": 1
+   }
+  }
+ },
+ "actual_graph_replay": {
+  "per_frame": 1,
+  "whole_generation_vd_short": 217,
+  "evidence": "trace X-with-duration records (10 in window) + runtime counter 217/generation",
+  "evidence_class": "MEASURED_TRACE"
+ },
+ "operator_microbenchmarks": [
+  {
+   "op": "tiny_inplace_mul [1]",
+   "eager": {
+    "value": 5.2,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 3.0,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": null
+  },
+  {
+   "op": "mul [1,1024] bf16",
+   "eager": {
+    "value": 6.4,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 4.2,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": null
+  },
+  {
+   "op": "to_float32 [1,1024]",
+   "eager": {
+    "value": 6.1,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 3.8,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": null
+  },
+  {
+   "op": "RMSNorm hidden 1024 [1,1,1024]",
+   "eager": {
+    "value": 49.5,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 17.1,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 150
+  },
+  {
+   "op": "RMSNorm hidden 2048 [1,1,2048]",
+   "eager": {
+    "value": 46.3,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 13.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 56
+  },
+  {
+   "op": "RMSNorm head_dim 128 [1,16,1,128]",
+   "eager": {
+    "value": 48.2,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 16.3,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 206
+  },
+  {
+   "op": "Linear 1024->2048 (pred q)",
+   "eager": {
+    "value": 39.0,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 13.5,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 75
+  },
+  {
+   "op": "Linear 1024->1024 (pred k/v)",
+   "eager": {
+    "value": 31.2,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 8.0,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 150
+  },
+  {
+   "op": "Linear 2048->1024 (pred o)",
+   "eager": {
+    "value": 33.0,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 11.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 75
+  },
+  {
+   "op": "Linear 1024->3072 (pred mlp gate/up)",
+   "eager": {
+    "value": 34.5,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 10.5,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 150
+  },
+  {
+   "op": "Linear 3072->1024 (pred mlp down)",
+   "eager": {
+    "value": 32.7,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 10.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 75
+  },
+  {
+   "op": "Linear 1024->2048 (pred lm_head)",
+   "eager": {
+    "value": 32.2,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 9.0,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 15
+  },
+  {
+   "op": "Linear 2048->1024 (small_to_mtp)",
+   "eager": {
+    "value": 33.7,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 8.9,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 15
+  },
+  {
+   "op": "Linear 2048->2048 (talker q/o)",
+   "eager": {
+    "value": 33.1,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 11.2,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 56
+  },
+  {
+   "op": "Linear 2048->1024 (talker k/v)",
+   "eager": {
+    "value": 34.4,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 9.8,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 56
+  },
+  {
+   "op": "Linear 2048->6144 (talker mlp gate/up)",
+   "eager": {
+    "value": 37.3,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 17.7,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 56
+  },
+  {
+   "op": "Linear 6144->2048 (talker mlp down)",
+   "eager": {
+    "value": 39.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 19.9,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 28
+  },
+  {
+   "op": "Linear 2048->3072 (codec_head)",
+   "eager": {
+    "value": 32.9,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 11.3,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 1
+  },
+  {
+   "op": "pred RoPE (rotary_emb + apply)",
+   "eager": {
+    "value": 198.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 48.0,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 75
+  },
+  {
+   "op": "talker mRoPE (rotary_emb + apply interleaved)",
+   "eager": {
+    "value": 290.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 61.9,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 28
+  },
+  {
+   "op": "SDPA MATH GQA decode kv=16 (pred)",
+   "eager": {
+    "value": 131.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 35.3,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 75
+  },
+  {
+   "op": "SDPA MATH GQA decode kv=264 (talker)",
+   "eager": {
+    "value": 125.9,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 55.5,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 28
+  },
+  {
+   "op": "SDPA MATH GQA masked static kv=512",
+   "eager": {
+    "value": 131.1,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 63.1,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 28
+  },
+  {
+   "op": "SDPA MATH GQA masked static kv=4096",
+   "eager": {
+    "value": 350.9,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 365.5,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 28
+  },
+  {
+   "op": "residual add [1,1,1024]",
+   "eager": {
+    "value": 4.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 2.3,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 150
+  },
+  {
+   "op": "silu*up [1,1,3072]",
+   "eager": {
+    "value": 8.9,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 5.7,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 75
+  },
+  {
+   "op": "softmax [16,16]",
+   "eager": {
+    "value": 3.6,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 2.3,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": null
+  },
+  {
+   "op": "cache cat [1,8,2..16,128]",
+   "eager": {
+    "value": 12.9,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 4.8,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 150
+  },
+  {
+   "op": "embedding lookup 1 token",
+   "eager": {
+    "value": 17.3,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 4.0,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 30
+  },
+  {
+   "op": "sample (temp+topk+softmax+multinomial) [1,2048]",
+   "eager": {
+    "value": 125.0,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op/shape/dtype, eager",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "graph": {
+    "value": 72.1,
+    "unit": "us",
+    "evidence_id": "R3-KC",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "same op inside a graph",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "per_frame": 15
+  }
+ ],
+ "ablation_results": [
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "official",
+   "n": "2",
+   "wall_s_median": "25.401",
+   "ms_per_frame_median": "121.47",
+   "speedup_paired_median": "1.0",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "lean_eager",
+   "n": "2",
+   "wall_s_median": "25.617",
+   "ms_per_frame_median": "122.59",
+   "speedup_paired_median": "0.991",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "static_eager",
+   "n": "2",
+   "wall_s_median": "21.474",
+   "ms_per_frame_median": "102.77",
+   "speedup_paired_median": "1.182",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "pred_graph",
+   "n": "2",
+   "wall_s_median": "11.584",
+   "ms_per_frame_median": "55.44",
+   "speedup_paired_median": "2.191",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "talker_graph",
+   "n": "2",
+   "wall_s_median": "21.764",
+   "ms_per_frame_median": "104.17",
+   "speedup_paired_median": "1.166",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "full_graph",
+   "n": "2",
+   "wall_s_median": "8.346",
+   "ms_per_frame_median": "39.93",
+   "speedup_paired_median": "3.042",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_short",
+   "backend": "hybrid",
+   "n": "2",
+   "wall_s_median": "8.509",
+   "ms_per_frame_median": "40.68",
+   "speedup_paired_median": "2.986",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "official",
+   "n": "2",
+   "wall_s_median": "29.425",
+   "ms_per_frame_median": "121.61",
+   "speedup_paired_median": "1.0",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "lean_eager",
+   "n": "2",
+   "wall_s_median": "29.037",
+   "ms_per_frame_median": "119.99",
+   "speedup_paired_median": "1.013",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "static_eager",
+   "n": "2",
+   "wall_s_median": "24.298",
+   "ms_per_frame_median": "100.41",
+   "speedup_paired_median": "1.211",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "pred_graph",
+   "n": "2",
+   "wall_s_median": "13.309",
+   "ms_per_frame_median": "55.0",
+   "speedup_paired_median": "2.211",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "talker_graph",
+   "n": "2",
+   "wall_s_median": "24.691",
+   "ms_per_frame_median": "102.03",
+   "speedup_paired_median": "1.192",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "full_graph",
+   "n": "2",
+   "wall_s_median": "9.638",
+   "ms_per_frame_median": "39.83",
+   "speedup_paired_median": "3.053",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "voice-design",
+   "scenario": "vd_tech",
+   "backend": "hybrid",
+   "n": "2",
+   "wall_s_median": "9.624",
+   "ms_per_frame_median": "39.77",
+   "speedup_paired_median": "3.058",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_voice-design.json"
+  },
+  {
+   "model": "base",
+   "scenario": "base_short",
+   "backend": "official",
+   "n": "2",
+   "wall_s_median": "26.362",
+   "ms_per_frame_median": "60.3",
+   "speedup_paired_median": "1.0",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_base.json"
+  },
+  {
+   "model": "base",
+   "scenario": "base_short",
+   "backend": "static_eager",
+   "n": "2",
+   "wall_s_median": "22.208",
+   "ms_per_frame_median": "50.78",
+   "speedup_paired_median": "1.188",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_base.json"
+  },
+  {
+   "model": "base",
+   "scenario": "base_short",
+   "backend": "full_graph",
+   "n": "2",
+   "wall_s_median": "8.915",
+   "ms_per_frame_median": "20.38",
+   "speedup_paired_median": "2.958",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_base.json"
+  },
+  {
+   "model": "base",
+   "scenario": "base_tech",
+   "backend": "official",
+   "n": "2",
+   "wall_s_median": "62.962",
+   "ms_per_frame_median": "84.89",
+   "speedup_paired_median": "1.0",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_base.json"
+  },
+  {
+   "model": "base",
+   "scenario": "base_tech",
+   "backend": "static_eager",
+   "n": "2",
+   "wall_s_median": "53.903",
+   "ms_per_frame_median": "72.68",
+   "speedup_paired_median": "1.168",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_base.json"
+  },
+  {
+   "model": "base",
+   "scenario": "base_tech",
+   "backend": "full_graph",
+   "n": "2",
+   "wall_s_median": "21.484",
+   "ms_per_frame_median": "28.98",
+   "speedup_paired_median": "2.93",
+   "bit_exact": "True",
+   "source": "research/QTT-GRAPH-1.1-S/evidence/qts01_ablation_base.json"
+  }
+ ],
+ "formal_performance": {
+  "schema": "qtt-pub/formal-performance/1.0",
+  "source_commit": "a735a3b694c43640d3587aa1ac55ee4674da2cce",
+  "source_files": [
+   "research/QTT-GRAPH-1.1-S/benchmark/formal_11S_summary.json",
+   "research/QTT-GRAPH-1.1-S/benchmark/final01_reconstruction.json"
+  ],
+  "protocol": "5 cold processes x 3 seeds x 4 scenarios, preregistered (prereg_formal_11S.json)",
+  "measurement": "untouched generate_voice_design/generate_voice_clone wall time; paired medians per (model, scenario, seed, process); warm pairs only (base_tech: 5 cold capture records excluded, analysed separately)",
+  "scenarios": {
+   "vd_short": {
+    "model": "VoiceDesign",
+    "model_id": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "workload": "Short",
+    "pairs": 15,
+    "official_gen_s_median": 24.85,
+    "official_gen_s_median_source": "b1_gen_s_median (all warm pairs)",
+    "f4_gen_s_median": 8.26,
+    "audio_s_median": 16.08,
+    "official_realtime_speed_median": 0.6635,
+    "f4_realtime_speed_median": 1.9748,
+    "generated_frames_median": 201,
+    "speedup_paired_median": 2.958,
+    "speedup_pair_bootstrap_ci95": [
+     2.9048,
+     3.0443
+    ],
+    "speedup_process_cluster_ci95": [
+     2.9062,
+     3.0144
+    ],
+    "latency_reduction_pct": 66.8,
+    "bit_exact_all": true,
+    "pair_ratios": [
+     2.9048,
+     3.0465,
+     2.958,
+     2.9062,
+     2.8689,
+     1.4717,
+     2.999,
+     3.0827,
+     2.9526,
+     3.0443,
+     2.4423,
+     3.148,
+     3.0144,
+     2.9221,
+     2.9637
+    ]
+   },
+   "vd_tech": {
+    "model": "VoiceDesign",
+    "model_id": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "workload": "Technical",
+    "pairs": 15,
+    "official_gen_s_median": 29.671,
+    "official_gen_s_median_source": "b1_gen_s_median (all warm pairs)",
+    "f4_gen_s_median": 9.894,
+    "audio_s_median": 19.6,
+    "official_realtime_speed_median": 0.6577,
+    "f4_realtime_speed_median": 1.9798,
+    "generated_frames_median": 245,
+    "speedup_paired_median": 2.9493,
+    "speedup_pair_bootstrap_ci95": [
+     2.9043,
+     2.9989
+    ],
+    "speedup_process_cluster_ci95": [
+     2.9129,
+     2.9989
+    ],
+    "latency_reduction_pct": 66.7,
+    "bit_exact_all": true,
+    "pair_ratios": [
+     3.034,
+     2.9813,
+     2.9152,
+     2.9493,
+     2.802,
+     3.6993,
+     2.5638,
+     3.1287,
+     2.2407,
+     2.9043,
+     2.9989,
+     3.0159,
+     2.9451,
+     2.9803,
+     2.9129
+    ]
+   },
+   "base_short": {
+    "model": "Base ICL",
+    "model_id": "Qwen3-TTS-12Hz-1.7B-Base",
+    "workload": "Short",
+    "pairs": 15,
+    "official_gen_s_median": 25.638,
+    "official_gen_s_median_source": "b1_gen_s_median (all warm pairs)",
+    "f4_gen_s_median": 8.701,
+    "audio_s_median": 17.12,
+    "official_realtime_speed_median": 0.6756,
+    "f4_realtime_speed_median": 1.9718,
+    "generated_frames_median": 431,
+    "speedup_paired_median": 2.922,
+    "speedup_pair_bootstrap_ci95": [
+     2.9008,
+     2.9357
+    ],
+    "speedup_process_cluster_ci95": [
+     2.9187,
+     2.9355
+    ],
+    "latency_reduction_pct": 66.1,
+    "bit_exact_all": true,
+    "pair_ratios": [
+     2.922,
+     2.8939,
+     3.2828,
+     2.9187,
+     2.9085,
+     2.9424,
+     2.9355,
+     2.9008,
+     2.9506,
+     2.9263,
+     2.8764,
+     2.92,
+     2.9292,
+     2.9892,
+     2.653
+    ]
+   },
+   "base_tech": {
+    "model": "Base ICL",
+    "model_id": "Qwen3-TTS-12Hz-1.7B-Base",
+    "workload": "Technical",
+    "pairs": 10,
+    "official_gen_s_median": 61.839,
+    "official_gen_s_median_source": "warm-pair denominator (10 warm pairs, FINAL_REPORT §B correction); the all-15-record median is 62.423",
+    "f4_gen_s_median": 21.422,
+    "audio_s_median": 41.64,
+    "official_realtime_speed_median": 0.6727,
+    "f4_realtime_speed_median": 1.9566,
+    "generated_frames_median": 737,
+    "speedup_paired_median": 2.8945,
+    "speedup_pair_bootstrap_ci95": [
+     2.8435,
+     2.9204
+    ],
+    "speedup_process_cluster_ci95": [
+     2.7991,
+     2.9101
+    ],
+    "latency_reduction_pct": 65.7,
+    "bit_exact_all": true,
+    "pair_ratios": [
+     2.8999,
+     3.0779,
+     2.9062,
+     2.8891,
+     2.9262,
+     2.888,
+     2.9204,
+     2.8762,
+     2.5081,
+     2.7991
+    ]
+   }
+  },
+  "warm_pairs_total": null,
+  "bit_exact_pairs": 60,
+  "geomean_vd": 2.9536
+ },
+ "bit_exact_comparison": {
+  "pairs_total": {
+   "value": 60,
+   "unit": "pairs",
+   "evidence_id": "QTS05",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "research/QTT-GRAPH-1.1-S/benchmark/formal_11S_summary.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "formal matrix",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "pairs_bit_exact": {
+   "value": 60,
+   "unit": "pairs",
+   "evidence_id": "QTS05",
+   "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "source_file": "research/QTT-GRAPH-1.1-S/benchmark/formal_11S_summary.json",
+   "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+   "measurement_scope": "codes+PCM+frames+sr",
+   "evidence_class": "MEASURED_TRACE"
+  },
+  "representative_pair": {
+   "pcm_nonzero_diff": {
+    "value": 0,
+    "unit": "samples",
+    "evidence_id": "PUB08",
+    "platform": "RX 7900 XTX (gfx1100), Windows 11, torch 2.12.0+rocm7.14.1, HIP 7.14.60850",
+    "source_commit": "a735a3b (remote main, PR #6 merged)",
+    "source_file": "data/pcm_difference.json",
+    "workload": "preregistered formal matrix: 5 cold processes x 3 seeds x 4 scenarios, warm pairs",
+    "measurement_scope": "vd_short seed101 pair, byte-level",
+    "evidence_class": "MEASURED_TRACE"
+   },
+   "verdict": "BIT_EXACT"
+  },
+  "claim_boundary": "verified on tested samples; not a mathematical proof for all inputs"
+ },
+ "cold_warm_results": {
+  "warm_pairs": 55,
+  "cold_base_tech_pairs": 5,
+  "capture_in_warmup": true,
+  "cold_records_included_in_bit_exact": true,
+  "source": "research/QTT-GRAPH-1.1-S/benchmark/formal_11S_summary.json",
+  "evidence_class": "DERIVED_FROM_MEASUREMENTS"
+ },
+ "long_form_results": {
+  "f2_long": {
+   "official_s": 304.8,
+   "f2_s": 148.91,
+   "codec_frames": "2470/2470",
+   "speedup": 2.047,
+   "bit_exact": true,
+   "kv_reached": "~3320",
+   "raw": {
+    "platform": {
+     "hip": "7.14.60850",
+     "fused_disabled": true,
+     "flash_enabled": false,
+     "mem_efficient_enabled": false,
+     "math_enabled": true
+    },
+    "ts": "2026-12-13",
+    "scenario": "vd_long (new_text_c_full_regression), natural EOS, seed 104, max_new_tokens default 2048... NOTE official default caps at 2048; the R1 long runs used 4096 explicitly, mirrored here.",
+    "max_new_tokens": 4096,
+    "result": {
+     "f2_frames": 2470,
+     "official_frames": 2470,
+     "codes_bit_exact": true,
+     "pcm_bit_exact": true,
+     "earliest_divergence_frame": null,
+     "replays": 2470,
+     "fallbacks": [],
+     "wall_s": {
+      "f2": 148.913,
+      "official": 304.796
+     },
+     "speedup": 2.047,
+     "audio_s": {
+      "f2": 197.6,
+      "official": 197.6
+     },
+     "codes_sha256": {
+      "f2": "74cc483e1274e9c6bee851fda70bf816c58a97a6fe80024578dcd8a51e6d0880",
+      "official": "74cc483e1274e9c6bee851fda70bf816c58a97a6fe80024578dcd8a51e6d0880"
+     },
+     "pcm_sha256": {
+      "f2": "83aa1d1e5aeaa52e36f22442934da34773f9214f420c14e3cd56e66bdea5f388",
+      "official": "83aa1d1e5aeaa52e36f22442934da34773f9214f420c14e3cd56e66bdea5f388"
+     }
+    },
+    "verdict": "F2_LONG_BIT_EXACT"
+   }
+  },
+  "capacity_boundary_summary": {
+   "cap2048_fixed_probe": {
+    "kv": 1952,
+    "frames": "1099/1099",
+    "bit_exact": true,
+    "official_s": 131.3,
+    "graph_s": 55.08,
+    "speedup": 2.38
+   },
+   "natural_eos_verified_kv": "~900",
+   "divergent_f4_long_kv": "~3300-3800 (REJECTED_FROM_BIT_EXACT_CLAIM, Tier B)",
+   "exact_max_cap_runtime_limit": 2048,
+   "boundary_note": "the exact/divergent boundary for F4 lies between kv 1952 (exact probe) and kv~3300 (divergence); its position is NOT pinned down; no claim inside the gap",
+   "fallback": "beyond exact_max_cap the runtime refuses graph service and re-runs officially with RNG restored; verified bit-exact"
+  },
+  "evidence_class": "MEASURED_TRACE"
+ }
+}

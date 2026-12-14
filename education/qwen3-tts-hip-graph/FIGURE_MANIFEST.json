@@ -1,0 +1,611 @@
+{
+ "schema": "qtt-pub/figure-manifest/1.0",
+ "figures": [
+  {
+   "figure_id": "fig01",
+   "slug": "official_vs_hip_graph_latency",
+   "title_cn": "图01 官方推理 vs HIP Graph 端到端延迟",
+   "title_en": "Official vs HIP Graph end-to-end latency",
+   "article_section": "§8 RX 7900 XTX 实际验证结果",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "formal_performance.json ← research/QTT-GRAPH-1.1-S/benchmark/formal_11S_summary.json",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图01 官方推理 vs HIP Graph 端到端延迟",
+   "caption_en": "Official vs HIP Graph end-to-end latency",
+   "limitations": "warm 配对中位数；base_tech 的 5 条冷捕获记录单独统计，不含在本图",
+   "public_release": true,
+   "files": [
+    "figures/article/fig01_official_vs_hip_graph_latency.png",
+    "figures/article/fig01_official_vs_hip_graph_latency.svg",
+    "figures/landscape/fig01_official_vs_hip_graph_latency.png",
+    "figures/portrait/fig01_official_vs_hip_graph_latency.png"
+   ]
+  },
+  {
+   "figure_id": "fig02",
+   "slug": "end_to_end_speedup",
+   "title_cn": "图02 端到端加速倍率",
+   "title_en": "End-to-end speedup with process-cluster CI95",
+   "article_section": "§8 RX 7900 XTX 实际验证结果",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "formal_performance.json ← formal_11S_summary.json（预注册正式矩阵）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图02 端到端加速倍率",
+   "caption_en": "End-to-end speedup with process-cluster CI95",
+   "limitations": "CI95 上界最高 3.04×，不构成“统计证明 ≥3×”",
+   "public_release": true,
+   "files": [
+    "figures/article/fig02_end_to_end_speedup.png",
+    "figures/article/fig02_end_to_end_speedup.svg",
+    "figures/landscape/fig02_end_to_end_speedup.png",
+    "figures/portrait/fig02_end_to_end_speedup.png"
+   ]
+  },
+  {
+   "figure_id": "fig03",
+   "slug": "realtime_speech_generation",
+   "title_cn": "图03 实时语音生成倍率",
+   "title_en": "Real-time speech generation factor",
+   "article_section": "§8 RX 7900 XTX 实际验证结果",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "realtime_speed.csv ← formal raw records (audio_s / wall_s)",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图03 实时语音生成倍率",
+   "caption_en": "Real-time speech generation factor",
+   "limitations": "官方基线慢于实时（<1×）；任何时长换算均为推算（Projected）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig03_realtime_speech_generation.png",
+    "figures/article/fig03_realtime_speech_generation.svg"
+   ]
+  },
+  {
+   "figure_id": "fig04",
+   "slug": "codec_frame_generation",
+   "title_cn": "图04 Codec Frame 生成结构",
+   "title_en": "Codec-frame generation structure",
+   "article_section": "§5 执行结构",
+   "evidence_class": "MECHANISM_SCHEMATIC",
+   "evidence_source": "model_structure.json + official_execution_trace.json（源码引用见 code/source_reference_map.json）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图04 Codec Frame 生成结构",
+   "caption_en": "Codec-frame generation structure",
+   "limitations": "示意图；forward 次数为语义追踪实测（T1/T9）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig04_codec_frame_generation.png",
+    "figures/article/fig04_codec_frame_generation.svg",
+    "figures/landscape/fig04_codec_frame_generation.png",
+    "figures/portrait/fig04_codec_frame_generation.png"
+   ]
+  },
+  {
+   "figure_id": "fig05",
+   "slug": "one_step_expanded",
+   "title_cn": "图05 一次模型前向展开为算子序列",
+   "title_en": "One model forward expanded to operator sequence",
+   "article_section": "§5 执行结构",
+   "evidence_class": "MECHANISM_SCHEMATIC",
+   "evidence_source": "model_structure.json（官方模型 config/源码）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图05 一次模型前向展开为算子序列",
+   "caption_en": "One model forward expanded to operator sequence",
+   "limitations": "示意图，非 Profiler 截图",
+   "public_release": true,
+   "files": [
+    "figures/article/fig05_one_step_expanded.png",
+    "figures/article/fig05_one_step_expanded.svg"
+   ]
+  },
+  {
+   "figure_id": "fig10",
+   "slug": "operator_eager_vs_graph",
+   "title_cn": "图10 原生算子微基准：Eager vs Graph",
+   "title_en": "Native operator microbenchmark: eager vs graph",
+   "article_section": "§7 原生算子微基准",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "operator_microbench.csv ← research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图10 原生算子微基准：Eager vs Graph",
+   "caption_en": "Native operator microbenchmark: eager vs graph",
+   "limitations": "差异反映执行机制（host 提交/同步）而非 GPU kernel 计算变快；µs 差不能直接称为纯 CPU Launch 成本",
+   "public_release": true,
+   "files": [
+    "figures/article/fig10_operator_eager_vs_graph.png",
+    "figures/article/fig10_operator_eager_vs_graph.svg"
+   ]
+  },
+  {
+   "figure_id": "fig15",
+   "slug": "complete_ablation",
+   "title_cn": "图15 完整消融阶梯",
+   "title_en": "Complete ablation ladder",
+   "article_section": "§9 消融实验可视化",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "ablation_summary.csv ← qts01_ablation_{voice-design,base}.json",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图15 完整消融阶梯",
+   "caption_en": "Complete ablation ladder",
+   "limitations": "消融矩阵 F4≈3.04×（单进程）与正式确认实验 2.9536×（五进程）口径不同，两者都如实呈现",
+   "public_release": true,
+   "files": [
+    "figures/article/fig15_complete_ablation.png",
+    "figures/article/fig15_complete_ablation.svg",
+    "figures/landscape/fig15_complete_ablation.png",
+    "figures/portrait/fig15_complete_ablation.png"
+   ]
+  },
+  {
+   "figure_id": "fig16",
+   "slug": "per_frame_latency",
+   "title_cn": "图16 每帧耗时拆解",
+   "title_en": "Per-frame latency breakdown",
+   "article_section": "§9 消融实验可视化",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "ablation_summary.csv",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图16 每帧耗时拆解",
+   "caption_en": "Per-frame latency breakdown",
+   "limitations": "Base 行含 ≈217 参考帧（墙钟比值不受影响）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig16_per_frame_latency.png",
+    "figures/article/fig16_per_frame_latency.svg"
+   ]
+  },
+  {
+   "figure_id": "fig17",
+   "slug": "isolating_hip_graph_contribution",
+   "title_cn": "图17 隔离 HIP Graph 贡献",
+   "title_en": "Isolating the HIP-graph contribution (F1 as control)",
+   "article_section": "§9 消融实验可视化",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "ablation_summary.csv + mechanism_attribution.csv",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图17 隔离 HIP Graph 贡献",
+   "caption_en": "Isolating the HIP-graph contribution (F1 as control)",
+   "limitations": "F4/F1 为同一消融矩阵内的配对中位数之比，不跨实验相乘",
+   "public_release": true,
+   "files": [
+    "figures/article/fig17_isolating_hip_graph_contribution.png",
+    "figures/article/fig17_isolating_hip_graph_contribution.svg"
+   ]
+  },
+  {
+   "figure_id": "fig18",
+   "slug": "predictor_vs_talker_graph",
+   "title_cn": "图18 Predictor Graph vs Talker Graph",
+   "title_en": "Predictor graph vs talker graph",
+   "article_section": "§9 消融实验可视化",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "ablation_summary.csv（+ 历史 T9 机制佐证）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图18 Predictor Graph vs Talker Graph",
+   "caption_en": "Predictor graph vs talker graph",
+   "limitations": "Predictor 份额 76-80% 来自历史 T9 微基准（evidence/r3/verify_sdpa_math.json）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig18_predictor_vs_talker_graph.png",
+    "figures/article/fig18_predictor_vs_talker_graph.svg"
+   ]
+  },
+  {
+   "figure_id": "fig22",
+   "slug": "formal_bit_exact_matrix",
+   "title_cn": "图22 正式逐位一致验证矩阵",
+   "title_en": "Formal bit-exact validation matrix (60/60)",
+   "article_section": "§10 逐位无损证明",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "bit_exact_formal_matrix.json ← h2h_*_q0..q4.json raw records",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图22 正式逐位一致验证矩阵",
+   "caption_en": "Formal bit-exact validation matrix (60/60)",
+   "limitations": "结论限于已测样本；❄ 冷记录计入正确性验证、不计入 warm 性能统计",
+   "public_release": true,
+   "files": [
+    "figures/article/fig22_formal_bit_exact_matrix.png",
+    "figures/article/fig22_formal_bit_exact_matrix.svg",
+    "figures/landscape/fig22_formal_bit_exact_matrix.png",
+    "figures/portrait/fig22_formal_bit_exact_matrix.png"
+   ]
+  },
+  {
+   "figure_id": "fig23",
+   "slug": "cold_capture_warm_replay",
+   "title_cn": "图23 冷捕获与热回放",
+   "title_en": "Cold capture vs warm replay",
+   "article_section": "§11 冷捕获成本及适用边界",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "graph_cost_summary.csv ← r3/graph_cost.json",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图23 冷捕获与热回放",
+   "caption_en": "Cold capture vs warm replay",
+   "limitations": "cpu_launch_ms 是 CPU 侧提交耗时，不是 GPU 执行耗时",
+   "public_release": true,
+   "files": [
+    "figures/article/fig23_cold_capture_warm_replay.png",
+    "figures/article/fig23_cold_capture_warm_replay.svg"
+   ]
+  },
+  {
+   "figure_id": "fig24",
+   "slug": "graph_pool_memory",
+   "title_cn": "图24 Graph 池内存与缓存容量",
+   "title_en": "Graph pool memory vs cache capacity",
+   "article_section": "§11 冷捕获成本及适用边界",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "memory_capacity.csv ← r3/graph_cost.json",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图24 Graph 池内存与缓存容量",
+   "caption_en": "Graph pool memory vs cache capacity",
+   "limitations": "cap512 融合池 ≈976 MB；exact 官方注意力路径的代价",
+   "public_release": true,
+   "files": [
+    "figures/article/fig24_graph_pool_memory.png",
+    "figures/article/fig24_graph_pool_memory.svg"
+   ]
+  },
+  {
+   "figure_id": "fig25",
+   "slug": "capture_break_even",
+   "title_cn": "图25 捕获成本盈亏平衡",
+   "title_en": "Capture-cost break-even",
+   "article_section": "§11 冷捕获成本及适用边界",
+   "evidence_class": "THEORETICAL_PROJECTION",
+   "evidence_source": "capture_break_even.json（capture 微基准/正式范围 + 消融 ms/frame）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图25 捕获成本盈亏平衡",
+   "caption_en": "Capture-cost break-even",
+   "limitations": "曲线为推算（公式=捕获成本/每帧节省），两个输入均为实测",
+   "public_release": true,
+   "files": [
+    "figures/article/fig25_capture_break_even.png",
+    "figures/article/fig25_capture_break_even.svg"
+   ]
+  },
+  {
+   "figure_id": "fig26",
+   "slug": "long_form_f2",
+   "title_cn": "图26 长文本 F2 精确加速",
+   "title_en": "Long-form F2 exact acceleration",
+   "article_section": "§11 长文本边界",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "long_form_results.json ← qts04_f2_long.json",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图26 长文本 F2 精确加速",
+   "caption_en": "Long-form F2 exact acceleration",
+   "limitations": "F2 为长文本精确加速选项；F4 长文本路径非逐位一致（已排除），两者不得混用",
+   "public_release": true,
+   "files": [
+    "figures/article/fig26_long_form_f2.png",
+    "figures/article/fig26_long_form_f2.svg"
+   ]
+  },
+  {
+   "figure_id": "fig27",
+   "slug": "exact_range_and_fallback",
+   "title_cn": "图27 已验证范围与安全回退",
+   "title_en": "Verified exact range and safe fallback",
+   "article_section": "§11 适用边界",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "verified_scope.json ← qts04_capacity_boundary.json / EXACT_CAPACITY_BOUNDARY.md",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图27 已验证范围与安全回退",
+   "caption_en": "Verified exact range and safe fallback",
+   "limitations": "示意图沿实测锚点绘制（DERIVED），边界之间不做外推",
+   "public_release": true,
+   "files": [
+    "figures/article/fig27_exact_range_and_fallback.png",
+    "figures/article/fig27_exact_range_and_fallback.svg"
+   ]
+  },
+  {
+   "figure_id": "fig06",
+   "slug": "official_per_frame_events",
+   "title_cn": "图06 官方路径每帧 CPU 事件统计（稳定 decode 完整窗口，9 帧）",
+   "title_en": "official per frame events",
+   "article_section": "§6 Profiling",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "profiling/extracted/per_frame_launches.csv ← profiling/raw/official_trace.json.gz",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图06 官方路径每帧 CPU 事件统计（稳定 decode 完整窗口，9 帧）",
+   "caption_en": "official per frame events",
+   "limitations": "cpu_to_cuda 为 kineto flow-start 关联记录（含纯 host 元数据算子），不等于 HIP kernel launch API 次数；每帧 replay 次数由带时长 X 记录+runtime 计数器双证",
+   "public_release": true,
+   "files": [
+    "figures/article/fig06_official_per_frame_events.png",
+    "figures/article/fig06_official_per_frame_events.svg",
+    "figures/landscape/fig06_official_per_frame_events.png",
+    "figures/portrait/fig06_official_per_frame_events.png"
+   ]
+  },
+  {
+   "figure_id": "fig07",
+   "slug": "full_graph_per_frame_events",
+   "title_cn": "图07 F4 每帧 CPU 事件统计（同窗口，9 帧）",
+   "title_en": "full graph per frame events",
+   "article_section": "§6 Profiling",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "profiling/extracted/per_frame_launches.csv ← profiling/raw/full_graph_trace.json.gz",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图07 F4 每帧 CPU 事件统计（同窗口，9 帧）",
+   "caption_en": "full graph per frame events",
+   "limitations": "cpu_to_cuda 为 kineto flow-start 关联记录（含纯 host 元数据算子），不等于 HIP kernel launch API 次数；每帧 replay 次数由带时长 X 记录+runtime 计数器双证",
+   "public_release": true,
+   "files": [
+    "figures/article/fig07_full_graph_per_frame_events.png",
+    "figures/article/fig07_full_graph_per_frame_events.svg",
+    "figures/landscape/fig07_full_graph_per_frame_events.png",
+    "figures/portrait/fig07_full_graph_per_frame_events.png"
+   ]
+  },
+  {
+   "figure_id": "fig08",
+   "slug": "f1_vs_f4_matched_computation",
+   "title_cn": "图08 F1/F4 相同计算路径事件统计对照",
+   "title_en": "F1 vs F4 matched-computation event statistics",
+   "article_section": "§6 Profiling",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "profiling/extracted/per_frame_launches.csv ← static_eager_trace.json.gz + full_graph_trace.json.gz",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图08 F1/F4 相同计算路径事件统计对照",
+   "caption_en": "F1 vs F4 matched-computation event statistics",
+   "limitations": "统计对照图（非原始 Profiler 截图）；不能据此宣称 GPU kernel 数量不变或已证",
+   "public_release": true,
+   "files": [
+    "figures/article/fig08_f1_vs_f4_matched_computation.png",
+    "figures/article/fig08_f1_vs_f4_matched_computation.svg",
+    "figures/landscape/fig08_f1_vs_f4_matched_computation.png",
+    "figures/portrait/fig08_f1_vs_f4_matched_computation.png"
+   ]
+  },
+  {
+   "figure_id": "fig09",
+   "slug": "predictor_talker_breakdown",
+   "title_cn": "图09 Predictor/Talker 时间组成",
+   "title_en": "Predictor and talker time breakdown",
+   "article_section": "§6 Profiling",
+   "evidence_class": "DERIVED_FROM_MEASUREMENTS",
+   "evidence_source": "profiling/profile_frame_breakdown.json（phases.official）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图09 Predictor/Talker 时间组成",
+   "caption_en": "Predictor and talker time breakdown",
+   "limitations": "CPU 墙钟归因（段边界含同步），与历史 T9 微基准互证",
+   "public_release": true,
+   "files": [
+    "figures/article/fig09_predictor_talker_breakdown.png",
+    "figures/article/fig09_predictor_talker_breakdown.svg"
+   ]
+  },
+  {
+   "figure_id": "fig28",
+   "slug": "official_cpu_event_timeline",
+   "title_cn": "图28 官方 PyTorch CPU 事件时间轴（真实 trace，帧 30–39 窗口）",
+   "title_en": "official cpu event timeline",
+   "article_section": "§6 Profiling",
+   "evidence_class": "MEASURED_TRACE",
+   "evidence_source": "profiling/raw/official_trace.json.gz（真实 ts/dur 字段）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图28 官方 PyTorch CPU 事件时间轴（真实 trace，帧 30–39 窗口）",
+   "caption_en": "official cpu event timeline",
+   "limitations": "插桩时间轴含测量开销，不得用于证明加速倍率；最后一段窗口右边界为相邻帧间隔推算（虚线）；未绘制 GPU kernel 轨道（本栈不存在）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig28_official_cpu_event_timeline.png",
+    "figures/article/fig28_official_cpu_event_timeline.svg",
+    "figures/landscape/fig28_official_cpu_event_timeline.png",
+    "figures/portrait/fig28_official_cpu_event_timeline.png"
+   ]
+  },
+  {
+   "figure_id": "fig29",
+   "slug": "full_graph_cpu_event_timeline",
+   "title_cn": "图29 F4 Full HIP Graph CPU 事件时间轴（同一窗口）",
+   "title_en": "full graph cpu event timeline",
+   "article_section": "§6 Profiling",
+   "evidence_class": "MEASURED_TRACE",
+   "evidence_source": "profiling/raw/full_graph_trace.json.gz（真实 ts/dur 字段）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图29 F4 Full HIP Graph CPU 事件时间轴（同一窗口）",
+   "caption_en": "full graph cpu event timeline",
+   "limitations": "插桩时间轴含测量开销，不得用于证明加速倍率；最后一段窗口右边界为相邻帧间隔推算（虚线）；未绘制 GPU kernel 轨道（本栈不存在）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig29_full_graph_cpu_event_timeline.png",
+    "figures/article/fig29_full_graph_cpu_event_timeline.svg",
+    "figures/landscape/fig29_full_graph_cpu_event_timeline.png",
+    "figures/portrait/fig29_full_graph_cpu_event_timeline.png"
+   ]
+  },
+  {
+   "figure_id": "fig11",
+   "slug": "dynamic_vs_static_cache",
+   "title_cn": "图11 DynamicCache vs StaticCache",
+   "title_en": "DynamicCache vs StaticCache",
+   "article_section": "§8 具体实现",
+   "evidence_class": "MECHANISM_SCHEMATIC",
+   "evidence_source": "code_snippets.md S1（源码 qtt/core.py:308-313）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图11 DynamicCache vs StaticCache",
+   "caption_en": "DynamicCache vs StaticCache",
+   "limitations": "示意图，非真实内存布局",
+   "public_release": true,
+   "files": [
+    "figures/article/fig11_dynamic_vs_static_cache.png",
+    "figures/article/fig11_dynamic_vs_static_cache.svg"
+   ]
+  },
+  {
+   "figure_id": "fig12",
+   "slug": "device_side_4d_mask",
+   "title_cn": "图12 设备端 4D 掩码",
+   "title_en": "Device-side 4D attention mask",
+   "article_section": "§8 具体实现",
+   "evidence_class": "MECHANISM_SCHEMATIC",
+   "evidence_source": "code_snippets.md S2（源码 qtt/core.py:353）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图12 设备端 4D 掩码",
+   "caption_en": "Device-side 4D attention mask",
+   "limitations": "掩码值语义与官方 eager_mask 一致（0/finfo.min）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig12_device_side_4d_mask.png",
+    "figures/article/fig12_device_side_4d_mask.svg"
+   ]
+  },
+  {
+   "figure_id": "fig13",
+   "slug": "predictor_graph_implementation",
+   "title_cn": "图13 Predictor Graph 实现",
+   "title_en": "Predictor graph implementation",
+   "article_section": "§8 具体实现",
+   "evidence_class": "MECHANISM_SCHEMATIC",
+   "evidence_source": "code_snippets.md S3/S4",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图13 Predictor Graph 实现",
+   "caption_en": "Predictor graph implementation",
+   "limitations": "示意图",
+   "public_release": true,
+   "files": [
+    "figures/article/fig13_predictor_graph_implementation.png",
+    "figures/article/fig13_predictor_graph_implementation.svg"
+   ]
+  },
+  {
+   "figure_id": "fig14",
+   "slug": "full_hip_graph_implementation",
+   "title_cn": "图14 Full HIP Graph 实现",
+   "title_en": "Full HIP graph implementation",
+   "article_section": "§8 具体实现",
+   "evidence_class": "MECHANISM_SCHEMATIC",
+   "evidence_source": "code_snippets.md S5 + 本轮 trace 提取",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图14 Full HIP Graph 实现",
+   "caption_en": "Full HIP graph implementation",
+   "limitations": "示意图；启动记录数为真实 trace 统计（MEASURED_TRACE 交叉引用）",
+   "public_release": true,
+   "files": [
+    "figures/article/fig14_full_hip_graph_implementation.png",
+    "figures/article/fig14_full_hip_graph_implementation.svg",
+    "figures/landscape/fig14_full_hip_graph_implementation.png",
+    "figures/portrait/fig14_full_hip_graph_implementation.png"
+   ]
+  },
+  {
+   "figure_id": "fig19",
+   "slug": "codec_token_matrix",
+   "title_cn": "图19 Codec Token 矩阵对比（官方 vs Graph）",
+   "title_en": "Codec token matrix comparison",
+   "article_section": "§10 逐位无损证明",
+   "evidence_class": "MEASURED_TRACE",
+   "evidence_source": "arrays/{official,graph}_codec_tokens.npy（真实数组，原生 dtype）",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图19 Codec Token 矩阵对比（官方 vs Graph）",
+   "caption_en": "Codec token matrix comparison",
+   "limitations": "代表性样本（vd_short seed101 自然 EOS）；结论限于已测样本",
+   "public_release": true,
+   "files": [
+    "figures/article/fig19_codec_token_matrix.png",
+    "figures/article/fig19_codec_token_matrix.svg",
+    "figures/landscape/fig19_codec_token_matrix.png",
+    "figures/portrait/fig19_codec_token_matrix.png"
+   ]
+  },
+  {
+   "figure_id": "fig20",
+   "slug": "pcm_waveform_overlay",
+   "title_cn": "图20 原生 PCM 波形叠加",
+   "title_en": "Native PCM waveform overlay",
+   "article_section": "§10 逐位无损证明",
+   "evidence_class": "MEASURED_TRACE",
+   "evidence_source": "arrays/{official,graph}_native_pcm.npy",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图20 原生 PCM 波形叠加",
+   "caption_en": "Native PCM waveform overlay",
+   "limitations": "完整波形 + 局部放大；两曲线逐字节一致",
+   "public_release": true,
+   "files": [
+    "figures/article/fig20_pcm_waveform_overlay.png",
+    "figures/article/fig20_pcm_waveform_overlay.svg",
+    "figures/landscape/fig20_pcm_waveform_overlay.png",
+    "figures/portrait/fig20_pcm_waveform_overlay.png"
+   ]
+  },
+  {
+   "figure_id": "fig21",
+   "slug": "pcm_difference",
+   "title_cn": "图21 原生 PCM 逐采样差异（零线）",
+   "title_en": "Per-sample PCM difference (zero line)",
+   "article_section": "§10 逐位无损证明",
+   "evidence_class": "MEASURED_TRACE",
+   "evidence_source": "arrays/*_native_pcm.npy + pcm_difference.json",
+   "source_commit": "a735a3b (remote main, PR #6 merged)",
+   "raw_data": "education/qwen3-tts-hip-graph/data/",
+   "plotting_script": "scripts/generate_figures.py",
+   "caption_cn": "图21 原生 PCM 逐采样差异（零线）",
+   "caption_en": "Per-sample PCM difference (zero line)",
+   "limitations": "真实呈现零差异线；字节级比较见 representative_pair_manifest.json",
+   "public_release": true,
+   "files": [
+    "figures/article/fig21_pcm_difference.png",
+    "figures/article/fig21_pcm_difference.svg"
+   ]
+  }
+ ]
+}

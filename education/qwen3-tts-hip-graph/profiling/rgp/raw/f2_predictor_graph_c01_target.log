@@ -1,0 +1,18 @@
+[2026-12-14T13:43:03.839] BEGIN backend=pred_graph t_arm=1797227216.6 (in 233s)
+[2026-12-14T13:43:08.698] MODEL_LOADED load_s=4.86
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provided ptr: 000000042FE40000 size: 30600192
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provided ptr: 000000042FE40000 size: 30655488
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provided ptr: 0000000433840000 size: 57865728
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provided ptr: 0000000433840000 size: 57893376
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provided ptr: 0000000441240000 size: 112098048
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provided ptr: 0000000437040000 size: 112111872
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provided ptr: 0000000451E40000 size: 167495168
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provided ptr: 0000000451E40000 size: 167502080
+[2026-12-14T13:43:29.727] GEN_DONE warmup wall=21.025s frames=227 codes_ok=False pcm_ok=False eos=0 replays=227 fallbacks=0
+[2026-12-14T13:43:29.727] DECODE_PHASE warmup start_offset=1.53s span=19.50s
+[2026-12-14T13:43:29.727] SCHEDULE gen2 at t+203.8s (frame30 ¡Ö T_arm+1.0, busy-wait 203.8s)
+[2026-12-14T13:46:53.638] GEN2_START (profiled generation)
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[2026-12-14T13:47:06.606] GEN_DONE profiled wall=12.965s frames=227 codes_ok=False pcm_ok=False eos=0 replays=227 fallbacks=0
+[2026-12-14T13:47:06.661] DONE bit_exact=False -> C:/Users/Rocm/Desktop/Qwen-TTS/Qwen3-TTS-ROCm/research/QTT-GRAPH-1.1-RGP/logs/f2_predictor_graph_c01_record.json

@@ -1,0 +1,34 @@
+RadeonDeveloperPanelCLI - Profiling (RGP) Mode
+========================================
+[DevDriver] Failed to query AMD driver service name - STATUS_INVALID_PARAMETER (0xc000000d)
+Capture API initialized successfully
+[WARNING] Event Tracing for Windows (ETW) is not fully configured.
+          DX12 Signal/Wait capture and memory trace resource naming may not function.
+          Please run scripts/AddUserToGroup.bat as Administrator to enable ETW.
+Profiling (RGP) feature enabled (auto-capture enabled)
+Waiting for GPU application to connect...
+Process filter: python
+Press Ctrl+C to exit.
+
+Auto-capture enabled, waiting for capture to complete...
+Connecting to process: C:\Users\Rocm\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\python.exe (PID: 24944)
+[INFO] [RGP Trace Source] (PID:24944) Client connected [7656 HIP]
+[INFO] [RGP Trace Source] (PID:24944) Client reached init state [7656 HIP]
+[Status] Disconnected
+[INFO] [RGP Trace Source] (PID:24944) Initialized new client [7656 HIP]
+[Status] Ready for capture
+[INFO] [RGP Trace Source] (PID:24944) Client reached POSTDEVICEINIT state [7656 HIP]
+[INFO] [RGP Trace Source] (PID:24944) Successfully updated config [7656 HIP]
+[Status] Waiting to begin capture
+  [>                                       ]   0%   [INFO] [RGP Trace Source] (PID:24944) Successfully updated config [7656 HIP]
+[INFO] [RGP Trace Source] (PID:24944) Successfully set clocks to peak [7656 HIP]
+  [>                                       ]   0%   [INFO] [RGP Trace Source] (PID:24944) Successfully requested trace [7656 HIP]
+                                                                                [Status] Capturing
+[INFO] [RGP Trace Source] (PID:24944) Client disconnected [7656 HIP]
+[ERROR] [RGP Trace Source] (PID:24944) There was an error trying to collect a trace [7656 HIP]
+[ERROR] [RGP Trace Source] (PID:24944) Failed to abort trace [7656 HIP]
+Profiling (RGP) trace failed with result: -2
+[INFO] [RGP Trace Source] (PID:24944) Successfully restored clocks [7656 HIP]
+[INFO] [RGP Trace Source] (PID:24944) Finished disconnecting client [7656 HIP]
+[Status] Disconnected
+Capture failed (result: -2)

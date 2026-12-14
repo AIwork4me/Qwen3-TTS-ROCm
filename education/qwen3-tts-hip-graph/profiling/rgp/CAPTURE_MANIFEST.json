@@ -1,0 +1,161 @@
+{
+ "schema": "qtt-rgp/capture-manifest/1.1",
+ "date": "2026-12-14",
+ "revision": "R2",
+ "evidence_classes": {
+  "A": "MINIMAL PROBE, DIRECT - synthetic probe graph, real RGP data, not Qwen3-TTS",
+  "B": "MODEL, STRUCTURE-ONLY - real RGP data, generated content not the frozen reference",
+  "C": "SEALED FORMAL PERFORMANCE - frozen QTT-GRAPH-1.1-S result, unchanged",
+  "D": "HARDWARE EVIDENCE NOT OBTAINED - real F4 GPU dispatch timeline"
+ },
+ "platform": {
+  "gpu": "AMD Radeon RX 7900 XTX (gfx1100)",
+  "driver": "32.0.32029.2010",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "miopen": "3.5.2",
+  "suite": "RadeonDeveloperToolSuite 2026-10-02-1872 (RGP v2.7.1.13)",
+  "suite_zip_sha256": "128fdebb889d1fda1d04ba9e4792fbef1b18c086b4e901642262653a7a53917e",
+  "tdr_settings": "TdrDelay/TdrDdiDelay/TdrLevel all unset (defaults) - nothing disabled"
+ },
+ "reference": {
+  "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+  "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+  "frames": 217,
+  "sr": 24000,
+  "recovered_in_r2": false,
+  "observed_drift": {
+   "frames": 227,
+   "eos": 0,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "runs": 11,
+   "distinct_codes_hashes": 1,
+   "distinct_pcm_hashes": 1,
+   "persists_after_normal_restart": true
+  }
+ },
+ "model_captures": [
+  {
+   "id": "minimal_eager_c02",
+   "backend": "probe-eager",
+   "class": "A",
+   "render_ops": 3000,
+   "sqtt": "high",
+   "bytes": 27979825,
+   "window_gpu_us": 31527.022,
+   "gpu_idle_pct": 80.39,
+   "note": "probe capture window GPU time only; NOT a Qwen3-TTS measurement"
+  },
+  {
+   "id": "minimal_hip_graph_c02",
+   "backend": "probe-hip-graph",
+   "class": "A",
+   "render_ops": 3000,
+   "sqtt": "high",
+   "bytes": 49038793,
+   "window_gpu_us": 10781.991,
+   "gpu_idle_pct": 41.85,
+   "probe_nodes_per_replay": 700,
+   "note": "probe graph is ~700 kernel nodes per replay (100 steps x 7 kernels), not ~7; count-identity does not generalise to F1/F4"
+  },
+  {
+   "id": "f1_static_eager_c01",
+   "backend": "static_eager",
+   "class": "B",
+   "render_ops": 6000,
+   "sqtt": "maximum",
+   "bytes": 263388137,
+   "window_gpu_us": 50934.229,
+   "gpu_idle_pct": 35.4,
+   "note": "window covers ~0.8 decode frame; 6014 CmdBarriers + ~6000 kernels; kernels/frame estimate is a partial-window order-of-magnitude figure"
+  },
+  {
+   "id": "b1_official_c01",
+   "backend": "official",
+   "class": "B",
+   "render_ops": 6000,
+   "sqtt": "default",
+   "bytes": 255313616
+  },
+  {
+   "id": "f2_predictor_graph_c01",
+   "backend": "pred_graph",
+   "class": "B",
+   "render_ops": 6000,
+   "sqtt": "default",
+   "bytes": 252680264,
+   "note": "227 graph replays, 0 fallbacks in profiled generation"
+  },
+  {
+   "id": "f4_full_graph",
+   "backend": "full_graph",
+   "class": "D",
+   "render_ops": null,
+   "sqtt": null,
+   "bytes": 0,
+   "label": "CAPTURE-UNAVAILABLE",
+   "attempts": [
+    "f4_full_graph_c02 (3000 ops)",
+    "f4_full_graph_c03 (500 ops)"
+   ],
+   "failure_cause": "NOT graph size - see LARGE_GRAPH_CAPTURE_ROOT_CAUSE_REPORT.md; capture armed at/after the end of a 9.15 s dispatch phase",
+   "withdrawn_explanation": "giant graph makes the dispatch window impossible to close"
+  }
+ ],
+ "r2_large_graph_matrix": {
+  "report": "LARGE_GRAPH_CAPTURE_ROOT_CAUSE_REPORT.md",
+  "data": "r2/logs/capture_matrix.jsonl",
+  "sessions": 22,
+  "captured": 19,
+  "failed": 3,
+  "node_counts_queried": [
+   7,
+   128,
+   512,
+   1024,
+   2048,
+   4096,
+   8192,
+   16384,
+   32768
+  ],
+  "node_count_provenance": "hipGraphGetNodes/hipGraphGetEdges on a real hipGraph_t (torch keep_graph=True)",
+  "node_type_provenance": "UNAVAILABLE - hipGraphNodeGetType returns hipErrorInvalidValue(1) on this HIP build",
+  "window_ratios": [
+   0.092,
+   0.125,
+   0.183,
+   0.366,
+   0.732,
+   1,
+   1.465,
+   2
+  ],
+  "sqtt_levels": [
+   "default",
+   "high",
+   "maximum"
+  ],
+  "finding": "graph size is NOT the trigger; measured effective arm = client_init + delay, +15.1 s and +15.4 s vs CLI_start + delay",
+  "failures_are_controls": true
+ },
+ "informal_wall_pairs": {
+  "values": {
+   "b1_over_f4": 2.98,
+   "f4_over_f1": 2.571
+  },
+  "status": "INFORMAL, drifted content, peak-clock forced, F4 has NO RGP trace",
+  "caveat": "single pairs; does not replace the sealed 2.9536x and is not an independent confirmation"
+ },
+ "sealed_formal": {
+  "value": "2.9536x",
+  "class": "C",
+  "unchanged": true,
+  "rerun_in_r2": false
+ },
+ "distribution": {
+  "raw_rgp_files": "GitHub draft release qtt-rgp-profiles-evidence (5 assets, draft = NOT public until published)",
+  "hashes": "SHA256SUMS"
+ }
+}

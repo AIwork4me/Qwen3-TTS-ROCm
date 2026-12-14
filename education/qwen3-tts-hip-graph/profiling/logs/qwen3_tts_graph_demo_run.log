@@ -1,0 +1,13 @@
+[qwen3-tts-rocm] 加载 C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\models\Qwen3-TTS-12Hz-1.7B-VoiceDesign … 首次加载可能较慢（取决于文件系统缓存与首次内核初始化），出现大量内核日志属正常 / loading may be slower on the first run (filesystem cache + one-time kernel initialization); verbose kernel logs are expected on first run
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 69844992, provided ptr: 0000000433B00000 size: 28240896
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 69844992, provided ptr: 0000000433B00000 size: 28296192
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 174612480, provided ptr: 0000000436F00000 size: 51967488
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 174612480, provided ptr: 0000000436F00000 size: 51995136
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 349224960, provided ptr: 0000000440100000 size: 100301568
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 349224960, provided ptr: 0000000440100000 size: 100315392
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 523837440, provided ptr: 000000044F100000 size: 149800448
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 523837440, provided ptr: 000000044F100000 size: 149807360
+model loaded in 4.0s
+graph backend selected: rocm_graph (verified platform: gfx1100/ 2.12.0+rocm7.14.1)
+generated 16.24s audio in 16.49s (realtime speed 0.98x) -> qwen3_tts_graph_demo.wav

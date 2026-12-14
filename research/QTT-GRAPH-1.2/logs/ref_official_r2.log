@@ -1,0 +1,29 @@
+﻿[2026-12-14T15:36:43.261] CLI_PROCESS_START backend=official label=B1 tag=r2 pid=13980
+[2026-12-14T15:36:51.091] MODEL_LOADED load_s=3.76
+[2026-12-14T15:36:51.091] GENERATION_START gen=0
+python.exe : Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+所在位置 行:13 字符: 5
++     & $Py $Script --backend $b --tag $tag --dump *>&1 | Out-File -Fil ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Setting `pad_to...end generation.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provide
+d ptr: 0000002F1C140000 size: 30600192
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78102528, provide
+d ptr: 0000002F1C140000 size: 30655488
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provid
+ed ptr: 0000002F26DF0000 size: 57865728
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 195256320, provid
+ed ptr: 0000002F26DF0000 size: 57893376
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provid
+ed ptr: 0000002F347F0000 size: 112098048
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 390512640, provid
+ed ptr: 0000002F2A5F0000 size: 112111872
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provid
+ed ptr: 0000002F453F0000 size: 167495168
+MIOpen(HIP): Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 585768960, provid
+ed ptr: 0000002F453F0000 size: 167502080
+[2026-12-14T15:37:24.931] GENERATION_END gen=0 wall_s=33.835
+[2026-12-14T15:37:24.941] GEN_RESULT frames=227 eos=0 audio_s=18.16 codes=7de7a0ea73da5dc7 pcm=1327c65c55eefdd5
+[2026-12-14T15:37:24.941] WROTE research\QTT-GRAPH-1.2\reference\runs\ref_official_r2.json process_wall_s=41.68

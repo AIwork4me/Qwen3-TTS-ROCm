@@ -1,0 +1,8 @@
+experiment,factor,description,n,median_s,speedup_vs_B1,codes_hash,source
+A_eager_vs_graph,B1,eager official path,12,22.646,1.0,7de7a0ea73da,benchmarks/raw/bench_*.json
+A_eager_vs_graph,F1,"static shapes, no graph",12,19.642,1.153,7de7a0ea73da,benchmarks/raw/bench_*.json
+A_eager_vs_graph,F2,predictor graph only,12,12.343,1.835,7de7a0ea73da,benchmarks/raw/bench_*.json
+A_eager_vs_graph,F4,predictor+talker in one graph,12,10.21,2.218,7de7a0ea73da,benchmarks/raw/bench_*.json
+B_graph_granularity,F3,talker step graph only (predictor eager),6,20.639,1.097,7de7a0ea73da,benchmarks/raw/bench_talker_graph_*.json
+C_synchronization,F4_sync10,synchronise every 10 replays,2,10.155,2.23,7de7a0ea73da,ablation/ablate_*.json
+C_synchronization,F4_sync1,synchronise after every replay,2,10.286,2.202,7de7a0ea73da,ablation/ablate_*.json

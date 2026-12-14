@@ -1,0 +1,4 @@
+from,to,wall_saved_s,speedup,saved_gpu_span_s,saved_inter_frame_gap_s,saved_intra_frame_stall_s,kernel_time_saved_s,explained_s,unexplained_s,unexplained_frac,evidence,confidence
+B1,F1,3.07,1.1549,21.793,-18.901,21.792,0.0,2.892,0.178,0.058,CUDA-event per-frame span + inter-frame gaps (same run); formal wall,A/B (measured on the hardware timeline; single-variable backend change)
+B1,F2,10.534,1.8526,10.194,0.109,10.194,0.0,10.303,0.231,0.0219,CUDA-event per-frame span + inter-frame gaps (same run); formal wall,A/B (measured on the hardware timeline; single-variable backend change)
+B1,F4,12.673,2.2405,12.653,-0.283,12.653,0.0,12.37,0.303,0.0239,CUDA-event per-frame span + inter-frame gaps (same run); formal wall,A/B (measured on the hardware timeline; single-variable backend change)

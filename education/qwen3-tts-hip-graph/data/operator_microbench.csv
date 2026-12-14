@@ -1,0 +1,31 @@
+op,eager_us,graph_us,per_frame,frame_ms_eager,frame_ms_graph
+tiny_inplace_mul [1],5.2,3.0,,,
+"mul [1,1024] bf16",6.4,4.2,,,
+"to_float32 [1,1024]",6.1,3.8,,,
+"RMSNorm hidden 1024 [1,1,1024]",49.5,17.1,150,7.42,2.57
+"RMSNorm hidden 2048 [1,1,2048]",46.3,13.6,56,2.59,0.76
+"RMSNorm head_dim 128 [1,16,1,128]",48.2,16.3,206,9.92,3.35
+Linear 1024->2048 (pred q),39.0,13.5,75,2.93,1.01
+Linear 1024->1024 (pred k/v),31.2,8.0,150,4.68,1.19
+Linear 2048->1024 (pred o),33.0,11.6,75,2.48,0.87
+Linear 1024->3072 (pred mlp gate/up),34.5,10.5,150,5.18,1.58
+Linear 3072->1024 (pred mlp down),32.7,10.6,75,2.45,0.79
+Linear 1024->2048 (pred lm_head),32.2,9.0,15,0.48,0.13
+Linear 2048->1024 (small_to_mtp),33.7,8.9,15,0.51,0.13
+Linear 2048->2048 (talker q/o),33.1,11.2,56,1.85,0.63
+Linear 2048->1024 (talker k/v),34.4,9.8,56,1.93,0.55
+Linear 2048->6144 (talker mlp gate/up),37.3,17.7,56,2.09,0.99
+Linear 6144->2048 (talker mlp down),39.6,19.9,28,1.11,0.56
+Linear 2048->3072 (codec_head),32.9,11.3,1,0.03,0.01
+pred RoPE (rotary_emb + apply),198.6,48.0,75,14.89,3.6
+talker mRoPE (rotary_emb + apply interleaved),290.6,61.9,28,8.14,1.73
+SDPA MATH GQA decode kv=16 (pred),131.6,35.3,75,9.87,2.65
+SDPA MATH GQA decode kv=264 (talker),125.9,55.5,28,3.53,1.55
+SDPA MATH GQA masked static kv=512,131.1,63.1,28,3.67,1.77
+SDPA MATH GQA masked static kv=4096,350.9,365.5,28,9.82,10.23
+"residual add [1,1,1024]",4.6,2.3,150,0.69,0.35
+"silu*up [1,1,3072]",8.9,5.7,75,0.66,0.43
+"softmax [16,16]",3.6,2.3,,,
+"cache cat [1,8,2..16,128]",12.9,4.8,150,1.94,0.72
+embedding lookup 1 token,17.3,4.0,30,0.52,0.12
+"sample (temp+topk+softmax+multinomial) [1,2048]",125.0,72.1,15,1.88,1.08

@@ -1,0 +1,2 @@
+# Large binary RGP traces are delivered as release assets / out-of-band evidence.
+capture/raw/*.rgp

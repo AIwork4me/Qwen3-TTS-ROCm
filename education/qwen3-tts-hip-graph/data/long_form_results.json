@@ -1,0 +1,131 @@
+{
+ "schema": "qtt-pub/long-form/1.0",
+ "source_commit": "a735a3b694c43640d3587aa1ac55ee4674da2cce",
+ "f2_long": {
+  "official_s": 304.8,
+  "f2_s": 148.91,
+  "codec_frames": "2470/2470",
+  "speedup": 2.047,
+  "bit_exact": true,
+  "kv_reached": "~3320",
+  "raw": {
+   "platform": {
+    "hip": "7.14.60850",
+    "fused_disabled": true,
+    "flash_enabled": false,
+    "mem_efficient_enabled": false,
+    "math_enabled": true
+   },
+   "ts": "2026-12-13",
+   "scenario": "vd_long (new_text_c_full_regression), natural EOS, seed 104, max_new_tokens default 2048... NOTE official default caps at 2048; the R1 long runs used 4096 explicitly, mirrored here.",
+   "max_new_tokens": 4096,
+   "result": {
+    "f2_frames": 2470,
+    "official_frames": 2470,
+    "codes_bit_exact": true,
+    "pcm_bit_exact": true,
+    "earliest_divergence_frame": null,
+    "replays": 2470,
+    "fallbacks": [],
+    "wall_s": {
+     "f2": 148.913,
+     "official": 304.796
+    },
+    "speedup": 2.047,
+    "audio_s": {
+     "f2": 197.6,
+     "official": 197.6
+    },
+    "codes_sha256": {
+     "f2": "74cc483e1274e9c6bee851fda70bf816c58a97a6fe80024578dcd8a51e6d0880",
+     "official": "74cc483e1274e9c6bee851fda70bf816c58a97a6fe80024578dcd8a51e6d0880"
+    },
+    "pcm_sha256": {
+     "f2": "83aa1d1e5aeaa52e36f22442934da34773f9214f420c14e3cd56e66bdea5f388",
+     "official": "83aa1d1e5aeaa52e36f22442934da34773f9214f420c14e3cd56e66bdea5f388"
+    }
+   },
+   "verdict": "F2_LONG_BIT_EXACT"
+  }
+ },
+ "capacity_boundary": {
+  "cap2048_fixed_probe": {
+   "kv": 1952,
+   "frames": "1099/1099",
+   "bit_exact": true,
+   "official_s": 131.3,
+   "graph_s": 55.08,
+   "speedup": 2.38
+  },
+  "natural_eos_verified_kv": "~900",
+  "divergent_f4_long_kv": "~3300-3800 (REJECTED_FROM_BIT_EXACT_CLAIM, Tier B)",
+  "exact_max_cap_runtime_limit": 2048,
+  "boundary_note": "the exact/divergent boundary for F4 lies between kv 1952 (exact probe) and kv~3300 (divergence); its position is NOT pinned down; no claim inside the gap",
+  "fallback": "beyond exact_max_cap the runtime refuses graph service and re-runs officially with RNG restored; verified bit-exact",
+  "raw_boundary": {
+   "platform": {
+    "hip": "7.14.60850",
+    "fused_disabled": true,
+    "flash_enabled": false,
+    "mem_efficient_enabled": false,
+    "math_enabled": true
+   },
+   "ts": "2026-12-13",
+   "mission": "QTS04",
+   "C1_cap256_prompt_no_fit": {
+    "prompt_kv_l0": null,
+    "fallbacks": [
+     "cache capacity 512 exceeds the exact-attention graph limit 256"
+    ],
+    "rng_restored": 1,
+    "codes_bit_exact": true,
+    "pcm_bit_exact": true,
+    "frames": 189,
+    "wall_s": {
+     "graph_attempt": 31.022,
+     "official": 22.165
+    },
+    "note": "exact_max_cap=256 < smallest fitting bucket 512 (min prompt l0~264 > 256, so a cap-256 graph can never serve a real request) -> UnsupportedGraph before any replay; whole request re-run officially"
+   },
+   "C2_cap2048_fixed1100": {
+    "bucket_capacity": 2048,
+    "prompt_kv_l0": 853,
+    "generated_frames": 1099,
+    "max_observed_kv": 1952,
+    "step_attention": {
+     "cap2048": "official"
+    },
+    "replays": 1099,
+    "fallbacks": [],
+    "grows": 0,
+    "codes_bit_exact": true,
+    "pcm_bit_exact": true,
+    "earliest_divergence_frame": null,
+    "frames_equal": true,
+    "wall_s": {
+     "graph": 55.084,
+     "official": 131.3
+    },
+    "note": "fixed-length L1-style boundary probe (not natural EOS; not formal perf statistics)"
+   },
+   "C3_overlimit_fallback": {
+    "fallbacks": [
+     "cache capacity 2048 exceeds the exact-attention graph limit 1024"
+    ],
+    "rng_restored": 1,
+    "codes_bit_exact": true,
+    "pcm_bit_exact": true,
+    "wall_s": {
+     "graph_attempt": 132.007,
+     "official": 131.969
+    },
+    "note": "needed capacity 2048 > exact_max_cap 1024 -> explicit fallback; output must equal official"
+   },
+   "verdicts": {
+    "C1_upfront_fallback_exact": true,
+    "C2_cap2048_bit_exact": true,
+    "C3_overlimit_fallback_exact": true
+   }
+  }
+ }
+}

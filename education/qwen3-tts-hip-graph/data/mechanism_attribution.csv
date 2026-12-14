@@ -1,0 +1,5 @@
+model,scenario,B1_to_F0,F0_to_F1,F1_to_F4,B1_to_F2,B1_to_F3,F2_to_F4,F4_to_F5,B1_to_F4,note
+voice-design,vd_short,0.991,1.193,2.574,2.191,1.166,1.388,0.982,3.042,"ratios of paired medians from one ablation matrix (same process), no multiplication across experiments"
+voice-design,vd_tech,1.013,1.195,2.521,2.211,1.192,1.381,1.002,3.053,"ratios of paired medians from one ablation matrix (same process), no multiplication across experiments"
+base,base_short,,,2.49,,,,,2.958,"ratios of paired medians from one ablation matrix (same process), no multiplication across experiments"
+base,base_tech,,,2.509,,,,,2.93,"ratios of paired medians from one ablation matrix (same process), no multiplication across experiments"

@@ -1,0 +1,83 @@
+{
+ "schema": "qtt-rgp-r2/reference-check/1.0",
+ "backend": "official",
+ "label": "B1",
+ "tag": "c02",
+ "pid": 18176,
+ "started_at": "2026-12-14T14:21:18",
+ "note": "",
+ "platform": "{'hip': '7.14.60850', 'fused_disabled': True, 'flash_enabled': False, 'mem_efficient_enabled': False, 'math_enabled': True}",
+ "load_s": 3.56,
+ "workload": {
+  "scenario": "vd_short",
+  "seed": 101,
+  "text_key": "casting_short_vd",
+  "instruct_key": "voice_description_v4_0",
+  "dtype": "bfloat16",
+  "attn": "sdpa_math",
+  "max_new_tokens": "official default (2048)"
+ },
+ "sampling": {
+  "model.generation_config": {
+   "do_sample": true,
+   "temperature": 0.9,
+   "top_p": 1.0,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "max_new_tokens": 8192,
+   "num_beams": 1,
+   "guidance_scale": null,
+   "subtalker_dosample": true,
+   "subtalker_temperature": 0.9,
+   "subtalker_top_p": 1.0,
+   "subtalker_top_k": 50
+  },
+  "attn_implementation": "sdpa",
+  "text_config_attn": "None",
+  "dtype": "torch.bfloat16",
+  "model_id": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\models\\Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+ },
+ "reference": {
+  "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+  "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+  "frames": 217
+ },
+ "records": [
+  {
+   "backend": "official",
+   "seed": 101,
+   "wall_s": 32.152,
+   "audio_s": 18.16,
+   "frames": 227,
+   "sr": 24000,
+   "codes_shape": [
+    227,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.7705,
+   "realtime_speed": 0.5648,
+   "ms_per_frame": 141.64,
+   "frames_per_s": 7.06,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 898,
+   "peak_vram": {
+    "allocated_mb": 4598.0,
+    "reserved_mb": 4732.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": null,
+   "tag": "c02_g0",
+   "codes_match_ref": false,
+   "pcm_match_ref": false,
+   "frames_match_ref": false,
+   "bit_exact": false
+  }
+ ],
+ "all_bit_exact": false,
+ "verdict": "DRIFT"
+}

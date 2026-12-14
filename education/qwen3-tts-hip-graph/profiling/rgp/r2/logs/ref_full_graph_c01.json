@@ -1,0 +1,114 @@
+{
+ "schema": "qtt-rgp-r2/reference-check/1.0",
+ "backend": "full_graph",
+ "label": "F4",
+ "tag": "c01",
+ "pid": 2932,
+ "started_at": "2026-12-14T14:24:11",
+ "note": "",
+ "platform": "{'hip': '7.14.60850', 'fused_disabled': True, 'flash_enabled': False, 'mem_efficient_enabled': False, 'math_enabled': True}",
+ "load_s": 3.76,
+ "workload": {
+  "scenario": "vd_short",
+  "seed": 101,
+  "text_key": "casting_short_vd",
+  "instruct_key": "voice_description_v4_0",
+  "dtype": "bfloat16",
+  "attn": "sdpa_math",
+  "max_new_tokens": "official default (2048)"
+ },
+ "sampling": {
+  "model.generation_config": {
+   "do_sample": true,
+   "temperature": 0.9,
+   "top_p": 1.0,
+   "top_k": 50,
+   "repetition_penalty": 1.05,
+   "max_new_tokens": 8192,
+   "num_beams": 1,
+   "guidance_scale": null,
+   "subtalker_dosample": true,
+   "subtalker_temperature": 0.9,
+   "subtalker_top_p": 1.0,
+   "subtalker_top_k": 50
+  },
+  "attn_implementation": "sdpa",
+  "text_config_attn": "None",
+  "dtype": "torch.bfloat16",
+  "model_id": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\models\\Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+ },
+ "reference": {
+  "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+  "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+  "frames": 217
+ },
+ "records": [
+  {
+   "backend": "full_graph",
+   "seed": 101,
+   "wall_s": 18.869,
+   "audio_s": 18.16,
+   "frames": 227,
+   "sr": 24000,
+   "codes_shape": [
+    227,
+    16
+   ],
+   "samples_per_frame": 1920.0,
+   "rtf": 1.039,
+   "realtime_speed": 0.9624,
+   "ms_per_frame": 83.12,
+   "frames_per_s": 12.03,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "pcm_peak": 0.5312,
+   "eos_in_codes": 0,
+   "last_cb0": 898,
+   "peak_vram": {
+    "allocated_mb": 4840.5,
+    "reserved_mb": 5014.0
+   },
+   "max_new_tokens_effective": 2048,
+   "complete": true,
+   "runtime": {
+    "replays": 227,
+    "graph_frames": 227,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap512_official": 545.0
+    },
+    "hybrid_decisions": []
+   },
+   "tag": "c01_g0",
+   "codes_match_ref": false,
+   "pcm_match_ref": false,
+   "frames_match_ref": false,
+   "bit_exact": false
+  }
+ ],
+ "runtime_stats": {
+  "requests": 1,
+  "replays": 227,
+  "grows": 0,
+  "lean_frames": 0,
+  "graph_frames": 227,
+  "eager_frames": 0,
+  "capture_ms": {
+   "talker_step_cap512_official": 545.0
+  },
+  "hybrid_decisions": [],
+  "step_attention": {
+   "cap512": "official"
+  },
+  "frames_by_attention": {
+   "official": 227,
+   "gqa": 0
+  }
+ },
+ "runtime_fallbacks": [],
+ "all_bit_exact": false,
+ "verdict": "DRIFT"
+}

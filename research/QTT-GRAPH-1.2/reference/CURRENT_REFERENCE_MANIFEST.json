@@ -1,0 +1,1223 @@
+{
+ "schema": "qtt-graph-1.2/current-reference-manifest/1.0",
+ "reference_id": "QTT-REFERENCE-CURRENT-R3-V1",
+ "experiment": "QTT-GRAPH-1.2-R3 / R3-01",
+ "generated_at": "2026-12-14T15:49:41",
+ "status": "qualified for HARDWARE PERFORMANCE RESEARCH ONLY (not a product-quality reference)",
+ "workload": {
+  "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign (local snapshot)",
+  "scenario": "vd_short",
+  "text_key": "casting_short_vd",
+  "instruct_key": "voice_description_v4_0",
+  "seed": 101,
+  "dtype": "bfloat16",
+  "attention": "official SDPA MATH (fused backends disabled)",
+  "language": "auto",
+  "sampling": "official checkpoint defaults",
+  "max_new_tokens": "official default 2048"
+ },
+ "environment": {
+  "schema": "qtt-graph-1.2/environment/1.0",
+  "experiment": "QTT-GRAPH-1.2-R3",
+  "generated_at": "2026-12-14T15:34:55",
+  "os": {
+   "platform": "Windows-11-10.0.26300-SP0",
+   "version": "10.0.26300",
+   "build": "Microsoft Windows [Version 10.0.26300.10251]",
+   "machine": "AMD64"
+  },
+  "python": {
+   "executable": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\.venv\\Scripts\\python.exe",
+   "version": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+   "venv": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\.venv"
+  },
+  "torch": {
+   "__version__": "2.12.0+rocm7.14.1",
+   "hip": "7.14.60850",
+   "cuda": null,
+   "git_version": "098172edc887399a593f0c74ae5c40b1fe043801"
+  },
+  "packages": {
+   "torch": "2.12.0+rocm7.14.1",
+   "transformers": "4.57.3",
+   "tokenizers": "0.22.2",
+   "numpy": "2.5.5",
+   "soundfile": "0.14.0",
+   "safetensors": "0.8.0",
+   "accelerate": "1.12.0",
+   "huggingface-hub": "0.36.2",
+   "python-soundfile": "UNAVAILABLE (PackageNotFoundError)",
+   "matplotlib": "3.11.2",
+   "pandas": "3.1.2",
+   "scipy": "1.18.1",
+   "pytest": "9.2.0",
+   "qwen-tts": "0.1.1",
+   "qwen3-tts": "UNAVAILABLE (PackageNotFoundError)"
+  },
+  "gpu": {
+   "name": "{\"Name\":\"AMD Radeon RX 7900 XTX\",\"DriverVersion\":\"32.0.32029.2010\",\"DriverDate\":\"\\/Date(1794960000000)\\/\",\"AdapterRAM\":4293918720,\"VideoProcessor\":\"AMD Radeon Graphics Processor (0x744C)\"}",
+   "hip_runtime_dll": "10.0.3686.0",
+   "amdhip64_7_dll_sha256": "e0681cab356b1f2cae7c180db6dd5d027c32cb83a3901d03df3533a00312f2f7"
+  },
+  "tdr": {
+   "TdrDelay": "UNSET (driver default)",
+   "TdrDdiDelay": "UNSET (driver default)",
+   "TdrLevel": "UNSET (driver default)"
+  },
+  "rgp": {
+   "suite_dir": "C:/Users/Rocm/Desktop/Qwen-TTS/rgp-suite-dl/extracted/RadeonDeveloperToolSuite-2026-10-02-1872",
+   "present": true,
+   "RadeonDeveloperPanelCLI.exe": {
+    "bytes": 670984,
+    "sha256": "4b1fc3d2c73b02fe357927baab931d534916ea18d97f9afdce657d931d4959f1",
+    "file_version": "v3.5.1.13"
+   },
+   "RadeonGPUProfiler.exe": {
+    "bytes": 20497680,
+    "sha256": "e9a76dce98553f717a4b0162d4a04a9a33872dbf3aad7e11a947838bd700dac1",
+    "file_version": "2.7.1.13"
+   },
+   "RadeonDeveloperService.exe": {
+    "bytes": 2725128,
+    "sha256": "dd540d1733f3e15fbddfb85ddc003acaee48d80e005b789e93210181d1b69ef7",
+    "file_version": "v3.5.1.13"
+   }
+  },
+  "model_snapshot": {
+   "root": "C:\\Users\\Rocm\\Desktop\\Qwen-TTS\\Qwen3-TTS-ROCm\\models",
+   "files": {
+    "Qwen3-TTS-12Hz-1.7B-Base/.gitattributes": {
+     "bytes": 2247,
+     "sha256": "278018b83d294dddd19501978038ee222ecbab611872d8a251ff2d757519a276"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/.ok": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/config.json": {
+     "bytes": 4494,
+     "sha256": "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/configuration.json": {
+     "bytes": 47,
+     "sha256": "c502b6328c67638b401df8dd05de89e9e8d1cff9cd0ada10dfbdbe13556c20de"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/generation_config.json": {
+     "bytes": 245,
+     "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/merges.txt": {
+     "bytes": 1671839,
+     "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/model.safetensors": {
+     "bytes": 3857413744,
+     "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/preprocessor_config.json": {
+     "bytes": 127,
+     "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/README.md": {
+     "bytes": 57817,
+     "sha256": "621b7e88f1867bc03d817176fc1f7f55f4b5a70654b2a07fdcda1e169efb024b"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/tokenizer_config.json": {
+     "bytes": 7344,
+     "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/vocab.json": {
+     "bytes": 2776833,
+     "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/speech_tokenizer/config.json": {
+     "bytes": 2336,
+     "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/speech_tokenizer/configuration.json": {
+     "bytes": 76,
+     "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/speech_tokenizer/model.safetensors": {
+     "bytes": 682293092,
+     "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+    },
+    "Qwen3-TTS-12Hz-1.7B-Base/speech_tokenizer/preprocessor_config.json": {
+     "bytes": 234,
+     "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/.gitattributes": {
+     "bytes": 2247,
+     "sha256": "a1f71412c9ebc1a48b976681165fd151393a91bf8ff9ac2cdae1fe8c3592358f"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/.ok": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/config.json": {
+     "bytes": 4421,
+     "sha256": "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/configuration.json": {
+     "bytes": 47,
+     "sha256": "c502b6328c67638b401df8dd05de89e9e8d1cff9cd0ada10dfbdbe13556c20de"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/generation_config.json": {
+     "bytes": 245,
+     "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/merges.txt": {
+     "bytes": 1671839,
+     "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/model.safetensors": {
+     "bytes": 3833402552,
+     "sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/preprocessor_config.json": {
+     "bytes": 127,
+     "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/README.md": {
+     "bytes": 3214,
+     "sha256": "acfaf6c0d433866cb5e2bb73e7915ea3767f5a2e3abca413b485635a2c72b5e6"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/tokenizer_config.json": {
+     "bytes": 7344,
+     "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/vocab.json": {
+     "bytes": 2776833,
+     "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/speech_tokenizer/config.json": {
+     "bytes": 2336,
+     "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/speech_tokenizer/configuration.json": {
+     "bytes": 76,
+     "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/speech_tokenizer/model.safetensors": {
+     "bytes": 682293092,
+     "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+    },
+    "Qwen3-TTS-12Hz-1.7B-VoiceDesign/speech_tokenizer/preprocessor_config.json": {
+     "bytes": 234,
+     "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    },
+    "Qwen3-TTS-Tokenizer-12Hz/.gitattributes": {
+     "bytes": 2082,
+     "sha256": "443fb2103bfe0e71ff8121f1ab97b139a48be4122ea048c0ca36030f95fcf82d"
+    },
+    "Qwen3-TTS-Tokenizer-12Hz/.ok": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Qwen3-TTS-Tokenizer-12Hz/config.json": {
+     "bytes": 2336,
+     "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+    },
+    "Qwen3-TTS-Tokenizer-12Hz/configuration.json": {
+     "bytes": 76,
+     "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+    },
+    "Qwen3-TTS-Tokenizer-12Hz/model.safetensors": {
+     "bytes": 682293092,
+     "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+    },
+    "Qwen3-TTS-Tokenizer-12Hz/preprocessor_config.json": {
+     "bytes": 234,
+     "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+    },
+    "Qwen3-TTS-Tokenizer-12Hz/README.md": {
+     "bytes": 3482,
+     "sha256": "1d9016fbb07873cd720d008423c3da275eac7a20c3997a525594025608d3e1cf"
+    }
+   },
+   "aggregate_sha256": "2af8d058e96edf2e470d20dc21636af98c9c86f78a3754d55a4fdfcfcf3b681b",
+   "file_count": 37,
+   "total_bytes": 9746696384
+  }
+ },
+ "runs": [
+  {
+   "label": "F4",
+   "backend": "full_graph",
+   "tag": "r1",
+   "pid": 11880,
+   "load_s": 3.83,
+   "wall_s": 19.072,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.0502,
+   "ms_per_frame": 84.02,
+   "frames_per_s": 11.9,
+   "peak_vram": {
+    "allocated_mb": 4840.5,
+    "reserved_mb": 5014.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 227,
+    "graph_frames": 227,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap512_official": 529.3
+    },
+    "hybrid_decisions": []
+   }
+  },
+  {
+   "label": "F4",
+   "backend": "full_graph",
+   "tag": "r2",
+   "pid": 2768,
+   "load_s": 3.65,
+   "wall_s": 18.617,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.0252,
+   "ms_per_frame": 82.02,
+   "frames_per_s": 12.19,
+   "peak_vram": {
+    "allocated_mb": 4840.5,
+    "reserved_mb": 5014.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 227,
+    "graph_frames": 227,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap512_official": 529.0
+    },
+    "hybrid_decisions": []
+   }
+  },
+  {
+   "label": "F4",
+   "backend": "full_graph",
+   "tag": "r3",
+   "pid": 12220,
+   "load_s": 3.67,
+   "wall_s": 18.481,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.0177,
+   "ms_per_frame": 81.41,
+   "frames_per_s": 12.28,
+   "peak_vram": {
+    "allocated_mb": 4840.5,
+    "reserved_mb": 5014.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 227,
+    "graph_frames": 227,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "talker_step_cap512_official": 527.6
+    },
+    "hybrid_decisions": []
+   }
+  },
+  {
+   "label": "B1",
+   "backend": "official",
+   "tag": "o1",
+   "pid": 6956,
+   "load_s": 3.68,
+   "wall_s": 32.421,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.7853,
+   "ms_per_frame": 142.83,
+   "frames_per_s": 7.0,
+   "peak_vram": {
+    "allocated_mb": 4598.0,
+    "reserved_mb": 4732.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": null
+  },
+  {
+   "label": "B1",
+   "backend": "official",
+   "tag": "r1",
+   "pid": 18948,
+   "load_s": 3.7,
+   "wall_s": 33.395,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.8389,
+   "ms_per_frame": 147.11,
+   "frames_per_s": 6.8,
+   "peak_vram": {
+    "allocated_mb": 4598.0,
+    "reserved_mb": 4732.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": null
+  },
+  {
+   "label": "B1",
+   "backend": "official",
+   "tag": "r2",
+   "pid": 13980,
+   "load_s": 3.76,
+   "wall_s": 33.835,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.8632,
+   "ms_per_frame": 149.05,
+   "frames_per_s": 6.71,
+   "peak_vram": {
+    "allocated_mb": 4598.0,
+    "reserved_mb": 4732.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": null
+  },
+  {
+   "label": "B1",
+   "backend": "official",
+   "tag": "r3",
+   "pid": 2724,
+   "load_s": 3.72,
+   "wall_s": 32.916,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.8126,
+   "ms_per_frame": 145.0,
+   "frames_per_s": 6.9,
+   "peak_vram": {
+    "allocated_mb": 4598.0,
+    "reserved_mb": 4732.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": null
+  },
+  {
+   "label": "F2",
+   "backend": "pred_graph",
+   "tag": "r1",
+   "pid": 10016,
+   "load_s": 3.76,
+   "wall_s": 22.073,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.2155,
+   "ms_per_frame": 97.24,
+   "frames_per_s": 10.28,
+   "peak_vram": {
+    "allocated_mb": 4750.1,
+    "reserved_mb": 4888.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 227,
+    "graph_frames": 227,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "predictor_graph_ms": 215.9
+    },
+    "hybrid_decisions": []
+   }
+  },
+  {
+   "label": "F2",
+   "backend": "pred_graph",
+   "tag": "r2",
+   "pid": 1880,
+   "load_s": 3.65,
+   "wall_s": 20.558,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.132,
+   "ms_per_frame": 90.56,
+   "frames_per_s": 11.04,
+   "peak_vram": {
+    "allocated_mb": 4750.1,
+    "reserved_mb": 4888.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 227,
+    "graph_frames": 227,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "predictor_graph_ms": 197.7
+    },
+    "hybrid_decisions": []
+   }
+  },
+  {
+   "label": "F2",
+   "backend": "pred_graph",
+   "tag": "r3",
+   "pid": 4772,
+   "load_s": 3.62,
+   "wall_s": 20.611,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.135,
+   "ms_per_frame": 90.8,
+   "frames_per_s": 11.01,
+   "peak_vram": {
+    "allocated_mb": 4750.1,
+    "reserved_mb": 4888.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 227,
+    "graph_frames": 227,
+    "eager_frames": 0,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {
+     "predictor_graph_ms": 195.5
+    },
+    "hybrid_decisions": []
+   }
+  },
+  {
+   "label": "F1",
+   "backend": "static_eager",
+   "tag": "r1",
+   "pid": 5180,
+   "load_s": 3.69,
+   "wall_s": 29.704,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.6357,
+   "ms_per_frame": 130.86,
+   "frames_per_s": 7.64,
+   "peak_vram": {
+    "allocated_mb": 4688.2,
+    "reserved_mb": 4840.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "eager_frames": 227,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   }
+  },
+  {
+   "label": "F1",
+   "backend": "static_eager",
+   "tag": "r2",
+   "pid": 8636,
+   "load_s": 3.64,
+   "wall_s": 29.336,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.6154,
+   "ms_per_frame": 129.23,
+   "frames_per_s": 7.74,
+   "peak_vram": {
+    "allocated_mb": 4688.2,
+    "reserved_mb": 4840.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "eager_frames": 227,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   }
+  },
+  {
+   "label": "F1",
+   "backend": "static_eager",
+   "tag": "r3",
+   "pid": 7452,
+   "load_s": 3.65,
+   "wall_s": 29.243,
+   "audio_s": 18.16,
+   "frames": 227,
+   "eos_in_codes": 0,
+   "eos_positions": [],
+   "frames_eq_cap_minus_1": false,
+   "max_new_tokens_effective": 2048,
+   "codes_sha256": "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f",
+   "pcm_sha256": "1327c65c55eefdd5fc3bc01214c6845427b86e49bf15a75c6d9102a2bc3525be",
+   "codes_shape": [
+    227,
+    16
+   ],
+   "codes_dtype": "torch.int64",
+   "first_frame": [
+    1464,
+    841,
+    887,
+    305,
+    681,
+    82,
+    232,
+    846,
+    501,
+    1616,
+    3,
+    691,
+    236,
+    52,
+    338,
+    277
+   ],
+   "last_frame": [
+    898,
+    284,
+    184,
+    1596,
+    901,
+    819,
+    1960,
+    278,
+    930,
+    38,
+    679,
+    248,
+    706,
+    1484,
+    586,
+    1668
+   ],
+   "rtf": 1.6103,
+   "ms_per_frame": 128.82,
+   "frames_per_s": 7.76,
+   "peak_vram": {
+    "allocated_mb": 4688.2,
+    "reserved_mb": 4840.0
+   },
+   "first_divergence_frame_vs_official_r1": null,
+   "runtime": {
+    "replays": 0,
+    "graph_frames": 0,
+    "eager_frames": 227,
+    "lean_frames": 0,
+    "grows": 0,
+    "fallbacks": [],
+    "captured_this_run_ms": {},
+    "hybrid_decisions": []
+   }
+  }
+ ],
+ "distinct_codes_hashes": {
+  "7de7a0ea73da5dc788471d24f2b2410eb66c92f99c1410078476f3f9f6a4690f": [
+   "F4/r1",
+   "F4/r2",
+   "F4/r3",
+   "B1/o1",
+   "B1/r1",
+   "B1/r2",
+   "B1/r3",
+   "F2/r1",
+   "F2/r2",
+   "F2/r3",
+   "F1/r1",
+   "F1/r2",
+   "F1/r3"
+  ]
+ },
+ "frames": [
+  227
+ ],
+ "eos_total": 0,
+ "historical_reference_217": {
+  "frames": 217,
+  "codes_sha256": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+  "pcm_sha256": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+  "status": "NOT RECOVERED - kept frozen and separate; not a gate for this mission"
+ }
+}
