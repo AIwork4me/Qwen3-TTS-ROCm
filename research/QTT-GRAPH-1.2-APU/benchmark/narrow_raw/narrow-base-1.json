@@ -1,0 +1,900 @@
+{
+  "tag": "narrow-base-1",
+  "utc": "2026-12-14T04:47:45.265017+00:00",
+  "pid": 16832,
+  "commit": "31618cf4247ffa253c5f722e3b4185774fda0c07",
+  "status": "",
+  "torch": "2.14.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "sources": {
+    "research/QTT-GRAPH-1.0/qtt/attention.py": "1c822ebe8763ed323092e57a5a44eb44de1b9084bb5e12cfeb044782f7b1a163",
+    "research/QTT-GRAPH-1.0/qtt/core.py": "df719d23cafcf25aad958c7c5d63c3df14feaabb099513006bc04c48853abd6c",
+    "research/QTT-GRAPH-1.0/qtt/select.py": "04528e6942672ece27249745d5fd002e3a5df3f485ac04134bfcf01116de6961",
+    "research/QTT-GRAPH-1.0/qtt/trace.py": "ab0cbf57827963fe9e4a05cf509e7db1f4b31fe582530cffc1d55604ad93c0d2",
+    "research/QTT-GRAPH-1.0/qtt/__init__.py": "057c7d91fbb706f94218d1e9ea4ecba4ffd0ed86b481a3995f6a29e568901806",
+    "research/QTT-GRAPH-1.0/scripts/bench_h2h.py": "be93f10ecd49895929d0ea85272f7b0d94c96a3d711a35829adae9f099bc0cd9",
+    "research/QTT-GRAPH-1.0/scripts/bench_b0.py": "b8345a85b9e38f1e01147b7facd30b4e98d5e708268f339dd611c5da23e43d72",
+    "research/QTT-GRAPH-1.0/configs/f01_assets.json": "d6e3bb0af35f3c82a57d47d9a85c37c6c3d5cd43075d5a9e6981eb0a1d5774e6",
+    "src/qwen3_tts_rocm/cli_check.py": "27ebce7de618ea21275d347615b5c557425d141da185bcd071e463b76a0ef62f",
+    "src/qwen3_tts_rocm/cli_demo.py": "13594d85e8e3a1807c14c150abb348d81e184f6196560eba44053501571daf88",
+    "src/qwen3_tts_rocm/compat.py": "ef27165b093e503351ff5173751ffcd7dddcc8d5d04454f652ce5bed67979c68",
+    "src/qwen3_tts_rocm/env.py": "cc86f184e43a00bbbc5d3cce9f4a1b9e095624d8b4a4d9eeda552803774e2739",
+    "src/qwen3_tts_rocm/gfx.py": "86f8f52aa6634360e06a673be0fe5061d7e894fb1ca2b47a28bb66ef77a0dfd1",
+    "src/qwen3_tts_rocm/loader.py": "790ed13b0fa408140ecfb2dd22da2d532ef87ba8bc8f648e576364a200536dfe",
+    "src/qwen3_tts_rocm/models.py": "da7df616550f198eaf3377ff9c21a7bb105e30b3c4fa5b9a06ab216aa7d4a40c",
+    "src/qwen3_tts_rocm/testing.py": "f2b49b3500d1ddc9eb3d37761da9d9d7db809bcc5ccb69f96afb0b9a1d7f722f",
+    "src/qwen3_tts_rocm/voice_workflow.py": "3ac35ee3faf472f424da69f134b11dd80e8b89d7ff9378d97dea9322a9e0feb7",
+    "src/qwen3_tts_rocm/__init__.py": "69643807d48716274695c39bd34fb1019fc2b8ccdf8e35602b7b65bcab08334c",
+    "research/QTT-GRAPH-1.2-APU/scripts/archive.py": "ffb1c3a37ea945ac829799149db965272d9800a6894ca841b544bfb6b27ebe24",
+    "research/QTT-GRAPH-1.2-APU/scripts/bands.py": "09895a9747b6e3a3166d03847cfb1d8f8a719d7a44889cbcdae6d24d34873337",
+    "research/QTT-GRAPH-1.2-APU/scripts/charts.py": "05714dfbe6e6f959a7c535d7dd394c87933e5a0cb5ba5636dc39618cace9f902",
+    "research/QTT-GRAPH-1.2-APU/scripts/compare.py": "33ed2961df2ba846342ab38488862b73554547549f5fe70a2ce7e0263f66a79d",
+    "research/QTT-GRAPH-1.2-APU/scripts/dispatch.py": "db0259e9f04400a108454df18e8503883ad4ccc443c71f685d97e4768cefacab",
+    "research/QTT-GRAPH-1.2-APU/scripts/environment.py": "f5ca38c41ac92dcc95ef8c328a8db0e8f8e6d1ceeca029d081b0de3155b25223",
+    "research/QTT-GRAPH-1.2-APU/scripts/formal.py": "af9bc8b4f9af1955a124a785720195c06d364c4906110b10b04446d4026db9e8",
+    "research/QTT-GRAPH-1.2-APU/scripts/measure.py": "30ed0c1aacf3c8973daaab12401f95b20b390de04a8824657dd08f94c423ae19",
+    "research/QTT-GRAPH-1.2-APU/scripts/phases.py": "13ad6c43af4dca3eb1d92dea61436464c9db105c5906fc567cb779a810b63f4f",
+    "research/QTT-GRAPH-1.2-APU/scripts/rebuild.py": "22678888f4d545af8a0ebbfaee457462445b491bcf6c70de9e97caec28f05fdf",
+    "research/QTT-GRAPH-1.2-APU/scripts/run.py": "ce250b3db73468169fb3471d5d18e4ab0dfe3a7ab6b27813353f55c0cf54e9f1",
+    "research/QTT-GRAPH-1.2-APU/scripts/sequence.py": "a8be5a60edec69203012ac6fcb110fe3139033defcdd0348005219d87c20778b",
+    "research/QTT-GRAPH-1.2-APU/scripts/verify.py": "e9c2fb5e16b34b7d7bc9bffee396779054fb30edb645714c1ce1ee6b0cfe33d7",
+    "research/QTT-GRAPH-1.2-APU/scripts/width.py": "6276e92bec353c124fb9e9b0e79e9fc8f282bd03a40c44b9eb7c40a4b39db909"
+  },
+  "weights": {
+    "model.safetensors": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+    "speech_tokenizer/model.safetensors": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+  },
+  "model": "base",
+  "generation": {
+    "do_sample": true,
+    "repetition_penalty": 1.05,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+    "subtalker_dosample": true,
+    "subtalker_temperature": 0.9,
+    "subtalker_top_p": 1.0,
+    "subtalker_top_k": 50,
+    "max_new_tokens": 8192
+  },
+  "records": [
+    {
+      "id": "narrow-base-1-00-base_short-B1",
+      "utc": "2026-12-14T04:48:04.095861+00:00",
+      "scenario": "base_short",
+      "backend": "B1",
+      "role": "SMOKE",
+      "seed": 777,
+      "wall_s": 9.167226200021105,
+      "input_sha256": "4a1b8f86265264d732f75ad6faf36d4a6fd568c30113a3b0c5c0c5836b412a62",
+      "frames": 47,
+      "decoder_input": {
+        "shape": [
+          255,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "7b07752d2c72632706552fca83286c0e43bb53b271337f950d644f8e81c7793c"
+      },
+      "tokens": {
+        "shape": [
+          47,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "41535232428f7d0d081d8b75112b221056902c56699552aad84bf44fb2b4600e"
+      },
+      "pcm": {
+        "shape": [
+          90240
+        ],
+        "dtype": "float32",
+        "sha256": "df7ccb53425647e59c702b38cf4534c8e69767cbc12da59238b3711d319e3b8e"
+      },
+      "sr": 24000,
+      "audio_s": 3.76,
+      "ms_frame": 195.04736595789583,
+      "realtime": 0.4101567822108877,
+      "rtf": 2.438092074473698,
+      "last": 747,
+      "natural": false,
+      "cap": 48,
+      "l0": 217,
+      "kv": 264,
+      "rng": "b0d426def92d4d61cae303ec776cf82e88fe1a5e0238019f4285e7a32d66c695",
+      "runtime": {},
+      "allocated_MiB": 4720.7802734375,
+      "reserved_MiB": 4860.0,
+      "process_pool_MiB": 0.0
+    },
+    {
+      "id": "narrow-base-1-01-base_short-F4",
+      "utc": "2026-12-14T04:48:13.268687+00:00",
+      "scenario": "base_short",
+      "backend": "F4",
+      "role": "COLD_REQUEST",
+      "seed": 777,
+      "wall_s": 24.975353099987842,
+      "input_sha256": "9b4f8b29ed5a61578879341044d62c71ecdc9212d6054b373ebddd3d910ee25c",
+      "frames": 226,
+      "decoder_input": {
+        "shape": [
+          434,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "1a300dd7b5252e2c921fe74dfae185003954293188b561616d9629e7db32da79"
+      },
+      "tokens": {
+        "shape": [
+          226,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "c45c1877951ed1e209b4945c8f9d92b8ffca933864a59355fffcf4e965c98b29"
+      },
+      "pcm": {
+        "shape": [
+          433920
+        ],
+        "dtype": "float32",
+        "sha256": "80f24abd3efd708f7ffb4ac174519af8e55432c1a5998b40d1a2e86c6042b509"
+      },
+      "sr": 24000,
+      "audio_s": 18.08,
+      "ms_frame": 110.51041194684886,
+      "realtime": 0.7239136891325392,
+      "rtf": 1.3813801493356108,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 443,
+      "rng": "8175bee70b4f955dd3451cda0a36e46aa3b4d7f41a7e9243f5aed03de2018c6f",
+      "runtime": {
+        "replays": 226,
+        "graph_frames": 226,
+        "eager_frames": 0,
+        "lean_frames": 0,
+        "grows": 2,
+        "fallbacks": [],
+        "captured_this_run_ms": {
+          "talker_step_cap256_official": 293.3,
+          "talker_step_cap384_official": 249.7,
+          "talker_step_cap512_official": 264.2
+        },
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 5375.11962890625,
+      "reserved_MiB": 5580.0,
+      "process_pool_MiB": 148.0,
+      "wav_sha256": "702d5218cf40e1a5f473a5984f36280bad6b3b39b5b0d4151206bf53987d09eb"
+    },
+    {
+      "id": "narrow-base-1-02-base_tech-F4",
+      "utc": "2026-12-14T04:48:38.275031+00:00",
+      "scenario": "base_tech",
+      "backend": "F4",
+      "role": "COLD_REQUEST",
+      "seed": 777,
+      "wall_s": 48.90207240000018,
+      "input_sha256": "1a5d0edef769558ac2f8044f3bd8dcaa8d44c7fac5f83f32469dcef4faf6d407",
+      "frames": 517,
+      "decoder_input": {
+        "shape": [
+          725,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "3186e68d550855737e23062c2894fa8f9f48dd090d150dd950f88e3a3d886865"
+      },
+      "tokens": {
+        "shape": [
+          517,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "929853eb192d05c69a1a909063efeda2630f285f2d99458fc3ff5394925d7273"
+      },
+      "pcm": {
+        "shape": [
+          992640
+        ],
+        "dtype": "float32",
+        "sha256": "62c44fb08da31b98299f36bd51933ec00920b29130ba4e56a5b3a9fd740a1378"
+      },
+      "sr": 24000,
+      "audio_s": 41.36,
+      "ms_frame": 94.58814777562897,
+      "realtime": 0.8457719268355557,
+      "rtf": 1.1823518471953622,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 734,
+      "rng": "34a2dc83dfac56598e8c4e40f283365ac37791023a40694c38eb286252c91d3b",
+      "runtime": {
+        "replays": 517,
+        "graph_frames": 517,
+        "eager_frames": 0,
+        "lean_frames": 0,
+        "grows": 3,
+        "fallbacks": [],
+        "captured_this_run_ms": {
+          "talker_step_cap1024_official": 254.5
+        },
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 5663.9140625,
+      "reserved_MiB": 6186.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "83b06d8a9c7a994480d0fd0714bead43ac9760df09eb4c2023a8c094dfe93688"
+    },
+    {
+      "id": "narrow-base-1-03-base_short-F4",
+      "utc": "2026-12-14T04:49:27.220226+00:00",
+      "scenario": "base_short",
+      "backend": "F4",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 201,
+      "wall_s": 18.143105600000126,
+      "input_sha256": "4207ae7dbc20cf9ee3befa5fd90b7843ef32dafda8daeffb0194f36a0ec7c513",
+      "frames": 208,
+      "decoder_input": {
+        "shape": [
+          416,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "3b3f599a38b76e70df152dc9cfd8bb7e9ccb1d6b5581a94cc34949209d1ed617"
+      },
+      "tokens": {
+        "shape": [
+          208,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "e574ee29ea2aeced547d220eddb442ba87ac03f1cf359eed0209c3af880a349c"
+      },
+      "pcm": {
+        "shape": [
+          399360
+        ],
+        "dtype": "float32",
+        "sha256": "de04e9e41c39a8f792b551225130678a18ed91b20a44f5198ff1a98b3e53a8e7"
+      },
+      "sr": 24000,
+      "audio_s": 16.64,
+      "ms_frame": 87.22646923076984,
+      "realtime": 0.917152794392592,
+      "rtf": 1.0903308653846229,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 425,
+      "rng": "2da180bb0e8c803c5c9fe8dfe0ee26b76ea5031dd0b14811703fbe7f2c712baa",
+      "runtime": {
+        "replays": 208,
+        "graph_frames": 208,
+        "eager_frames": 0,
+        "lean_frames": 0,
+        "grows": 2,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 5604.1240234375,
+      "reserved_MiB": 6084.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "02f4aa9aef63a49add935916b9ca77bb6bdf19efc0f0d9a95d75f6461fea36b7"
+    },
+    {
+      "id": "narrow-base-1-04-base_short-B1",
+      "utc": "2026-12-14T04:49:45.379976+00:00",
+      "scenario": "base_short",
+      "backend": "B1",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 201,
+      "wall_s": 21.884401599992998,
+      "input_sha256": "4207ae7dbc20cf9ee3befa5fd90b7843ef32dafda8daeffb0194f36a0ec7c513",
+      "frames": 208,
+      "decoder_input": {
+        "shape": [
+          416,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "3b3f599a38b76e70df152dc9cfd8bb7e9ccb1d6b5581a94cc34949209d1ed617"
+      },
+      "tokens": {
+        "shape": [
+          208,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "e574ee29ea2aeced547d220eddb442ba87ac03f1cf359eed0209c3af880a349c"
+      },
+      "pcm": {
+        "shape": [
+          399360
+        ],
+        "dtype": "float32",
+        "sha256": "de04e9e41c39a8f792b551225130678a18ed91b20a44f5198ff1a98b3e53a8e7"
+      },
+      "sr": 24000,
+      "audio_s": 16.64,
+      "ms_frame": 105.21346923073557,
+      "realtime": 0.7603589215802604,
+      "rtf": 1.3151683653841946,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 425,
+      "rng": "2da180bb0e8c803c5c9fe8dfe0ee26b76ea5031dd0b14811703fbe7f2c712baa",
+      "runtime": {},
+      "allocated_MiB": 5604.1240234375,
+      "reserved_MiB": 6278.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "36c589f507aab3ebd6ea155f22cad0477184abb9bff4aa1cbe84c726e0ca4ec6"
+    },
+    {
+      "id": "narrow-base-1-05-base_tech-B1",
+      "utc": "2026-12-14T04:50:07.286343+00:00",
+      "scenario": "base_tech",
+      "backend": "B1",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 202,
+      "wall_s": 55.58644539999659,
+      "input_sha256": "3eb4cf7aa91848179d8dbfa35c7516f248d97db3777d04e3f7df48c00f80195a",
+      "frames": 504,
+      "decoder_input": {
+        "shape": [
+          712,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "3bfedc95c7aedca8d4625961e0f84e5eeb7529d06c1dd24f47e8c0bd2adf0c45"
+      },
+      "tokens": {
+        "shape": [
+          504,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "26049aa9312e179ef16bf4081c78d6cda504f40c25d71f4a8ec229d13fa9fc7b"
+      },
+      "pcm": {
+        "shape": [
+          967680
+        ],
+        "dtype": "float32",
+        "sha256": "fc5938e9efe3d2438e7e96d0a36c63dcb229d83f4a68e5a52664cf541479c3a7"
+      },
+      "sr": 24000,
+      "audio_s": 40.32,
+      "ms_frame": 110.29056626983451,
+      "realtime": 0.7253566892047116,
+      "rtf": 1.3786320783729313,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 721,
+      "rng": "10d6efe15412237740dfbcf42a80badaa04ff78c74bff7b5316e6cb0130db837",
+      "runtime": {},
+      "allocated_MiB": 5663.95654296875,
+      "reserved_MiB": 6550.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "534fa1e80e92ac3b3fd8353ca5adfc5c3992d05a25c2ae2c094f6ac72e26e913"
+    },
+    {
+      "id": "narrow-base-1-06-base_tech-F4",
+      "utc": "2026-12-14T04:51:02.897721+00:00",
+      "scenario": "base_tech",
+      "backend": "F4",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 202,
+      "wall_s": 40.66100640001241,
+      "input_sha256": "3eb4cf7aa91848179d8dbfa35c7516f248d97db3777d04e3f7df48c00f80195a",
+      "frames": 504,
+      "decoder_input": {
+        "shape": [
+          712,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "3bfedc95c7aedca8d4625961e0f84e5eeb7529d06c1dd24f47e8c0bd2adf0c45"
+      },
+      "tokens": {
+        "shape": [
+          504,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "26049aa9312e179ef16bf4081c78d6cda504f40c25d71f4a8ec229d13fa9fc7b"
+      },
+      "pcm": {
+        "shape": [
+          967680
+        ],
+        "dtype": "float32",
+        "sha256": "fc5938e9efe3d2438e7e96d0a36c63dcb229d83f4a68e5a52664cf541479c3a7"
+      },
+      "sr": 24000,
+      "audio_s": 40.32,
+      "ms_frame": 80.67660000002462,
+      "realtime": 0.991613429420372,
+      "rtf": 1.0084575000003078,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 721,
+      "rng": "10d6efe15412237740dfbcf42a80badaa04ff78c74bff7b5316e6cb0130db837",
+      "runtime": {
+        "replays": 504,
+        "graph_frames": 504,
+        "eager_frames": 0,
+        "lean_frames": 0,
+        "grows": 3,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 5664.75830078125,
+      "reserved_MiB": 6322.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "026f57f8ebe56ef7cf2bfbeed3f78c843db018ea1404e2dc27bf13f1e7622fbe"
+    },
+    {
+      "id": "narrow-base-1-07-base_short-B1",
+      "utc": "2026-12-14T04:51:43.587593+00:00",
+      "scenario": "base_short",
+      "backend": "B1",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 202,
+      "wall_s": 23.87553509999998,
+      "input_sha256": "81e81eae96bcc97548b36f5c4d20c283837d51a3235f4a35575812c316a90b07",
+      "frames": 226,
+      "decoder_input": {
+        "shape": [
+          434,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "5016f35ec2e481e0d58e8e27e983ea71166e923a828bbf8e2c29b71f3fe088b0"
+      },
+      "tokens": {
+        "shape": [
+          226,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "16bc3aea4032e4f5cc491cf801345f27e8669e7b250e973772eea9f0aa27a9a0"
+      },
+      "pcm": {
+        "shape": [
+          433920
+        ],
+        "dtype": "float32",
+        "sha256": "54b72a554ed5cb129acdf8777e06ce8cc4b9a9390ae8777bc6514d7c922b4b05"
+      },
+      "sr": 24000,
+      "audio_s": 18.08,
+      "ms_frame": 105.64396061946893,
+      "realtime": 0.7572605147601493,
+      "rtf": 1.3205495077433618,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 443,
+      "rng": "770219294c07bdcc62832e01810a6b0664b8769cf85b296230f7821f2a203e21",
+      "runtime": {},
+      "allocated_MiB": 5602.74365234375,
+      "reserved_MiB": 6408.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "d5926f88ce56481d8f5c06ca38ee7a9755939358bf0682a8a1278a088f639262"
+    },
+    {
+      "id": "narrow-base-1-08-base_short-F4",
+      "utc": "2026-12-14T04:52:07.482076+00:00",
+      "scenario": "base_short",
+      "backend": "F4",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 202,
+      "wall_s": 17.63104989999556,
+      "input_sha256": "81e81eae96bcc97548b36f5c4d20c283837d51a3235f4a35575812c316a90b07",
+      "frames": 226,
+      "decoder_input": {
+        "shape": [
+          434,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "5016f35ec2e481e0d58e8e27e983ea71166e923a828bbf8e2c29b71f3fe088b0"
+      },
+      "tokens": {
+        "shape": [
+          226,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "16bc3aea4032e4f5cc491cf801345f27e8669e7b250e973772eea9f0aa27a9a0"
+      },
+      "pcm": {
+        "shape": [
+          433920
+        ],
+        "dtype": "float32",
+        "sha256": "54b72a554ed5cb129acdf8777e06ce8cc4b9a9390ae8777bc6514d7c922b4b05"
+      },
+      "sr": 24000,
+      "audio_s": 18.08,
+      "ms_frame": 78.01349513272372,
+      "realtime": 1.0254636055453823,
+      "rtf": 0.9751686891590464,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 443,
+      "rng": "770219294c07bdcc62832e01810a6b0664b8769cf85b296230f7821f2a203e21",
+      "runtime": {
+        "replays": 226,
+        "graph_frames": 226,
+        "eager_frames": 0,
+        "lean_frames": 0,
+        "grows": 2,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 5602.74365234375,
+      "reserved_MiB": 6408.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "1d698badf553a727c9c6d6174a81ab224f5859ff8b24fd07adc49a1b32529008"
+    },
+    {
+      "id": "narrow-base-1-09-base_tech-F4",
+      "utc": "2026-12-14T04:52:25.134496+00:00",
+      "scenario": "base_tech",
+      "backend": "F4",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 203,
+      "wall_s": 42.76838590000989,
+      "input_sha256": "717add9675e23a6eb7d72fcf364c32f01bc91646fcba5df8f73e3aeb23e4cb58",
+      "frames": 505,
+      "decoder_input": {
+        "shape": [
+          713,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "6ced7763f898af3a4afcf756b8a912af1518925aa1b805eea3afbdc43379f8c9"
+      },
+      "tokens": {
+        "shape": [
+          505,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "bd20bcae581193bc9b4c6cdaa42e9b5f0a2ca220e994879a0fcf82ffbbb74fc4"
+      },
+      "pcm": {
+        "shape": [
+          969600
+        ],
+        "dtype": "float32",
+        "sha256": "4a9be8935b4ac3e6f1cbb376bdb0f374526fc109c8b921940aa2f764f9473341"
+      },
+      "sr": 24000,
+      "audio_s": 40.4,
+      "ms_frame": 84.68987306932651,
+      "realtime": 0.9446229767579482,
+      "rtf": 1.0586234133665815,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 722,
+      "rng": "2d09fcdbb7c2982ece7412f3a726918271ccf44e91767d00cbb1f24083e6593e",
+      "runtime": {
+        "replays": 505,
+        "graph_frames": 505,
+        "eager_frames": 0,
+        "lean_frames": 0,
+        "grows": 3,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 5664.76416015625,
+      "reserved_MiB": 6408.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "2a469d4bb2b1abfaceb97908271296ee93f199a9308aa89cfb2a68c92aad2793"
+    },
+    {
+      "id": "narrow-base-1-10-base_tech-B1",
+      "utc": "2026-12-14T04:53:07.930042+00:00",
+      "scenario": "base_tech",
+      "backend": "B1",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 203,
+      "wall_s": 53.699551099998644,
+      "input_sha256": "717add9675e23a6eb7d72fcf364c32f01bc91646fcba5df8f73e3aeb23e4cb58",
+      "frames": 505,
+      "decoder_input": {
+        "shape": [
+          713,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "6ced7763f898af3a4afcf756b8a912af1518925aa1b805eea3afbdc43379f8c9"
+      },
+      "tokens": {
+        "shape": [
+          505,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "bd20bcae581193bc9b4c6cdaa42e9b5f0a2ca220e994879a0fcf82ffbbb74fc4"
+      },
+      "pcm": {
+        "shape": [
+          969600
+        ],
+        "dtype": "float32",
+        "sha256": "4a9be8935b4ac3e6f1cbb376bdb0f374526fc109c8b921940aa2f764f9473341"
+      },
+      "sr": 24000,
+      "audio_s": 40.4,
+      "ms_frame": 106.33574475247256,
+      "realtime": 0.7523340358053946,
+      "rtf": 1.329196809405907,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 722,
+      "rng": "2d09fcdbb7c2982ece7412f3a726918271ccf44e91767d00cbb1f24083e6593e",
+      "runtime": {},
+      "allocated_MiB": 5664.67919921875,
+      "reserved_MiB": 6514.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "cfbc7d612314c37172e29a6623d10fe28b77a0963bf0d904fa18855347ebb737"
+    },
+    {
+      "id": "narrow-base-1-11-base_short-F4",
+      "utc": "2026-12-14T04:54:01.664045+00:00",
+      "scenario": "base_short",
+      "backend": "F4",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 203,
+      "wall_s": 20.631213899992872,
+      "input_sha256": "811a59687818e923c0d2f93ae86fe52cf6d18003b56c26e17754045aaa94c0ef",
+      "frames": 235,
+      "decoder_input": {
+        "shape": [
+          443,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "2503a5643f7b1ad7f83f98873d9d90a520ffcc1aeaede3b13da1dd3215fec299"
+      },
+      "tokens": {
+        "shape": [
+          235,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "ef2507147c1ba3269523c4940d7586894d3d3ffe6e1fda505424a3592e54a24a"
+      },
+      "pcm": {
+        "shape": [
+          451200
+        ],
+        "dtype": "float32",
+        "sha256": "261808e09113a312772f49baf9090e71b98dd319dd9ec4051e69f5651baeb218"
+      },
+      "sr": 24000,
+      "audio_s": 18.8,
+      "ms_frame": 87.79239957443775,
+      "realtime": 0.9112406129435988,
+      "rtf": 1.0974049946804718,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 452,
+      "rng": "08786a19de648adafd39a49332acd1e21379ae25d4cb1cb29c375c30679cbe57",
+      "runtime": {
+        "replays": 235,
+        "graph_frames": 235,
+        "eager_frames": 0,
+        "lean_frames": 0,
+        "grows": 2,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 5603.7119140625,
+      "reserved_MiB": 6514.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "37c0d3adc60012d69d2d3fcf78648ca77cc4d7904f11e7a5e98265f4267ee28a"
+    },
+    {
+      "id": "narrow-base-1-12-base_short-B1",
+      "utc": "2026-12-14T04:54:22.316324+00:00",
+      "scenario": "base_short",
+      "backend": "B1",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 203,
+      "wall_s": 24.515414299996337,
+      "input_sha256": "811a59687818e923c0d2f93ae86fe52cf6d18003b56c26e17754045aaa94c0ef",
+      "frames": 235,
+      "decoder_input": {
+        "shape": [
+          443,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "2503a5643f7b1ad7f83f98873d9d90a520ffcc1aeaede3b13da1dd3215fec299"
+      },
+      "tokens": {
+        "shape": [
+          235,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "ef2507147c1ba3269523c4940d7586894d3d3ffe6e1fda505424a3592e54a24a"
+      },
+      "pcm": {
+        "shape": [
+          451200
+        ],
+        "dtype": "float32",
+        "sha256": "261808e09113a312772f49baf9090e71b98dd319dd9ec4051e69f5651baeb218"
+      },
+      "sr": 24000,
+      "audio_s": 18.8,
+      "ms_frame": 104.32091191487802,
+      "realtime": 0.7668644620867292,
+      "rtf": 1.3040113989359754,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 452,
+      "rng": "08786a19de648adafd39a49332acd1e21379ae25d4cb1cb29c375c30679cbe57",
+      "runtime": {},
+      "allocated_MiB": 5603.7119140625,
+      "reserved_MiB": 6194.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "3b2147b2693d42c99af1ecca8ca077b4b9908710de74df1776059efd6b885168"
+    },
+    {
+      "id": "narrow-base-1-13-base_tech-B1",
+      "utc": "2026-12-14T04:54:46.854574+00:00",
+      "scenario": "base_tech",
+      "backend": "B1",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 204,
+      "wall_s": 55.30378960000235,
+      "input_sha256": "6b7c88f27d1ee5217840abdfa422e6cf703493ddfbe20774a956466faedd194f",
+      "frames": 517,
+      "decoder_input": {
+        "shape": [
+          725,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "a1a83e56030fd5303bc06522dd16dc980765f6a75952676973fcde31a30446ab"
+      },
+      "tokens": {
+        "shape": [
+          517,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "b1cceafdec2899c21c810ca97a05eda77c96f9b3a2518236a9b862f06244128e"
+      },
+      "pcm": {
+        "shape": [
+          992640
+        ],
+        "dtype": "float32",
+        "sha256": "9bba5877dfe2ae483ef74fe4fc73c69fafeacc531c9c4b250eee0c09b13286d4"
+      },
+      "sr": 24000,
+      "audio_s": 41.36,
+      "ms_frame": 106.97057949710319,
+      "realtime": 0.7478691839952726,
+      "rtf": 1.3371322437137898,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 734,
+      "rng": "b2acf41acc964c40135cb667e1f77c2dc741e59aedbd2d528e7142bc8c37bfa6",
+      "runtime": {},
+      "allocated_MiB": 5665.24609375,
+      "reserved_MiB": 6456.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "8c78669d75cafff9728a6468b2566ac3b5e51f2746c82055d2989b90b253b65b"
+    },
+    {
+      "id": "narrow-base-1-14-base_tech-F4",
+      "utc": "2026-12-14T04:55:42.187247+00:00",
+      "scenario": "base_tech",
+      "backend": "F4",
+      "role": "FORMAL_BENCHMARK",
+      "seed": 204,
+      "wall_s": 41.850226499984274,
+      "input_sha256": "6b7c88f27d1ee5217840abdfa422e6cf703493ddfbe20774a956466faedd194f",
+      "frames": 517,
+      "decoder_input": {
+        "shape": [
+          725,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "a1a83e56030fd5303bc06522dd16dc980765f6a75952676973fcde31a30446ab"
+      },
+      "tokens": {
+        "shape": [
+          517,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "b1cceafdec2899c21c810ca97a05eda77c96f9b3a2518236a9b862f06244128e"
+      },
+      "pcm": {
+        "shape": [
+          992640
+        ],
+        "dtype": "float32",
+        "sha256": "9bba5877dfe2ae483ef74fe4fc73c69fafeacc531c9c4b250eee0c09b13286d4"
+      },
+      "sr": 24000,
+      "audio_s": 41.36,
+      "ms_frame": 80.94821373304502,
+      "realtime": 0.9882861685352059,
+      "rtf": 1.0118526716630627,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 734,
+      "rng": "b2acf41acc964c40135cb667e1f77c2dc741e59aedbd2d528e7142bc8c37bfa6",
+      "runtime": {
+        "replays": 517,
+        "graph_frames": 517,
+        "eager_frames": 0,
+        "lean_frames": 0,
+        "grows": 3,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 5663.9140625,
+      "reserved_MiB": 6456.0,
+      "process_pool_MiB": 190.0,
+      "wav_sha256": "eb47aa0a873d2c7160db68b9f535d343a0dcc67677affa5a70213e525afd6ca1"
+    }
+  ],
+  "load_s": 5.145046799996635,
+  "attn": "sdpa",
+  "reference": "b5919ddae1ff786e6067ed1158f1adcd9199f8f1baead1b4dca72cd68b90d294",
+  "reference_encode_s": 11.299315799988108,
+  "primed": {
+    "talker_step_cap256_official": 293.3,
+    "talker_step_cap384_official": 249.7,
+    "talker_step_cap512_official": 264.2,
+    "talker_step_cap1024_official": 254.5
+  },
+  "done": true
+}

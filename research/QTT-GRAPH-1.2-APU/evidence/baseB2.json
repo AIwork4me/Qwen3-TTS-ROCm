@@ -1,0 +1,214 @@
+{
+  "tag": "baseB2",
+  "utc": "2026-12-14T00:08:55.569913+00:00",
+  "pid": 43976,
+  "commit": "b0b2d83fd572e084d32c893d4f79b9521035a456",
+  "status": "",
+  "torch": "2.14.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "sources": {
+    "research/QTT-GRAPH-1.0/qtt/attention.py": "1c822ebe8763ed323092e57a5a44eb44de1b9084bb5e12cfeb044782f7b1a163",
+    "research/QTT-GRAPH-1.0/qtt/core.py": "df719d23cafcf25aad958c7c5d63c3df14feaabb099513006bc04c48853abd6c",
+    "research/QTT-GRAPH-1.0/qtt/select.py": "1918fac734bc7664713c175ced3bbc2fe22cafe960fe0744fc4d841bba2df3d0",
+    "research/QTT-GRAPH-1.0/qtt/trace.py": "ab0cbf57827963fe9e4a05cf509e7db1f4b31fe582530cffc1d55604ad93c0d2",
+    "research/QTT-GRAPH-1.0/qtt/__init__.py": "057c7d91fbb706f94218d1e9ea4ecba4ffd0ed86b481a3995f6a29e568901806",
+    "research/QTT-GRAPH-1.0/scripts/bench_h2h.py": "be93f10ecd49895929d0ea85272f7b0d94c96a3d711a35829adae9f099bc0cd9",
+    "research/QTT-GRAPH-1.0/scripts/bench_b0.py": "b8345a85b9e38f1e01147b7facd30b4e98d5e708268f339dd611c5da23e43d72",
+    "research/QTT-GRAPH-1.0/configs/f01_assets.json": "d6e3bb0af35f3c82a57d47d9a85c37c6c3d5cd43075d5a9e6981eb0a1d5774e6",
+    "src/qwen3_tts_rocm/cli_check.py": "27ebce7de618ea21275d347615b5c557425d141da185bcd071e463b76a0ef62f",
+    "src/qwen3_tts_rocm/cli_demo.py": "13594d85e8e3a1807c14c150abb348d81e184f6196560eba44053501571daf88",
+    "src/qwen3_tts_rocm/compat.py": "ef27165b093e503351ff5173751ffcd7dddcc8d5d04454f652ce5bed67979c68",
+    "src/qwen3_tts_rocm/env.py": "cc86f184e43a00bbbc5d3cce9f4a1b9e095624d8b4a4d9eeda552803774e2739",
+    "src/qwen3_tts_rocm/gfx.py": "86f8f52aa6634360e06a673be0fe5061d7e894fb1ca2b47a28bb66ef77a0dfd1",
+    "src/qwen3_tts_rocm/loader.py": "790ed13b0fa408140ecfb2dd22da2d532ef87ba8bc8f648e576364a200536dfe",
+    "src/qwen3_tts_rocm/models.py": "da7df616550f198eaf3377ff9c21a7bb105e30b3c4fa5b9a06ab216aa7d4a40c",
+    "src/qwen3_tts_rocm/testing.py": "f2b49b3500d1ddc9eb3d37761da9d9d7db809bcc5ccb69f96afb0b9a1d7f722f",
+    "src/qwen3_tts_rocm/voice_workflow.py": "3ac35ee3faf472f424da69f134b11dd80e8b89d7ff9378d97dea9322a9e0feb7",
+    "src/qwen3_tts_rocm/__init__.py": "69643807d48716274695c39bd34fb1019fc2b8ccdf8e35602b7b65bcab08334c",
+    "research/QTT-GRAPH-1.2-APU/scripts/archive.py": "ffb1c3a37ea945ac829799149db965272d9800a6894ca841b544bfb6b27ebe24",
+    "research/QTT-GRAPH-1.2-APU/scripts/compare.py": "33ed2961df2ba846342ab38488862b73554547549f5fe70a2ce7e0263f66a79d",
+    "research/QTT-GRAPH-1.2-APU/scripts/dispatch.py": "db0259e9f04400a108454df18e8503883ad4ccc443c71f685d97e4768cefacab",
+    "research/QTT-GRAPH-1.2-APU/scripts/environment.py": "f5ca38c41ac92dcc95ef8c328a8db0e8f8e6d1ceeca029d081b0de3155b25223",
+    "research/QTT-GRAPH-1.2-APU/scripts/formal.py": "3ab37ac26dc59ab8fe1daac1c39c40593a45ae82f85169c6ac96da56615798a4",
+    "research/QTT-GRAPH-1.2-APU/scripts/measure.py": "30ed0c1aacf3c8973daaab12401f95b20b390de04a8824657dd08f94c423ae19",
+    "research/QTT-GRAPH-1.2-APU/scripts/phases.py": "13ad6c43af4dca3eb1d92dea61436464c9db105c5906fc567cb779a810b63f4f",
+    "research/QTT-GRAPH-1.2-APU/scripts/rebuild.py": "f4b104133e74f4f3190b1f566e1672e79c8958b9d31d5daa6c379185304d869f",
+    "research/QTT-GRAPH-1.2-APU/scripts/run.py": "ce250b3db73468169fb3471d5d18e4ab0dfe3a7ab6b27813353f55c0cf54e9f1",
+    "research/QTT-GRAPH-1.2-APU/scripts/sequence.py": "20d2a90ea58e5326cbcd5f0a76d2231e2c50f3a4aaa3ba965b5e075a762e14bc",
+    "research/QTT-GRAPH-1.2-APU/scripts/verify.py": "e9c2fb5e16b34b7d7bc9bffee396779054fb30edb645714c1ce1ee6b0cfe33d7",
+    "research/QTT-GRAPH-1.2-APU/scripts/width.py": "6276e92bec353c124fb9e9b0e79e9fc8f282bd03a40c44b9eb7c40a4b39db909"
+  },
+  "weights": {
+    "model.safetensors": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+    "speech_tokenizer/model.safetensors": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+  },
+  "model": "base",
+  "generation": {
+    "do_sample": true,
+    "repetition_penalty": 1.05,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+    "subtalker_dosample": true,
+    "subtalker_temperature": 0.9,
+    "subtalker_top_p": 1.0,
+    "subtalker_top_k": 50,
+    "max_new_tokens": 8192
+  },
+  "records": [
+    {
+      "id": "baseB2-00-base_short-B2",
+      "utc": "2026-12-14T00:09:15.434178+00:00",
+      "scenario": "base_short",
+      "backend": "B2",
+      "role": "SMOKE",
+      "seed": 777,
+      "wall_s": 11.336263000004692,
+      "input_sha256": "4a1b8f86265264d732f75ad6faf36d4a6fd568c30113a3b0c5c0c5836b412a62",
+      "frames": 47,
+      "decoder_input": {
+        "shape": [
+          255,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "13879169efe245bde62a87f08e389c3f8fac664af0bc8a722a5498388070c989"
+      },
+      "tokens": {
+        "shape": [
+          47,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "d0aff10c98001be46effe8f0b226b67e00150e77c06af285e9680e1200f170d7"
+      },
+      "pcm": {
+        "shape": [
+          90240
+        ],
+        "dtype": "float32",
+        "sha256": "74103923e357edef23eecfa706c7195cc1ec6a387fd8bb7db15f2ebb7d5ff573"
+      },
+      "sr": 24000,
+      "audio_s": 3.76,
+      "ms_frame": 241.1970851064828,
+      "realtime": 0.3316789668692799,
+      "rtf": 3.014963563831035,
+      "last": 905,
+      "natural": false,
+      "cap": 48,
+      "l0": 217,
+      "kv": 264,
+      "rng": "b0d426def92d4d61cae303ec776cf82e88fe1a5e0238019f4285e7a32d66c695",
+      "runtime": {},
+      "allocated_MiB": 4720.7802734375,
+      "reserved_MiB": 4862.0,
+      "process_pool_MiB": 0.0
+    },
+    {
+      "id": "baseB2-01-base_short-B2",
+      "utc": "2026-12-14T00:09:26.774647+00:00",
+      "scenario": "base_short",
+      "backend": "B2",
+      "role": "DEBUG",
+      "seed": 201,
+      "wall_s": 45.55742579998332,
+      "input_sha256": "4207ae7dbc20cf9ee3befa5fd90b7843ef32dafda8daeffb0194f36a0ec7c513",
+      "frames": 216,
+      "decoder_input": {
+        "shape": [
+          424,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "98df25b9b8ce9a2fe33d299322fffc48eaea535257debfa0b36ad7ab72a200e0"
+      },
+      "tokens": {
+        "shape": [
+          216,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "867c74e011e01cf7127a9aee2af1d32b0c0f6225f9f712e7ec13b3a311e6dc45"
+      },
+      "pcm": {
+        "shape": [
+          414720
+        ],
+        "dtype": "float32",
+        "sha256": "3fd73e8c5d93c8ad1ae8423fe669730667fb40014bfa12e27ebc7d76ace3d0b0"
+      },
+      "sr": 24000,
+      "audio_s": 17.28,
+      "ms_frame": 210.9140083332561,
+      "realtime": 0.3793015012715299,
+      "rtf": 2.6364251041657014,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 433,
+      "rng": "7176de709251fadec2d62763c474964a1e836ff5c97d1a9077308ecb75d8d5dc",
+      "runtime": {},
+      "allocated_MiB": 4826.93701171875,
+      "reserved_MiB": 4986.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "3181e1f6f65a0426809510d350e76f4b759e1372561de6af922240798ce4384e"
+    },
+    {
+      "id": "baseB2-02-base_tech-B2",
+      "utc": "2026-12-14T00:10:12.354077+00:00",
+      "scenario": "base_tech",
+      "backend": "B2",
+      "role": "DEBUG",
+      "seed": 202,
+      "wall_s": 91.57709540001815,
+      "input_sha256": "3eb4cf7aa91848179d8dbfa35c7516f248d97db3777d04e3f7df48c00f80195a",
+      "frames": 515,
+      "decoder_input": {
+        "shape": [
+          723,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "7a2eed8d825905872850cef7f1da1f122ee73abc8a39615a5723514db99ceb2b"
+      },
+      "tokens": {
+        "shape": [
+          515,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "1d3324ee08a39cb271de2d0d3854c1749e4d4f0ad8118534b76f2c93a59d57aa"
+      },
+      "pcm": {
+        "shape": [
+          988801
+        ],
+        "dtype": "float32",
+        "sha256": "8f8e15a0d2c4e8245a7d0ceea36e7d7d94f78fdf8181d01519786ac9f5926a53"
+      },
+      "sr": 24000,
+      "audio_s": 41.200041666666664,
+      "ms_frame": 177.81960271848186,
+      "realtime": 0.4498946105104192,
+      "rtf": 2.2227427860615387,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 217,
+      "kv": 732,
+      "rng": "cf6163b9ad903650f7aac3b279927e55b1526dba1f5aee29bd41e396d0f202c5",
+      "runtime": {},
+      "allocated_MiB": 4887.85888671875,
+      "reserved_MiB": 5418.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "9dcffb435eed8c20c34fca0be0d0fbcdd1c2b4b872935d275af65a84e69f6326"
+    }
+  ],
+  "load_s": 5.577294599992456,
+  "attn": "eager",
+  "reference": "b5919ddae1ff786e6067ed1158f1adcd9199f8f1baead1b4dca72cd68b90d294",
+  "reference_encode_s": 11.891349399986211,
+  "done": true
+}

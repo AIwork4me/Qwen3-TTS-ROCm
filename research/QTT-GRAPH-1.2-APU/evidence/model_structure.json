@@ -1,0 +1,32 @@
+{
+  "Qwen3-TTS-12Hz-1.7B-Base": {
+    "talker": {
+      "num_code_groups": 16,
+      "num_attention_heads": 16,
+      "num_hidden_layers": 28,
+      "head_dim": 128
+    },
+    "predictor": {
+      "num_code_groups": 16,
+      "num_attention_heads": 16,
+      "num_hidden_layers": 5,
+      "head_dim": 128
+    },
+    "config_sha256": "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9"
+  },
+  "Qwen3-TTS-12Hz-1.7B-VoiceDesign": {
+    "talker": {
+      "num_code_groups": 16,
+      "num_attention_heads": 16,
+      "num_hidden_layers": 28,
+      "head_dim": 128
+    },
+    "predictor": {
+      "num_code_groups": 16,
+      "num_attention_heads": 16,
+      "num_hidden_layers": 5,
+      "head_dim": 128
+    },
+    "config_sha256": "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0"
+  }
+}

@@ -1,0 +1,156 @@
+sampling load 7.397893299988937
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+MIOpen: Warning [LgbmMetadata] LGBM metadata load failed (DESKTOP-IF0424E:C:/home/runner/_work/rockrel/rockrel/rocm-libraries/projects/miopen/src/include\miopen/conv/heuristics/ai_heuristics.hpp:123: Unable to load file: C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\_rocm_sdk_libraries\bin\lgbm_model_meta.json); picker will abstain
+MIOpen: Warning [LgbmPcfgMetadata] lgbm_pcfg: cannot open "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\lgbm_pcfg.bin"; picker will abstain
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 000003F5FA99E400 size: 12905472
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 000003F5FA9B0400 size: 12960768
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 000003F5FBD88A00 size: 13628928
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 000003F5FBD8E600 size: 13656576
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 000003F620C90000 size: 23624448
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 000003F620C90000 size: 23638272
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 000003F622490000 size: 34784768
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 000003F622490000 size: 34791680
+sampling-00-vd_short-B1 23.316 47 47 1053 48 755d966c40 33f38ee340 {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-01-vd_tech-B1 9.099 47 47 905 48 fd3dbd6d72 705ad83634 {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-02-vd_short-B1 8.972 47 47 1053 48 755d966c40 33f38ee340 {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-03-vd_short-B1 9.12 47 47 21 48 ed4833b5be 48ddcb678d {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-04-vd_short-B1 9.124 47 47 1053 48 755d966c40 33f38ee340 {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-05-vd_short-B1 9.072 47 47 158 48 c2533589cc ef742a394b {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-06-vd_short-F0 9.171 47 47 1053 48 755d966c40 33f38ee340 {'replays': 0, 'graph_frames': 0, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F00 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-07-vd_tech-F0 9.066 47 47 905 48 fd3dbd6d72 705ad83634 {'replays': 0, 'graph_frames': 0, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F01 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-08-vd_short-F0 9.184 47 47 1053 48 755d966c40 33f38ee340 {'replays': 0, 'graph_frames': 0, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F02 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-09-vd_short-F0 9.134 47 47 21 48 ed4833b5be 48ddcb678d {'replays': 0, 'graph_frames': 0, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F03 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-10-vd_short-F0 9.187 47 47 1053 48 755d966c40 33f38ee340 {'replays': 0, 'graph_frames': 0, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F04 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-11-vd_short-F0 9.176 47 47 158 48 c2533589cc ef742a394b {'replays': 0, 'graph_frames': 0, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F05 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-12-vd_short-F1 7.991 47 47 1596 48 a89503e2de 375df25f89 {'replays': 0, 'graph_frames': 0, 'eager_frames': 47, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F10 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-13-vd_tech-F1 7.98 47 47 1465 48 044487a57d 508ac13434 {'replays': 0, 'graph_frames': 0, 'eager_frames': 47, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F11 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-14-vd_short-F1 7.987 47 47 1596 48 a89503e2de 375df25f89 {'replays': 0, 'graph_frames': 0, 'eager_frames': 47, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F12 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-15-vd_short-F1 7.862 47 47 21 48 ed4833b5be 48ddcb678d {'replays': 0, 'graph_frames': 0, 'eager_frames': 47, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F13 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-16-vd_short-F1 7.996 47 47 1596 48 a89503e2de 375df25f89 {'replays': 0, 'graph_frames': 0, 'eager_frames': 47, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F14 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-17-vd_short-F1 8.045 47 47 1367 48 807fe31723 e228d0acee {'replays': 0, 'graph_frames': 0, 'eager_frames': 47, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F15 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-18-vd_short-F2 4.911 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'predictor_graph_ms': 423.3}, 'hybrid_decisions': []}
+F20 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-19-vd_tech-F2 4.509 47 47 905 48 fd3dbd6d72 705ad83634 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F21 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-20-vd_short-F2 4.511 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F22 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-21-vd_short-F2 4.531 47 47 21 48 ed4833b5be 48ddcb678d {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F23 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-22-vd_short-F2 4.499 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F24 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-23-vd_short-F2 4.933 47 47 158 48 c2533589cc ef742a394b {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F25 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-24-vd_short-F3 8.576 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap512_official': 168.9}, 'hybrid_decisions': []}
+F30 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-25-vd_tech-F3 8.455 47 47 1465 48 044487a57d 508ac13434 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F31 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-26-vd_short-F3 8.399 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F32 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-27-vd_short-F3 8.46 47 47 21 48 ed4833b5be 48ddcb678d {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap256_official': 194.2}, 'hybrid_decisions': []}
+F33 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-28-vd_short-F3 8.506 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F34 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-29-vd_short-F3 8.45 47 47 1367 48 807fe31723 e228d0acee {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F35 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-30-vd_short-F4 4.474 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap512_official': 490.6}, 'hybrid_decisions': []}
+F40 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-31-vd_tech-F4 3.981 47 47 1465 48 044487a57d 508ac13434 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F41 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-32-vd_short-F4 3.986 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F42 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-33-vd_short-F4 4.231 47 47 21 48 ed4833b5be 48ddcb678d {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap256_official': 561.5}, 'hybrid_decisions': []}
+F43 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-34-vd_short-F4 3.756 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F44 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-35-vd_short-F4 4.05 47 47 1367 48 807fe31723 e228d0acee {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+F45 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-36-vd_short-F5 3.825 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'predictor_graph_ms': 200.7}, 'hybrid_decisions': [{'l0': 268, 'cap': 512, 'max_frames': 47, 'fused': False}]}
+F50 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-37-vd_tech-F5 3.712 47 47 905 48 fd3dbd6d72 705ad83634 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': [{'l0': 266, 'cap': 512, 'max_frames': 47, 'fused': False}]}
+F51 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-38-vd_short-F5 3.632 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': [{'l0': 268, 'cap': 512, 'max_frames': 47, 'fused': False}]}
+F52 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-39-vd_short-F5 3.626 47 47 21 48 ed4833b5be 48ddcb678d {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': [{'l0': 85, 'cap': 256, 'max_frames': 47, 'fused': False}]}
+F53 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-40-vd_short-F5 3.758 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': [{'l0': 268, 'cap': 512, 'max_frames': 47, 'fused': False}]}
+F54 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-41-vd_short-F5 4.005 47 47 158 48 c2533589cc ef742a394b {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 47, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': [{'l0': 268, 'cap': 512, 'max_frames': 47, 'fused': False}]}
+F55 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-42-vd_short-F4 4.32 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap512_official': 339.7}, 'hybrid_decisions': []}
+42-0 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-43-vd_short-F2 5.063 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'predictor_graph_ms': 385.0}, 'hybrid_decisions': []}
+42-1 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-44-vd_short-F2 5.045 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'predictor_graph_ms': 422.3}, 'hybrid_decisions': []}
+242-0 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-45-vd_short-F4 4.504 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap512_official': 501.3}, 'hybrid_decisions': []}
+242-1 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-46-vd_short-F2 4.983 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'predictor_graph_ms': 393.8}, 'hybrid_decisions': []}
+242-2 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-47-vd_short-F4 4.485 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap512_official': 512.4}, 'hybrid_decisions': []}
+424-0 False
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-48-vd_short-F2 4.969 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'predictor_graph_ms': 398.5}, 'hybrid_decisions': []}
+424-1 True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+sampling-49-vd_short-F4 4.883 47 47 1596 48 a89503e2de 375df25f89 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap1024_official': 536.7}, 'hybrid_decisions': []}
+424-2 False

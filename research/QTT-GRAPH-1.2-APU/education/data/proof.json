@@ -1,0 +1,171 @@
+{
+  "B1": {
+    "id": "vdablation-01-vd_short-B1",
+    "input_sha256": "a86329e30e3b5bd806505b7b60e14c0c49f54799bdc9e7dc732ac088527e27ba",
+    "sr": 24000,
+    "seed": 101,
+    "tokens": {
+      "shape": [
+        212,
+        16
+      ],
+      "dtype": "int64",
+      "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+    },
+    "pcm": {
+      "shape": [
+        407040
+      ],
+      "dtype": "float32",
+      "sha256": "c7344948637bcd0354bff69f5a655ac999d7a9f99ee8bd2b079cfe73bb6f8f11"
+    },
+    "last": 2150,
+    "frames": 212,
+    "wav_sha256": "a119a312679bedcf28da3b8188da1b8f97ff4b3aef5c62820ec2b7d506414b70",
+    "delta": {
+      "tokens": {
+        "common_elements": 3392,
+        "unequal": 0,
+        "unpaired": 0,
+        "first": null,
+        "max_abs": 0.0
+      },
+      "pcm": {
+        "common_elements": 407040,
+        "unequal": 0,
+        "unpaired": 0,
+        "first": null,
+        "max_abs": 0.0
+      }
+    },
+    "exact": true
+  },
+  "F2": {
+    "id": "vdablation-10-vd_short-F2",
+    "input_sha256": "a86329e30e3b5bd806505b7b60e14c0c49f54799bdc9e7dc732ac088527e27ba",
+    "sr": 24000,
+    "seed": 101,
+    "tokens": {
+      "shape": [
+        212,
+        16
+      ],
+      "dtype": "int64",
+      "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+    },
+    "pcm": {
+      "shape": [
+        407040
+      ],
+      "dtype": "float32",
+      "sha256": "c7344948637bcd0354bff69f5a655ac999d7a9f99ee8bd2b079cfe73bb6f8f11"
+    },
+    "last": 2150,
+    "frames": 212,
+    "wav_sha256": "2c961e5078362ac6a4d6fd27c9be07a6c807b22b4862d7ecc1006fbe8a402d87",
+    "delta": {
+      "tokens": {
+        "common_elements": 3392,
+        "unequal": 0,
+        "unpaired": 0,
+        "first": null,
+        "max_abs": 0.0
+      },
+      "pcm": {
+        "common_elements": 407040,
+        "unequal": 0,
+        "unpaired": 0,
+        "first": null,
+        "max_abs": 0.0
+      }
+    },
+    "exact": true
+  },
+  "F4": {
+    "id": "vdablation-16-vd_short-F4",
+    "input_sha256": "a86329e30e3b5bd806505b7b60e14c0c49f54799bdc9e7dc732ac088527e27ba",
+    "sr": 24000,
+    "seed": 101,
+    "tokens": {
+      "shape": [
+        217,
+        16
+      ],
+      "dtype": "int64",
+      "sha256": "db624c7dea84196687f98701b9be9da028fd472da06eea2d5d6460d7edb5ed8f"
+    },
+    "pcm": {
+      "shape": [
+        416640
+      ],
+      "dtype": "float32",
+      "sha256": "b34525355e8fd2e4d148b5622e5b0b88a39dde045692f88a5ba36171d8b3fbe2"
+    },
+    "last": 2150,
+    "frames": 217,
+    "wav_sha256": "1e22ebf82a4ad96146dd4b7967fddfcf8b8e7a8a3af2f83a91c4fc776d91fbd4",
+    "delta": {
+      "tokens": {
+        "common_elements": 3392,
+        "unequal": 3199,
+        "unpaired": 80,
+        "first": [
+          1,
+          3
+        ],
+        "max_abs": 2039.0
+      },
+      "pcm": {
+        "common_elements": 407040,
+        "unequal": 404786,
+        "unpaired": 9600,
+        "first": [
+          1920
+        ],
+        "max_abs": 1.015625
+      }
+    },
+    "exact": false
+  },
+  "F4-width": {
+    "id": "vdbands-00-vd_short-F4",
+    "input_sha256": "a86329e30e3b5bd806505b7b60e14c0c49f54799bdc9e7dc732ac088527e27ba",
+    "sr": 24000,
+    "seed": 101,
+    "tokens": {
+      "shape": [
+        212,
+        16
+      ],
+      "dtype": "int64",
+      "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+    },
+    "pcm": {
+      "shape": [
+        407040
+      ],
+      "dtype": "float32",
+      "sha256": "c7344948637bcd0354bff69f5a655ac999d7a9f99ee8bd2b079cfe73bb6f8f11"
+    },
+    "last": 2150,
+    "frames": 212,
+    "wav_sha256": "fc5e907b48d3cd41f11ca335ff57ec39d3bf6abad7a5361e28224a73b9c11661",
+    "delta": {
+      "tokens": {
+        "common_elements": 3392,
+        "unequal": 0,
+        "unpaired": 0,
+        "first": null,
+        "max_abs": 0.0
+      },
+      "pcm": {
+        "common_elements": 407040,
+        "unequal": 0,
+        "unpaired": 0,
+        "first": null,
+        "max_abs": 0.0
+      }
+    },
+    "exact": true
+  }
+}

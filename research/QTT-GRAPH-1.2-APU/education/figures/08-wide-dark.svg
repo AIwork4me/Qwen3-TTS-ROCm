@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080"><title>两种架构，各自配对验证</title>
+<rect x="0.00" y="0.00" width="1920.00" height="1080.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="96.00" y="65.00" width="38.00" height="8.00" rx="0" fill="#53E3BC" opacity="1"/>
+<text x="153" y="80" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="700" text-anchor="start">QWEN3-TTS    /    HIP GRAPH</text>
+<text x="1824" y="80" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="29" font-weight="600" text-anchor="end">08   /   08</text>
+<text x="96" y="164" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="68" font-weight="750" text-anchor="start">两种架构，各自配对验证</text>
+<text x="96" y="222" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">VD Short  /  F4 · 各机 B1 配对中位数</text>
+<rect x="96.00" y="975.00" width="1728.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH</text>
+<text x="1824" y="1032" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">cross.csv · narrow_summary</text>
+<text x="96" y="317.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="46" font-weight="700" text-anchor="start">7900 XTX   /   F4</text>
+<text x="1824" y="317.0" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="53" font-weight="750" text-anchor="end">2.9580×</text>
+<text x="96" y="387.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">B1</text>
+<rect x="191.00" y="357.00" width="1307.71" height="32.00" rx="4" fill="#85AFFF" opacity="1"/>
+<text x="1824" y="387.0" fill="#F1F6FC" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="end">24.850 s</text>
+<text x="96" y="449.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">F4</text>
+<rect x="191.00" y="419.00" width="434.68" height="32.00" rx="4" fill="#53E3BC" opacity="1"/>
+<text x="1824" y="449.0" fill="#F1F6FC" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="end">8.260 s</text>
+<text x="96" y="518.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="31" font-weight="500" text-anchor="start">1.975× 实时   /   4780 MiB   /   15 对一致</text>
+<text x="96" y="603.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="46" font-weight="700" text-anchor="start">8060S   /   F4 修正桶</text>
+<text x="1824" y="603.0" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="53" font-weight="750" text-anchor="end">1.5326×</text>
+<text x="96" y="673.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">B1</text>
+<rect x="191.00" y="643.00" width="1418.00" height="32.00" rx="4" fill="#85AFFF" opacity="1"/>
+<text x="1824" y="673.0" fill="#F1F6FC" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="end">26.946 s</text>
+<text x="96" y="735.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">F4</text>
+<rect x="191.00" y="705.00" width="892.56" height="32.00" rx="4" fill="#53E3BC" opacity="1"/>
+<text x="1824" y="735.0" fill="#F1F6FC" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="end">16.961 s</text>
+<text x="96" y="804.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="31" font-weight="500" text-anchor="start">0.998× 实时   /   4969 MiB   /   15 对一致</text>
+<text x="96" y="938" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="start">两机软硬件与分桶不同。结果限于实测样本。</text>
+</svg>

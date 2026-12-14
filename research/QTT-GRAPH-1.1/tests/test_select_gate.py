@@ -54,8 +54,13 @@ def main() -> int:
     info = platform_info()
     check("platform_info().qwen_tts resolves via importlib.metadata", info["qwen_tts"] != "",
           f"got {info['qwen_tts']!r}")
-    check("on THIS machine the full fingerprint matches the verified platform",
-          verification(info)["verified_platform"], str(verification(info)["mismatch"]))
+    check("Linux/WSL cannot inherit Windows qualification",
+          not verification(dict(select.VERIFIED_PLATFORM, os="linux"))["verified_platform"])
+    if info["gfx"] == "gfx1151":
+        check("gfx1151 cannot inherit gfx1100 qualification", not verification(info)["verified_platform"])
+    else:
+        check("on THIS machine the full fingerprint matches the verified platform",
+              verification(info)["verified_platform"], str(verification(info)["mismatch"]))
 
     # P0-C: explicit graph backend on an unverified platform must be refused
     saved = dict(select.VERIFIED_PLATFORM)

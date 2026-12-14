@@ -1,0 +1,62 @@
+vdmatched load 7.240161800000351
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+MIOpen: Warning [LgbmPcfgMetadata] lgbm_pcfg: cannot open "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\lgbm_pcfg.bin"; picker will abstain
+MIOpen: Warning [LgbmMetadata] LGBM metadata load failed (DESKTOP-IF0424E:C:/home/runner/_work/rockrel/rockrel/rocm-libraries/projects/miopen/src/include\miopen/conv/heuristics/ai_heuristics.hpp:123: Unable to load file: C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\_rocm_sdk_libraries\bin\lgbm_model_meta.json); picker will abstain
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 82919424, provided ptr: 000003442C3B0000 size: 31976448
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 82919424, provided ptr: 000003442C3B0000 size: 32031744
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 207298560, provided ptr: 0000034432900000 size: 61306368
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 207298560, provided ptr: 0000034432900000 size: 61334016
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 414597120, provided ptr: 000003443F340000 size: 118979328
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 414597120, provided ptr: 000003443F340000 size: 118993152
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 621895680, provided ptr: 0000034459DC0000 size: 177817088
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 621895680, provided ptr: 0000034459DC0000 size: 177824000
+vdmatched-00-vd_tech-F1 58.419 241 241 2150 8192 a71eaa21c5 3a04e939dc {'replays': 0, 'graph_frames': 0, 'eager_frames': 241, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vdmatched-01-vd_tech-F2 23.539 241 241 2150 8192 a71eaa21c5 3a04e939dc {'replays': 241, 'graph_frames': 241, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'predictor_graph_ms': 369.6}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vdmatched-02-vd_tech-F4 20.622 241 241 2150 8192 a71eaa21c5 3a04e939dc {'replays': 241, 'graph_frames': 241, 'eager_frames': 0, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap384_official': 505.0, 'talker_step_cap512_official': 498.1}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 00000344A8E80000 size: 12905472
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 00000344A8E80000 size: 12960768
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 00000344A9C80000 size: 13628928
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 00000344A9C80000 size: 13656576
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 00000344AB010000 size: 23624448
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 00000344AB010000 size: 23638272
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 0000034446540000 size: 34784768
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 0000034446540000 size: 34791680
+vdmatched-03-vd_short-B1 10.051 47 47 524 48 6c87ba863c 5ac7392e96 {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 72941568, provided ptr: 00000344B18A0000 size: 29125632
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 72941568, provided ptr: 00000344B18A0000 size: 29180928
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 182353920, provided ptr: 0000034446540000 size: 54179328
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 182353920, provided ptr: 0000034446540000 size: 54206976
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 364707840, provided ptr: 0000034459DC0000 size: 104725248
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 364707840, provided ptr: 0000034459DC0000 size: 104739072
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 547061760, provided ptr: 0000034459DC0000 size: 156435968
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 547061760, provided ptr: 0000034459DC0000 size: 156442880
+vdmatched-04-vd_short-B1 44.656 212 212 2150 8192 55397458e4 c734494863 {}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vdmatched-05-vd_short-F1 36.524 212 212 2150 8192 55397458e4 c734494863 {'replays': 0, 'graph_frames': 0, 'eager_frames': 212, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vdmatched-06-vd_short-F2 20.503 212 212 2150 8192 55397458e4 c734494863 {'replays': 212, 'graph_frames': 212, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vdmatched-07-vd_short-F4 17.213 212 212 2150 8192 55397458e4 c734494863 {'replays': 212, 'graph_frames': 212, 'eager_frames': 0, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+vd_short True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 75005952, provided ptr: 000003449AA80000 size: 29715456
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 75005952, provided ptr: 000003449AA80000 size: 29770752
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 187514880, provided ptr: 00000344547C0000 size: 55653888
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 187514880, provided ptr: 00000344547C0000 size: 55681536
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 375029760, provided ptr: 000003449E480000 size: 107674368
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 375029760, provided ptr: 000003449E480000 size: 107688192
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 562544640, provided ptr: 0000034459DC0000 size: 160859648
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 562544640, provided ptr: 0000034459DC0000 size: 160866560
+vdmatched-08-vd_tech-F4 20.663 218 218 2150 8192 4712dc5363 03b96d0f6d {'replays': 218, 'graph_frames': 218, 'eager_frames': 0, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vdmatched-09-vd_tech-F2 20.946 218 218 2150 8192 4712dc5363 03b96d0f6d {'replays': 218, 'graph_frames': 218, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vdmatched-10-vd_tech-F1 37.683 218 218 2150 8192 4712dc5363 03b96d0f6d {'replays': 0, 'graph_frames': 0, 'eager_frames': 218, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+vdmatched-11-vd_tech-B1 43.3 218 218 2150 8192 4712dc5363 03b96d0f6d {}
+vd_tech True

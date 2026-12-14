@@ -1,5 +1,7 @@
 # Qwen3-TTS on AMD ROCm
 
+[Radeon 8060S 严格逐位研究](research/QTT-GRAPH-1.2-APU/FINAL_REPORT_CN.md) · Windows gfx1151 的 F2 与限定分桶 F4 各 60 对。研究入口单独启用，默认行为保持不变。
+
 **官方 Qwen3-TTS。AMD Radeon。零上游补丁。**
 
 > ### 北极星（North Star）

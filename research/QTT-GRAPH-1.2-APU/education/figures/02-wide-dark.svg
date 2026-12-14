@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080"><title>同一组计算，三种提交方式</title>
+<rect x="0.00" y="0.00" width="1920.00" height="1080.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="96.00" y="65.00" width="38.00" height="8.00" rx="0" fill="#53E3BC" opacity="1"/>
+<text x="153" y="80" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="700" text-anchor="start">QWEN3-TTS    /    HIP GRAPH</text>
+<text x="1824" y="80" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="29" font-weight="600" text-anchor="end">02   /   08</text>
+<text x="96" y="164" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="68" font-weight="750" text-anchor="start">同一组计算，三种提交方式</text>
+<text x="96" y="222" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">原理示意  /  短线表示提交分组，方块表示前向</text>
+<rect x="96.00" y="975.00" width="1728.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="96" y="1032" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH  ·  gfx1151</text>
+<text x="1824" y="1032" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">qtt/core.py · profB1/F2/F4</text>
+<text x="96" y="295.0" fill="#85AFFF" font-family="Segoe UI, Microsoft YaHei" font-size="52" font-weight="700" text-anchor="start">B1</text>
+<text x="306" y="295.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="600" text-anchor="start">CPU    逐步调用 Predictor，再执行 Talker</text>
+<text x="306" y="362.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="38" font-weight="500" text-anchor="start">GPU    15 步自回归   →   Talker 动态 KV</text>
+<rect x="96.00" y="421.50" width="1728.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
+<rect x="1434.00" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1458.38" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1482.75" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1507.12" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1531.50" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1555.88" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1580.25" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1604.62" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1629.00" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1653.38" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1677.75" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1702.12" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1726.50" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1750.88" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1775.25" y="309.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1799.62" y="309.00" width="19.38" height="40.00" rx="4" fill="#85AFFF" opacity="1"/>
+<rect x="1434.00" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1458.38" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1482.75" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1507.12" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1531.50" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1555.88" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1580.25" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1604.62" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1629.00" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1653.38" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1677.75" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1702.12" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1726.50" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1750.88" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1775.25" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1799.62" y="287.00" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<text x="96" y="487.5" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="52" font-weight="700" text-anchor="start">F2</text>
+<text x="306" y="487.5" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="600" text-anchor="start">CPU    更新固定输入，重放 Predictor 图</text>
+<text x="306" y="554.5" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="38" font-weight="500" text-anchor="start">GPU    图内 15 步   →   Talker 动态 KV</text>
+<rect x="96.00" y="614.00" width="1728.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
+<rect x="1434.00" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1458.38" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1482.75" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1507.12" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1531.50" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1555.88" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1580.25" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1604.62" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1629.00" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1653.38" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1677.75" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1702.12" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1726.50" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1750.88" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1775.25" y="501.50" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1799.62" y="501.50" width="19.38" height="40.00" rx="4" fill="#85AFFF" opacity="1"/>
+<rect x="1434.00" y="479.50" width="360.62" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<rect x="1799.62" y="479.50" width="19.38" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<text x="96" y="680.0" fill="#FF9468" font-family="Segoe UI, Microsoft YaHei" font-size="52" font-weight="700" text-anchor="start">F4</text>
+<text x="306" y="680.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="600" text-anchor="start">CPU    重放包含两段前向的整帧图</text>
+<text x="306" y="747.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="38" font-weight="500" text-anchor="start">GPU    静态 KV   +   设备端 4D Mask</text>
+<rect x="1434.00" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1458.38" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1482.75" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1507.12" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1531.50" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1555.88" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1580.25" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1604.62" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1629.00" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1653.38" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1677.75" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1702.12" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1726.50" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1750.88" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1775.25" y="694.00" width="19.38" height="40.00" rx="4" fill="#53E3BC" opacity="1"/>
+<rect x="1799.62" y="694.00" width="19.38" height="40.00" rx="4" fill="#85AFFF" opacity="1"/>
+<rect x="1434.00" y="672.00" width="385.00" height="9.00" rx="2" fill="#AAC0D2" opacity="1"/>
+<text x="96" y="938" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="start">捕获后复用提交序列，图内仍执行多个 Kernel。</text>
+</svg>

@@ -1,0 +1,19 @@
+{'key': 'torch.bfloat16-64-64-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.bfloat16-2-2-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.bfloat16-1-100-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.bfloat16-1-512-mask=True', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_efficient_attention', 'aten::_efficient_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.float16-64-64-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.float16-2-2-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.float16-1-100-mask=False', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_flash_attention', 'aten::_flash_attention_forward'], 'finite': True, 'replay_equal': True}
+{'key': 'torch.float16-1-512-mask=True', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_efficient_attention', 'aten::_efficient_attention_forward'], 'finite': True, 'replay_equal': True}
+dispatchB2 load 5.619376299990108
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+MIOpen: Warning [LgbmPcfgMetadata] lgbm_pcfg: cannot open "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\lgbm_pcfg.bin"; picker will abstain
+MIOpen: Warning [LgbmMetadata] LGBM metadata load failed (DESKTOP-IF0424E:C:/home/runner/_work/rockrel/rockrel/rocm-libraries/projects/miopen/src/include\miopen/conv/heuristics/ai_heuristics.hpp:123: Unable to load file: C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\_rocm_sdk_libraries\bin\lgbm_model_meta.json); picker will abstain
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 3440640, provided ptr: 000001B0F9A20000 size: 1506048
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 3440640, provided ptr: 000001B0F9A20000 size: 1519872
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 5160960, provided ptr: 000001B0F9A20000 size: 1607168
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 5160960, provided ptr: 000001B0F9A20000 size: 1614080
+dispatchB2-00-vd_short-B2 12.579 2 2 516 3 059d9d2c14 23a359d278 {}
+{'key': 'codec-torch.bfloat16-[1, 16, 2, 64]-[1, 16, 2, 64]-True', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_efficient_attention', 'aten::_efficient_attention_forward'], 'finite': True, 'replay_equal': True}
