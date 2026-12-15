@@ -1,0 +1,11 @@
+[PASS] verification() no-crash on full match
+[PASS] verification() no-crash on mismatch
+[PASS] verification() no-crash on empty-valued info
+[PASS] platform_info().qwen_tts resolves via importlib.metadata
+[PASS] Linux/WSL cannot inherit Windows qualification
+[PASS] gfx1151 cannot inherit gfx1100 qualification
+[PASS] explicit rocm_graph refused on unverified platform
+[PASS] research=True override installs graphs with loud reason
+[PASS] auto on unverified platform selects official
+[PASS] official backend has no runtime
+TEST PASS

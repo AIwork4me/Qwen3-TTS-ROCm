@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080"><title>首次捕获需要多少帧回本？</title>
+<rect x="0.00" y="0.00" width="1920.00" height="1080.00" rx="0" fill="#F5F7F4" opacity="1"/>
+<rect x="96.00" y="65.00" width="38.00" height="8.00" rx="0" fill="#006E58" opacity="1"/>
+<text x="153" y="80" fill="#006E58" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="700" text-anchor="start">QWEN3-TTS    /    HIP GRAPH</text>
+<text x="1824" y="80" fill="#415964" font-family="Consolas, Microsoft YaHei" font-size="29" font-weight="600" text-anchor="end">06   /   08</text>
+<text x="96" y="164" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="68" font-weight="750" text-anchor="start">首次捕获需要多少帧回本？</text>
+<text x="96" y="222" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">F2  /  单次捕获与短句均摊成本 · 线性估算</text>
+<rect x="96.00" y="975.00" width="1728.00" height="2.00" rx="0" fill="#D5DFDF" opacity="1"/>
+<text x="96" y="1032" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH  ·  gfx1151</text>
+<text x="1824" y="1032" fill="#415964" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">capture_model.csv · ablation_raw</text>
+<text x="96" y="306.0" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="42" font-weight="650" text-anchor="start">234.3 ms 捕获    /    每帧节省 60.7 ms</text>
+<text x="96" y="394.0" fill="#006E58" font-family="Segoe UI, Microsoft YaHei" font-size="46" font-weight="700" text-anchor="start">理论平衡点   3.86 帧</text>
+<rect x="96.00" y="691.00" width="1728.00" height="3.00" rx="0" fill="#415964" opacity="1"/>
+<rect x="96.00" y="691.00" width="59.25" height="55.21" rx="3" fill="#B13D18" opacity="1"/>
+<text x="96.0" y="795.5" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="500" text-anchor="start">0</text>
+<rect x="178.29" y="691.00" width="59.25" height="40.90" rx="3" fill="#B13D18" opacity="1"/>
+<rect x="260.57" y="691.00" width="59.25" height="26.59" rx="3" fill="#B13D18" opacity="1"/>
+<rect x="342.86" y="691.00" width="59.25" height="12.28" rx="3" fill="#B13D18" opacity="1"/>
+<rect x="425.14" y="688.97" width="59.25" height="2.03" rx="3" fill="#006E58" opacity="1"/>
+<rect x="507.43" y="674.66" width="59.25" height="16.34" rx="3" fill="#006E58" opacity="1"/>
+<text x="507.42857142857144" y="795.5" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="500" text-anchor="start">5</text>
+<rect x="589.71" y="660.35" width="59.25" height="30.65" rx="3" fill="#006E58" opacity="1"/>
+<rect x="672.00" y="646.04" width="59.25" height="44.96" rx="3" fill="#006E58" opacity="1"/>
+<rect x="754.29" y="631.73" width="59.25" height="59.27" rx="3" fill="#006E58" opacity="1"/>
+<rect x="836.57" y="617.42" width="59.25" height="73.58" rx="3" fill="#006E58" opacity="1"/>
+<rect x="918.86" y="603.11" width="59.25" height="87.89" rx="3" fill="#006E58" opacity="1"/>
+<text x="918.8571428571429" y="795.5" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="500" text-anchor="start">10</text>
+<rect x="1001.14" y="588.80" width="59.25" height="102.20" rx="3" fill="#006E58" opacity="1"/>
+<rect x="1083.43" y="574.48" width="59.25" height="116.52" rx="3" fill="#006E58" opacity="1"/>
+<rect x="1165.71" y="560.17" width="59.25" height="130.83" rx="3" fill="#006E58" opacity="1"/>
+<rect x="1248.00" y="545.86" width="59.25" height="145.14" rx="3" fill="#006E58" opacity="1"/>
+<rect x="1330.29" y="531.55" width="59.25" height="159.45" rx="3" fill="#006E58" opacity="1"/>
+<text x="1330.2857142857142" y="795.5" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="500" text-anchor="start">15</text>
+<rect x="1412.57" y="517.24" width="59.25" height="173.76" rx="3" fill="#006E58" opacity="1"/>
+<rect x="1494.86" y="502.93" width="59.25" height="188.07" rx="3" fill="#006E58" opacity="1"/>
+<rect x="1577.14" y="488.62" width="59.25" height="202.38" rx="3" fill="#006E58" opacity="1"/>
+<rect x="1659.43" y="474.31" width="59.25" height="216.69" rx="3" fill="#006E58" opacity="1"/>
+<rect x="1741.71" y="460.00" width="59.25" height="231.00" rx="3" fill="#006E58" opacity="1"/>
+<text x="1741.7142857142858" y="795.5" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="500" text-anchor="start">20</text>
+<text x="1824" y="845" fill="#415964" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="500" text-anchor="end">横轴为帧数，柱高为累计净节省时间</text>
+<text x="96" y="938" fill="#0D2431" font-family="Segoe UI, Microsoft YaHei" font-size="36" font-weight="600" text-anchor="start">假设每帧节省固定，忽略首请求中其他初始化。</text>
+</svg>

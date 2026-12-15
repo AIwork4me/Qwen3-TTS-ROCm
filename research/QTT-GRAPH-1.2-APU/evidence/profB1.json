@@ -1,0 +1,454 @@
+{
+  "tag": "profB1",
+  "utc": "2026-12-14T00:23:55.168061+00:00",
+  "pid": 53400,
+  "commit": "b0b2d83fd572e084d32c893d4f79b9521035a456",
+  "status": "",
+  "torch": "2.14.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "sources": {
+    "research/QTT-GRAPH-1.0/qtt/attention.py": "1c822ebe8763ed323092e57a5a44eb44de1b9084bb5e12cfeb044782f7b1a163",
+    "research/QTT-GRAPH-1.0/qtt/core.py": "df719d23cafcf25aad958c7c5d63c3df14feaabb099513006bc04c48853abd6c",
+    "research/QTT-GRAPH-1.0/qtt/select.py": "1918fac734bc7664713c175ced3bbc2fe22cafe960fe0744fc4d841bba2df3d0",
+    "research/QTT-GRAPH-1.0/qtt/trace.py": "ab0cbf57827963fe9e4a05cf509e7db1f4b31fe582530cffc1d55604ad93c0d2",
+    "research/QTT-GRAPH-1.0/qtt/__init__.py": "057c7d91fbb706f94218d1e9ea4ecba4ffd0ed86b481a3995f6a29e568901806",
+    "research/QTT-GRAPH-1.0/scripts/bench_h2h.py": "be93f10ecd49895929d0ea85272f7b0d94c96a3d711a35829adae9f099bc0cd9",
+    "research/QTT-GRAPH-1.0/scripts/bench_b0.py": "b8345a85b9e38f1e01147b7facd30b4e98d5e708268f339dd611c5da23e43d72",
+    "research/QTT-GRAPH-1.0/configs/f01_assets.json": "d6e3bb0af35f3c82a57d47d9a85c37c6c3d5cd43075d5a9e6981eb0a1d5774e6",
+    "src/qwen3_tts_rocm/cli_check.py": "27ebce7de618ea21275d347615b5c557425d141da185bcd071e463b76a0ef62f",
+    "src/qwen3_tts_rocm/cli_demo.py": "13594d85e8e3a1807c14c150abb348d81e184f6196560eba44053501571daf88",
+    "src/qwen3_tts_rocm/compat.py": "ef27165b093e503351ff5173751ffcd7dddcc8d5d04454f652ce5bed67979c68",
+    "src/qwen3_tts_rocm/env.py": "cc86f184e43a00bbbc5d3cce9f4a1b9e095624d8b4a4d9eeda552803774e2739",
+    "src/qwen3_tts_rocm/gfx.py": "86f8f52aa6634360e06a673be0fe5061d7e894fb1ca2b47a28bb66ef77a0dfd1",
+    "src/qwen3_tts_rocm/loader.py": "790ed13b0fa408140ecfb2dd22da2d532ef87ba8bc8f648e576364a200536dfe",
+    "src/qwen3_tts_rocm/models.py": "da7df616550f198eaf3377ff9c21a7bb105e30b3c4fa5b9a06ab216aa7d4a40c",
+    "src/qwen3_tts_rocm/testing.py": "f2b49b3500d1ddc9eb3d37761da9d9d7db809bcc5ccb69f96afb0b9a1d7f722f",
+    "src/qwen3_tts_rocm/voice_workflow.py": "3ac35ee3faf472f424da69f134b11dd80e8b89d7ff9378d97dea9322a9e0feb7",
+    "src/qwen3_tts_rocm/__init__.py": "69643807d48716274695c39bd34fb1019fc2b8ccdf8e35602b7b65bcab08334c",
+    "research/QTT-GRAPH-1.2-APU/scripts/archive.py": "ffb1c3a37ea945ac829799149db965272d9800a6894ca841b544bfb6b27ebe24",
+    "research/QTT-GRAPH-1.2-APU/scripts/compare.py": "33ed2961df2ba846342ab38488862b73554547549f5fe70a2ce7e0263f66a79d",
+    "research/QTT-GRAPH-1.2-APU/scripts/dispatch.py": "db0259e9f04400a108454df18e8503883ad4ccc443c71f685d97e4768cefacab",
+    "research/QTT-GRAPH-1.2-APU/scripts/environment.py": "f5ca38c41ac92dcc95ef8c328a8db0e8f8e6d1ceeca029d081b0de3155b25223",
+    "research/QTT-GRAPH-1.2-APU/scripts/formal.py": "3ab37ac26dc59ab8fe1daac1c39c40593a45ae82f85169c6ac96da56615798a4",
+    "research/QTT-GRAPH-1.2-APU/scripts/measure.py": "30ed0c1aacf3c8973daaab12401f95b20b390de04a8824657dd08f94c423ae19",
+    "research/QTT-GRAPH-1.2-APU/scripts/phases.py": "13ad6c43af4dca3eb1d92dea61436464c9db105c5906fc567cb779a810b63f4f",
+    "research/QTT-GRAPH-1.2-APU/scripts/rebuild.py": "f4b104133e74f4f3190b1f566e1672e79c8958b9d31d5daa6c379185304d869f",
+    "research/QTT-GRAPH-1.2-APU/scripts/run.py": "ce250b3db73468169fb3471d5d18e4ab0dfe3a7ab6b27813353f55c0cf54e9f1",
+    "research/QTT-GRAPH-1.2-APU/scripts/sequence.py": "20d2a90ea58e5326cbcd5f0a76d2231e2c50f3a4aaa3ba965b5e075a762e14bc",
+    "research/QTT-GRAPH-1.2-APU/scripts/verify.py": "e9c2fb5e16b34b7d7bc9bffee396779054fb30edb645714c1ce1ee6b0cfe33d7",
+    "research/QTT-GRAPH-1.2-APU/scripts/width.py": "6276e92bec353c124fb9e9b0e79e9fc8f282bd03a40c44b9eb7c40a4b39db909"
+  },
+  "weights": {
+    "model.safetensors": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
+    "speech_tokenizer/model.safetensors": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+  },
+  "model": "voice-design",
+  "generation": {
+    "do_sample": true,
+    "repetition_penalty": 1.05,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+    "subtalker_dosample": true,
+    "subtalker_temperature": 0.9,
+    "subtalker_top_p": 1.0,
+    "subtalker_top_k": 50,
+    "max_new_tokens": 8192
+  },
+  "records": [
+    {
+      "id": "profB1-00-vd_short-B1",
+      "utc": "2026-12-14T00:24:03.649013+00:00",
+      "scenario": "vd_short",
+      "backend": "B1",
+      "role": "SMOKE",
+      "seed": 777,
+      "wall_s": 14.414044900011504,
+      "input_sha256": "604a41574e346a50d330153af5ebf130079b67e6b8ccdde6e4596b2516ad5888",
+      "frames": 7,
+      "decoder_input": {
+        "shape": [
+          7,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "e662ece1b8115184ada6d9cc6c56d58f2c430575029ae8c3ae51fbba14fdfe51"
+      },
+      "tokens": {
+        "shape": [
+          7,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "e662ece1b8115184ada6d9cc6c56d58f2c430575029ae8c3ae51fbba14fdfe51"
+      },
+      "pcm": {
+        "shape": [
+          13440
+        ],
+        "dtype": "float32",
+        "sha256": "a5bfd2deb7b09ff65a53edcb60da18e2c7e2d97d90b5ac2f6020e63ef28a801e"
+      },
+      "sr": 24000,
+      "audio_s": 0.56,
+      "ms_frame": 2059.149271430215,
+      "realtime": 0.0388509959476783,
+      "rtf": 25.739365892877686,
+      "last": 818,
+      "natural": false,
+      "cap": 8,
+      "l0": 268,
+      "kv": 275,
+      "rng": "1a5812bc19ea205c9c896c2ea73ec143b8c84f3351f9e1bc9a671d4fce26e90a",
+      "runtime": {},
+      "allocated_MiB": 4152.98388671875,
+      "reserved_MiB": 4176.0,
+      "process_pool_MiB": 0.0
+    },
+    {
+      "id": "profB1-01-vd_short-B1",
+      "utc": "2026-12-14T00:24:18.067636+00:00",
+      "scenario": "vd_short",
+      "backend": "B1",
+      "role": "PROFILE",
+      "seed": 101,
+      "wall_s": 3.840522600017721,
+      "input_sha256": "3e18125248643a39a7da4bf24eec0de4185a6bb1d23b50c7303da9d5d72a4098",
+      "frames": 16,
+      "decoder_input": {
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "ed932bc103270649c251bd70b056d635df02613d4615a0d3b2727292027990b6"
+      },
+      "tokens": {
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "ed932bc103270649c251bd70b056d635df02613d4615a0d3b2727292027990b6"
+      },
+      "pcm": {
+        "shape": [
+          30720
+        ],
+        "dtype": "float32",
+        "sha256": "a2c06e35720e5624add30339046f2936768d86e62c0f06f599201f5f1239e65e"
+      },
+      "sr": 24000,
+      "audio_s": 1.28,
+      "ms_frame": 240.03266250110755,
+      "realtime": 0.33328797492145834,
+      "rtf": 3.0004082812638444,
+      "last": 1289,
+      "natural": false,
+      "cap": 17,
+      "l0": 268,
+      "kv": 284,
+      "rng": "5bee440da892f28738c855edf827c27d8619f92142d1c617f28d4a434c6353ab",
+      "runtime": {},
+      "allocated_MiB": 4152.98388671875,
+      "reserved_MiB": 4178.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "b57ca1d923fad12c69fa8043fdfb609304723e7fd8cd8075e74ce86409f3f181"
+    },
+    {
+      "id": "profB1-02-vd_short-B1",
+      "utc": "2026-12-14T00:24:21.922649+00:00",
+      "scenario": "vd_short",
+      "backend": "B1",
+      "role": "PROFILE",
+      "seed": 101,
+      "wall_s": 4.273695699987002,
+      "input_sha256": "5b8ffdd462a2fffb5566c5fe59ab6ffa7989cd7abfcd1f582658c914440171ea",
+      "frames": 5,
+      "decoder_input": {
+        "shape": [
+          5,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "43c30de1010257eb3c507bdeed1965b05e87da55f4202dfc9d395a95ae9b800a"
+      },
+      "tokens": {
+        "shape": [
+          5,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "43c30de1010257eb3c507bdeed1965b05e87da55f4202dfc9d395a95ae9b800a"
+      },
+      "pcm": {
+        "shape": [
+          9600
+        ],
+        "dtype": "float32",
+        "sha256": "108eb8de6c7ccb908f90c55ae6901fe34e689a7125618f774f75dd26deb9dfa2"
+      },
+      "sr": 24000,
+      "audio_s": 0.4,
+      "ms_frame": 854.7391399974003,
+      "realtime": 0.09359580748840321,
+      "rtf": 10.684239249967504,
+      "last": 89,
+      "natural": false,
+      "cap": 6,
+      "l0": 268,
+      "kv": 273,
+      "rng": "96aff0f03c43eaaa7b8197d1d75fd6bf0e41c4bb090a377abe86b4d67e76edb8",
+      "runtime": {},
+      "allocated_MiB": 4152.98388671875,
+      "reserved_MiB": 4174.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "c00b15f4d6a4bc24cdad611fc28e9804f1eb508348510b50f9ecd034f2c33bff"
+    }
+  ],
+  "load_s": 6.003537500015227,
+  "attn": "sdpa",
+  "events": [
+    {
+      "label": "prefill",
+      "frame": 0,
+      "stream_ms": 86.8175048828125,
+      "host_ms": 44.110899994848296,
+      "start_ms": 0.0
+    },
+    {
+      "label": "talker_frame",
+      "frame": 1,
+      "stream_ms": 165.20938110351562,
+      "host_ms": 162.68680000212044,
+      "start_ms": 90.23470000829548
+    },
+    {
+      "label": "predictor",
+      "frame": 1,
+      "stream_ms": 114.19950103759766,
+      "host_ms": 114.15920002036728,
+      "start_ms": 90.37759999046102
+    },
+    {
+      "label": "talker_frame",
+      "frame": 2,
+      "stream_ms": 127.57830047607422,
+      "host_ms": 124.42680000094697,
+      "start_ms": 258.2084000168834
+    },
+    {
+      "label": "predictor",
+      "frame": 2,
+      "stream_ms": 97.01210021972656,
+      "host_ms": 97.52489998936653,
+      "start_ms": 258.29430000158027
+    },
+    {
+      "label": "talker_frame",
+      "frame": 3,
+      "stream_ms": 131.58872985839844,
+      "host_ms": 128.6874999932479,
+      "start_ms": 388.4470000048168
+    },
+    {
+      "label": "predictor",
+      "frame": 3,
+      "stream_ms": 102.19940185546875,
+      "host_ms": 102.69219998735934,
+      "start_ms": 388.5391000076197
+    },
+    {
+      "label": "talker_frame",
+      "frame": 4,
+      "stream_ms": 126.79484558105469,
+      "host_ms": 124.15700001292862,
+      "start_ms": 522.3715000029188
+    },
+    {
+      "label": "predictor",
+      "frame": 4,
+      "stream_ms": 97.44180297851562,
+      "host_ms": 97.88350001326762,
+      "start_ms": 522.454399993876
+    },
+    {
+      "label": "talker_frame",
+      "frame": 5,
+      "stream_ms": 171.9824676513672,
+      "host_ms": 169.78379999636672,
+      "start_ms": 651.6515999974217
+    },
+    {
+      "label": "predictor",
+      "frame": 5,
+      "stream_ms": 115.64140319824219,
+      "host_ms": 115.28530000941828,
+      "start_ms": 651.7368000058923
+    },
+    {
+      "label": "talker_frame",
+      "frame": 6,
+      "stream_ms": 132.49880981445312,
+      "host_ms": 128.64340000669472,
+      "start_ms": 828.6230000085197
+    },
+    {
+      "label": "predictor",
+      "frame": 6,
+      "stream_ms": 99.37539672851562,
+      "host_ms": 101.34569997899234,
+      "start_ms": 828.7926000193693
+    },
+    {
+      "label": "talker_frame",
+      "frame": 7,
+      "stream_ms": 131.1139678955078,
+      "host_ms": 127.0442999957595,
+      "start_ms": 963.4696000139229
+    },
+    {
+      "label": "predictor",
+      "frame": 7,
+      "stream_ms": 101.55999755859375,
+      "host_ms": 102.03690000344068,
+      "start_ms": 963.5525000048801
+    },
+    {
+      "label": "talker_frame",
+      "frame": 8,
+      "stream_ms": 122.36976623535156,
+      "host_ms": 119.79990001418628,
+      "start_ms": 1096.631399996113
+    },
+    {
+      "label": "predictor",
+      "frame": 8,
+      "stream_ms": 92.63619995117188,
+      "host_ms": 93.00110000185668,
+      "start_ms": 1096.7060000111815
+    },
+    {
+      "label": "talker_frame",
+      "frame": 9,
+      "stream_ms": 122.34747314453125,
+      "host_ms": 118.33119997754693,
+      "start_ms": 1221.3323000178207
+    },
+    {
+      "label": "predictor",
+      "frame": 9,
+      "stream_ms": 91.68529510498047,
+      "host_ms": 92.15169999515638,
+      "start_ms": 1221.4416000060737
+    },
+    {
+      "label": "talker_frame",
+      "frame": 10,
+      "stream_ms": 123.78931427001953,
+      "host_ms": 120.59479998424649,
+      "start_ms": 1345.7501000084449
+    },
+    {
+      "label": "predictor",
+      "frame": 10,
+      "stream_ms": 93.19400024414062,
+      "host_ms": 93.81690001464449,
+      "start_ms": 1345.825500000501
+    },
+    {
+      "label": "talker_frame",
+      "frame": 11,
+      "stream_ms": 125.36679077148438,
+      "host_ms": 121.56970001524314,
+      "start_ms": 1472.0220000017434
+    },
+    {
+      "label": "predictor",
+      "frame": 11,
+      "stream_ms": 94.72940063476562,
+      "host_ms": 95.21090000635013,
+      "start_ms": 1472.1100000024308
+    },
+    {
+      "label": "talker_frame",
+      "frame": 12,
+      "stream_ms": 165.6681365966797,
+      "host_ms": 161.56879998743534,
+      "start_ms": 1599.9592000152916
+    },
+    {
+      "label": "predictor",
+      "frame": 12,
+      "stream_ms": 135.74000549316406,
+      "host_ms": 136.23390000429936,
+      "start_ms": 1600.042600010056
+    },
+    {
+      "label": "talker_frame",
+      "frame": 13,
+      "stream_ms": 121.84371948242188,
+      "host_ms": 119.10320000606589,
+      "start_ms": 1767.3268000071403
+    },
+    {
+      "label": "predictor",
+      "frame": 13,
+      "stream_ms": 91.9634017944336,
+      "host_ms": 92.34120001201518,
+      "start_ms": 1767.393499991158
+    },
+    {
+      "label": "talker_frame",
+      "frame": 14,
+      "stream_ms": 121.58102416992188,
+      "host_ms": 118.05079999612644,
+      "start_ms": 1891.5429000044242
+    },
+    {
+      "label": "predictor",
+      "frame": 14,
+      "stream_ms": 91.45329284667969,
+      "host_ms": 91.9315000064671,
+      "start_ms": 1891.6240000107791
+    },
+    {
+      "label": "talker_frame",
+      "frame": 15,
+      "stream_ms": 119.19007110595703,
+      "host_ms": 115.6016000022646,
+      "start_ms": 2015.1949000137392
+    },
+    {
+      "label": "predictor",
+      "frame": 15,
+      "stream_ms": 88.99359893798828,
+      "host_ms": 88.98820000467822,
+      "start_ms": 2015.2674000128172
+    },
+    {
+      "label": "talker_frame",
+      "frame": 16,
+      "stream_ms": 122.48040008544922,
+      "host_ms": 118.53739997604862,
+      "start_ms": 2136.4914000150748
+    },
+    {
+      "label": "predictor",
+      "frame": 16,
+      "stream_ms": 92.23649597167969,
+      "host_ms": 92.4397999770008,
+      "start_ms": 2136.560200015083
+    },
+    {
+      "label": "codec",
+      "frame": 16,
+      "stream_ms": 1570.5181884765625,
+      "host_ms": 1570.7068000047002,
+      "start_ms": 2262.083800014807
+    }
+  ],
+  "predictor_forward_calls": 240,
+  "frame_count": 16,
+  "done": true
+}

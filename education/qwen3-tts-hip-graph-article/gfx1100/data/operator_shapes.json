@@ -1,0 +1,243 @@
+{
+ "schema": "qtt-pub/operator-shapes/1.0",
+ "method": "historical R3 microbenchmark (research/QTT-GRAPH-1.0/evidence/r3/kernel_cost.json); eager vs in-graph wall of the SAME op, same shape, same dtype; the difference reflects execution mechanism (host submission + sync), not a change of GPU kernel",
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "torch": "2.12.0+rocm7.14.1",
+ "ops": [
+  {
+   "op": "tiny_inplace_mul [1]",
+   "eager_us": 5.2,
+   "graph_us": 3.0,
+   "note": "per-kernel node floor inside a graph"
+  },
+  {
+   "op": "mul [1,1024] bf16",
+   "eager_us": 6.4,
+   "graph_us": 4.2
+  },
+  {
+   "op": "to_float32 [1,1024]",
+   "eager_us": 6.1,
+   "graph_us": 3.8
+  },
+  {
+   "op": "RMSNorm hidden 1024 [1,1,1024]",
+   "eager_us": 49.5,
+   "graph_us": 17.1,
+   "per_frame": 150,
+   "frame_ms_graph": 2.57,
+   "frame_ms_eager": 7.42
+  },
+  {
+   "op": "RMSNorm hidden 2048 [1,1,2048]",
+   "eager_us": 46.3,
+   "graph_us": 13.6,
+   "per_frame": 56,
+   "frame_ms_graph": 0.76,
+   "frame_ms_eager": 2.59
+  },
+  {
+   "op": "RMSNorm head_dim 128 [1,16,1,128]",
+   "eager_us": 48.2,
+   "graph_us": 16.3,
+   "per_frame": 206,
+   "frame_ms_graph": 3.35,
+   "frame_ms_eager": 9.92
+  },
+  {
+   "op": "Linear 1024->2048 (pred q)",
+   "eager_us": 39.0,
+   "graph_us": 13.5,
+   "per_frame": 75,
+   "frame_ms_graph": 1.01,
+   "frame_ms_eager": 2.93
+  },
+  {
+   "op": "Linear 1024->1024 (pred k/v)",
+   "eager_us": 31.2,
+   "graph_us": 8.0,
+   "per_frame": 150,
+   "frame_ms_graph": 1.19,
+   "frame_ms_eager": 4.68
+  },
+  {
+   "op": "Linear 2048->1024 (pred o)",
+   "eager_us": 33.0,
+   "graph_us": 11.6,
+   "per_frame": 75,
+   "frame_ms_graph": 0.87,
+   "frame_ms_eager": 2.48
+  },
+  {
+   "op": "Linear 1024->3072 (pred mlp gate/up)",
+   "eager_us": 34.5,
+   "graph_us": 10.5,
+   "per_frame": 150,
+   "frame_ms_graph": 1.58,
+   "frame_ms_eager": 5.18
+  },
+  {
+   "op": "Linear 3072->1024 (pred mlp down)",
+   "eager_us": 32.7,
+   "graph_us": 10.6,
+   "per_frame": 75,
+   "frame_ms_graph": 0.79,
+   "frame_ms_eager": 2.45
+  },
+  {
+   "op": "Linear 1024->2048 (pred lm_head)",
+   "eager_us": 32.2,
+   "graph_us": 9.0,
+   "per_frame": 15,
+   "frame_ms_graph": 0.13,
+   "frame_ms_eager": 0.48
+  },
+  {
+   "op": "Linear 2048->1024 (small_to_mtp)",
+   "eager_us": 33.7,
+   "graph_us": 8.9,
+   "per_frame": 15,
+   "frame_ms_graph": 0.13,
+   "frame_ms_eager": 0.51
+  },
+  {
+   "op": "Linear 2048->2048 (talker q/o)",
+   "eager_us": 33.1,
+   "graph_us": 11.2,
+   "per_frame": 56,
+   "frame_ms_graph": 0.63,
+   "frame_ms_eager": 1.85
+  },
+  {
+   "op": "Linear 2048->1024 (talker k/v)",
+   "eager_us": 34.4,
+   "graph_us": 9.8,
+   "per_frame": 56,
+   "frame_ms_graph": 0.55,
+   "frame_ms_eager": 1.93
+  },
+  {
+   "op": "Linear 2048->6144 (talker mlp gate/up)",
+   "eager_us": 37.3,
+   "graph_us": 17.7,
+   "per_frame": 56,
+   "frame_ms_graph": 0.99,
+   "frame_ms_eager": 2.09
+  },
+  {
+   "op": "Linear 6144->2048 (talker mlp down)",
+   "eager_us": 39.6,
+   "graph_us": 19.9,
+   "per_frame": 28,
+   "frame_ms_graph": 0.56,
+   "frame_ms_eager": 1.11
+  },
+  {
+   "op": "Linear 2048->3072 (codec_head)",
+   "eager_us": 32.9,
+   "graph_us": 11.3,
+   "per_frame": 1,
+   "frame_ms_graph": 0.01,
+   "frame_ms_eager": 0.03
+  },
+  {
+   "op": "pred RoPE (rotary_emb + apply)",
+   "eager_us": 198.6,
+   "graph_us": 48.0,
+   "per_frame": 75,
+   "frame_ms_graph": 3.6,
+   "frame_ms_eager": 14.89
+  },
+  {
+   "op": "talker mRoPE (rotary_emb + apply interleaved)",
+   "eager_us": 290.6,
+   "graph_us": 61.9,
+   "per_frame": 28,
+   "frame_ms_graph": 1.73,
+   "frame_ms_eager": 8.14
+  },
+  {
+   "op": "SDPA MATH GQA decode kv=16 (pred)",
+   "eager_us": 131.6,
+   "graph_us": 35.3,
+   "per_frame": 75,
+   "frame_ms_graph": 2.65,
+   "frame_ms_eager": 9.87
+  },
+  {
+   "op": "SDPA MATH GQA decode kv=264 (talker)",
+   "eager_us": 125.9,
+   "graph_us": 55.5,
+   "per_frame": 28,
+   "frame_ms_graph": 1.55,
+   "frame_ms_eager": 3.53
+  },
+  {
+   "op": "SDPA MATH GQA masked static kv=512",
+   "eager_us": 131.1,
+   "graph_us": 63.1,
+   "per_frame": 28,
+   "frame_ms_graph": 1.77,
+   "frame_ms_eager": 3.67
+  },
+  {
+   "op": "SDPA MATH GQA masked static kv=4096",
+   "eager_us": 350.9,
+   "graph_us": 365.5,
+   "per_frame": 28,
+   "frame_ms_graph": 10.23,
+   "frame_ms_eager": 9.82
+  },
+  {
+   "op": "residual add [1,1,1024]",
+   "eager_us": 4.6,
+   "graph_us": 2.3,
+   "per_frame": 150,
+   "frame_ms_graph": 0.35,
+   "frame_ms_eager": 0.69
+  },
+  {
+   "op": "silu*up [1,1,3072]",
+   "eager_us": 8.9,
+   "graph_us": 5.7,
+   "per_frame": 75,
+   "frame_ms_graph": 0.43,
+   "frame_ms_eager": 0.66
+  },
+  {
+   "op": "softmax [16,16]",
+   "eager_us": 3.6,
+   "graph_us": 2.3
+  },
+  {
+   "op": "cache cat [1,8,2..16,128]",
+   "eager_us": 12.9,
+   "graph_us": 4.8,
+   "per_frame": 150,
+   "frame_ms_graph": 0.72,
+   "frame_ms_eager": 1.94
+  },
+  {
+   "op": "embedding lookup 1 token",
+   "eager_us": 17.3,
+   "graph_us": 4.0,
+   "per_frame": 30,
+   "frame_ms_graph": 0.12,
+   "frame_ms_eager": 0.52
+  },
+  {
+   "op": "sample (temp+topk+softmax+multinomial) [1,2048]",
+   "eager_us": 125.0,
+   "graph_us": 72.1,
+   "per_frame": 15,
+   "frame_ms_graph": 1.08,
+   "frame_ms_eager": 1.88
+  }
+ ]
+}

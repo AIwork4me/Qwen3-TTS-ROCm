@@ -1,0 +1,146 @@
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 54, in <lambda>
+    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'torch.bfloat16-64-64-mask=False', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n'}
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 54, in <lambda>
+    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'torch.bfloat16-2-2-mask=False', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n'}
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 54, in <lambda>
+    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'torch.bfloat16-1-100-mask=False', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n'}
+{'key': 'torch.bfloat16-1-512-mask=True', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_efficient_attention', 'aten::_efficient_attention_forward'], 'finite': True, 'replay_equal': True}
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 54, in <lambda>
+    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'torch.float16-64-64-mask=False', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n'}
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 54, in <lambda>
+    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'torch.float16-2-2-mask=False', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n'}
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 54, in <lambda>
+    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+{'key': 'torch.float16-1-100-mask=False', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 54, in <lambda>\n    lambda: sdpa(q, k, k, attn_mask=bias, is_causal=n > 1, enable_gqa=not mask),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Invalid backend\n'}
+{'key': 'torch.float16-1-512-mask=True', 'ops': ['aten::scaled_dot_product_attention', 'aten::_scaled_dot_product_efficient_attention', 'aten::_efficient_attention_forward'], 'finite': True, 'replay_equal': True}
+dispatchB4 load 5.730494599993108
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 79, in <module>
+    a.one("vd_short", b, "SMOKE", seed=101, limit=3)
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 170, in one
+    wavs, sr = fn(**kw)
+               ^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\inference\qwen3_tts_model.py", line 719, in generate_voice_design
+    talker_codes_list, _ = self.model.generate(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 2272, in generate
+    talker_result = self.talker.generate(
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 141, in generate
+    res = orig(*args, **kw)
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\generation\utils.py", line 2564, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\generation\utils.py", line 2784, in _sample
+    outputs = self(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\utils\generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1713, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\utils\generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1533, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1398, in forward
+    hidden_states, self_attn_weights = self.self_attn(
+                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 791, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\integrations\sdpa_attention.py", line 96, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 73, in track
+    return sdpa(q, k, v, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\dispatch.py", line 24, in probe
+    x = func()
+        ^^^^^^
+RuntimeError: Invalid backend
+{'key': 'model-torch.bfloat16-[1, 16, 268, 128]-[1, 8, 268, 128]-False', 'error': 'Traceback (most recent call last):\n  File "C:\\Users\\rocm\\QTT-APU12\\research\\QTT-GRAPH-1.2-APU\\scripts\\dispatch.py", line 24, in probe\n    x = func()\n        ^^^^^^\nRuntimeError: Invalid backend\n'}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"><title>推理一帧，模型要做什么？</title>
+<rect x="0.00" y="0.00" width="1080.00" height="1920.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="70.00" y="65.00" width="38.00" height="8.00" rx="0" fill="#53E3BC" opacity="1"/>
+<text x="127" y="80" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="700" text-anchor="start">QWEN3-TTS    /    HIP GRAPH</text>
+<text x="1010" y="80" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="29" font-weight="600" text-anchor="end">01   /   08</text>
+<text x="70" y="190" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="59" font-weight="750" text-anchor="start">推理一帧，模型要做什么？</text>
+<text x="70" y="268" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">VoiceDesign Short  /  B1 · seed 101 · PROFILE</text>
+<rect x="70.00" y="1815.00" width="940.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="70" y="1872" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH  ·  gfx1151</text>
+<text x="1010" y="1872" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">B1.trace · profB1</text>
+<text x="70" y="468.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="48" font-weight="700" text-anchor="start">80 ms 音频   /   1,920 samples</text>
+<text x="70" y="672.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="35" font-weight="500" text-anchor="start">Talker 先取第 1 组，Predictor 依次补齐其余 15 组</text>
+<rect x="70.00" y="816.00" width="108.50" height="84.00" rx="8" fill="#85AFFF" opacity="1"/>
+<text x="123.75" y="871.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">00</text>
+<rect x="187.50" y="816.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="241.25" y="871.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">01</text>
+<rect x="305.00" y="816.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="358.75" y="871.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">02</text>
+<rect x="422.50" y="816.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="476.25" y="871.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">03</text>
+<rect x="540.00" y="816.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="593.75" y="871.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">04</text>
+<rect x="657.50" y="816.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="711.25" y="871.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">05</text>
+<rect x="775.00" y="816.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="828.75" y="871.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">06</text>
+<rect x="892.50" y="816.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="946.25" y="871.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">07</text>
+<rect x="70.00" y="931.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="123.75" y="986.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">08</text>
+<rect x="187.50" y="931.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="241.25" y="986.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">09</text>
+<rect x="305.00" y="931.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="358.75" y="986.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">10</text>
+<rect x="422.50" y="931.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="476.25" y="986.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">11</text>
+<rect x="540.00" y="931.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="593.75" y="986.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">12</text>
+<rect x="657.50" y="931.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="711.25" y="986.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">13</text>
+<rect x="775.00" y="931.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="828.75" y="986.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">14</text>
+<rect x="892.50" y="931.00" width="108.50" height="84.00" rx="8" fill="#53E3BC" opacity="1"/>
+<text x="946.25" y="986.0" fill="#091520" font-family="Consolas, Microsoft YaHei" font-size="36" font-weight="700" text-anchor="middle">15</text>
+<text x="70" y="1188.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="54" font-weight="700" text-anchor="start">29,880 次 ATen 调用</text>
+<text x="70" y="1404.0" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="37" font-weight="500" text-anchor="start">其中有 103 次 SDPA   /   737 次 mm</text>
+<text x="70" y="1778" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">Predictor 占前向 Host 时间的 77.3%，统计 16 帧。</text>
+</svg>

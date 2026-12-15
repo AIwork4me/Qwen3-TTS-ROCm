@@ -1,0 +1,19 @@
+{
+  "path": "C:\\Users\\rocm\\QTT-Archive\\QTT-GRAPH-1.2-APU-FINAL",
+  "restore_verified": true,
+  "storage": "one local physical disk, no off-host copy verified",
+  "archives": [
+    {
+      "file": "raw-f67b844.zip",
+      "bytes": 1952359744,
+      "sha256": "f4b27f2b6558faf62defc3200f3b323eb24be4412aa318e16a79dc4b5f48562b",
+      "payload_files": 1109
+    },
+    {
+      "file": "education-ci.zip",
+      "bytes": 12763400,
+      "sha256": "5429a076f233486dbd2220d6357ae13035be1635208c6aefcc60ea20f87766ca",
+      "payload_files": 91
+    }
+  ]
+}

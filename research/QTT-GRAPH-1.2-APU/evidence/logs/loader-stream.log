@@ -1,0 +1,27 @@
+stream load 7.137068299984094
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+MIOpen: Warning [LgbmPcfgMetadata] lgbm_pcfg: cannot open "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\lgbm_pcfg.bin"; picker will abstain
+MIOpen: Warning [LgbmMetadata] LGBM metadata load failed (DESKTOP-IF0424E:C:/home/runner/_work/rockrel/rockrel/rocm-libraries/projects/miopen/src/include\miopen/conv/heuristics/ai_heuristics.hpp:123: Unable to load file: C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\_rocm_sdk_libraries\bin\lgbm_model_meta.json); picker will abstain
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78446592, provided ptr: 000003FB433B0000 size: 30698496
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 78446592, provided ptr: 000003FB433B0000 size: 30753792
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 196116480, provided ptr: 000003FB49260000 size: 58111488
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 196116480, provided ptr: 000003FB49260000 size: 58139136
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 392232960, provided ptr: 000003FB58720000 size: 112589568
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 392232960, provided ptr: 000003FB58720000 size: 112603392
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 588349440, provided ptr: 000003FB6CA90000 size: 168232448
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 588349440, provided ptr: 000003FB6CA90000 size: 168239360
+stream-00-vd_short-F4 36.044 228 228 2150 8192 89eea30ae6 a6336a934c {'replays': 228, 'graph_frames': 228, 'eager_frames': 0, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap384_official': 973.4, 'talker_step_cap512_official': 512.0}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 72597504, provided ptr: 000003FB55120000 size: 29027328
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 72597504, provided ptr: 000003FAFACE4000 size: 29082624
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 181493760, provided ptr: 000003FB45C60000 size: 53933568
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 181493760, provided ptr: 000003FB45C60000 size: 53961216
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 362987520, provided ptr: 000003FB6CA90000 size: 104233728
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 362987520, provided ptr: 000003FB6CA90000 size: 104247552
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 544481280, provided ptr: 000003FB6CA90000 size: 155698688
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 544481280, provided ptr: 000003FB6CA90000 size: 155705600
+stream-01-vd_short-F4 20.085 211 211 2150 8192 862669f67d 6b2d334e25 {'replays': 211, 'graph_frames': 211, 'eager_frames': 0, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+stream-02-vd_short-F4 18.608 228 228 2150 8192 89eea30ae6 a6336a934c {'replays': 228, 'graph_frames': 228, 'eager_frames': 0, 'lean_frames': 0, 'grows': 1, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+stream [True, True, True]

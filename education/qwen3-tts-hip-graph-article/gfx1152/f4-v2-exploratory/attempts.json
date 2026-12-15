@@ -1,0 +1,21 @@
+{
+  "worker": "VoiceDesign-q0",
+  "source": "9889c81b8f464be695c8ae690e8a950068938fdd",
+  "phase": "B1 48-token warmup, after entering the F4 context with the graph removed for official execution",
+  "exit_code": "0xC0000005",
+  "stack": "amdhip64_7.dll hipLaunchKernel + 0x88, rocblas.dll. No causal attribution.",
+  "failed_attempts": [
+    {
+      "local_start": "2026-12-14T13:34:23+08:00",
+      "records": 0,
+      "worker_log_sha256": "48748584a779e372580a8987d02b74b971cb75df24ecdd94200db4a950ab8088"
+    },
+    {
+      "local_start": "2026-12-14T13:35:13+08:00",
+      "records": 0,
+      "worker_log_sha256": "0941794af2962fa0152c3c8536e7cf81c0f860806c5cae3c40a3e79995daa653"
+    }
+  ],
+  "amendment": "9abf9a6. Enter the F4 context between B1 and F4 warmups in every q worker, measure deferred_setup_s separately. Preserve isolated VD data and leave the isolated method and all formal ordering, caps, seeds and admission rules unchanged. Logs stay local.",
+  "restart_local": "2026-12-14T13:36:16+08:00"
+}

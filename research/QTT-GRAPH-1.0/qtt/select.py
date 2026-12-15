@@ -22,6 +22,7 @@ GraphRuntime and are re-run on the official path; the reason lands in GraphRunti
 from __future__ import annotations
 
 import contextlib
+import sys
 from typing import Any, Optional
 
 import torch
@@ -29,7 +30,7 @@ import torch
 from .core import GraphRuntime, UnsupportedGraph, ensure_runnable_attention  # noqa: F401
 
 VERIFIED_PLATFORM = {                      # evidence/environment_fingerprint.json + evidence/r3, r5
-    "gfx": "gfx1100", "torch": "2.12.0+rocm7.14.1", "hip": "7.14.60850",
+    "os": "win32", "gfx": "gfx1100", "torch": "2.12.0+rocm7.14.1", "hip": "7.14.60850",
     "transformers": "4.57.3", "qwen_tts": "0.1.1",
 }
 QUALIFIED = {                              # only backends with bit-exact evidence on VERIFIED_PLATFORM
@@ -53,7 +54,7 @@ def platform_info() -> dict[str, Any]:
         qwen_tts_version = _dist_version("qwen-tts")
     except Exception:  # noqa: BLE001 - distribution metadata missing -> explicit empty, never a guess
         qwen_tts_version = ""
-    return {"gfx": (getattr(p, "gcnArchName", "") or "").split(":")[0], "gpu": p.name if p else "",
+    return {"os": sys.platform, "gfx": (getattr(p, "gcnArchName", "") or "").split(":")[0], "gpu": p.name if p else "",
             "torch": torch.__version__, "hip": torch.version.hip or "",
             "transformers": transformers.__version__, "qwen_tts": qwen_tts_version}
 

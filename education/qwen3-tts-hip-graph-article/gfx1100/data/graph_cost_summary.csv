@@ -1,0 +1,12 @@
+graph,variant,capture_ms,cpu_launch_ms,replay_wall_ms,pool_mb,nodes_exportable,node_export_error
+predictor_frame_15_steps,single,1098.4,3.26,30.56,201.4,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap512,step,197.4,0.95,11.865,850.4,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap512,fused,376.7,4.116,36.242,976.0,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap1024,step,143.6,1.019,13.139,1659.0,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap1024,fused,401.7,4.041,36.857,1708.7,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap2048,step,173.0,1.032,15.85,3124.4,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap2048,fused,437.7,4.083,40.692,3174.0,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap4096,step,301.8,1.127,20.852,6055.2,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap4096,fused,572.5,4.267,44.409,6104.8,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap8192,step,2810.4,1.332,362.53,11916.7,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"
+cap8192,fused,5068.8,4.401,344.387,11966.3,,"debug_dump FileNotFoundError (recorded, this ROCm stack)"

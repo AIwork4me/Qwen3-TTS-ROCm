@@ -1,0 +1,46 @@
+[mem_eff] talker_prefill L=64 causal_nomask              RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=64 additive_mask              ok
+[mem_eff] talker_prefill L=64 bool_mask                  ok
+[mem_eff] talker_prefill L=64 leftpad_mask               ok
+[mem_eff] talker_prefill L=512 causal_nomask             RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=512 additive_mask             ok
+[mem_eff] talker_prefill L=512 bool_mask                 ok
+[mem_eff] talker_prefill L=512 leftpad_mask              ok
+[mem_eff] talker_decode N=17 nomask                      RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_decode N=17 float_mask_zero             ok
+[mem_eff] talker_decode N=17 float_mask_tailmin          ok
+[mem_eff] talker_decode N=17 bool_mask                   ok
+[mem_eff] talker_decode N=100 nomask                     RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_decode N=100 float_mask_zero            ok
+[mem_eff] talker_decode N=100 float_mask_tailmin         ok
+[mem_eff] talker_decode N=100 bool_mask                  ok
+[mem_eff] talker_decode N=512 nomask                     RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_decode N=512 float_mask_zero            ok
+[mem_eff] talker_decode N=512 float_mask_tailmin         ok
+[mem_eff] talker_decode N=512 bool_mask                  ok
+[mem_eff] talker_decode N=2048 nomask                    RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_decode N=2048 float_mask_zero           ok
+[mem_eff] talker_decode N=2048 float_mask_tailmin        ok
+[mem_eff] talker_decode N=2048 bool_mask                 ok
+[mem_eff] predictor_prefill L=2 causal_nomask            RuntimeError: No available kernel. Aborting execution.
+[mem_eff] predictor_prefill L=2 additive_mask            ok
+[mem_eff] predictor_prefill L=16 causal_nomask           RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=8 causal_nomask               RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=16 causal_nomask              RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=32 causal_nomask              RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=48 causal_nomask              RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=63 causal_nomask              RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=65 causal_nomask              RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_prefill L=128 causal_nomask             RuntimeError: No available kernel. Aborting execution.
+[mem_eff] prefill L=64 H=1 causal_nomask                 ok
+[mem_eff] prefill L=64 H=2 causal_nomask                 ok
+[mem_eff] prefill L=64 H=4 causal_nomask                 ok
+[mem_eff] prefill L=64 H=8 causal_nomask                 ok
+[mem_eff] talker_prefill L=64 causal_nomask fp16         RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_decode N=100 nomask fp16                RuntimeError: No available kernel. Aborting execution.
+[mem_eff] prefill L=64 H=8 causal_nomask fp16            ok
+[mem_eff] talker_prefill L=64 causal_nomask fp32         RuntimeError: No available kernel. Aborting execution.
+[mem_eff] talker_decode N=100 nomask fp32                RuntimeError: No available kernel. Aborting execution.
+[mem_eff] prefill L=64 H=8 causal_nomask fp32            ok
+[mem_eff] talker_prefill L=64 noncausal_nomask           RuntimeError: No available kernel. Aborting execution.
+@@JSON@@{"backend": "mem_eff", "torch": "2.14.0+rocm10.2.0", "hip": "7.17.26434", "device": "AMD Radeon(TM) 8060S Graphics", "rows": {"talker_prefill L=64 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=64 additive_mask": {"ok": true, "sum": 32965.1}, "talker_prefill L=64 bool_mask": {"ok": true, "sum": 32965.1}, "talker_prefill L=64 leftpad_mask": {"ok": true, "sum": 32028.3}, "talker_prefill L=512 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=512 additive_mask": {"ok": true, "sum": 109890.5}, "talker_prefill L=512 bool_mask": {"ok": true, "sum": 109890.5}, "talker_prefill L=512 leftpad_mask": {"ok": true, "sum": 109470.5}, "talker_decode N=17 nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_decode N=17 float_mask_zero": {"ok": true, "sum": 585.7}, "talker_decode N=17 float_mask_tailmin": {"ok": true, "sum": 605.0}, "talker_decode N=17 bool_mask": {"ok": true, "sum": 585.7}, "talker_decode N=100 nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_decode N=100 float_mask_zero": {"ok": true, "sum": 268.7}, "talker_decode N=100 float_mask_tailmin": {"ok": true, "sum": 271.4}, "talker_decode N=100 bool_mask": {"ok": true, "sum": 268.7}, "talker_decode N=512 nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_decode N=512 float_mask_zero": {"ok": true, "sum": 119.3}, "talker_decode N=512 float_mask_tailmin": {"ok": true, "sum": 119.4}, "talker_decode N=512 bool_mask": {"ok": true, "sum": 119.3}, "talker_decode N=2048 nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_decode N=2048 float_mask_zero": {"ok": true, "sum": 57.8}, "talker_decode N=2048 float_mask_tailmin": {"ok": true, "sum": 57.9}, "talker_decode N=2048 bool_mask": {"ok": true, "sum": 57.8}, "predictor_prefill L=2 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "predictor_prefill L=2 additive_mask": {"ok": true, "sum": 2968.2}, "predictor_prefill L=16 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=8 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=16 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=32 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=48 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=63 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=65 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_prefill L=128 causal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "prefill L=64 H=1 causal_nomask": {"ok": true, "sum": 2117.5}, "prefill L=64 H=2 causal_nomask": {"ok": true, "sum": 4142.0}, "prefill L=64 H=4 causal_nomask": {"ok": true, "sum": 8244.6}, "prefill L=64 H=8 causal_nomask": {"ok": true, "sum": 16428.7}, "talker_prefill L=64 causal_nomask fp16": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_decode N=100 nomask fp16": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "prefill L=64 H=8 causal_nomask fp16": {"ok": true, "sum": 16429.5}, "talker_prefill L=64 causal_nomask fp32": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "talker_decode N=100 nomask fp32": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}, "prefill L=64 H=8 causal_nomask fp32": {"ok": true, "sum": 16429.3}, "talker_prefill L=64 noncausal_nomask": {"ok": false, "err": "RuntimeError: No available kernel. Aborting execution."}}}

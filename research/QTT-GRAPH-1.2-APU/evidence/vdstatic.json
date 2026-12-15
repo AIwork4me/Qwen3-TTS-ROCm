@@ -1,0 +1,523 @@
+{
+  "tag": "vdstatic",
+  "utc": "2026-12-14T05:50:06.400016+00:00",
+  "pid": 54784,
+  "commit": "6f32477a7df7472f505ff279ce21a4ce647cd64e",
+  "status": "",
+  "torch": "2.14.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "sources": {
+    "research/QTT-GRAPH-1.0/qtt/attention.py": "1c822ebe8763ed323092e57a5a44eb44de1b9084bb5e12cfeb044782f7b1a163",
+    "research/QTT-GRAPH-1.0/qtt/core.py": "df719d23cafcf25aad958c7c5d63c3df14feaabb099513006bc04c48853abd6c",
+    "research/QTT-GRAPH-1.0/qtt/select.py": "04528e6942672ece27249745d5fd002e3a5df3f485ac04134bfcf01116de6961",
+    "research/QTT-GRAPH-1.0/qtt/trace.py": "ab0cbf57827963fe9e4a05cf509e7db1f4b31fe582530cffc1d55604ad93c0d2",
+    "research/QTT-GRAPH-1.0/qtt/__init__.py": "057c7d91fbb706f94218d1e9ea4ecba4ffd0ed86b481a3995f6a29e568901806",
+    "research/QTT-GRAPH-1.0/scripts/bench_h2h.py": "be93f10ecd49895929d0ea85272f7b0d94c96a3d711a35829adae9f099bc0cd9",
+    "research/QTT-GRAPH-1.0/scripts/bench_b0.py": "b8345a85b9e38f1e01147b7facd30b4e98d5e708268f339dd611c5da23e43d72",
+    "research/QTT-GRAPH-1.0/configs/f01_assets.json": "d6e3bb0af35f3c82a57d47d9a85c37c6c3d5cd43075d5a9e6981eb0a1d5774e6",
+    "src/qwen3_tts_rocm/cli_check.py": "27ebce7de618ea21275d347615b5c557425d141da185bcd071e463b76a0ef62f",
+    "src/qwen3_tts_rocm/cli_demo.py": "13594d85e8e3a1807c14c150abb348d81e184f6196560eba44053501571daf88",
+    "src/qwen3_tts_rocm/compat.py": "ef27165b093e503351ff5173751ffcd7dddcc8d5d04454f652ce5bed67979c68",
+    "src/qwen3_tts_rocm/env.py": "cc86f184e43a00bbbc5d3cce9f4a1b9e095624d8b4a4d9eeda552803774e2739",
+    "src/qwen3_tts_rocm/gfx.py": "86f8f52aa6634360e06a673be0fe5061d7e894fb1ca2b47a28bb66ef77a0dfd1",
+    "src/qwen3_tts_rocm/loader.py": "790ed13b0fa408140ecfb2dd22da2d532ef87ba8bc8f648e576364a200536dfe",
+    "src/qwen3_tts_rocm/models.py": "da7df616550f198eaf3377ff9c21a7bb105e30b3c4fa5b9a06ab216aa7d4a40c",
+    "src/qwen3_tts_rocm/testing.py": "f2b49b3500d1ddc9eb3d37761da9d9d7db809bcc5ccb69f96afb0b9a1d7f722f",
+    "src/qwen3_tts_rocm/voice_workflow.py": "3ac35ee3faf472f424da69f134b11dd80e8b89d7ff9378d97dea9322a9e0feb7",
+    "src/qwen3_tts_rocm/__init__.py": "69643807d48716274695c39bd34fb1019fc2b8ccdf8e35602b7b65bcab08334c",
+    "research/QTT-GRAPH-1.2-APU/scripts/animation.py": "6d788539a6874edd19424a84af6c7924a24b5e761ed55dd0cbb568e660621e26",
+    "research/QTT-GRAPH-1.2-APU/scripts/archive.py": "7cdc0c53f927e2c78186ea3bb63a0be12ca50dd0c7d36041c708312fb4b9703e",
+    "research/QTT-GRAPH-1.2-APU/scripts/bands.py": "09895a9747b6e3a3166d03847cfb1d8f8a719d7a44889cbcdae6d24d34873337",
+    "research/QTT-GRAPH-1.2-APU/scripts/charts.py": "7b58c4c10d40c5a9aa2b6415e28fb424741d0bf25df3da0618be55fa9000eaa4",
+    "research/QTT-GRAPH-1.2-APU/scripts/check_qualified.py": "b0ca952353c492bade6620e77bae2a4049806c4597eeabc7b53e5625d7e824d1",
+    "research/QTT-GRAPH-1.2-APU/scripts/compare.py": "a155744db68e513daddebd061e2f0ec70d4368658396d9a6c1dd354bd953d44b",
+    "research/QTT-GRAPH-1.2-APU/scripts/dispatch.py": "db0259e9f04400a108454df18e8503883ad4ccc443c71f685d97e4768cefacab",
+    "research/QTT-GRAPH-1.2-APU/scripts/environment.py": "f5ca38c41ac92dcc95ef8c328a8db0e8f8e6d1ceeca029d081b0de3155b25223",
+    "research/QTT-GRAPH-1.2-APU/scripts/formal.py": "af9bc8b4f9af1955a124a785720195c06d364c4906110b10b04446d4026db9e8",
+    "research/QTT-GRAPH-1.2-APU/scripts/matched.py": "b9b7bd769d692f88b9f41154d2253930fb761fda58531d0b35913bcb41fdea5b",
+    "research/QTT-GRAPH-1.2-APU/scripts/measure.py": "30ed0c1aacf3c8973daaab12401f95b20b390de04a8824657dd08f94c423ae19",
+    "research/QTT-GRAPH-1.2-APU/scripts/phases.py": "13ad6c43af4dca3eb1d92dea61436464c9db105c5906fc567cb779a810b63f4f",
+    "research/QTT-GRAPH-1.2-APU/scripts/qualified.py": "48535aead37eda6edb6c77e24fdaf46c6dc4cc83b87e31275961ba3be4791cd3",
+    "research/QTT-GRAPH-1.2-APU/scripts/rebuild.py": "3001ce6bc3b50a65400764ee81ba6d7639b37822f3f51b7d88d68747cd0a4b8e",
+    "research/QTT-GRAPH-1.2-APU/scripts/run.py": "ce250b3db73468169fb3471d5d18e4ab0dfe3a7ab6b27813353f55c0cf54e9f1",
+    "research/QTT-GRAPH-1.2-APU/scripts/seal.py": "1e21485fdbfbad679adb902434071ac9f0344e800daad7858da4f6deb59a318e",
+    "research/QTT-GRAPH-1.2-APU/scripts/sequence.py": "a8be5a60edec69203012ac6fcb110fe3139033defcdd0348005219d87c20778b",
+    "research/QTT-GRAPH-1.2-APU/scripts/supplement.py": "2c15ed14f0053c8c5d21c4d5b865310beb141bd6b16fcd52f7fd0da79d893284",
+    "research/QTT-GRAPH-1.2-APU/scripts/verify.py": "e9c2fb5e16b34b7d7bc9bffee396779054fb30edb645714c1ce1ee6b0cfe33d7",
+    "research/QTT-GRAPH-1.2-APU/scripts/width.py": "6276e92bec353c124fb9e9b0e79e9fc8f282bd03a40c44b9eb7c40a4b39db909"
+  },
+  "weights": {
+    "model.safetensors": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
+    "speech_tokenizer/model.safetensors": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+  },
+  "model": "voice-design",
+  "generation": {
+    "do_sample": true,
+    "repetition_penalty": 1.05,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+    "subtalker_dosample": true,
+    "subtalker_temperature": 0.9,
+    "subtalker_top_p": 1.0,
+    "subtalker_top_k": 50,
+    "max_new_tokens": 8192
+  },
+  "records": [
+    {
+      "id": "vdstatic-00-vd_short-F0",
+      "utc": "2026-12-14T05:50:17.427307+00:00",
+      "scenario": "vd_short",
+      "backend": "F0",
+      "role": "SMOKE",
+      "seed": 777,
+      "wall_s": 23.830449499975657,
+      "input_sha256": "f7b308ad9f6be0faf588d8c82a513b279ad69e685c972563c2d9820abd108000",
+      "frames": 47,
+      "decoder_input": {
+        "shape": [
+          47,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "6c87ba863c41c1c8adc93866330af4f18ee21a3da4d8e8321e6b3c756e0681be"
+      },
+      "tokens": {
+        "shape": [
+          47,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "6c87ba863c41c1c8adc93866330af4f18ee21a3da4d8e8321e6b3c756e0681be"
+      },
+      "pcm": {
+        "shape": [
+          90240
+        ],
+        "dtype": "float32",
+        "sha256": "5ac7392e962729ce65029e73c1fc35a02bcfa08d2c9cb1d4789205ae4f765fe9"
+      },
+      "sr": 24000,
+      "audio_s": 3.76,
+      "ms_frame": 507.030840425014,
+      "realtime": 0.1577813293032446,
+      "rtf": 6.337885505312674,
+      "last": 524,
+      "natural": false,
+      "cap": 48,
+      "l0": 268,
+      "kv": 315,
+      "rng": "b0d426def92d4d61cae303ec776cf82e88fe1a5e0238019f4285e7a32d66c695",
+      "runtime": {
+        "replays": 0,
+        "graph_frames": 0,
+        "eager_frames": 0,
+        "lean_frames": 47,
+        "grows": 0,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 4176.70166015625,
+      "reserved_MiB": 4214.0,
+      "process_pool_MiB": 0.0
+    },
+    {
+      "id": "vdstatic-01-vd_short-F1",
+      "utc": "2026-12-14T05:50:41.265288+00:00",
+      "scenario": "vd_short",
+      "backend": "F1",
+      "role": "SMOKE",
+      "seed": 777,
+      "wall_s": 8.497986600006698,
+      "input_sha256": "f7b308ad9f6be0faf588d8c82a513b279ad69e685c972563c2d9820abd108000",
+      "frames": 47,
+      "decoder_input": {
+        "shape": [
+          47,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "6c87ba863c41c1c8adc93866330af4f18ee21a3da4d8e8321e6b3c756e0681be"
+      },
+      "tokens": {
+        "shape": [
+          47,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "6c87ba863c41c1c8adc93866330af4f18ee21a3da4d8e8321e6b3c756e0681be"
+      },
+      "pcm": {
+        "shape": [
+          90240
+        ],
+        "dtype": "float32",
+        "sha256": "5ac7392e962729ce65029e73c1fc35a02bcfa08d2c9cb1d4789205ae4f765fe9"
+      },
+      "sr": 24000,
+      "audio_s": 3.76,
+      "ms_frame": 180.8082255320574,
+      "realtime": 0.4424577464027816,
+      "rtf": 2.2601028191507173,
+      "last": 524,
+      "natural": false,
+      "cap": 48,
+      "l0": 268,
+      "kv": 315,
+      "rng": "b0d426def92d4d61cae303ec776cf82e88fe1a5e0238019f4285e7a32d66c695",
+      "runtime": {
+        "replays": 0,
+        "graph_frames": 0,
+        "eager_frames": 47,
+        "lean_frames": 0,
+        "grows": 0,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 4253.34765625,
+      "reserved_MiB": 4380.0,
+      "process_pool_MiB": 0.0
+    },
+    {
+      "id": "vdstatic-02-vd_short-B1",
+      "utc": "2026-12-14T05:50:49.768316+00:00",
+      "scenario": "vd_short",
+      "backend": "B1",
+      "role": "WARMUP",
+      "seed": 101,
+      "wall_s": 46.30867820000276,
+      "input_sha256": "a86329e30e3b5bd806505b7b60e14c0c49f54799bdc9e7dc732ac088527e27ba",
+      "frames": 212,
+      "decoder_input": {
+        "shape": [
+          212,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+      },
+      "tokens": {
+        "shape": [
+          212,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+      },
+      "pcm": {
+        "shape": [
+          407040
+        ],
+        "dtype": "float32",
+        "sha256": "c7344948637bcd0354bff69f5a655ac999d7a9f99ee8bd2b079cfe73bb6f8f11"
+      },
+      "sr": 24000,
+      "audio_s": 16.96,
+      "ms_frame": 218.43716132076773,
+      "realtime": 0.366238049955807,
+      "rtf": 2.730464516509597,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 268,
+      "kv": 480,
+      "rng": "1a797f2929f82b75edbbad6aee591f1f674f272dccccd990b45ce3df6dc533a8",
+      "runtime": {},
+      "allocated_MiB": 4643.0302734375,
+      "reserved_MiB": 4776.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "0deba77ee2e8d398690c2e68e0cfa0909956f38c2def0790e81a47152c4e8526"
+    },
+    {
+      "id": "vdstatic-03-vd_short-F0",
+      "utc": "2026-12-14T05:51:36.099409+00:00",
+      "scenario": "vd_short",
+      "backend": "F0",
+      "role": "CACHE_CONTROL",
+      "seed": 101,
+      "wall_s": 43.120301199989626,
+      "input_sha256": "a86329e30e3b5bd806505b7b60e14c0c49f54799bdc9e7dc732ac088527e27ba",
+      "frames": 212,
+      "decoder_input": {
+        "shape": [
+          212,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+      },
+      "tokens": {
+        "shape": [
+          212,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+      },
+      "pcm": {
+        "shape": [
+          407040
+        ],
+        "dtype": "float32",
+        "sha256": "c7344948637bcd0354bff69f5a655ac999d7a9f99ee8bd2b079cfe73bb6f8f11"
+      },
+      "sr": 24000,
+      "audio_s": 16.96,
+      "ms_frame": 203.3976471697624,
+      "realtime": 0.3933182173598565,
+      "rtf": 2.5424705896220297,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 268,
+      "kv": 480,
+      "rng": "1a797f2929f82b75edbbad6aee591f1f674f272dccccd990b45ce3df6dc533a8",
+      "runtime": {
+        "replays": 0,
+        "graph_frames": 0,
+        "eager_frames": 0,
+        "lean_frames": 212,
+        "grows": 0,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 4643.0302734375,
+      "reserved_MiB": 4964.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "6cb43ac2cbe9dcf7ce310b8e46cde56b34cd6088b43f90cb9bdda01505beb6a4"
+    },
+    {
+      "id": "vdstatic-04-vd_short-F1",
+      "utc": "2026-12-14T05:52:19.243838+00:00",
+      "scenario": "vd_short",
+      "backend": "F1",
+      "role": "CACHE_CONTROL",
+      "seed": 101,
+      "wall_s": 36.908645000017714,
+      "input_sha256": "a86329e30e3b5bd806505b7b60e14c0c49f54799bdc9e7dc732ac088527e27ba",
+      "frames": 212,
+      "decoder_input": {
+        "shape": [
+          212,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+      },
+      "tokens": {
+        "shape": [
+          212,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "55397458e4dd6e1446c5e6e2879d56403e9208b70323d4f259a4ef3f30279cde"
+      },
+      "pcm": {
+        "shape": [
+          407040
+        ],
+        "dtype": "float32",
+        "sha256": "c7344948637bcd0354bff69f5a655ac999d7a9f99ee8bd2b079cfe73bb6f8f11"
+      },
+      "sr": 24000,
+      "audio_s": 16.96,
+      "ms_frame": 174.09738207555526,
+      "realtime": 0.45951294066720305,
+      "rtf": 2.1762172759444405,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 268,
+      "kv": 480,
+      "rng": "1a797f2929f82b75edbbad6aee591f1f674f272dccccd990b45ce3df6dc533a8",
+      "runtime": {
+        "replays": 0,
+        "graph_frames": 0,
+        "eager_frames": 212,
+        "lean_frames": 0,
+        "grows": 1,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 4732.1298828125,
+      "reserved_MiB": 4964.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "574cd1d94b3fdc98a6d5306c1ea99647b2d19658727e3a7dd63e2d26119bb01d"
+    },
+    {
+      "id": "vdstatic-05-vd_tech-B1",
+      "utc": "2026-12-14T05:52:56.176699+00:00",
+      "scenario": "vd_tech",
+      "backend": "B1",
+      "role": "WARMUP",
+      "seed": 102,
+      "wall_s": 47.764857500005746,
+      "input_sha256": "735a20aea472502b0c5e0855939fd035f7b69861564a2c266d9648d3f42f0d0c",
+      "frames": 218,
+      "decoder_input": {
+        "shape": [
+          218,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "4712dc5363d757661b2674c4aa718d0f04a949fdce18e4acce0c73c616cd89a3"
+      },
+      "tokens": {
+        "shape": [
+          218,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "4712dc5363d757661b2674c4aa718d0f04a949fdce18e4acce0c73c616cd89a3"
+      },
+      "pcm": {
+        "shape": [
+          418560
+        ],
+        "dtype": "float32",
+        "sha256": "03b96d0f6d2e21a31317fd31befeee2000b14a3401f2108acdabe313a6ae5a48"
+      },
+      "sr": 24000,
+      "audio_s": 17.44,
+      "ms_frame": 219.10485091745755,
+      "realtime": 0.3651219937167802,
+      "rtf": 2.7388106364682194,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 266,
+      "kv": 484,
+      "rng": "c3ab526f09ad598a1288a5895bdd9beb1d3eac0d3626cbd08396e91e2810a138",
+      "runtime": {},
+      "allocated_MiB": 4746.71435546875,
+      "reserved_MiB": 5024.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "18a4e1c18f47349007eb4cf9e4f5a77809ccc0aeb88f86add1254a81b840de11"
+    },
+    {
+      "id": "vdstatic-06-vd_tech-F1",
+      "utc": "2026-12-14T05:53:43.964854+00:00",
+      "scenario": "vd_tech",
+      "backend": "F1",
+      "role": "CACHE_CONTROL",
+      "seed": 102,
+      "wall_s": 38.352507200004766,
+      "input_sha256": "735a20aea472502b0c5e0855939fd035f7b69861564a2c266d9648d3f42f0d0c",
+      "frames": 218,
+      "decoder_input": {
+        "shape": [
+          218,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "4712dc5363d757661b2674c4aa718d0f04a949fdce18e4acce0c73c616cd89a3"
+      },
+      "tokens": {
+        "shape": [
+          218,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "4712dc5363d757661b2674c4aa718d0f04a949fdce18e4acce0c73c616cd89a3"
+      },
+      "pcm": {
+        "shape": [
+          418560
+        ],
+        "dtype": "float32",
+        "sha256": "03b96d0f6d2e21a31317fd31befeee2000b14a3401f2108acdabe313a6ae5a48"
+      },
+      "sr": 24000,
+      "audio_s": 17.44,
+      "ms_frame": 175.9289321101136,
+      "realtime": 0.45472907179319516,
+      "rtf": 2.19911165137642,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 266,
+      "kv": 484,
+      "rng": "c3ab526f09ad598a1288a5895bdd9beb1d3eac0d3626cbd08396e91e2810a138",
+      "runtime": {
+        "replays": 0,
+        "graph_frames": 0,
+        "eager_frames": 218,
+        "lean_frames": 0,
+        "grows": 1,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 4745.8095703125,
+      "reserved_MiB": 5010.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "39bfc4cbde42cf43d26d96569b076edeb11f0cd0d4f6b8f153960586a3b857c3"
+    },
+    {
+      "id": "vdstatic-07-vd_tech-F0",
+      "utc": "2026-12-14T05:54:22.341725+00:00",
+      "scenario": "vd_tech",
+      "backend": "F0",
+      "role": "CACHE_CONTROL",
+      "seed": 102,
+      "wall_s": 44.675193999981275,
+      "input_sha256": "735a20aea472502b0c5e0855939fd035f7b69861564a2c266d9648d3f42f0d0c",
+      "frames": 218,
+      "decoder_input": {
+        "shape": [
+          218,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "4712dc5363d757661b2674c4aa718d0f04a949fdce18e4acce0c73c616cd89a3"
+      },
+      "tokens": {
+        "shape": [
+          218,
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "4712dc5363d757661b2674c4aa718d0f04a949fdce18e4acce0c73c616cd89a3"
+      },
+      "pcm": {
+        "shape": [
+          418560
+        ],
+        "dtype": "float32",
+        "sha256": "03b96d0f6d2e21a31317fd31befeee2000b14a3401f2108acdabe313a6ae5a48"
+      },
+      "sr": 24000,
+      "audio_s": 17.44,
+      "ms_frame": 204.93208256872146,
+      "realtime": 0.3903732348651314,
+      "rtf": 2.561651032109018,
+      "last": 2150,
+      "natural": true,
+      "cap": 8192,
+      "l0": 266,
+      "kv": 484,
+      "rng": "c3ab526f09ad598a1288a5895bdd9beb1d3eac0d3626cbd08396e91e2810a138",
+      "runtime": {
+        "replays": 0,
+        "graph_frames": 0,
+        "eager_frames": 0,
+        "lean_frames": 218,
+        "grows": 0,
+        "fallbacks": [],
+        "captured_this_run_ms": {},
+        "hybrid_decisions": []
+      },
+      "allocated_MiB": 4745.80810546875,
+      "reserved_MiB": 5248.0,
+      "process_pool_MiB": 0.0,
+      "wav_sha256": "3f4eba768103db3ae9d49fc10d3fb2528e5bf4db5cb235be83095a7b3b068aac"
+    }
+  ],
+  "load_s": 7.135470099980012,
+  "attn": "sdpa",
+  "done": true
+}
