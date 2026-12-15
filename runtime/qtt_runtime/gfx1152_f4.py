@@ -6,10 +6,11 @@ The Studio gate is in checked_860m. Only run in an isolated serial worker.
 
 from contextlib import contextmanager, nullcontext
 
-import qtt_runtime as qtt
 import torch
 from transformers.integrations.sdpa_attention import repeat_kv
 from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
+
+import qtt_runtime as qtt
 
 
 class AlignedStep(qtt.TalkerStepRunner):

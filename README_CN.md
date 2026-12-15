@@ -76,6 +76,8 @@ F4 在已测超长文本上不逐位一致；独立长文 F2 测试 2,470 帧一
 
 [既有 F2 代表性实验](https://github.com/AIwork4me/Qwen3-TTS-ROCm/blob/6c3820fade7e43294b5af5625469a36f2a86eec3/research/QTT-GRAPH-1.1/evidence/gfx1152-f2/README.md)显示 VoiceDesign 9.64→8.27 s、Base ICL 8.54→7.54 s、F01 A 65.88→56.14 s；每个场景为单对比较，记录的 codec、原生 PCM 和最终 GPU RNG 哈希一致。仅证明方法迁移的实例，不代表完整统计或生产资格。含专用 kernel 与 MIOpen immediate 的 F4 v2 另有失配，不作为纯 HIP Graph 无损结论。
 
+[860M 多稿、多种子冷启动与热态对照](research/QTT-GRAPH-1.1/strict-860m/README.md)中，含补测、排除预热的 F4 v2 输出一致对数为 Base 53/53、VoiceDesign 50/53。[声音设计工作室](https://github.com/AIwork4me/VoiceDesignStudio)在验证过的 Windows 环境默认自动加速，选角走 F2，固定声音读稿走 F4 v2，不满足条件时回到标准推理。尚未实现稳定 3 倍。
+
 HIP Graph 减少重复主机调度，不等于自动融合 GPU kernel。真实 GPU 硬件归因及跨会话参考复现仍在研究，见 [PR #9](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/9)。
 
 ## 兼容性与文档
