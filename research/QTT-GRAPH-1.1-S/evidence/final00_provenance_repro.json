@@ -1,0 +1,43 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "ts": "2026-12-14",
+ "git_head": "e565ee3e92507b279eb8eacf37c9a93ddd1ffb54",
+ "source_sha256_16": {
+  "research/QTT-GRAPH-1.0/qtt/core.py": "64e94355f5df2c21",
+  "research/QTT-GRAPH-1.0/qtt/select.py": "57043a6407859896",
+  "research/QTT-GRAPH-1.0/qtt/attention.py": "e66ca7de1e6e8c19",
+  "research/QTT-GRAPH-1.0/qtt/__init__.py": "dde36a1915b7797a",
+  "research/QTT-GRAPH-1.0/scripts/bench_h2h.py": "a57aa7cbc4574315"
+ },
+ "scenario": "vd_short / casting_short_vd / F01 V4.0 / seed 101 / official default max_new_tokens",
+ "final_head_official_vs_matrix": {
+  "codes_sha256": true,
+  "pcm_sha256": true,
+  "frames": true,
+  "sr": true,
+  "eos_in_codes": true
+ },
+ "final_head_full_graph_vs_matrix": {
+  "codes_sha256": true,
+  "pcm_sha256": true,
+  "frames": true,
+  "sr": true,
+  "eos_in_codes": true
+ },
+ "final_head_official_vs_final_head_graph": {
+  "codes": true,
+  "pcm": true
+ },
+ "replay_counters": {
+  "replays": 217,
+  "graph_frames": 217,
+  "fallbacks": []
+ },
+ "verdict": true
+}

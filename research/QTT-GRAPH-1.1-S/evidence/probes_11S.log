@@ -1,0 +1,12 @@
+[probes] RUN: verify_capacity_boundary
+[probes] exit=1
+[probes] RUN: verify_f2_long
+VERDICT: F2_LONG_BIT_EXACT
+written C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.1-S\evidence\qts04_f2_long.json
+[probes] exit=15
+[probes] RUN: probe_graph_nodes
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\Desktop\\\\Qwen-TTS\\\\Qwen3-TTS-ROCm\\\\research\\\\QTT-GRAPH-1.1-S\\\\evidence\\\\qts06_pred_graph.dot'"
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Rocm\\\\Desktop\\\\Qwen-TTS\\\\Qwen3-TTS-ROCm\\\\research\\\\QTT-GRAPH-1.1-S\\\\evidence\\\\qts06_fused_cap512.dot'"
+written C:\Users\Rocm\Desktop\Qwen-TTS\Qwen3-TTS-ROCm\research\QTT-GRAPH-1.1-S\evidence\qts06_graph_nodes.json
+[probes] exit=15
+[probes] DONE

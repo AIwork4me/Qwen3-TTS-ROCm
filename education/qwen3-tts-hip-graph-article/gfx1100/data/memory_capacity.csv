@@ -1,0 +1,7 @@
+cache_capacity,graph_variant,pool_mb,capture_ms
+512,fused,976.0,376.7
+1024,fused,1708.7,401.7
+2048,fused,3174.0,437.7
+4096,fused,6104.8,572.5
+8192,fused,11966.3,5068.8
+(predictor),predictor_frame_15_steps,201.4,1098.4

@@ -135,7 +135,14 @@ def main() -> int:
     ap.add_argument("--tests", default="T1,T2,T3,T4,T5,T6,T7,T8,T9")
     ap.add_argument("--step-attention", choices=["official", "gqa"], default="gqa",
                     help="attention inside the captured talker step for T8 (official = exact, memory heavy)")
+    ap.add_argument("--official-only", action="store_true", help="MATH, no experimental GQA, cap <=2048")
     a = ap.parse_args()
+    if a.official_only:
+        a.step_attention = "official"
+        torch.backends.cuda.enable_flash_sdp(False)
+        torch.backends.cuda.enable_mem_efficient_sdp(False)
+        torch.backends.cuda.enable_math_sdp(True)
+    paths = ("official",) if a.official_only else ("official", "gqa")
     tests = set(a.tests.split(","))
     assets = json.load(open(os.path.join(MISSION, "configs", "f01_assets.json"), encoding="utf-8"))
     text = assets["texts"]["casting_short_vd"]["display_text"]
@@ -301,7 +308,7 @@ def main() -> int:
     # ------------------------------------------------------------------ T5
     def t_exact():
         res = {}
-        for attn in ("official", "gqa"):
+        for attn in paths:
             rows = []
             for i in (0, 1, 15, 29, 30):
                 if i >= T or (i > 0 and "kv" not in steps[i - 1]):
@@ -337,12 +344,12 @@ def main() -> int:
     def t_bucket():
         idx = [i for i in (0, 1, 15, 29, 30) if i < T and (i == 0 or "kv" in steps[i - 1])]
         res = {}
-        for cap in BUCKETS:
+        for cap in (BUCKETS[:4] if a.official_only else BUCKETS):
             if cap <= l0 + 1:                               # a bucket that cannot hold this prompt
                 continue                                    # is never selected for it (UnsupportedGraph)
             # the official attention materialises 16-head K/V per layer: ~52 KB per cached
             # token of graph pool, so it is only probed up to 2048 on a 24 GB card
-            for attn in (("official", "gqa") if cap <= 2048 else ("gqa",)):
+            for attn in (paths if cap <= 2048 else ("gqa",)):
                 m0 = mem()
                 rn = TalkerStepRunner(talker, cap, None, attn=attn)
                 rows = []
@@ -383,7 +390,7 @@ def main() -> int:
     def t_rollout():
         out = {}
         cap = next(b for b in BUCKETS if b > l0 + 1)      # the bucket this prompt would get
-        for attn in ("official", "gqa"):
+        for attn in paths:
             for tag, fused in (("step_only", False), ("fused_forced", True)):
                 key = f"{tag}_{attn}"
                 P = PredictorRunner(pred, GEN) if fused else None
@@ -399,10 +406,20 @@ def main() -> int:
                     else:
                         rn.seq_in.copy_(st["codec_ids"][0, 1:])
                     rn.graph.replay()
-                    rows.append({"step": i, **cmp_logits(rn.logits[0, 0].float(), st["logits"]),
+                    kv_equal = None
+                    if "kv" in st:
+                        kv_equal = all(
+                            torch.equal(actual[:, :, :l0+i+1].contiguous().view(torch.uint8),
+                                        expected.contiguous().view(torch.uint8))
+                            for layer, pair in zip(rn.cache.layers, st["kv"], strict=True)
+                            for actual, expected in zip((layer.keys, layer.values), pair, strict=True)
+                        )
+                    rows.append({"step": i, "valid_kv": kv_equal,
+                                 **cmp_logits(rn.logits[0, 0].float(), st["logits"]),
                                  **dist_metrics(rn.logits[0, 0].float(), st["logits"]),
                                  "codec_ids_equal": bool(torch.equal(rn.codes[i], st["codec_ids"][0]))})
                 out[key] = {"cap": cap, "frames": len(rows),
+                            "valid_kv": {r["step"]: r["valid_kv"] for r in rows if r["valid_kv"] is not None},
                             "bit_exact_frames": sum(r["bit_exact"] for r in rows),
                             "top1_equal_frames": sum(r["top1_equal"] for r in rows),
                             "max_abs": max(r["max_abs"] for r in rows),
@@ -424,7 +441,8 @@ def main() -> int:
         res = {}
         for backend in ("pred_graph", "talker_graph", "full_graph"):
             runs = []
-            with GraphRuntime(tts, backend, hint_frames=T, step_attention=a.step_attention) as rt:
+            with GraphRuntime(tts, backend, hint_frames=T, step_attention=a.step_attention,
+                             allow_gqa=(a.step_attention == "gqa")) as rt:  # bounded research diagnostics (QGC07)
                 for rep in range(2):
                     codes, wav, sr, wall = generate(tts, text=text, instruct=instruct,
                                                     max_new_tokens=a.frames, seed=a.seed)
@@ -472,8 +490,8 @@ def main() -> int:
         torch.cuda.synchronize()
         res["pred_official_hf_ms"] = round((time.perf_counter() - t0) * 100, 1)
         res["step_replay"] = {}
-        for cap in (512, 1024, 4096):
-            for attn in (("official", "gqa") if cap <= 4096 else ("gqa",)):
+        for cap in ((512, 1024, 2048) if a.official_only else (512, 1024, 4096)):
+            for attn in (paths if cap <= 4096 else ("gqa",)):
                 m0 = mem()
                 rn = TalkerStepRunner(talker, cap, None, attn=attn).build()
                 rn.begin(l0, pre["past_hidden"], pre["rope_deltas"], prompt["trailing_text_hidden"],

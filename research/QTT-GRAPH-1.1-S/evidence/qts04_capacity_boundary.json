@@ -1,0 +1,65 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "ts": "2026-12-13",
+ "mission": "QTS04",
+ "C1_cap256_prompt_no_fit": {
+  "prompt_kv_l0": null,
+  "fallbacks": [
+   "cache capacity 512 exceeds the exact-attention graph limit 256"
+  ],
+  "rng_restored": 1,
+  "codes_bit_exact": true,
+  "pcm_bit_exact": true,
+  "frames": 189,
+  "wall_s": {
+   "graph_attempt": 31.022,
+   "official": 22.165
+  },
+  "note": "exact_max_cap=256 < smallest fitting bucket 512 (min prompt l0~264 > 256, so a cap-256 graph can never serve a real request) -> UnsupportedGraph before any replay; whole request re-run officially"
+ },
+ "C2_cap2048_fixed1100": {
+  "bucket_capacity": 2048,
+  "prompt_kv_l0": 853,
+  "generated_frames": 1099,
+  "max_observed_kv": 1952,
+  "step_attention": {
+   "cap2048": "official"
+  },
+  "replays": 1099,
+  "fallbacks": [],
+  "grows": 0,
+  "codes_bit_exact": true,
+  "pcm_bit_exact": true,
+  "earliest_divergence_frame": null,
+  "frames_equal": true,
+  "wall_s": {
+   "graph": 55.084,
+   "official": 131.3
+  },
+  "note": "fixed-length L1-style boundary probe (not natural EOS; not formal perf statistics)"
+ },
+ "C3_overlimit_fallback": {
+  "fallbacks": [
+   "cache capacity 2048 exceeds the exact-attention graph limit 1024"
+  ],
+  "rng_restored": 1,
+  "codes_bit_exact": true,
+  "pcm_bit_exact": true,
+  "wall_s": {
+   "graph_attempt": 132.007,
+   "official": 131.969
+  },
+  "note": "needed capacity 2048 > exact_max_cap 1024 -> explicit fallback; output must equal official"
+ },
+ "verdicts": {
+  "C1_upfront_fallback_exact": true,
+  "C2_cap2048_bit_exact": true,
+  "C3_overlimit_fallback_exact": true
+ }
+}

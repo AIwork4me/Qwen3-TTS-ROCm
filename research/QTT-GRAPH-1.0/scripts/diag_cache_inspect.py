@@ -56,7 +56,7 @@ def main() -> int:
     def g():
         return generate(tts, text=text, instruct=instruct, max_new_tokens=FRAMES, seed=SEED)[0]
 
-    rt = GraphRuntime(tts, "full_graph", step_attention="gqa").install()
+    rt = GraphRuntime(tts, "full_graph", step_attention="gqa", allow_gqa=True).install()  # research only (QGC07)
     a = g()
     rn = next(iter(rt._runners.values()))
     res["after_A"] = inspect(rn)

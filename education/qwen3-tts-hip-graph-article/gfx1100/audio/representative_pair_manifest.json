@@ -1,0 +1,77 @@
+{
+ "schema": "qtt-pub/representative-pair/1.0",
+ "date": "2026-12-14T09:28:26",
+ "workload": {
+  "scenario": "vd_short",
+  "seed": 101,
+  "text_key": "casting_short_vd",
+  "text": "你有没有想过，我们的个人电脑，也可以成为一个人工智能实验室？借助 AMD Ryzen 处理器、AMD Ray-dee-on 显卡，以及开源 GPU 计算平台 Rock 'em，我们可以一起探索人工智能背后的计算原理。",
+  "voice_description": "A sophisticated female science documentary narrator in her early thirties, with a warm, silky, resonant mid-to-low register voice.\n\nShe is a native Mandarin Chinese speaker with fluent, natural American English pronunciation. Her voice conveys intelligence, warmth, curiosity, and the quiet confidence of an experienced technology educator.\n\nShe speaks as if personally guiding the audience through a fascinating scientific discovery. Her narration is immersive, conversational, and intellectually engaging, with subtle emotional variation, meaningful pauses, natural emphasis on important concepts.\n\nShe switches effortlessly between Mandarin Chinese and English technical terminology, maintaining clear articulation and natural pronunciation. Preserve distinct rhythmic boundaries between company names, architecture names, and technical concepts.\n\nUse a comfortable, moderate speaking pace, with gentle breathing, natural sentence transitions, consistent vocal identity.\n\nThe listening experience should resemble a premium science documentary: elegant, intelligent, intimate, trustworthy, and captivating.\n\nAvoid robotic reading, news-anchor delivery, commercial advertising, customer-service tones, excessive sweetness, exaggerated emotion, and unnatural pauses.",
+  "model_id": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_snapshot": "1fb7c3d2a45e5da3 (hf cache, verified sealed fingerprint)",
+  "sampling": "qwen-tts 0.1.1 checkpoint defaults (do_sample, temperature 0.9, top_k 50, top_p 1.0, repetition_penalty 1.05; subtalker same)",
+  "precision": "BF16",
+  "eos": "natural"
+ },
+ "platform": {
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "platform_probe": {
+   "hip": "7.14.60850",
+   "fused_disabled": true,
+   "flash_enabled": false,
+   "mem_efficient_enabled": false,
+   "math_enabled": true
+  },
+  "driver_reported_in_sealed_fingerprint": "32.0.32029.2010"
+ },
+ "fresh_run_timing": {
+  "official_wall_s": 16.852,
+  "graph_wall_s": 8.653,
+  "paired_speedup_this_session": 1.9475,
+  "official_realtime_speed": 1.0301,
+  "graph_realtime_speed": 2.0062,
+  "note": "single-session illustrative timing, NOT the formal 2.9536x statistic"
+ },
+ "formal_reference_check": {
+  "official_codes_matches_formal_q0": true,
+  "official_pcm_matches_formal_q0": true,
+  "graph_codes_matches_formal_q0": true,
+  "graph_pcm_matches_formal_q0": true
+ },
+ "comparison": {
+  "codec_token_shape": [
+   217,
+   16
+  ],
+  "codec_token_dtype": "torch.int64",
+  "native_pcm_shape": [
+   416640
+  ],
+  "native_pcm_dtype": "float32",
+  "sample_rate": 24000,
+  "token_mismatch_count": 0,
+  "pcm_element_mismatch_count": 0,
+  "pcm_byte_mismatch_count": 0,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "codes_sha256_official": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+  "codes_sha256_graph": "6fdf78311d57e67ac02c926a8efd1d5a6be27fcad3ba477d9f1bb68bece5f99d",
+  "pcm_sha256_official": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+  "pcm_sha256_graph": "6c18ca46a05a1cf652a63316a09df353f881f69d0edae4b377b78c90781a469f",
+  "codes_bit_identical": true,
+  "pcm_bit_identical": true,
+  "signed_zero_check": true,
+  "nan_or_inf_present": false
+ },
+ "files": {
+  "official_codec_tokens": "arrays/official_codec_tokens.npy",
+  "graph_codec_tokens": "arrays/graph_codec_tokens.npy",
+  "official_native_pcm": "arrays/official_native_pcm.npy",
+  "graph_native_pcm": "arrays/graph_native_pcm.npy",
+  "official_wav": "audio/official_demo.wav",
+  "graph_wav": "audio/hip_graph_demo.wav"
+ },
+ "source_commit": "a735a3b (remote main) / local research branch tip 8b53e17"
+}

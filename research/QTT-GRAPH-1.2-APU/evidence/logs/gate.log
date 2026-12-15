@@ -1,0 +1,10 @@
+[PASS] verification() no-crash on full match
+[PASS] verification() no-crash on mismatch
+[PASS] verification() no-crash on empty-valued info
+[PASS] platform_info().qwen_tts resolves via importlib.metadata
+[FAIL] on THIS machine the full fingerprint matches the verified platform — {'gfx': {'verified': 'gfx1100', 'here': 'gfx1151'}, 'torch': {'verified': '2.12.0+rocm7.14.1', 'here': '2.14.0+rocm10.2.0'}, 'hip': {'verified': '7.14.60850', 'here': '7.17.26434'}}
+[PASS] explicit rocm_graph refused on unverified platform
+[PASS] research=True override installs graphs with loud reason
+[PASS] auto on unverified platform selects official
+[PASS] official backend has no runtime
+TEST FAIL (['on THIS machine the full fingerprint matches the verified platform'])

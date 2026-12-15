@@ -1,0 +1,83 @@
+vdB4 load 5.65790210000705
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Traceback (most recent call last):
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 199, in <module>
+    run(*sys.argv[1:])
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 181, in run
+    a.one(s,mode,"SMOKE",seed=777,limit=48)
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 137, in one
+    wavs,sr=fn(**kw)
+            ^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\inference\qwen3_tts_model.py", line 719, in generate_voice_design
+    talker_codes_list, _ = self.model.generate(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 2272, in generate
+    talker_result = self.talker.generate(
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.2-APU\scripts\run.py", line 110, in generate
+    res = orig(*args, **kw)
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\generation\utils.py", line 2564, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\generation\utils.py", line 2784, in _sample
+    outputs = self(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\utils\generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1713, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\utils\generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1533, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 1398, in forward
+    hidden_states, self_attn_weights = self.self_attn(
+                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\qwen_tts\core\models\modeling_qwen3_tts.py", line 791, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\transformers\integrations\sdpa_attention.py", line 96, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid backend

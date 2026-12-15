@@ -1,0 +1,25 @@
+{
+  "actual": {
+    "os": "win32",
+    "gfx": "gfx1151",
+    "gpu": "AMD Radeon(TM) 8060S Graphics",
+    "torch": "2.14.0+rocm10.2.0",
+    "hip": "7.17.26434",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.1.1"
+  },
+  "auto": {
+    "windows_1100": "rocm_graph",
+    "windows_1151": "official",
+    "linux_1100": "official",
+    "wsl2_1100": "official",
+    "missing_os": "official",
+    "mismatch_torch": "official",
+    "mismatch_hip": "official",
+    "mismatch_transformers": "official",
+    "mismatch_qwen_tts": "official",
+    "actual": "official"
+  },
+  "explicit_denied_on_mismatch": true,
+  "scope": "Real selection code with mocked installation and attention probe. WSL uses linux sys.platform."
+}

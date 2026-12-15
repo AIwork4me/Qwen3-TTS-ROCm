@@ -1,0 +1,44 @@
+{
+  "schema": "qtt-graph-1.1-S/prereg-formal/1.0",
+  "frozen_at": "2026-12-13T22:30+08:00",
+  "purpose": "QTS05 formal head-to-head confirmation experiment. Frozen BEFORE any formal run. Inputs, seeds, process count, order, metrics and exclusion rules are fixed here; results may not alter them.",
+
+  "workloads": {
+    "vd_short": {"model": "voice-design", "text_key": "casting_short_vd", "source": "research/QTT-GRAPH-1.0/configs/f01_assets.json (frozen F01 assets)", "instruct": "voice_description_v4_0", "seeds": [101, 102, 103]},
+    "vd_tech": {"model": "voice-design", "text_key": "new_text_a", "seeds": [102, 103, 104]},
+    "base_short": {"model": "base", "text_key": "new_text_a", "icl_ref": "ENGINEERING_TEST_ONLY ref (artifacts/QTT-GRAPH-1.0/reference/, manifest recorded)", "seeds": [201, 202, 203]},
+    "base_tech": {"model": "base", "text_key": "new_text_b", "seeds": [202, 203, 204]}
+  },
+
+  "matrix": {
+    "backends_per_process": ["official (B1)", "full_graph (F4)"],
+    "processes_per_model": 5,
+    "process_tags": ["q0", "q1", "q2", "q3", "q4"],
+    "cold_start": "each process = fresh python interpreter, fresh model load, graphs uncaptured",
+    "reps_per_seed": 1,
+    "pairs_per_scenario_total": 15,
+    "order_within_process": "warmup(48f, seed 777, both backends) -> rep -> scenario -> backend [official, full_graph]",
+    "order_across_processes": "sequential q0..q4 per model; voice-design first, then base",
+    "max_new_tokens": 2048 (official default, natural EOS required),
+    "sampling": "qwen-tts 0.1.1 checkpoint defaults (sampling_config_hash 96bfa050... unchanged)",
+    "hint_frames": null (default bucket selection, identical to historical formal runs)
+  },
+
+  "primary_targets": {
+    "performance": "geometric mean over ALL paired warm speedups of vd_short and vd_tech (B1 wall / F4 wall, same scenario+seed+process) >= 3.00x",
+    "correctness": "every F4 formal record bit-exact (codes_sha256 + pcm_sha256 + frames + sr + complete) vs the B1 record of the same (scenario, seed, process); no unplanned fallback; natural EOS (complete=true)",
+    "ci_rule": "point estimate >= 3.00x with CI95 lower bound < 3.00x may be reported as 'about 3x' only; 'statistically proven >= 3x' requires CI95 lower bound >= 3.00x"
+  },
+
+  "admission_rules": {
+    "formal_marker": "records under research/QTT-GRAPH-1.0/benchmark/h2h_{model}_sdpa_math_{tag}.json with done=true",
+    "exclude_if": ["process crashed / done=false", "record complete=false (hit cap; not natural EOS)", "F4 record with any fallback in runtime.fallbacks", "duplicate (same run_id+scenario+seed)", "no matching B1 record in the same process"],
+    "cold_vs_warm": "captures land in the 48-frame warmup (excluded from formal stats, reported separately as cold cost); all formal records are warm; model load time reported separately, never inside speedup",
+    "icl_fairness": "Base ICL reference prompt encoded once per process (icl_ref_encode_s recorded) for BOTH backends; the reuse benefit is never attributed to HIP graph"
+  },
+
+  "statistics": {
+    "method": "paired ratio per (scenario, seed, process tag) -> per-scenario median + percentile bootstrap CI95 (4000 resamples, numpy seed 0) over pairs; grand primary = geometric mean of vd_short and vd_tech per-scenario paired medians; processes are the independent units (5), within-process reps are repeated measures - stated limitation",
+    "layered_bootstrap": "additional cluster bootstrap over the 5 process tags resampling processes with replacement, reported alongside"
+  }
+}

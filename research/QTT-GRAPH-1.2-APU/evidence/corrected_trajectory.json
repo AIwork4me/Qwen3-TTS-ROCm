@@ -1,0 +1,104 @@
+{
+  "attn": "sdpa_math",
+  "platform": {
+    "hip": "7.17.26434",
+    "fused_disabled": false,
+    "flash_enabled": false,
+    "mem_efficient_enabled": false,
+    "math_enabled": true
+  },
+  "torch": "2.14.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "seed": 101,
+  "frames_requested": 32,
+  "tests": {
+    "T7_talker_rollout_tf": {
+      "status": "OK",
+      "step_only_official": {
+        "cap": 384,
+        "frames": 31,
+        "valid_kv": {
+          "0": true,
+          "14": true,
+          "29": true
+        },
+        "bit_exact_frames": 31,
+        "top1_equal_frames": 31,
+        "max_abs": 0.0,
+        "mean_of_mean_abs": 0.0,
+        "max_kl": 0.0,
+        "mean_kl": 0.0,
+        "min_top50_jaccard": 0.9608,
+        "all_codec_ids_equal": true,
+        "first_non_exact_step": null,
+        "per_step_max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "capture_ms": 446.0
+      },
+      "fused_forced_official": {
+        "cap": 384,
+        "frames": 31,
+        "valid_kv": {
+          "0": true,
+          "14": true,
+          "29": true
+        },
+        "bit_exact_frames": 31,
+        "top1_equal_frames": 31,
+        "max_abs": 0.0,
+        "mean_of_mean_abs": 0.0,
+        "max_kl": 0.0,
+        "mean_kl": 0.0,
+        "min_top50_jaccard": 0.9608,
+        "all_codec_ids_equal": true,
+        "first_non_exact_step": null,
+        "per_step_max_abs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "capture_ms": 628.6
+      },
+      "elapsed_s": 4.58,
+      "mem": {
+        "alloc_mb": 4351.7,
+        "peak_reserved_mb": 5288.0,
+        "device_free_mb": 93948.1
+      }
+    }
+  },
+  "step_attention": {
+    "T8": "official"
+  },
+  "official": {
+    "l0": 264,
+    "decode_frames": 31,
+    "codes_shape": [
+      31,
+      16
+    ],
+    "audio_s": 2.48,
+    "trace_s": 19.57
+  }
+}

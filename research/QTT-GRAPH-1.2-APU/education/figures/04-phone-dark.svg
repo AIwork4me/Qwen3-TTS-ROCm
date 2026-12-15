@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"><title>先看逐位一致，再看倍率</title>
+<rect x="0.00" y="0.00" width="1080.00" height="1920.00" rx="0" fill="#091520" opacity="1"/>
+<rect x="70.00" y="65.00" width="38.00" height="8.00" rx="0" fill="#53E3BC" opacity="1"/>
+<text x="127" y="80" fill="#53E3BC" font-family="Segoe UI, Microsoft YaHei" font-size="29" font-weight="700" text-anchor="start">QWEN3-TTS    /    HIP GRAPH</text>
+<text x="1010" y="80" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="29" font-weight="600" text-anchor="end">04   /   08</text>
+<text x="70" y="190" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="59" font-weight="750" text-anchor="start">先看逐位一致，再看倍率</text>
+<text x="70" y="268" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">VoiceDesign Short  /  8060S 单对 · 7900 XTX 两对</text>
+<rect x="70.00" y="1815.00" width="940.00" height="2.00" rx="0" fill="#243B4D" opacity="1"/>
+<text x="70" y="1872" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="26" font-weight="650" text-anchor="start">B1  ·  官方 SDPA MATH</text>
+<text x="1010" y="1872" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="24" font-weight="500" text-anchor="end">ladder.csv · ablation_raw</text>
+<text x="166" y="420" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="33" font-weight="500" text-anchor="start">8060S  /  ms / 帧</text>
+<text x="572.9000000000001" y="420" fill="#AAC0D2" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="500" text-anchor="start">配对倍率   APU / XTX</text>
+<text x="70" y="582.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="40" font-weight="700" text-anchor="start">B1</text>
+<rect x="166.00" y="552.00" width="190.47" height="31.00" rx="4" fill="#85AFFF" opacity="1"/>
+<text x="389.5" y="582.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">139.6</text>
+<rect x="572.90" y="547.00" width="66.09" height="15.00" rx="3" fill="#53E3BC" opacity="1"/>
+<rect x="572.90" y="568.00" width="66.09" height="15.00" rx="3" fill="#85AFFF" opacity="1"/>
+<text x="1010" y="582.0" fill="#53E3BC" font-family="Consolas, Microsoft YaHei" font-size="31" font-weight="700" text-anchor="end">1.00 / 1.00</text>
+<text x="70" y="733.2" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="40" font-weight="700" text-anchor="start">F0</text>
+<rect x="166.00" y="703.20" width="169.90" height="31.00" rx="4" fill="#85AFFF" opacity="1"/>
+<text x="389.5" y="733.2" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">124.5</text>
+<rect x="572.90" y="698.20" width="74.09" height="15.00" rx="3" fill="#53E3BC" opacity="1"/>
+<rect x="572.90" y="719.20" width="65.50" height="15.00" rx="3" fill="#85AFFF" opacity="1"/>
+<text x="1010" y="733.2" fill="#53E3BC" font-family="Consolas, Microsoft YaHei" font-size="31" font-weight="700" text-anchor="end">1.12 / 0.99</text>
+<text x="70" y="884.4000000000001" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="40" font-weight="700" text-anchor="start">F1</text>
+<rect x="166.00" y="854.40" width="196.14" height="31.00" rx="4" fill="#FF9468" opacity="1"/>
+<text x="389.5" y="884.4000000000001" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">143.7</text>
+<rect x="572.90" y="870.40" width="78.12" height="15.00" rx="3" fill="#85AFFF" opacity="1"/>
+<text x="1010" y="884.4000000000001" fill="#FF9468" font-family="Consolas, Microsoft YaHei" font-size="31" font-weight="700" text-anchor="end">FAIL / 1.18</text>
+<text x="70" y="1035.6" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="40" font-weight="700" text-anchor="start">F2</text>
+<rect x="166.00" y="1005.60" width="107.60" height="31.00" rx="4" fill="#85AFFF" opacity="1"/>
+<text x="389.5" y="1035.6" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">78.9</text>
+<rect x="572.90" y="1000.60" width="116.99" height="15.00" rx="3" fill="#53E3BC" opacity="1"/>
+<rect x="572.90" y="1021.60" width="144.81" height="15.00" rx="3" fill="#85AFFF" opacity="1"/>
+<text x="1010" y="1035.6" fill="#53E3BC" font-family="Consolas, Microsoft YaHei" font-size="31" font-weight="700" text-anchor="end">1.77 / 2.19</text>
+<text x="70" y="1186.8000000000002" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="40" font-weight="700" text-anchor="start">F3</text>
+<rect x="166.00" y="1156.80" width="170.36" height="31.00" rx="4" fill="#FF9468" opacity="1"/>
+<text x="389.5" y="1186.8000000000002" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">124.8</text>
+<rect x="572.90" y="1172.80" width="77.07" height="15.00" rx="3" fill="#85AFFF" opacity="1"/>
+<text x="1010" y="1186.8000000000002" fill="#FF9468" font-family="Consolas, Microsoft YaHei" font-size="31" font-weight="700" text-anchor="end">FAIL / 1.17</text>
+<text x="70" y="1338.0" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="40" font-weight="700" text-anchor="start">F4</text>
+<rect x="166.00" y="1308.00" width="108.27" height="31.00" rx="4" fill="#FF9468" opacity="1"/>
+<text x="389.5" y="1338.0" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">79.3</text>
+<rect x="572.90" y="1324.00" width="201.06" height="15.00" rx="3" fill="#85AFFF" opacity="1"/>
+<text x="1010" y="1338.0" fill="#FF9468" font-family="Consolas, Microsoft YaHei" font-size="31" font-weight="700" text-anchor="end">FAIL / 3.04</text>
+<text x="70" y="1489.2" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="40" font-weight="700" text-anchor="start">F5</text>
+<rect x="166.00" y="1459.20" width="110.67" height="31.00" rx="4" fill="#FF9468" opacity="1"/>
+<text x="389.5" y="1489.2" fill="#AAC0D2" font-family="Consolas, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">81.1</text>
+<rect x="572.90" y="1475.20" width="197.36" height="15.00" rx="3" fill="#85AFFF" opacity="1"/>
+<text x="1010" y="1489.2" fill="#FF9468" font-family="Consolas, Microsoft YaHei" font-size="31" font-weight="700" text-anchor="end">FAIL / 2.99</text>
+<text x="70" y="1778" fill="#F1F6FC" font-family="Segoe UI, Microsoft YaHei" font-size="32" font-weight="600" text-anchor="start">原始桶，橙色为分叉输出，仅保留耗时，不计算无损倍率。</text>
+</svg>

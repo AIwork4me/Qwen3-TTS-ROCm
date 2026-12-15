@@ -1,0 +1,92 @@
+[
+  {
+    "key": "torch.bfloat16-64-64-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_flash_attention",
+      "aten::_flash_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.bfloat16-2-2-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_flash_attention",
+      "aten::_flash_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.bfloat16-1-100-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_flash_attention",
+      "aten::_flash_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.bfloat16-1-512-mask=True",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_efficient_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-64-64-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_flash_attention",
+      "aten::_flash_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-2-2-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_flash_attention",
+      "aten::_flash_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-1-100-mask=False",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_flash_attention",
+      "aten::_flash_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "torch.float16-1-512-mask=True",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_efficient_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  },
+  {
+    "key": "codec-torch.bfloat16-[1, 16, 2, 64]-[1, 16, 2, 64]-True",
+    "ops": [
+      "aten::scaled_dot_product_attention",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::_efficient_attention_forward"
+    ],
+    "finite": true,
+    "replay_equal": true
+  }
+]

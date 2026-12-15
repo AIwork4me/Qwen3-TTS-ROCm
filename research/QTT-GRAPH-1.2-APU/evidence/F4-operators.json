@@ -1,0 +1,12 @@
+{
+  "APU/full_replay": {
+    "count": 1,
+    "self_us": 7110.25,
+    "inclusive_us": 7126.75
+  },
+  "aten::fill_": {
+    "count": 2,
+    "self_us": 16.5,
+    "inclusive_us": 16.5
+  }
+}

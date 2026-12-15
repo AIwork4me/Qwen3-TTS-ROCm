@@ -1,0 +1,42 @@
+{
+ "schema": "qtt-graph-1.2/graph-nodes/1.0",
+ "backend": "full_graph",
+ "label": "F4",
+ "bucket": 256,
+ "raw_graph_handle": 2308710402512,
+ "capture_ms_incl_warmup": 95.1,
+ "platform": "{'hip': '7.14.60850', 'fused_disabled': True, 'flash_enabled': False, 'mem_efficient_enabled': False, 'math_enabled': True}",
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "gpu": "AMD Radeon RX 7900 XTX",
+ "generated_at": "2026-12-14T16:36:57",
+ "note": "the F4 step graph is rebuilt here through the same TalkerStepRunner.step code path with keep_graph=True so the raw hipGraph_t can be queried; production captures are identical in structure but consolidated",
+ "graph": {
+  "nodes": 8308,
+  "types": {
+   "kernel": 8205,
+   "memcpy": 103
+  },
+  "kernel_nodes": 8205,
+  "geometry_histogram": "NOT_AVAILABLE",
+  "distinct_geometries": "NOT_AVAILABLE",
+  "geometry_note": "hipGraphKernelNodeGetParams returned values outside any valid dim3 range with the struct layout used (blockDim read as a heap pointer), i.e. the ABI of the params struct in this HIP build does not match the documented layout. Node COUNT and node TYPE are reliable (they come from hipGraphGetNodes/hipGraphNodeGetType); the launch geometry is therefore reported as NOT_AVAILABLE rather than as plausible-looking noise."
+ },
+ "replay_ms": {
+  "median": 41.541,
+  "min": 41.083,
+  "max": 43.759,
+  "raw": [
+   43.25,
+   41.544,
+   41.541,
+   41.737,
+   43.759,
+   41.413,
+   41.522,
+   41.083,
+   41.396,
+   41.41
+  ]
+ }
+}

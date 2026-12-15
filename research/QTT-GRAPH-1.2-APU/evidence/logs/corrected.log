@@ -1,0 +1,40 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [ParseAndLoadDb] File is unreadable: "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\gfx115128.HIP.fdb.txt"
+MIOpen: Warning [LgbmPcfgMetadata] lgbm_pcfg: cannot open "C:\\Users\\rocm\\Desktop\\ROCm_Lab\\.venv\\Lib\\site-packages\\_rocm_sdk_libraries\\bin\\lgbm_pcfg.bin"; picker will abstain
+MIOpen: Warning [LgbmMetadata] LGBM metadata load failed (DESKTOP-IF0424E:C:/home/runner/_work/rockrel/rockrel/rocm-libraries/projects/miopen/src/include\miopen/conv/heuristics/ai_heuristics.hpp:123: Unable to load file: C:\Users\rocm\Desktop\ROCm_Lab\.venv\Lib\site-packages\_rocm_sdk_libraries\bin\lgbm_model_meta.json); picker will abstain
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 26664960, provided ptr: 0000022D02C32600 size: 9696768
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 26664960, provided ptr: 0000022D02C32600 size: 9724416
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 53329920, provided ptr: 0000022D041FD200 size: 15760128
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 53329920, provided ptr: 0000022D04200200 size: 15773952
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 79994880, provided ptr: 0000022D05426200 size: 22988288
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 79994880, provided ptr: 0000022D05428C00 size: 22995200
+==== T7_talker_rollout_tf ====
+C:\Users\rocm\QTT-APU12\research\QTT-GRAPH-1.0\scripts\verify_graph.py:67: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at B:/src/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  return {"bit_exact": bool(torch.equal(c, r)), "max_abs": round(float(d.max()), 5),
+{"status": "OK", "step_only_official": {"cap": 384, "frames": 31, "valid_kv": {"0": true, "14": true, "29": true}, "bit_exact_frames": 31, "top1_equal_frames": 31, "max_abs": 0.0, "mean_of_mean_abs": 0.0, "max_kl": 0.0, "mean_kl": 0.0, "min_top50_jaccard": 0.9608, "all_codec_ids_equal": true, "first_non_exact_step": null, "per_step_max_abs": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "capture_ms": 446.0}, "fused_forced_official": {"cap": 384, "frames": 31, "valid_kv": {"0": true, "14": true, "29": true}, "bit_exact_frames": 31, "top1_equal_frames": 31, "max_abs": 0.0, "mean_of_mean_abs": 0.0, "max_kl": 0.0, "mean_kl": 0.0, "min_top50_jaccard": 0.9608, "all_codec_ids_equal": true, "first_non_exact_step": null, "per_step_max_abs": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "capture_ms": 628.6}, "elapsed_s": 4.58, "mem": {"alloc_mb": 4351.7, "peak_reserved_mb": 5288.0, "device_free_mb": 93948.1}}
+VERDICTS: {"T7_talker_rollout_tf": "OK"}
+step_only_official True 31 {'0': True, '14': True, '29': True}
+fused_forced_official True 31 {'0': True, '14': True, '29': True}
+corrected_sampling load 4.879054200020619
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 0000022CFFF40000 size: 12905472
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 16171008, provided ptr: 0000022CFFF40000 size: 12960768
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 0000022CF8EC0000 size: 13628928
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 40427520, provided ptr: 0000022CF8EC0000 size: 13656576
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 0000022CFAFCCA00 size: 23624448
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 80855040, provided ptr: 0000022CFAFD1200 size: 23638272
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 0000022CFD65F800 size: 34784768
+MIOpen: Warning [IsEnoughWorkspace] [EvaluateInvokers] Solver <GemmFwdRest>, workspace required: 121282560, provided ptr: 0000022CFD661C00 size: 34791680
+corrected_sampling-00-vd_short-F4 4.981 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap384_official': 496.6}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+corrected_sampling-01-vd_tech-F4 3.924 47 47 905 48 fd3dbd6d72 705ad83634 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+corrected_sampling-02-vd_short-F4 3.92 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+corrected_sampling-03-vd_short-F4 4.276 47 47 21 48 ed4833b5be 48ddcb678d {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {'talker_step_cap256_official': 516.9}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+corrected_sampling-04-vd_short-F4 3.939 47 47 1053 48 755d966c40 33f38ee340 {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+corrected_sampling-05-vd_short-F4 4.089 47 47 158 48 c2533589cc ef742a394b {'replays': 47, 'graph_frames': 47, 'eager_frames': 0, 'lean_frames': 0, 'grows': 0, 'fallbacks': [], 'captured_this_run_ms': {}, 'hybrid_decisions': []}
+corrected True [{'id': 'corrected_sampling-00-vd_short-F4', 'ref': 'sampling-00-vd_short-B1', 'equal': True}, {'id': 'corrected_sampling-01-vd_tech-F4', 'ref': 'sampling-01-vd_tech-B1', 'equal': True}, {'id': 'corrected_sampling-02-vd_short-F4', 'ref': 'sampling-02-vd_short-B1', 'equal': True}, {'id': 'corrected_sampling-03-vd_short-F4', 'ref': 'sampling-03-vd_short-B1', 'equal': True}, {'id': 'corrected_sampling-04-vd_short-F4', 'ref': 'sampling-04-vd_short-B1', 'equal': True}, {'id': 'corrected_sampling-05-vd_short-F4', 'ref': 'sampling-05-vd_short-B1', 'equal': True}]

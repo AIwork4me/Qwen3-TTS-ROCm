@@ -1,0 +1,218 @@
+{
+ "platform": {
+  "hip": "7.14.60850",
+  "fused_disabled": true,
+  "flash_enabled": false,
+  "mem_efficient_enabled": false,
+  "math_enabled": true
+ },
+ "ts": "2026-12-13",
+ "mission": "QTS03-6.3",
+ "S2_full_first": {
+  "backend": "full_graph",
+  "rt_kwargs": {},
+  "requests_delta": {
+   "requests": 1,
+   "replays": 217,
+   "graph_frames": 217,
+   "lean_frames": 0,
+   "grows": 0,
+   "fallbacks": [],
+   "capture_ms": {
+    "talker_step_cap512_official": 337.7
+   },
+   "hybrid_decisions": []
+  },
+  "frames": [
+   217,
+   16
+  ],
+  "audio_s": 17.36
+ },
+ "S2_pred_after": {
+  "backend": "pred_graph",
+  "rt_kwargs": {},
+  "requests_delta": {
+   "requests": 217,
+   "replays": 217,
+   "graph_frames": 217,
+   "lean_frames": 0,
+   "grows": 0,
+   "fallbacks": [],
+   "capture_ms": {
+    "predictor_graph_ms": 204.2
+   },
+   "hybrid_decisions": []
+  },
+  "frames": [
+   217,
+   16
+  ],
+  "audio_s": 17.36
+ },
+ "S2_full_then_pred": {
+  "full_exact": true,
+  "pred_after_exact": true
+ },
+ "S3_pred_1st": {
+  "backend": "pred_graph",
+  "rt_kwargs": {},
+  "requests_delta": {
+   "requests": 217,
+   "replays": 217,
+   "graph_frames": 217,
+   "lean_frames": 0,
+   "grows": 0,
+   "fallbacks": [],
+   "capture_ms": {
+    "predictor_graph_ms": 205.4
+   },
+   "hybrid_decisions": []
+  },
+  "frames": [
+   217,
+   16
+  ],
+  "audio_s": 17.36
+ },
+ "S3_full_mid": {
+  "backend": "full_graph",
+  "rt_kwargs": {
+   "hint_frames": 220
+  },
+  "requests_delta": {
+   "requests": 1,
+   "replays": 217,
+   "graph_frames": 217,
+   "lean_frames": 0,
+   "grows": 0,
+   "fallbacks": [],
+   "capture_ms": {
+    "talker_step_cap1024_official": 285.1
+   },
+   "hybrid_decisions": []
+  },
+  "frames": [
+   217,
+   16
+  ],
+  "audio_s": 17.36
+ },
+ "S3_pred_3rd": {
+  "backend": "pred_graph",
+  "rt_kwargs": {},
+  "requests_delta": {
+   "requests": 217,
+   "replays": 217,
+   "graph_frames": 217,
+   "lean_frames": 0,
+   "grows": 0,
+   "fallbacks": [],
+   "capture_ms": {
+    "predictor_graph_ms": 209.1
+   },
+   "hybrid_decisions": []
+  },
+  "frames": [
+   217,
+   16
+  ],
+  "audio_s": 17.36
+ },
+ "S3_pred_full_pred": {
+  "pred1_exact": true,
+  "full_exact": true,
+  "pred3_exact": true
+ },
+ "S4_full_b512": {
+  "backend": "full_graph",
+  "rt_kwargs": {
+   "hint_frames": 100
+  },
+  "requests_delta": {
+   "requests": 1,
+   "replays": 217,
+   "graph_frames": 217,
+   "lean_frames": 0,
+   "grows": 0,
+   "fallbacks": [],
+   "capture_ms": {
+    "talker_step_cap512_official": 289.2
+   },
+   "hybrid_decisions": []
+  },
+  "frames": [
+   217,
+   16
+  ],
+  "audio_s": 17.36
+ },
+ "S4_pred_mid": {
+  "backend": "pred_graph",
+  "rt_kwargs": {},
+  "requests_delta": {
+   "requests": 217,
+   "replays": 217,
+   "graph_frames": 217,
+   "lean_frames": 0,
+   "grows": 0,
+   "fallbacks": [],
+   "capture_ms": {
+    "predictor_graph_ms": 207.9
+   },
+   "hybrid_decisions": []
+  },
+  "frames": [
+   217,
+   16
+  ],
+  "audio_s": 17.36
+ },
+ "S4_full_b1024": {
+  "backend": "full_graph",
+  "rt_kwargs": {
+   "hint_frames": 400
+  },
+  "requests_delta": {
+   "requests": 1,
+   "replays": 549,
+   "graph_frames": 549,
+   "lean_frames": 0,
+   "grows": 0,
+   "fallbacks": [],
+   "capture_ms": {
+    "talker_step_cap1024_official": 289.1
+   },
+   "hybrid_decisions": []
+  },
+  "frames": [
+   549,
+   16
+  ],
+  "audio_s": 43.92
+ },
+ "S4_full_pred_full_newbucket": {
+  "full_b512_exact": true,
+  "pred_exact": true,
+  "full_b1024_exact_vs_mid_ref": true,
+  "new_bucket_captured": [
+   "talker_step_cap1024_official"
+  ]
+ },
+ "verdicts": {
+  "S2_full_then_pred": true,
+  "S3_pred_full_pred": true,
+  "S4_full_pred_full_newbucket": true
+ },
+ "counter_proofs": {
+  "note": "each request's replays/graph_frames/lean_frames delta proves the executed path; pred_graph requests must show graph_frames>0 from predictor replays, full_graph requests graph_frames>0 from fused step replays",
+  "S2_full_replays": 217,
+  "S2_pred_replays": 217,
+  "S3_pred1_replays": 217,
+  "S3_full_replays": 217,
+  "S3_pred3_replays": 217,
+  "S4_full512_replays": 217,
+  "S4_pred_replays": 217,
+  "S4_full1024_replays": 549
+ }
+}

@@ -60,7 +60,7 @@ def main() -> int:
     for sa in ("official", "gqa"):
         for backend in ("talker_graph", "full_graph"):
             out = {}
-            rt = GraphRuntime(tts, backend, step_attention=sa).install()  # reused across A, B, C
+            rt = GraphRuntime(tts, backend, step_attention=sa, allow_gqa=(sa == "gqa")).install()  # reused across A, B, C
             a = generate(tts, text=text, instruct=instruct, max_new_tokens=FRAMES, seed=SEED)[0]
             b = generate(tts, text=text, instruct=instruct, max_new_tokens=FRAMES, seed=SEED)[0]
             zero_buffers(rt)
@@ -70,7 +70,7 @@ def main() -> int:
             del rt
             torch.cuda.empty_cache()
             d = generate(tts, text=text, instruct=instruct, max_new_tokens=FRAMES, seed=SEED)[0]  # NO graph
-            rt2 = GraphRuntime(tts, backend, step_attention=sa).install()  # second fresh runtime
+            rt2 = GraphRuntime(tts, backend, step_attention=sa, allow_gqa=(sa == "gqa")).install()  # second fresh runtime
             e = generate(tts, text=text, instruct=instruct, max_new_tokens=FRAMES, seed=SEED)[0]
             f = generate(tts, text=text, instruct=instruct, max_new_tokens=FRAMES, seed=SEED)[0]
             st2 = json.loads(json.dumps(rt2.stats, default=str))

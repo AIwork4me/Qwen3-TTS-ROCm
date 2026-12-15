@@ -1,0 +1,91 @@
+{
+  "info": {
+    "gfx": "gfx1152",
+    "gpu": "AMD Radeon(TM) 860M Graphics",
+    "torch": "2.14.0+rocm10.2.0",
+    "hip": "7.17.26434",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.1.1"
+  },
+  "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "rows": [
+    {
+      "frames": 24,
+      "codes": "840d8ca61aefceb598a483280c5b2cedac5b13a5b80d12352f8b4ba41529899f",
+      "wall_ms_frame": 398.6107708333293,
+      "pred_calls": 24,
+      "pred_stream_ms_frame": 228.12189292907715,
+      "pred_host_ms_frame": 230.23152083381623,
+      "replays": 0,
+      "fallbacks": [],
+      "backend": "official",
+      "first_diff": null
+    },
+    {
+      "frames": 24,
+      "codes": "840d8ca61aefceb598a483280c5b2cedac5b13a5b80d12352f8b4ba41529899f",
+      "wall_ms_frame": 318.02380000105285,
+      "pred_calls": 24,
+      "pred_stream_ms_frame": 141.64503033955893,
+      "pred_host_ms_frame": 8.934570828084057,
+      "replays": 24,
+      "fallbacks": [],
+      "backend": "pred_graph",
+      "first_diff": null
+    },
+    {
+      "frames": 24,
+      "codes": "d5b919508d1e028fd7d10890e4da59b784fb323da41b5f7d9d3733e36c74345d",
+      "wall_ms_frame": 303.21056250007433,
+      "pred_calls": 0,
+      "pred_stream_ms_frame": null,
+      "pred_host_ms_frame": null,
+      "replays": 24,
+      "fallbacks": [],
+      "backend": "full_graph",
+      "first_diff": [
+        1,
+        1
+      ]
+    },
+    {
+      "frames": 24,
+      "codes": "d5b919508d1e028fd7d10890e4da59b784fb323da41b5f7d9d3733e36c74345d",
+      "wall_ms_frame": 299.25656250028015,
+      "pred_calls": 0,
+      "pred_stream_ms_frame": null,
+      "pred_host_ms_frame": null,
+      "replays": 24,
+      "fallbacks": [],
+      "backend": "full_graph",
+      "first_diff": [
+        1,
+        1
+      ]
+    },
+    {
+      "frames": 24,
+      "codes": "840d8ca61aefceb598a483280c5b2cedac5b13a5b80d12352f8b4ba41529899f",
+      "wall_ms_frame": 292.72517916736734,
+      "pred_calls": 24,
+      "pred_stream_ms_frame": 127.07270431518555,
+      "pred_host_ms_frame": 9.382404161442537,
+      "replays": 24,
+      "fallbacks": [],
+      "backend": "pred_graph",
+      "first_diff": null
+    },
+    {
+      "frames": 24,
+      "codes": "840d8ca61aefceb598a483280c5b2cedac5b13a5b80d12352f8b4ba41529899f",
+      "wall_ms_frame": 366.4904583347379,
+      "pred_calls": 24,
+      "pred_stream_ms_frame": 198.46816380818686,
+      "pred_host_ms_frame": 200.9617125004297,
+      "replays": 0,
+      "fallbacks": [],
+      "backend": "official",
+      "first_diff": null
+    }
+  ]
+}

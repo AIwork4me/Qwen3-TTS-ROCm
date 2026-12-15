@@ -1,0 +1,158 @@
+{
+  "key": "vd_micro-102-F4",
+  "model": "VoiceDesign",
+  "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "start_utc": "2026-12-14T05:29:25Z",
+  "python": "3.12.13",
+  "torch": "2.14.0+rocm10.2.0",
+  "gpu": "AMD Radeon(TM) 860M Graphics",
+  "arch": "gfx1152",
+  "attention": {
+    "hip": "7.17.26434",
+    "fused_disabled": false,
+    "flash_enabled": false,
+    "mem_efficient_enabled": false,
+    "math_enabled": true
+  },
+  "sampling": {
+    "do_sample": true,
+    "repetition_penalty": 1.05,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+    "subtalker_dosample": true,
+    "subtalker_temperature": 0.9,
+    "subtalker_top_p": 1.0,
+    "subtalker_top_k": 50,
+    "max_new_tokens": 8192
+  },
+  "profile": "860m-f4-v2",
+  "init_s": 11.080322300025728,
+  "load_s": 5.737891299999319,
+  "icl_s": 2.6699970476329327e-05,
+  "setup_s": 2.60700340004405,
+  "reference_frames": 0,
+  "records": [
+    {
+      "phase": "cold",
+      "scenario": "vd_micro",
+      "arm": "F4",
+      "seed": 102,
+      "text_chars": 28,
+      "text_sha": "2562d117d7ccedd30c7415d1f5e256c79361ba3216510dfaf21297e66184f03d",
+      "cap": 2048,
+      "wall_s": 37.51386039995123,
+      "decode_tail_s": 10.02131289994577,
+      "audio_s": 5.92,
+      "rtf": 6.336800743235004,
+      "peak_bytes": 4791845376,
+      "frames": 74,
+      "codes_shape": [
+        74,
+        16
+      ],
+      "codes_dtype": "int64",
+      "codes_sha": "fc1c3b7a3b80d63d3b6cb266e6dd0e17144f14a44142ee6fd4d26129b0f5bc3e",
+      "new_sha": "fc1c3b7a3b80d63d3b6cb266e6dd0e17144f14a44142ee6fd4d26129b0f5bc3e",
+      "pcm_shape": [
+        142080
+      ],
+      "pcm_dtype": "float32",
+      "sr": 24000,
+      "pcm_sha": "34ded2402d33590ed7a770f39b44b4ad58b678461d7a4d043153ae3a5ad83978",
+      "tokens_sha": "0239fc261c97c3e3564da493a9699039fcf0a410eb5bd19ef0d6e870daa9c444",
+      "tokens_shape": [
+        1,
+        75
+      ],
+      "tokens_dtype": "int64",
+      "last": 2150,
+      "eos": 2150,
+      "complete": true,
+      "gpu_rng": "a17e66094c7c335ab008d34a2df01210490c8770855a053f34835ec3a30bf721",
+      "cpu_rng": "eb63d5ce7850689051b7f7309a9d40cf9eff62240ba2f2ac125e339cd6246ccb",
+      "captures_ms": {
+        "255": 14507.5,
+        "512": 2011.1
+      },
+      "fallbacks": [],
+      "replays": 74,
+      "grows": 1,
+      "frame_checks": 2,
+      "immediate_convs": 8,
+      "launch_to_audio_s": 56.944394499994814,
+      "pre_api_s": 0.005290400004014373
+    },
+    {
+      "phase": "repeat",
+      "scenario": "vd_micro",
+      "arm": "F4",
+      "seed": 102,
+      "text_chars": 28,
+      "text_sha": "2562d117d7ccedd30c7415d1f5e256c79361ba3216510dfaf21297e66184f03d",
+      "cap": 2048,
+      "wall_s": 9.469735100050457,
+      "decode_tail_s": 0.30662880005547777,
+      "audio_s": 5.92,
+      "rtf": 1.5996174155490637,
+      "peak_bytes": 4654910976,
+      "frames": 74,
+      "codes_shape": [
+        74,
+        16
+      ],
+      "codes_dtype": "int64",
+      "codes_sha": "fc1c3b7a3b80d63d3b6cb266e6dd0e17144f14a44142ee6fd4d26129b0f5bc3e",
+      "new_sha": "fc1c3b7a3b80d63d3b6cb266e6dd0e17144f14a44142ee6fd4d26129b0f5bc3e",
+      "pcm_shape": [
+        142080
+      ],
+      "pcm_dtype": "float32",
+      "sr": 24000,
+      "pcm_sha": "34ded2402d33590ed7a770f39b44b4ad58b678461d7a4d043153ae3a5ad83978",
+      "tokens_sha": "0239fc261c97c3e3564da493a9699039fcf0a410eb5bd19ef0d6e870daa9c444",
+      "tokens_shape": [
+        1,
+        75
+      ],
+      "tokens_dtype": "int64",
+      "last": 2150,
+      "eos": 2150,
+      "complete": true,
+      "gpu_rng": "a17e66094c7c335ab008d34a2df01210490c8770855a053f34835ec3a30bf721",
+      "cpu_rng": "eb63d5ce7850689051b7f7309a9d40cf9eff62240ba2f2ac125e339cd6246ccb",
+      "captures_ms": {},
+      "fallbacks": [],
+      "replays": 74,
+      "grows": 1,
+      "frame_checks": 2,
+      "immediate_convs": 8
+    }
+  ],
+  "done": true,
+  "source": {
+    "campaign.py": "1eb6abbe50760fc9bfb2827f7547fb8bf582fe2f8046bdefc96be42baaec7042",
+    "plan.json": "662d2222a19a5ae264e2f94f3db16381df387f4a6d5df1eaeff0f7690e380dc3",
+    "f01_assets.json": "d6e3bb0af35f3c82a57d47d9a85c37c6c3d5cd43075d5a9e6981eb0a1d5774e6"
+  },
+  "runtime": {
+    "__init__.py": "b2a22bea24f089d97dc8e9f0f8c48f586b1dd41c1b2c00da353b866519f45bf0",
+    "attention.py": "1c822ebe8763ed323092e57a5a44eb44de1b9084bb5e12cfeb044782f7b1a163",
+    "checked_860m.py": "c3d8e9b78749bb7ef913bd31aee210bc54e6710cb29a238d88c98f5dfa8e1ea6",
+    "core.py": "df719d23cafcf25aad958c7c5d63c3df14feaabb099513006bc04c48853abd6c",
+    "fused_860m.py": "5b8082edafadbe25b2afdf33d2ee4e199861fb676d4a6e03720570b682b9404a",
+    "gemv_860m.py": "d7b8f2ec57c7348542edc2cdf1b022e2c281ad5a64c857676a52a2de300c3907",
+    "gfx1152.py": "eac56b8cb847eaddc0b894481bbebb0b58dedaa0f769d22a75815a1b65d53151",
+    "gfx1152_f4.py": "8b782ee1314e9e554a30e1685a621d9fed70a85ce2dee1c46bb176881817fd24",
+    "miopen_860m.py": "436ea322ee18cf76051f4f5653891cec244bc6e49ec4919b6c2d76bd90085af8",
+    "select.py": "f9e46a5da5d3fda2de2dcc0020390c21f6eb8553eda9fad65560be7aebdf0857",
+    "selftest.py": "56bd726a6414b694c8286a311c96dbd59532bef818468dacafd9924f42ec79ae"
+  },
+  "packages": {
+    "qwen-tts": "0.1.1",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "soundfile": "0.14.0"
+  },
+  "decoder_setup_s": 13.5424
+}

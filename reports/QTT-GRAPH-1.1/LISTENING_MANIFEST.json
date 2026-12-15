@@ -1,0 +1,72 @@
+{
+ "schema": "QTT-GRAPH-1.1/listening-manifest/1.0",
+ "page": "artifacts/QTT-GRAPH-1.0/listening_v2/index.html (open locally)",
+ "dataset": "reports/QTT-GRAPH-1.1/FORMAL_DATASET_MANIFEST.json",
+ "design": "42 对逐位相同对经哈希证明无需听审（归档于原 ab.html/ab_key.json）；本包只含 2 对非精确（vd_long F4/F5 vs B1，盲听 A/B）+ 4 个官方声音品质抽检（单样本）+ 1 个多 Beat 连贯性槽位（待 QGC15 S06 生成后补，PENDING_GENERATION）",
+ "blind_pairs": [
+  {
+   "id": "vd_long_F4",
+   "scenario": "vd_long 超长文本（198 s，非逐位后端）",
+   "hash_identical": false,
+   "A_sha256": "ca98c87a519bffa5369dc1293dab9221c4b1169d698be36a0d5125a60a35e182",
+   "B_sha256": "d5b6ae8fc425560ab03625a8864b1afad8ab894861edac7f91730cb820577ce2"
+  },
+  {
+   "id": "vd_long_F5",
+   "scenario": "vd_long 超长文本（198 s，非逐位后端）",
+   "hash_identical": false,
+   "A_sha256": "ca98c87a519bffa5369dc1293dab9221c4b1169d698be36a0d5125a60a35e182",
+   "B_sha256": "d5b6ae8fc425560ab03625a8864b1afad8ab894861edac7f91730cb820577ce2"
+  }
+ ],
+ "quality_singles": [
+  {
+   "id": "vd_short_official",
+   "type": "single_quality",
+   "scenario": "中文技术讲解（官方 VoiceDesign 声音）",
+   "src": "audio/vd_short_official_rep0_seed101.wav",
+   "sha": "a31d33dd995fd7ea1e41ac08820e929320e138b668c81bda5b60100dac7b38f0",
+   "identity": "官方 B1 路径输出（Tier S 参考方）"
+  },
+  {
+   "id": "vd_tech_official",
+   "type": "single_quality",
+   "scenario": "英文术语+数字混读（官方 VoiceDesign 声音）",
+   "src": "audio/vd_tech_official_rep0_seed102.wav",
+   "sha": "5d2e298d650d3c00dd931b50bdb3e00d9c0c3118a4386d24f8bfa7b851e75f75",
+   "identity": "官方 B1 路径输出（Tier S 参考方）"
+  },
+  {
+   "id": "base_short_official",
+   "type": "single_quality",
+   "scenario": "Base ICL 讲解声音 A",
+   "src": "audio/base_short_official_rep0_seed201.wav",
+   "sha": "37cc3dde122d00b728cea04d19b6529234d9cc673923c8e04b49793e7088598d",
+   "identity": "官方 B1 路径输出（Tier S 参考方）"
+  },
+  {
+   "id": "base_tech_official",
+   "type": "single_quality",
+   "scenario": "Base ICL 讲解声音 B（长文本/停顿）",
+   "src": "audio/base_tech_official_rep0_seed202.wav",
+   "sha": "d3452207f33e4d4a46ed113d588e982f51aa55ddd09e0f08c38e16d0181325c9",
+   "identity": "官方 B1 路径输出（Tier S 参考方）"
+  }
+ ],
+ "multi_beat_slot": {
+  "id": "s06_multibeat",
+  "status": "PENDING_GENERATION",
+  "note": "QGC15 S06 多 Beat 旁白生成后加入（连贯性听审）"
+ },
+ "identical_pairs_archive": {
+  "page": "artifacts/QTT-GRAPH-1.0/listening/ab.html",
+  "pairs": 44,
+  "identical": 42,
+  "non_exact": 2
+ },
+ "counts": {
+  "need_listening_blind": 2,
+  "quality_singles": 4,
+  "identical_proven_by_hash": 42
+ }
+}

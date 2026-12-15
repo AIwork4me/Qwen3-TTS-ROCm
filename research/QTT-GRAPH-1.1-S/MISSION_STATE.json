@@ -1,0 +1,103 @@
+{
+  "mission": "QTT-GRAPH-1.1-S",
+  "title": "Bit-Exact 3x Acceleration of Native PyTorch Inference (Qwen3-TTS, Windows ROCm gfx1100)",
+  "updated": "2026-12-14T09:05+08:00",
+  "branch": "research/qtt-graph-1.1-bit-exact-native-pytorch",
+  "repo": "AIwork4me/Qwen3-TTS-ROCm",
+  "baseline": {
+    "research_head_merged": "a3a5ffa6309547bfeb0918110c06681785c37f77 (PR #3 head, remote)",
+    "merge_commit_main": "7d26f05b2796de4d648a6d73f2bfb2c680bf4068 (verified via gh api 2026-12-13)",
+    "local_equivalent": "7e7ead8 (same tree content as a3a5ffa6 for research/QTT-GRAPH-1.0/)",
+    "prior_1_1_work_adopted": "31cbd9c (QGC01-QGC12 gates, RNG-safe fallback, corrected stats v2)"
+  },
+  "environment": {
+    "reverified_2026_12_13": {
+      "python": "3.12.16",
+      "torch": "2.12.0+rocm7.14.1",
+      "hip": "7.14.60850",
+      "gpu": "AMD Radeon RX 7900 XTX",
+      "gfx": "gfx1100",
+      "vram_gb": 23.98,
+      "compute_units": 48,
+      "transformers": "4.57.3",
+      "qwen_tts": "0.1.1",
+      "matches_frozen_fingerprint": true
+    },
+    "conclusion": "platform unchanged -> all R1/QGC historical evidence admissible without rerun"
+  },
+  "phases": {
+    "QTS00": {
+      "status": "COMPLETED",
+      "evidence": "gh api verification of 7d26f05b/a3a5ffa6; live stack refingerprint identical"
+    },
+    "QTS01": {
+      "status": "COMPLETED",
+      "deliverable": "ABLATION_REPORT.md",
+      "evidence": [
+        "qts01_ablation_voice-design.json (28 recs, all bit-exact incl. new F1)",
+        "qts01_ablation_base.json (12 recs, all bit-exact)"
+      ],
+      "f1_backend": "static_eager merged into qtt/core.py"
+    },
+    "QTS02": {
+      "status": "COMPLETED",
+      "note": "L1 T1-T9 reused (r3 verify_sdpa_math all OK); L2 strict gate rerun qts03_l2_gate.json; L3 qgc09 stability + qts02_rng_stream.json (stream continuity, no reseed) + qts03_capture_order.json (counter-proven sequences)"
+    },
+    "QTS03": {
+      "status": "COMPLETED",
+      "deliverable": "RNG_CACHE_FALLBACK_CORRECTNESS.md + CORRECTIONS.md",
+      "evidence": [
+        "qgc07_qgc08.json",
+        "qts03_capture_order.json",
+        "qts02_rng_stream.json",
+        "qts03_l2_gate.json"
+      ]
+    },
+    "QTS04": {
+      "status": "COMPLETED",
+      "deliverable": "EXACT_CAPACITY_BOUNDARY.md",
+      "evidence": [
+        "qts04_capacity_boundary.json (C1/C2/C3 all exact; C2 extends exact region to kv1952)",
+        "qts04_f2_long.json (F2 long-form bit-exact 2470/2470, 2.047x)"
+      ]
+    },
+    "QTS05": {
+      "status": "COMPLETED_PARTIAL_TARGET",
+      "deliverable": "FORMAL_HEAD_TO_HEAD_REPORT.md",
+      "result": "correctness 60/60 bit-exact PASS; primary perf geomean 2.9536x NOT MET (>=3.00 target); supplementary thermal r0 shows no load-state recovery -> 2.95x robust",
+      "evidence": [
+        "benchmark/formal_11S_summary.json",
+        "h2h_*_q[0-4].json raw records"
+      ]
+    },
+    "QTS06": {
+      "status": "COMPLETED",
+      "deliverable": "STATISTICAL_AND_MECHANISM_REPORT.md",
+      "note": "summarize_h2h.py+fill_report.py repaired & verified end-to-end; node counts not exportable on this ROCm stack (recorded)"
+    },
+    "QTS07": {
+      "status": "COMPLETED",
+      "remote_commit": "09159ab8b51f4ab33cd96ae2176f84bd85a30744 (parent 7d26f05 = remote main)",
+      "draft_pr": "https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/6",
+      "note": "published via REST API (git transport blocked); Draft only; main never auto-merged; PR body includes co-development lineage note (concurrent QGC13-16 session)"
+    }
+  },
+  "publication": {
+    "branch": "research/qtt-graph-1.1-bit-exact-native-pytorch",
+    "remote_head_verified": "2026-12-14 via gh api",
+    "files_published": 264,
+    "size_mb": 4.32,
+    "final_report_on_remote_bytes": 10929
+  },
+  "final_review": {
+    "mission": "QTT-GRAPH-1.1-S-FINAL",
+    "completed": "2026-12-14",
+    "final00_provenance": "PASS (bounded uncertainties documented; final-HEAD repro verdict=true)",
+    "final01_reconstruction": "PASS (all numbers reproduce exactly)",
+    "final02_claim_precision": "APPLIED (12 rules)",
+    "final03_pr_reconciliation": "PR6 primary ready; PR4 unique=tooling+runtime snapshot (no absorption); PR5 production track; no auto-merge",
+    "final04_readiness": "tests 9/9; ledger 14 entries; SHA256SUMS regenerated; QTS05 target stays PARTIAL (accepted by product owner)",
+    "decision": "约3x (2.95x) 严格无损成果成立并被接受；性能研发停止；科研阶段性收官",
+    "sealed": "2026-12-14: base_tech warm B1 median 61.839s (warm-pair basis) in FINAL_REPORT; pair vs process-cluster bootstrap CIs labelled side-by-side everywhere; 2.9536x/60-60/QTS05-PARTIAL/limitations unchanged"
+  }
+}
