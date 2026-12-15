@@ -22,14 +22,30 @@ import signal
 import sys
 
 __version__ = "1.1.0"
-SOURCE_COMMIT = "<set-at-publish>"        # pinned to the Qwen3-TTS-ROCm commit of this file
+SOURCE_COMMIT = "72308a7df23c473a330c1d74983645b285367f77"  # 1.1.0 runtime source
 SOURCE_REPO = "AIwork4me/Qwen3-TTS-ROCm"
 
-from .core import (GraphRuntime, PredictorRunner, TalkerStepRunner, UnsupportedGraph,  # noqa: F401,E402
-                   ensure_runnable_attention, fused_sdpa_usable, capture_graph, BUCKETS)
-from . import select  # noqa: F401,E402
-from .select import (graph_backend, platform_info, verification, VERIFIED_PLATFORM,  # noqa: F401,E402
-                     QUALIFIED, DISABLED, Selection, UnsupportedPlatform)
+from . import select
+from .core import (
+    BUCKETS,
+    GraphRuntime,
+    PredictorRunner,
+    TalkerStepRunner,
+    UnsupportedGraph,
+    capture_graph,
+    ensure_runnable_attention,
+    fused_sdpa_usable,
+)
+from .select import (
+    DISABLED,
+    QUALIFIED,
+    VERIFIED_PLATFORM,
+    Selection,
+    UnsupportedPlatform,
+    graph_backend,
+    platform_info,
+    verification,
+)
 
 
 def hard_exit(code: int = 0) -> None:
@@ -44,8 +60,26 @@ def hard_exit(code: int = 0) -> None:
     os._exit(code)
 
 
-__all__ = ["GraphRuntime", "PredictorRunner", "TalkerStepRunner", "UnsupportedGraph",
-           "UnsupportedPlatform", "ensure_runnable_attention", "fused_sdpa_usable",
-           "capture_graph", "BUCKETS", "hard_exit", "select", "graph_backend",
-           "platform_info", "verification", "VERIFIED_PLATFORM", "QUALIFIED", "DISABLED",
-           "Selection", "__version__", "SOURCE_COMMIT", "SOURCE_REPO"]
+__all__ = [
+    "BUCKETS",
+    "DISABLED",
+    "QUALIFIED",
+    "SOURCE_COMMIT",
+    "SOURCE_REPO",
+    "VERIFIED_PLATFORM",
+    "GraphRuntime",
+    "PredictorRunner",
+    "Selection",
+    "TalkerStepRunner",
+    "UnsupportedGraph",
+    "UnsupportedPlatform",
+    "__version__",
+    "capture_graph",
+    "ensure_runnable_attention",
+    "fused_sdpa_usable",
+    "graph_backend",
+    "hard_exit",
+    "platform_info",
+    "select",
+    "verification",
+]

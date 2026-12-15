@@ -25,8 +25,8 @@ def check(name, cond, detail=""):
 
 def cpu_part() -> None:
     import types
-    from qtt_runtime import platform_info, verification, graph_backend, UnsupportedPlatform
-    from qtt_runtime import select
+
+    from qtt_runtime import UnsupportedPlatform, graph_backend, platform_info, select, verification
 
     v = verification(dict(select.VERIFIED_PLATFORM))
     check("verification() full match", v["verified_platform"] is True and v["mismatch"] == {})
@@ -66,9 +66,11 @@ def gpu_part() -> None:
     os.environ.setdefault("QWEN3_TTS_ROCM_QUIET", "1")
     sys.path.insert(0, os.path.join(repo, "research", "QTT-GRAPH-1.0", "scripts"))
     import functools
+
     import torch
-    from qwen3_tts_rocm import loader
+
     from qtt_runtime import graph_backend
+    from qwen3_tts_rocm import loader
 
     tts = loader.load("voice-design")
     import bench_b0 as b0

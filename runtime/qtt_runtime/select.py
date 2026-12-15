@@ -22,11 +22,11 @@ GraphRuntime and are re-run on the official path; the reason lands in GraphRunti
 from __future__ import annotations
 
 import contextlib
-from typing import Any, Optional
+from typing import Any
 
 import torch
 
-from .core import GraphRuntime, UnsupportedGraph, ensure_runnable_attention  # noqa: F401
+from .core import GraphRuntime, UnsupportedGraph, ensure_runnable_attention
 
 VERIFIED_PLATFORM = {                      # evidence/environment_fingerprint.json + evidence/r3, r5
     "gfx": "gfx1100", "torch": "2.12.0+rocm7.14.1", "hip": "7.14.60850",
@@ -46,8 +46,9 @@ DISABLED = {                               # present in the code base, NOT quali
 
 
 def platform_info() -> dict[str, Any]:
-    import transformers
     from importlib.metadata import version as _dist_version
+
+    import transformers
     p = torch.cuda.get_device_properties(0) if torch.cuda.is_available() else None
     try:
         qwen_tts_version = _dist_version("qwen-tts")
@@ -58,7 +59,7 @@ def platform_info() -> dict[str, Any]:
             "transformers": transformers.__version__, "qwen_tts": qwen_tts_version}
 
 
-def verification(info: Optional[dict] = None) -> dict[str, Any]:
+def verification(info: dict | None = None) -> dict[str, Any]:
     """Which parts of the verified platform fingerprint does this machine match?"""
     info = info or platform_info()
     diff = {k: {"verified": v, "here": info.get(k)} for k, v in VERIFIED_PLATFORM.items() if info.get(k) != v}
@@ -66,7 +67,7 @@ def verification(info: Optional[dict] = None) -> dict[str, Any]:
 
 
 class Selection:
-    def __init__(self, backend: str, runtime: Optional[GraphRuntime], reason: str, info: dict):
+    def __init__(self, backend: str, runtime: GraphRuntime | None, reason: str, info: dict):
         self.backend, self.runtime, self.reason, self.info = backend, runtime, reason, info
 
     @property
@@ -124,5 +125,14 @@ class UnsupportedPlatform(Exception):
     platform whose fingerprint does not match the verified one (QGC12 admission rule)."""
 
 
-__all__ = ["graph_backend", "platform_info", "verification", "VERIFIED_PLATFORM", "QUALIFIED", "DISABLED",
-           "Selection", "UnsupportedGraph", "UnsupportedPlatform"]
+__all__ = [
+    "DISABLED",
+    "QUALIFIED",
+    "VERIFIED_PLATFORM",
+    "Selection",
+    "UnsupportedGraph",
+    "UnsupportedPlatform",
+    "graph_backend",
+    "platform_info",
+    "verification",
+]
