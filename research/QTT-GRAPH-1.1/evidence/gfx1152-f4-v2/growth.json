@@ -1,0 +1,66 @@
+[
+  {
+    "prompt": 122,
+    "phase": "normal",
+    "checks": 2,
+    "grows": 1,
+    "replays": 12,
+    "fallbacks": [],
+    "codec": "265782ed83eacfb676b8f7483bffce1935ddd4eb7d4c755028373230ae26a34a",
+    "match_codes_cpu_gpu_rng": true
+  },
+  {
+    "prompt": 250,
+    "phase": "normal",
+    "checks": 2,
+    "grows": 1,
+    "replays": 12,
+    "fallbacks": [],
+    "codec": "8b912dc59bf244f83656ceb65225b822f8e9d4c4f28d7300f084a7a4cb2ab874",
+    "match_codes_cpu_gpu_rng": true
+  },
+  {
+    "prompt": 507,
+    "phase": "normal",
+    "checks": 2,
+    "grows": 1,
+    "replays": 12,
+    "fallbacks": [],
+    "codec": "55eda84ff1169c4329a02688d83bda007f671a08cc7cd186fdfec3e6c344f6f5",
+    "match_codes_cpu_gpu_rng": true
+  },
+  {
+    "prompt": 122,
+    "phase": "normal",
+    "checks": 2,
+    "grows": 1,
+    "replays": 12,
+    "fallbacks": [],
+    "codec": "265782ed83eacfb676b8f7483bffce1935ddd4eb7d4c755028373230ae26a34a",
+    "match_codes_cpu_gpu_rng": true
+  },
+  {
+    "prompt": 122,
+    "phase": "inject",
+    "checks": 1,
+    "grows": 1,
+    "replays": 5,
+    "fallbacks": [
+      "F4 step or RNG mismatch"
+    ],
+    "codec": "265782ed83eacfb676b8f7483bffce1935ddd4eb7d4c755028373230ae26a34a",
+    "match_codes_cpu_gpu_rng": true
+  },
+  {
+    "prompt": 122,
+    "phase": "after",
+    "checks": 0,
+    "grows": 0,
+    "replays": 0,
+    "fallbacks": [
+      "F4 disabled"
+    ],
+    "codec": "265782ed83eacfb676b8f7483bffce1935ddd4eb7d4c755028373230ae26a34a",
+    "match_codes_cpu_gpu_rng": true
+  }
+]

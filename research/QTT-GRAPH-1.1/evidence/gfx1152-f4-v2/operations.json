@@ -1,0 +1,86 @@
+[
+  {
+    "operation": "rms-128x8",
+    "calls": 128,
+    "stock_us": 29.54,
+    "fused_us": 6.45,
+    "diff": 0
+  },
+  {
+    "operation": "rms-128x16",
+    "calls": 128,
+    "stock_us": 28.07,
+    "fused_us": 6.69,
+    "diff": 0
+  },
+  {
+    "operation": "rms-128x32",
+    "calls": 128,
+    "stock_us": 20.83,
+    "fused_us": 6.5,
+    "diff": 0
+  },
+  {
+    "operation": "rms-1024x1",
+    "calls": 128,
+    "stock_us": 24.53,
+    "fused_us": 7.54,
+    "diff": 0
+  },
+  {
+    "operation": "rms-1024x2",
+    "calls": 128,
+    "stock_us": 31.38,
+    "fused_us": 7.36,
+    "diff": 0
+  },
+  {
+    "operation": "rms-2048x1",
+    "calls": 128,
+    "stock_us": 18.88,
+    "fused_us": 8.85,
+    "diff": 0
+  },
+  {
+    "operation": "rope-0",
+    "calls": 100,
+    "stock_us": 44.82,
+    "fused_us": 5.97,
+    "diff": 0
+  },
+  {
+    "operation": "rope-1",
+    "calls": 100,
+    "stock_us": 61.66,
+    "fused_us": 5.83,
+    "diff": 0
+  },
+  {
+    "operation": "attn-255/191",
+    "calls": 28,
+    "stock_us": 293.23,
+    "fused_us": 299.7,
+    "diff": 0
+  },
+  {
+    "operation": "attn-512/269",
+    "calls": 28,
+    "stock_us": 391.53,
+    "fused_us": 291.16,
+    "diff": 0
+  },
+  {
+    "operation": "attn-512/448",
+    "calls": 28,
+    "stock_us": 391.3,
+    "fused_us": 274.74,
+    "diff": 0
+  },
+  {
+    "operation": "attn-1024/741",
+    "calls": 28,
+    "stock_us": 729.77,
+    "fused_us": 530.87,
+    "diff": 0
+  }
+]

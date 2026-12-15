@@ -1,0 +1,69 @@
+{
+  "case": "base",
+  "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "rows": [
+    {
+      "seed": 101,
+      "codec_sha256": "71a0dc6a0f4e5339f72076a7f8ff003d4a3014bf5f192b2a91403fdc747795df",
+      "frames": 25,
+      "pcm_f32_sha256": "ddc12421cfcbac4f0788dc082ad41ec3c52ba11d2fc1c8c62262654aa69ad617",
+      "samples": 48000,
+      "rate": 24000,
+      "audio_s": 2.0,
+      "generation_s": 11.11446650000289,
+      "rtf": 5.557233250001445,
+      "peak_allocated_bytes": 4516519424,
+      "backend": "aligned_gemv",
+      "rng": "41ac2d54c36ef0dfbebd4943e224dce67afb6b7f0885e6d59d12100ec8249072",
+      "replays": 25,
+      "fallbacks": [],
+      "capture_ms": {
+        "127": 2822.9
+      },
+      "grows": 0,
+      "exact": true
+    },
+    {
+      "seed": 991,
+      "codec_sha256": "286e654be245c563e0c8b2b577378682d672e8d877f0e31860cdb1ccbe831cff",
+      "frames": 24,
+      "pcm_f32_sha256": "404dab83cde7a050f5c6bd9abd9545fb2a1027090aab13eba7bc3aaac06eca03",
+      "samples": 46080,
+      "rate": 24000,
+      "audio_s": 1.92,
+      "generation_s": 7.085595200012904,
+      "rtf": 3.6904141666733876,
+      "peak_allocated_bytes": 4513287680,
+      "backend": "aligned_gemv",
+      "rng": "d924ddddebf4622e87b4081221d7e0c4b751096a69e0bed6c6e7e234ee6d087a",
+      "replays": 24,
+      "fallbacks": [],
+      "capture_ms": {
+        "127": 2822.9
+      },
+      "grows": 0,
+      "exact": true
+    },
+    {
+      "seed": 101,
+      "codec_sha256": "71a0dc6a0f4e5339f72076a7f8ff003d4a3014bf5f192b2a91403fdc747795df",
+      "frames": 25,
+      "pcm_f32_sha256": "ddc12421cfcbac4f0788dc082ad41ec3c52ba11d2fc1c8c62262654aa69ad617",
+      "samples": 48000,
+      "rate": 24000,
+      "audio_s": 2.0,
+      "generation_s": 3.530224799993448,
+      "rtf": 1.765112399996724,
+      "peak_allocated_bytes": 4515761664,
+      "backend": "aligned_gemv",
+      "rng": "41ac2d54c36ef0dfbebd4943e224dce67afb6b7f0885e6d59d12100ec8249072",
+      "replays": 25,
+      "fallbacks": [],
+      "capture_ms": {
+        "127": 2822.9
+      },
+      "grows": 0,
+      "exact": true
+    }
+  ]
+}

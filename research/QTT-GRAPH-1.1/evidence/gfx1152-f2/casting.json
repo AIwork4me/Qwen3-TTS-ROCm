@@ -1,0 +1,27 @@
+{
+  "case": "casting",
+  "rows": [
+    {
+      "seed": 3185854026,
+      "rate": 24000,
+      "samples": 391680,
+      "pcm_f32_sha256": "d68f218b57ac4f4f2a2fa126f82decd57d22ae739e4d157d9d3262bea0a3ded9",
+      "backend": "pred_graph",
+      "replays": 204,
+      "checks": 1,
+      "generation_s": 106.11568599997554,
+      "eos": true
+    },
+    {
+      "seed": 3185854027,
+      "rate": 24000,
+      "samples": 374400,
+      "pcm_f32_sha256": "e3d6fff81d97fa6b298869f0fd2c69c06ebe4eb5e6f4cc9a79d21b4cf382c6e5",
+      "backend": "pred_graph",
+      "replays": 195,
+      "checks": 1,
+      "generation_s": 81.23906839999836,
+      "eos": true
+    }
+  ]
+}

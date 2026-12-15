@@ -1,0 +1,73 @@
+{
+  "case": "design",
+  "rows": [
+    {
+      "phase": "normal",
+      "actual": "full_graph",
+      "profile": "860m-f4-v2",
+      "replays": 28,
+      "checks": 1,
+      "fallbacks": [],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+      "cpu_rng": "f837389dc0b434923458d9567a242fbacbf390fee877922f4dfea645b4395c6d",
+      "immediate_convs": 6,
+      "seed": 101,
+      "codec_sha256": "6dde1d9c11b2ad1a2604cf24cb47ef0e06225ca4d12fc5face7a8a8ef3052995"
+    },
+    {
+      "phase": "second_seed",
+      "actual": "full_graph",
+      "profile": "860m-f4-v2",
+      "replays": 27,
+      "checks": 1,
+      "fallbacks": [],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "df20653813a2398481d11c7a89ff8ea3babc6758f901847345e9560aa6b3ac92",
+      "rng": "af1e5e000a1c05da0556f81bd4cb1bdee711c277a7de56bf897de8c1e14c3a13",
+      "cpu_rng": "fd0ad24b97ee4655812faa137072e4c686b4c6303d49ca5eb2ed13a1b7345c1f",
+      "immediate_convs": 6,
+      "seed": 991,
+      "codec_sha256": "e04c6e6af558ca60395aa13557abb68fd139fdabc9abf4fdf278f65cf742ee4b"
+    },
+    {
+      "phase": "inject",
+      "actual": "official",
+      "profile": "860m-f4-v2",
+      "replays": 0,
+      "checks": 0,
+      "fallbacks": [
+        "F4 step or RNG mismatch"
+      ],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+      "cpu_rng": "f837389dc0b434923458d9567a242fbacbf390fee877922f4dfea645b4395c6d",
+      "immediate_convs": 0,
+      "seed": 101,
+      "codec_sha256": "6dde1d9c11b2ad1a2604cf24cb47ef0e06225ca4d12fc5face7a8a8ef3052995"
+    },
+    {
+      "phase": "after",
+      "actual": "official",
+      "profile": "860m-f4-v2",
+      "replays": 0,
+      "checks": 0,
+      "fallbacks": [
+        "F4 disabled"
+      ],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+      "cpu_rng": "f837389dc0b434923458d9567a242fbacbf390fee877922f4dfea645b4395c6d",
+      "immediate_convs": 0,
+      "seed": 101,
+      "codec_sha256": "6dde1d9c11b2ad1a2604cf24cb47ef0e06225ca4d12fc5face7a8a8ef3052995"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "cap": 255,
+    "valid": 191,
+    "layers": 28,
+    "aligned_us": 11788.74,
+    "grouped_us": 5767.52,
+    "grouped_diff": 0
+  },
+  {
+    "cap": 512,
+    "valid": 269,
+    "layers": 28,
+    "aligned_us": 23603.43,
+    "grouped_us": 11339.47,
+    "grouped_diff": 0
+  },
+  {
+    "cap": 512,
+    "valid": 448,
+    "layers": 28,
+    "aligned_us": 23058.75,
+    "grouped_us": 10695.13,
+    "grouped_diff": 0
+  },
+  {
+    "cap": 1024,
+    "valid": 741,
+    "layers": 28,
+    "aligned_us": 42761.88,
+    "grouped_us": 21325.32,
+    "grouped_diff": 0
+  }
+]

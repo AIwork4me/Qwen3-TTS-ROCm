@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "rocm": "10.2.0",
+  "runtime": "1.1.0",
+  "verification": {
+    "verified_platform": false,
+    "mismatch": {
+      "gfx": {
+        "verified": "gfx1100",
+        "here": "gfx1152"
+      },
+      "torch": {
+        "verified": "2.12.0+rocm7.14.1",
+        "here": "2.14.0+rocm10.2.0"
+      },
+      "hip": {
+        "verified": "7.14.60850",
+        "here": "7.17.26434"
+      }
+    },
+    "info": {
+      "gfx": "gfx1152",
+      "gpu": "AMD Radeon(TM) 860M Graphics",
+      "torch": "2.14.0+rocm10.2.0",
+      "hip": "7.17.26434",
+      "transformers": "4.57.3",
+      "qwen_tts": "0.1.1"
+    }
+  },
+  "memory_bytes": 13090390016,
+  "bf16": true,
+  "sdpa": true,
+  "long_positions": true,
+  "bool_positions": true,
+  "auto": "official",
+  "reason": "UNVERIFIED platform gfx=gfx1152 (verified: gfx1100), torch=2.14.0+rocm10.2.0 (verified: 2.12.0+rocm7.14.1), hip=7.17.26434 (verified: 7.14.60850) -> official path (re-verify on this platform first, see gfx1151 guide)"
+}

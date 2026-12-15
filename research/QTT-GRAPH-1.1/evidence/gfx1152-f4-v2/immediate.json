@@ -1,0 +1,37 @@
+[
+  {
+    "index": 0,
+    "seconds": 1.3776061999960802,
+    "rate": 24000,
+    "pcm": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+    "exact": true
+  },
+  {
+    "index": 0,
+    "seconds": 0.5690521000069566,
+    "rate": 24000,
+    "pcm": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+    "exact": true
+  },
+  {
+    "index": 1,
+    "seconds": 0.908547599974554,
+    "rate": 24000,
+    "pcm": "d68f218b57ac4f4f2a2fa126f82decd57d22ae739e4d157d9d3262bea0a3ded9",
+    "exact": true
+  },
+  {
+    "index": 2,
+    "seconds": 0.9212200999609195,
+    "rate": 24000,
+    "pcm": "e3d6fff81d97fa6b298869f0fd2c69c06ebe4eb5e6f4cc9a79d21b4cf382c6e5",
+    "exact": true
+  },
+  {
+    "index": 0,
+    "seconds": 0.7486170000047423,
+    "rate": 24000,
+    "pcm": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+    "exact": true
+  }
+]

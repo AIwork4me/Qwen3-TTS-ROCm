@@ -1,0 +1,96 @@
+{
+  "status": "failed",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "rocm": "10.2.0",
+  "runtime": "1.1.0",
+  "verification": {
+    "verified_platform": false,
+    "mismatch": {
+      "gfx": {
+        "verified": "gfx1100",
+        "here": "gfx1152"
+      },
+      "torch": {
+        "verified": "2.12.0+rocm7.14.1",
+        "here": "2.14.0+rocm10.2.0"
+      },
+      "hip": {
+        "verified": "7.14.60850",
+        "here": "7.17.26434"
+      }
+    },
+    "info": {
+      "gfx": "gfx1152",
+      "gpu": "AMD Radeon(TM) 860M Graphics",
+      "torch": "2.14.0+rocm10.2.0",
+      "hip": "7.17.26434",
+      "transformers": "4.57.3",
+      "qwen_tts": "0.1.1"
+    }
+  },
+  "memory_bytes": 13090390016,
+  "bf16": true,
+  "sdpa": true,
+  "long_positions": true,
+  "bool_positions": true,
+  "kind": "Base",
+  "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "trials": [
+    {
+      "backend": "official",
+      "seed": 101,
+      "codec_sha256": "71a0dc6a0f4e5339f72076a7f8ff003d4a3014bf5f192b2a91403fdc747795df",
+      "frames": 25,
+      "pcm_f32_sha256": "ddc12421cfcbac4f0788dc082ad41ec3c52ba11d2fc1c8c62262654aa69ad617",
+      "samples": 48000,
+      "rate": 24000,
+      "audio_s": 2.0,
+      "generation_s": 20.21569390001241,
+      "rtf": 10.107846950006206,
+      "peak_allocated_bytes": 4497067520
+    },
+    {
+      "seed": 101,
+      "codec_sha256": "71a0dc6a0f4e5339f72076a7f8ff003d4a3014bf5f192b2a91403fdc747795df",
+      "frames": 25,
+      "pcm_f32_sha256": "ddc12421cfcbac4f0788dc082ad41ec3c52ba11d2fc1c8c62262654aa69ad617",
+      "samples": 48000,
+      "rate": 24000,
+      "audio_s": 2.0,
+      "generation_s": 9.626201200007927,
+      "rtf": 4.813100600003963,
+      "peak_allocated_bytes": 4400316928,
+      "backend": "official_repeat",
+      "same_codes": true,
+      "same_pcm": true
+    },
+    {
+      "seed": 101,
+      "codec_sha256": "e4cfefe6becb70ce484b30b3dcb652291aa4e80e420e3c82b0fd507d3ac11549",
+      "frames": 26,
+      "pcm_f32_sha256": "1f220c0f351053095f2db8aa81a850753ea704cae3caade2c013ec694ce146de",
+      "samples": 49920,
+      "rate": 24000,
+      "audio_s": 2.08,
+      "generation_s": 23.140027899993584,
+      "rtf": 11.125013413458452,
+      "peak_allocated_bytes": 4632969728,
+      "backend": "research_f4",
+      "run": 1,
+      "replays": 26,
+      "fallbacks": [],
+      "capture_ms": {
+        "talker_step_cap256_official": 811.3
+      },
+      "same_codes": false,
+      "same_pcm": false
+    }
+  ],
+  "binary_rope": false,
+  "reference_wav_sha256": "0e3781f1ed0362d276f6dd0c5c9d3b24617f15eed949ce6667f0897af7719c34",
+  "reference_frames": 28,
+  "auto": "official",
+  "reason": "UNVERIFIED platform gfx=gfx1152 (verified: gfx1100), torch=2.14.0+rocm10.2.0 (verified: 2.12.0+rocm7.14.1), hip=7.17.26434 (verified: 7.14.60850) -> official path (re-verify on this platform first, see gfx1151 guide)",
+  "error_type": "RuntimeError"
+}

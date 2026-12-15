@@ -1,0 +1,46 @@
+{
+  "case": "base",
+  "rows": [
+    {
+      "phase": "normal",
+      "actual": "full_graph",
+      "profile": "860m-f4-v2",
+      "replays": 25,
+      "checks": 1,
+      "fallbacks": [],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "ddc12421cfcbac4f0788dc082ad41ec3c52ba11d2fc1c8c62262654aa69ad617",
+      "rng": "41ac2d54c36ef0dfbebd4943e224dce67afb6b7f0885e6d59d12100ec8249072",
+      "cpu_rng": "f837389dc0b434923458d9567a242fbacbf390fee877922f4dfea645b4395c6d",
+      "immediate_convs": 8,
+      "seed": 101,
+      "codec_sha256": "71a0dc6a0f4e5339f72076a7f8ff003d4a3014bf5f192b2a91403fdc747795df"
+    },
+    {
+      "phase": "second_seed",
+      "actual": "full_graph",
+      "profile": "860m-f4-v2",
+      "replays": 24,
+      "checks": 1,
+      "fallbacks": [],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "404dab83cde7a050f5c6bd9abd9545fb2a1027090aab13eba7bc3aaac06eca03",
+      "rng": "d924ddddebf4622e87b4081221d7e0c4b751096a69e0bed6c6e7e234ee6d087a",
+      "cpu_rng": "fd0ad24b97ee4655812faa137072e4c686b4c6303d49ca5eb2ed13a1b7345c1f",
+      "immediate_convs": 8,
+      "seed": 991,
+      "codec_sha256": "286e654be245c563e0c8b2b577378682d672e8d877f0e31860cdb1ccbe831cff"
+    },
+    {
+      "phase": "long_icl_prefix",
+      "input_tokens": 286,
+      "replays": 16,
+      "checks": 1,
+      "fallbacks": [],
+      "codec_including_reference": "0f10afd5cd658a04f9d1b0d3598d4c43cad3d0661388da11bfb9b3651a396d89",
+      "match_codes_cpu_gpu_rng": true
+    }
+  ]
+}

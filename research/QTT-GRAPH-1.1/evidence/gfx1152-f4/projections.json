@@ -1,0 +1,31 @@
+{
+  "talker": {
+    "matrix_calls": 197,
+    "logical_weight_bytes": 2831155200,
+    "estimated_stock_ms": 107.898,
+    "estimated_hip_ms": 37.292
+  },
+  "predictor": {
+    "matrix_calls": 504,
+    "logical_weight_bytes": 2260729856,
+    "estimated_stock_ms": 103.126,
+    "estimated_hip_ms": 34.164
+  },
+  "combined_per_frame": {
+    "matrix_calls": 701,
+    "logical_weight_bytes": 5091885056,
+    "estimated_stock_ms": 211.024,
+    "estimated_hip_ms": 71.456
+  },
+  "calls_per_shape": {
+    "1024x1024": 140,
+    "1024x2048": 126,
+    "1024x3072": 70,
+    "2048x1024": 84,
+    "2048x2048": 56,
+    "2048x6144": 28,
+    "3072x1024": 140,
+    "3072x2048": 1,
+    "6144x2048": 56
+  }
+}

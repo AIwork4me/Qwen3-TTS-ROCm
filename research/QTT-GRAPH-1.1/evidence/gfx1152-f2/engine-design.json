@@ -1,0 +1,45 @@
+{
+  "case": "design",
+  "rows": [
+    {
+      "phase": "normal",
+      "actual": "pred_graph",
+      "replays": 28,
+      "checks": 1,
+      "fallbacks": [],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+      "cpu_rng": "f837389dc0b434923458d9567a242fbacbf390fee877922f4dfea645b4395c6d"
+    },
+    {
+      "phase": "inject",
+      "actual": "official",
+      "replays": 1,
+      "checks": 0,
+      "fallbacks": [
+        "first frame or RNG mismatch"
+      ],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+      "cpu_rng": "f837389dc0b434923458d9567a242fbacbf390fee877922f4dfea645b4395c6d"
+    },
+    {
+      "phase": "after",
+      "actual": "official",
+      "replays": 0,
+      "checks": 0,
+      "fallbacks": [
+        "disabled after mismatch"
+      ],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "8f745e96d2a58f03823900fe77e310541219a87ff4ac5a59bb1555563aa4032b",
+      "rng": "ddd3ae9ed417433a1140d12f17cbebc6814fdef6cd59fc6244792bcfc8e8cd0c",
+      "cpu_rng": "f837389dc0b434923458d9567a242fbacbf390fee877922f4dfea645b4395c6d"
+    }
+  ]
+}

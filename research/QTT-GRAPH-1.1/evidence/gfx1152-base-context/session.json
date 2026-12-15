@@ -1,0 +1,153 @@
+{
+  "scope": "Single Studio Base session, sequential, split then full text. Per-call generate times include fallback and decode. No matched official baseline or equivalence claim.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "date": "2026-12-15",
+  "reference_sha256": "862494f3283eb13c1872aec3a79396c9a477d6c2139a29b278b70fe98f83d65a",
+  "transcript_sha256": "fd8eee4191e4b31f44c95fc74776ef0874b277cc754149af59a8e17ceef9db37",
+  "seed": 97,
+  "params": {
+    "do_sample": true,
+    "repetition_penalty": 1.05,
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+    "subtalker_dosample": true,
+    "subtalker_temperature": 0.9,
+    "subtalker_top_p": 1.0,
+    "subtalker_top_k": 50,
+    "max_new_tokens": 1680,
+    "language": "Auto",
+    "non_streaming_mode": true
+  },
+  "items": [
+    {
+      "order": 1,
+      "mode": "split",
+      "spoken_utf8_sha256": "52d29fe05381ba835a628fd9c57e3c77c439b9f435eaf6c724b5d9af54ecfc0e",
+      "seconds": 15.28,
+      "elapsed_s": 40.11526360001881,
+      "input_tokens": 303,
+      "generated_tokens": 192,
+      "eos": true,
+      "pcm_f32_sha256": "337b12d186eb31d2277914519c1a172b1f2cdc9e525f0fbcecf79cc14dc62e6c",
+      "qtt": {
+        "version": "1.1.0",
+        "selected": "full_graph",
+        "actual": "full_graph",
+        "reason": "860m-f4-v2 / fused normalization, RoPE and KV packing",
+        "platform": {
+          "gfx": "gfx1152",
+          "gpu": "AMD Radeon(TM) 860M Graphics",
+          "torch": "2.14.0+rocm10.2.0",
+          "hip": "7.17.26434",
+          "transformers": "4.57.3",
+          "qwen_tts": "0.1.1"
+        },
+        "fallbacks": [],
+        "replays": 191,
+        "profile": "860m-f4-v2",
+        "frame_checks": 1,
+        "immediate_convs": 16,
+        "decoder_frames": 372,
+        "target_convs": 16
+      }
+    },
+    {
+      "order": 2,
+      "mode": "split",
+      "spoken_utf8_sha256": "b2d47e302acfd9e0cedb61c6ebe15e38389feffe87dbf1d1c9e68ea6fea02b06",
+      "seconds": 26.48,
+      "elapsed_s": 75.51025859999936,
+      "input_tokens": 334,
+      "generated_tokens": 332,
+      "eos": true,
+      "pcm_f32_sha256": "5521121b0d0c546c575381ce0c5c0913972bdab38538b0680f1b2e5d2aa7b98e",
+      "qtt": {
+        "version": "1.1.0",
+        "selected": "full_graph",
+        "actual": "full_graph",
+        "reason": "860m-f4-v2 / fused normalization, RoPE and KV packing",
+        "platform": {
+          "gfx": "gfx1152",
+          "gpu": "AMD Radeon(TM) 860M Graphics",
+          "torch": "2.14.0+rocm10.2.0",
+          "hip": "7.17.26434",
+          "transformers": "4.57.3",
+          "qwen_tts": "0.1.1"
+        },
+        "fallbacks": [],
+        "replays": 331,
+        "profile": "860m-f4-v2",
+        "frame_checks": 2,
+        "immediate_convs": 16,
+        "decoder_frames": 512,
+        "target_convs": 16
+      }
+    },
+    {
+      "order": 3,
+      "mode": "split",
+      "spoken_utf8_sha256": "f351ffbd5598cdfe3fbd6e38bbf039e3dd47fc75c3bd64a05f6d384721a1a213",
+      "seconds": 23.68,
+      "elapsed_s": 63.03447489999235,
+      "input_tokens": 337,
+      "generated_tokens": 297,
+      "eos": true,
+      "pcm_f32_sha256": "750fb8c4a8e694675a000f6caeda48826a481200d01dd12cdd313056bde5d787",
+      "qtt": {
+        "version": "1.1.0",
+        "selected": "full_graph",
+        "actual": "full_graph",
+        "reason": "860m-f4-v2 / fused normalization, RoPE and KV packing",
+        "platform": {
+          "gfx": "gfx1152",
+          "gpu": "AMD Radeon(TM) 860M Graphics",
+          "torch": "2.14.0+rocm10.2.0",
+          "hip": "7.17.26434",
+          "transformers": "4.57.3",
+          "qwen_tts": "0.1.1"
+        },
+        "fallbacks": [],
+        "replays": 296,
+        "profile": "860m-f4-v2",
+        "frame_checks": 2,
+        "immediate_convs": 16,
+        "decoder_frames": 477,
+        "target_convs": 16
+      }
+    },
+    {
+      "order": 4,
+      "mode": "whole",
+      "spoken_utf8_sha256": "d89bf6cfd4846fec489704567c7e4b5d60205ea6844b1384fe0ecdf112e14ebd",
+      "seconds": 61.6,
+      "elapsed_s": 505.36598040000536,
+      "input_tokens": 490,
+      "generated_tokens": 771,
+      "eos": true,
+      "pcm_f32_sha256": "7a12be63eef9491c95dcd17bf28aa8970092963bfb6a55ea217cf970a0cc49c8",
+      "qtt": {
+        "version": "1.1.0",
+        "selected": "full_graph",
+        "actual": "official",
+        "reason": "860m-f4-v2 / fused normalization, RoPE and KV packing",
+        "platform": {
+          "gfx": "gfx1152",
+          "gpu": "AMD Radeon(TM) 860M Graphics",
+          "torch": "2.14.0+rocm10.2.0",
+          "hip": "7.17.26434",
+          "transformers": "4.57.3",
+          "qwen_tts": "0.1.1"
+        },
+        "fallbacks": [
+          "KV length > 1024"
+        ],
+        "replays": 534,
+        "profile": "860m-f4-v2",
+        "frame_checks": 2,
+        "immediate_convs": 0
+      }
+    }
+  ]
+}

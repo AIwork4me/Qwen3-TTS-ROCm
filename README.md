@@ -107,6 +107,8 @@ The full-graph path is not bit-exact on the tested extra-long workload. A separa
 
 [Existing F2 observations](https://github.com/AIwork4me/Qwen3-TTS-ROCm/blob/6c3820fade7e43294b5af5625469a36f2a86eec3/research/QTT-GRAPH-1.1/evidence/gfx1152-f2/README.md) show 9.64→8.27 s for VoiceDesign, 8.54→7.54 s for Base ICL and 65.88→56.14 s for F01 A. Each is a representative single pair with matching recorded codec, native PCM and final GPU RNG hashes. These are method-transfer examples, not a formal multi-process qualification or production admission. The separate custom-kernel/MIOpen F4 v2 experiment has mismatches and does not establish a pure HIP Graph lossless result.
 
+[860M paired tests](research/QTT-GRAPH-1.1/strict-860m/README.md) cover cold and warm runs across scripts and seeds. F4 v2 matched output in 53/53 Base pairs and 50/53 VoiceDesign pairs including supplementary tests beyond warm-up. [Voice Design Studio](https://github.com/AIwork4me/VoiceDesignStudio) defaults to guarded acceleration on the tested Windows configuration. It uses F2 for casting and F4 v2 for Base narration with standard inference as fallback. No stable 3× guarantee.
+
 ### What the acceleration changes
 
 Static KV cache and device-side masks prepare a stable execution path; HIP Graph replay reduces repeated host-side dispatch while retaining official model weights, BF16 precision and sampling semantics in the qualified experiments. The graph does not automatically fuse all GPU kernels. Hardware-level attribution and cross-session reference reproducibility remain active research: see [profiling PR #9](https://github.com/AIwork4me/Qwen3-TTS-ROCm/pull/9). Historical exact results are scoped to their recorded environments, not a universal guarantee.

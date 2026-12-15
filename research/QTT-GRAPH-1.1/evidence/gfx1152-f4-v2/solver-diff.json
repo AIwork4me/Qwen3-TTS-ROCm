@@ -1,0 +1,58 @@
+[
+  {
+    "layer": 11,
+    "stock": 5,
+    "fast": 0,
+    "gemm_bytes": 62275584,
+    "stock_workspace": 26078208
+  },
+  {
+    "layer": 13,
+    "stock": 5,
+    "fast": 0,
+    "gemm_bytes": 62275584,
+    "stock_workspace": 26133504
+  },
+  {
+    "layer": 18,
+    "stock": 5,
+    "fast": 0,
+    "gemm_bytes": 155688960,
+    "stock_workspace": 46560768
+  },
+  {
+    "layer": 20,
+    "stock": 5,
+    "fast": 0,
+    "gemm_bytes": 155688960,
+    "stock_workspace": 46588416
+  },
+  {
+    "layer": 25,
+    "stock": 5,
+    "fast": 0,
+    "gemm_bytes": 311377920,
+    "stock_workspace": 89488128
+  },
+  {
+    "layer": 27,
+    "stock": 5,
+    "fast": 0,
+    "gemm_bytes": 311377920,
+    "stock_workspace": 89501952
+  },
+  {
+    "layer": 32,
+    "stock": 5,
+    "fast": 0,
+    "gemm_bytes": 467066880,
+    "stock_workspace": 133580288
+  },
+  {
+    "layer": 34,
+    "stock": 5,
+    "fast": 0,
+    "gemm_bytes": 467066880,
+    "stock_workspace": 133587200
+  }
+]

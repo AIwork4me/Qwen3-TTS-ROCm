@@ -1,0 +1,48 @@
+{
+  "case": "f01",
+  "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "rows": [
+    {
+      "seed": 3185854025,
+      "codec_sha256": "f61b54248b013c9ae9913027796b816291e94020f91411e20fae7f5210e0eeb4",
+      "frames": 181,
+      "pcm_f32_sha256": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+      "samples": 347520,
+      "rate": 24000,
+      "audio_s": 14.48,
+      "generation_s": 85.90755529998569,
+      "rtf": 5.93284221684984,
+      "peak_allocated_bytes": 4824004608,
+      "backend": "aligned",
+      "rng": "e176194da581a9b2b2875112849f8b5b8d3ab796042c1817943337f0ee66c1b5",
+      "replays": 181,
+      "fallbacks": [],
+      "capture_ms": {
+        "512": 1125.1
+      },
+      "grows": 0,
+      "exact": true
+    },
+    {
+      "seed": 3185854025,
+      "codec_sha256": "f61b54248b013c9ae9913027796b816291e94020f91411e20fae7f5210e0eeb4",
+      "frames": 181,
+      "pcm_f32_sha256": "8c8b6347995ccac3342e679e11feef4981ba64f1404307058878cd83e1d7ecb6",
+      "samples": 347520,
+      "rate": 24000,
+      "audio_s": 14.48,
+      "generation_s": 56.906100299966056,
+      "rtf": 3.9299793024838436,
+      "peak_allocated_bytes": 4824011776,
+      "backend": "aligned",
+      "rng": "e176194da581a9b2b2875112849f8b5b8d3ab796042c1817943337f0ee66c1b5",
+      "replays": 181,
+      "fallbacks": [],
+      "capture_ms": {
+        "512": 1125.1
+      },
+      "grows": 0,
+      "exact": true
+    }
+  ]
+}

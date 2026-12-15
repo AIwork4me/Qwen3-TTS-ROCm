@@ -1,0 +1,17 @@
+{
+  "case": "base",
+  "rows": [
+    {
+      "phase": "normal",
+      "actual": "pred_graph",
+      "replays": 25,
+      "checks": 1,
+      "fallbacks": [],
+      "eos": true,
+      "rate": 24000,
+      "pcm_f32_sha256": "ddc12421cfcbac4f0788dc082ad41ec3c52ba11d2fc1c8c62262654aa69ad617",
+      "rng": "41ac2d54c36ef0dfbebd4943e224dce67afb6b7f0885e6d59d12100ec8249072",
+      "cpu_rng": "f837389dc0b434923458d9567a242fbacbf390fee877922f4dfea645b4395c6d"
+    }
+  ]
+}

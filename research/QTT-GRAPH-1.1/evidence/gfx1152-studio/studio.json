@@ -1,0 +1,60 @@
+{
+  "studio_revision": "f5a9eb6462ef9314bcd40492bfd5555c934008b9",
+  "fixture": "studio/example.json (F01)",
+  "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "backend": "official",
+  "load_s": 7.617881799989846,
+  "rows": [
+    {
+      "seed": 3185854025,
+      "rate": 24000,
+      "samples": 347520,
+      "seconds": 14.48,
+      "elapsed": 129.8273307000054,
+      "rtf": 8.965975877072196,
+      "peak_allocated": 4995019264,
+      "peak_reserved": 5265948672,
+      "rms": 0.09481680223556721,
+      "clipped": 0.0,
+      "peak": 0.53125,
+      "eos": true,
+      "input_tokens": 270,
+      "generated_tokens": 182,
+      "device": "cuda:0"
+    },
+    {
+      "seed": 3185854026,
+      "rate": 24000,
+      "samples": 391680,
+      "seconds": 16.32,
+      "elapsed": 130.94095730001573,
+      "rtf": 8.023342971814689,
+      "peak_allocated": 5093449728,
+      "peak_reserved": 5383389184,
+      "rms": 0.10190350619582172,
+      "clipped": 0.0,
+      "peak": 0.62890625,
+      "eos": true,
+      "input_tokens": 270,
+      "generated_tokens": 205,
+      "device": "cuda:0"
+    },
+    {
+      "seed": 3185854027,
+      "rate": 24000,
+      "samples": 374400,
+      "seconds": 15.6,
+      "elapsed": 123.23465739999665,
+      "rtf": 7.899657525640811,
+      "peak_allocated": 5055095808,
+      "peak_reserved": 5335154688,
+      "rms": 0.10995160055703751,
+      "clipped": 0.0,
+      "peak": 0.494140625,
+      "eos": true,
+      "input_tokens": 270,
+      "generated_tokens": 196,
+      "device": "cuda:0"
+    }
+  ]
+}
