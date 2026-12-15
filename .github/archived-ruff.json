@@ -1,0 +1,191 @@
+{
+  "research/QTT-GRAPH-1.0/qtt/__init__.py": [
+    "b5d1951fe2b5e909f02a7fc89ef7f1e0342e62e0f703ef32f00fc023338ac4de"
+  ],
+  "research/QTT-GRAPH-1.0/qtt/core.py": [
+    "17409d7dfc3a6d926129d36663920d3c6737c720154fbc776bd4166a4cc1f0d2"
+  ],
+  "research/QTT-GRAPH-1.0/qtt/select.py": [
+    "85ee1c366ab55c8ab8bbbe90a1c27013a512fec226539d2ca184b641d78e7d31"
+  ],
+  "research/QTT-GRAPH-1.0/qtt/trace.py": [
+    "7febca8ca19f3873f82bfc7cc5eefb2620e1573325ba7e43e5d4f5cc06d1695b"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/bench_b0.py": [
+    "84311e97057101813795ae199e9fb2504f3075a8a674d3050cc9d0b7dec8623b",
+    "7c25e0dc45077b89bb9f9e0e51a21551b791c70386b0b0ca91347bd0f0ebad99"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/bench_graphs.py": [
+    "5db93b2fbe84e0eaa99cf6a71d099f132a23d9a5ec332ca2c0030cb36e726ba0",
+    "dbc80476942ee8e0aef8cbc26cd47c1ae00ed34e676fe47e0dd6e19c6ead4a5c"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/bench_h2h.py": [
+    "23f49d2caa2dd08b5279c2ed89f6d0083075955101678f810ce0886cab39169b",
+    "eb8987dcfbe0d330725434ed838e125f95997bd99701a45c6e94b93ef110003c"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/bench_kernels.py": [
+    "ba8414ace89ca4a09121479d94679857799c984665462eaef700333c464ea6c7",
+    "aaa0ea0b0dd10432752ebaea16dd542f79ad518275df91b05e942caaa794efd5"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/close_qg02.py": [
+    "079ae6d2fa5c3d62f73ce1354c8080574b9e58648019179ab56b6ed74472dd97",
+    "2589522b48433b7b073f863969afdd261e7e3dc7c5633146dd23a7d7d771a288"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_cache_inspect.py": [
+    "edd1c2538a1c9d46356ccf6850a767282a025c7b947355e7a0e8d5bceac55f38",
+    "5b1c3f0cbe592ffc0383ba75b4f30e79cd1b3b4e01b42c6312200c0054de49d7"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_determinism.py": [
+    "58845d37e0345f3e3234d94e7e78ee9cc05ee7a157fa95ed456710781d803852",
+    "feb386336a8881d21ff67cab05ed3b99d67c712a4b3b6b089cece2c9eef9240c"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_frames.py": [
+    "d84f3b223a665430f989e5ea540bfdd1ad44425ea6fbdf9f4bce96c7c91b57c5",
+    "fe0fc0094bf532eb27761883570c2d8041acd22ee27514410a8ca37aadc270fa"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_fusion.py": [
+    "fd55603be40fccc51baf1998647e205329abc650319b7ed2fcc240c23db72f3e",
+    "397e80007a8ac834198b7ecc9e58713245cd82d14869410458a383f72cc79ffb"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_mask_leak.py": [
+    "eb9fb00e4dbcd157751a725d097ecb7fb7f8aee29cfefcbd4bb0d9ad502a82fb",
+    "77864a54a1540acd6dd8befa16390c7ad9eaa52a39c9eb42011ccd501cf681c8"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_multinomial.py": [
+    "8b2ba2a8c3a3e130a8802704519d3ed50e4feae6c2947fc15af650dfe02c4988"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_rng_base.py": [
+    "e22e48e7db32845e6f493e9dc5a97980bea300d5b7bdb61cd2400c19aa47c364",
+    "005752398cb791bf9b2f1f9b9f001076fdbe674b6e788263f4a5e515fc70c504"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_rng_order.py": [
+    "86732262f2792e28389de5f171bb08721d4e786e5293eaaa0abbbe7120806cf6",
+    "73a23625ffb8701e71abacffe2d21b77be2a7f4a5d0c219cc047c0c311940f52"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_sdpa.py": [
+    "fe722c6d4778bcc871b434bb0119d3b6487130911394b94b134c6b52727e1554",
+    "db7772a57d65d2c1401ed2c59b54b0c0d877198b387457d607dc573b0113ed15"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_state.py": [
+    "5d4e28f7e25b358e1b705e4836cfe01f20b2ca9ec8d3b09b30c55566cb30eb21",
+    "fb57dbd66ff02be6e3e79ccba29ef89e149462356cb27f57089ce3eb03551e7c"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_toolchain.py": [
+    "064de222007f17f02fff060671ae97d61bfb643622e4e84eae0e70ef47f0345c",
+    "eb3ba761db53151d6ae419b2f170a9853e6a9b60b25960a540364dd670f9d97f"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/diag_twograph.py": [
+    "6c3e70ae6be2234280aa65f08c24a1ee855f68f546e9cfd61769d2391d93f6f4",
+    "cc65162d9190777837df24006e7be195da6cfae4bfa161296748551e7ddcd35e"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/fill_report.py": [
+    "ce6c2fbedc7b4c73826fb6fbee4e7a7d56d314e1bc90b8a315e809bed701d09e",
+    "94b6b9becc52858a99e44f240758012a110621ffaf532d35a027b7c7d15b64d6"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/ledger.py": [
+    "fe23c796f31fb755bad7637c21b9630f7f2edbfa3cc135397d08700877aa54be",
+    "c2e258a0984e848789a5ce5dd5094b88407c04f303b552edd7bee8fc58a2f4f2"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/make_ab_page.py": [
+    "f3024db354260a6a36e2dcf1966c18cfdeb500dded1982cbc02cfe5e893b935d",
+    "03ab7987379826a22e133186beb6cc80cea70d472f215cfb97c037aa2e05fd6e"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/probe_official.py": [
+    "8cccef0abc2bae88ba86378a5b332fe3c9614ec304cbc46f9b2da141453257a0",
+    "6b09964e8cede24781a4aad2e6ad22bc4c904d32101df8af25cde6fcaecaace6"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/push_via_api.py": [
+    "681207b6f371652d45e33c817fc475d81dd084e106fb47cb04a42389878cfa40",
+    "e95d246bc76bb9016ebf64d9c21dfa9bc681c7d8fe6e2b92852785a8751e6f1c"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/qg02_graph_matrix.py": [
+    "ce198bca318684db605b3d1394d0aa502a960ce59cfdafbf39f37e756156a3a3",
+    "b6dcf0137829c59075ac698a26d9b18ee1a5aaddc7c7ee6b5a0c23917900c029"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/qg02_run_all.py": [
+    "df6dc8cb3c72370a8f1ef8af7e387ce9e076a90f998fd57bf8a695a8f6890770",
+    "d885a5cc5f1d058faac54eeb0f6b8061a6216e725b915513b05defae495ff530"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/quality_metrics.py": [
+    "1eeba1ff168c00c93f6803459ad7d1460abbc884896c8c99e203b68b8ec413d6",
+    "e0e6fa0e914aa95f4f577d19f974104d9714ef24995beb76bd748305890beb8b"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/r0_recovery_audit.py": [
+    "59e1b2d5603460518d55c70ac116943beb42548e2fa48638cebee11bafd04a2d",
+    "60a3c4685a10902094ca1ffc94aaa4d0fa648702f14a19d74af00445dc73c224"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/summarize_h2h.py": [
+    "ddeb5574fa786876855ab2052add34b1323bff9a7612d6dce3083853b4ddba42",
+    "5ea0febedd2107430aace35052270f72e5e02f740f361fc8b4869b436d0c54e2"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/trace_official.py": [
+    "31c763b4e65fad0850bac02d07431825946a904a3e2b9731c23a3c2532b6b140",
+    "7c42e2714ebd039599dc34befe726c7d92e748cdb6210749695cb0c1fd7b8def"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/verify_graph.py": [
+    "050c179287274d27e00311a6059f1e93ff9cfd1017e03fbe5dc7b1dae216337d",
+    "400de0c3fa1b7c6e237e8b4019444e19223efa6f356ecd23c429124fd8f32619"
+  ],
+  "research/QTT-GRAPH-1.0/scripts/verify_sampling.py": [
+    "a2cd2fc68e753e915561f7965a249eff192b3551f930ded0a4d44e7a20d2def6",
+    "3c16efaeabc245073a68177dfd0c7b71af8999b398d49a3a879a79deccb59e8d"
+  ],
+  "research/QTT-GRAPH-1.1/evidence_gov.py": [
+    "cc346ec652f5935737f4059e40bc73f22811c601ebc949de2f366c00e1d55d75"
+  ],
+  "research/QTT-GRAPH-1.1/recompute_stats.py": [
+    "a2f214401f192d7aab9736af01e042a5e4faebf1cd0e818c79604c3fc1464cbf"
+  ],
+  "research/QTT-GRAPH-1.1/scripts/publish_1_1.py": [
+    "7c21fb46392421006ee20e322f9be8ac22141bbbeff31d8863710edf8c42bfda"
+  ],
+  "research/QTT-GRAPH-1.1/scripts/stability_suite.py": [
+    "499a3d752a2098426597bab178973b7f3e43171ab1c2075c92f686509e6d986f"
+  ],
+  "research/QTT-GRAPH-1.1/scripts/verify_open_and_fallback.py": [
+    "a9e6cb20134689b8389d773504c77a78ba6190bf1b9108b98f68fd31b1b79f28"
+  ],
+  "research/QTT-GRAPH-1.1/scripts_eval/objective_eval.py": [
+    "b12026444a61fb2ffa40e2a39498602e25b6724141d8966ba7e3344246f17554"
+  ],
+  "research/QTT-GRAPH-1.1/tests/test_select_gate.py": [
+    "b6c6392df8e09afd6fbe20578862090f28221f10b3cb8f05bae7d2596ac00bfc"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/bench_ablation.py": [
+    "ee50248689716008f2e6582fab073d0d91ff2f75c136d3bfe8ec385b47006c55"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/probe_graph_nodes.py": [
+    "5eadea2cdb3abbd654987f300fe7b4952bd5c06d44d469d0cc70125f2e75cc0f"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/push_via_api_11S.py": [
+    "3f11705effb58681493a686aeb99ccad6cdd230810cdb3db3bed68683034da59",
+    "0d04bd7d27624091d98ff44130a3cf7c9ebf9002a6087fedbe8b5adfb3e95e5b"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/reconstruct_stats_final.py": [
+    "7d03316f33460df0754b393abc9f4be4fc764ba9935280291a75735eb2dae46e"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/summarize_formal_11S.py": [
+    "6eb3aecf6f936bbcf0d720ee592a9232bcd4f1db3400a167cc28539b1d4d78bc"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/verify_capacity_boundary.py": [
+    "3229ec58c63057577247c73a7c6cd79ab266c601ddb31a71545321a3258b153b"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/verify_capture_order.py": [
+    "4d232aa64ed20bee4848e5378b7adc57a6b3ddc25571e0d17ba83f3f21e24dda"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/verify_f2_long.py": [
+    "d47d2312f2b1142aede9fb7a9c84ee2cb2da61c68adf6fdb0a8be6e9387b5bb4"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/verify_l2_gate.py": [
+    "6b48fc07e968b487ed8295957dc13ba926805f720420e87256b2ad545d0147f9"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/verify_provenance_repro.py": [
+    "88b48030a9341239683d6c06a797fb2f08ea0da7620b6956cfde6b56a9a8025f"
+  ],
+  "research/QTT-GRAPH-1.1-S/scripts/verify_rng_stream.py": [
+    "033b44583ef2879f7d27dbc347ca670b8a165b013cb895e1eb4fb23f3dd6d88d"
+  ],
+  "runtime/qtt_runtime/core.py": [
+    "17409d7dfc3a6d926129d36663920d3c6737c720154fbc776bd4166a4cc1f0d2"
+  ]
+}
