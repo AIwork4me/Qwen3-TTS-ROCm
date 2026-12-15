@@ -32,8 +32,8 @@ from __future__ import annotations
 
 import functools
 import time
-from contextlib import nullcontext, suppress
-from typing import Any
+from contextlib import nullcontext
+from typing import Any, Optional
 
 import torch
 import torch.nn.functional as F
@@ -41,21 +41,13 @@ from transformers import DynamicCache, StaticCache
 from transformers.cache_utils import DynamicLayer
 from transformers.generation import GenerateDecoderOnlyOutput
 from transformers.generation.logits_process import LogitsProcessorList
+from transformers.generation.stopping_criteria import StoppingCriteriaList
 from transformers.generation.utils import GenerationMixin
 
-from .attention import NAME as GQA_ATTENTION
-from .attention import use_attention
+from .attention import NAME as GQA_ATTENTION, use_attention
 
-__all__ = [
-    "BUCKETS",
-    "GraphRuntime",
-    "PredictorRunner",
-    "TalkerStepRunner",
-    "UnsupportedGraph",
-    "capture_graph",
-    "ensure_runnable_attention",
-    "fused_sdpa_usable",
-]
+__all__ = ["GraphRuntime", "PredictorRunner", "TalkerStepRunner", "UnsupportedGraph",
+           "ensure_runnable_attention", "fused_sdpa_usable", "capture_graph", "BUCKETS"]
 
 BUCKETS = (256, 512, 1024, 2048, 4096, 8192)
 TRAIL_CAP = 8192          # rows of trailing-text hidden states a static buffer can address
@@ -88,8 +80,10 @@ def fused_sdpa_usable(device=None) -> bool:
         torch.cuda.synchronize(device)
         return bool(torch.isfinite(o).all())
     except Exception:  # noqa: BLE001 - a broken fused kernel is exactly what we probe for
-        with suppress(Exception):  # a failed kernel can also fail at synchronization
+        try:
             torch.cuda.synchronize(device)
+        except Exception:  # noqa: BLE001
+            pass
         return False
 
 
@@ -183,8 +177,10 @@ class PredictorRunner:
         gc, _ = pred._prepare_generation_config(None, **self.gen_kwargs)
         pred._prepare_special_tokens(gc, kwargs_has_attention_mask=False, device=self.dev)
         self.generation_config = gc
-        if gc.get_generation_mode() != "sample" and gc.do_sample is not True and gc.num_beams != 1:
-            raise UnsupportedGraph(f"predictor generation mode {gc.get_generation_mode()}")
+        if gc.get_generation_mode() != "sample" and gc.do_sample is not True:
+            # greedy is fine (argmax); anything beam-like is not
+            if gc.num_beams != 1:
+                raise UnsupportedGraph(f"predictor generation mode {gc.get_generation_mode()}")
         if gc._eos_token_tensor is not None or gc.eos_token_id is not None:
             raise UnsupportedGraph("predictor EOS stopping cannot be captured (data-dependent loop)")
         self.processors = pred._get_logits_processor(
@@ -296,7 +292,7 @@ class PredictorRunner:
 class TalkerStepRunner:
     """One captured talker decode step for a fixed cache capacity."""
 
-    def __init__(self, talker, capacity: int, pred: PredictorRunner | None = None, attn: str = "gqa"):
+    def __init__(self, talker, capacity: int, pred: Optional[PredictorRunner] = None, attn: str = "gqa"):
         """attn: "gqa" = qtt.attention (no K/V expansion; default for the graph) or
         "official" = the model's own attention implementation (verification only: it
         materialises 16-head K/V on every layer, so graph memory grows with capacity)."""
@@ -328,11 +324,11 @@ class TalkerStepRunner:
         self.neg = torch.full((), torch.finfo(dt).min, dtype=dt, device=dev)
         self.codes = torch.zeros(self.cap, NCG, dtype=torch.long, device=dev)
         self.hid = torch.zeros(self.cap, 1, 1, H, dtype=dt, device=dev)
-        self.logits: torch.Tensor | None = None
+        self.logits: Optional[torch.Tensor] = None
         self.graph = None
-        self.capture_ms: float | None = None
+        self.capture_ms: Optional[float] = None
         self.forced = False
-        self._pcache: DynamicCache | None = None
+        self._pcache: Optional[DynamicCache] = None
 
     # ---- the official decode branch (Qwen3TTSTalkerForConditionalGeneration.forward) ----
     def step(self):
@@ -421,7 +417,7 @@ class TalkerStepRunner:
 
     # ---- request state ------------------------------------------------------ #
     def begin(self, l0: int, past_hidden, rope_deltas, trailing_text_hidden, pad_embed,
-              kv: DynamicCache | None = None, rows: int = 0):
+              kv: Optional[DynamicCache] = None, rows: int = 0):
         """Bind the runner to a request. `l0` is the prompt length (official generation_step =
         cache_position - l0). The number of valid cache rows is taken from `kv` (the official
         cache, which may already contain decode steps when a test binds mid-trajectory) or from
@@ -445,7 +441,7 @@ class TalkerStepRunner:
                 self.cache.layers[l].keys[:, :, :n].copy_(kv.layers[l].keys)
                 self.cache.layers[l].values[:, :, :n].copy_(kv.layers[l].values)
 
-    def copy_state_from(self, other: TalkerStepRunner, valid: int, frames: int):
+    def copy_state_from(self, other: "TalkerStepRunner", valid: int, frames: int):
         self.l0.copy_(other.l0); self.ctrl.copy_(other.ctrl); self.hidden.copy_(other.hidden)
         self.rope_delta.copy_(other.rope_delta); self.t_max.copy_(other.t_max)
         self.trail.copy_(other.trail); self.seq_in.copy_(other.seq_in)
@@ -464,7 +460,7 @@ class _Intercepted(Exception):
 
 
 class _StepOut:
-    __slots__ = ("hidden_states", "logits")
+    __slots__ = ("logits", "hidden_states")
 
     def __init__(self, logits, hidden_states):
         self.logits = logits
@@ -472,7 +468,7 @@ class _StepOut:
 
 
 class _Prepared:
-    __slots__ = ("generation_config", "input_ids", "logits_processor", "model_kwargs", "stopping_criteria")
+    __slots__ = ("input_ids", "logits_processor", "stopping_criteria", "generation_config", "model_kwargs")
 
     def __init__(self, **kw):
         for k in self.__slots__:
@@ -502,8 +498,8 @@ class GraphRuntime:
     BACKENDS = ("lean_eager", "pred_graph", "talker_graph", "full_graph", "hybrid", "static_eager")
 
     def __init__(self, tts, backend: str = "full_graph", buckets=BUCKETS, initial_frames: int = 160,
-                 hint_frames: int | None = None, step_attention: str = "auto",
-                 break_even_frames: int = 150, hybrid_max_bucket: int | None = None,
+                 hint_frames: Optional[int] = None, step_attention: str = "auto",
+                 break_even_frames: int = 150, hybrid_max_bucket: Optional[int] = None,
                  exact_max_cap: int = 2048, allow_gqa: bool = False):
         if backend not in self.BACKENDS:
             raise ValueError(f"backend must be one of {self.BACKENDS}, got {backend!r}")
@@ -757,7 +753,7 @@ class GraphRuntime:
                 self.stats["replays"] += 1
                 self.stats["graph_frames"] += 1
             self.stats["frames_by_attention"][runner.attn] += 1
-            frames.append(((runner.hid[k],), runner.codes[k:k + 1]))   # hid[k] [B,1,H], codes [B,16] as the official output
+            frames.append((((runner.hid[k],), runner.codes[k:k + 1])))   # hid[k] [B,1,H], codes [B,16] as the official output
             out = _StepOut(runner.logits, None)
             k += 1
         return GenerateDecoderOnlyOutput(sequences=input_ids, scores=None, logits=None, attentions=None,
@@ -793,7 +789,7 @@ class GraphRuntime:
                 return b
         return ((need + 63) // 64) * 64                # beyond the largest bucket: explicit, rounded
 
-    def _runner(self, cap: int, pred: PredictorRunner | None) -> TalkerStepRunner:
+    def _runner(self, cap: int, pred: Optional[PredictorRunner]) -> TalkerStepRunner:
         attn = self.step_attention
         if attn == "auto":
             if cap > self.exact_max_cap:
